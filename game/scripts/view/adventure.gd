@@ -2457,7 +2457,7 @@ func run_cmd(c: Dictionary) -> bool:
 						await _new_entry(fc, where)
 					if await _yes_no("Give a nickname to your revived %s?" % fc.name):
 						var nick := (await _ask_name("Nickname for %s:" % fc.name, fc.name)).strip_edges()
-						if nick != "" and nick != fc.name:
+						if nick != "" and nick.to_lower() != fc.name.to_lower():
 							fc.nickname = nick
 					toast("%s%s joined your %s!" % ["Shiny " if fc.shiny else "", fc.display_name(), "party" if where == "team" else "PC Box"])
 					gs.flags["fossils_revived"] = int(gs.flags.get("fossils_revived", 0)) + 1
@@ -2976,9 +2976,10 @@ func _starter_choice() -> void:
 	await choice_done
 	var c := Rpg.make(picked.id, 5, false)
 	c.keep = true
-	c.nickname = await _ask_name("Give %s a nickname?" % c.name, "Pip")
-	if c.nickname == c.name:
-		c.nickname = ""
+	if await _yes_no("Would you like to give a nickname to %s?" % c.name):
+		var nick := (await _ask_name("Nickname for %s:" % c.name, c.name)).strip_edges()
+		if nick != "" and nick.to_lower() != c.name.to_lower():
+			c.nickname = nick
 	gs.add_critter(c)
 	Sfx.play("evolve")
 
@@ -3084,7 +3085,7 @@ func battle_wild(c: Critter, opts := {}) -> Dictionary:
 		await _new_entry(c, where)
 		if await _yes_no("Give a nickname to the captured %s?" % c.name):
 			var nick := (await _ask_name("Nickname for %s:" % c.name, c.name)).strip_edges()
-			if nick != "" and nick != c.name:
+			if nick != "" and nick.to_lower() != c.name.to_lower():
 				c.nickname = nick
 	await _after_battle(sim, res, [c] if (res.winner == 0) else [], false, opts.get("lose_ok", false))
 	return res
@@ -4368,7 +4369,7 @@ func _hatch_egg(egg: Dictionary) -> void:
 		await _new_entry(c, where)
 	if await _yes_no("Give a nickname to your newly hatched %s?" % c.name):
 		var nick := (await _ask_name("Nickname for %s:" % c.name, c.name)).strip_edges()
-		if nick != "" and nick != c.name:
+		if nick != "" and nick.to_lower() != c.name.to_lower():
 			c.nickname = nick
 	gs.flags["eggs_hatched"] = int(gs.flags.get("eggs_hatched", 0)) + 1
 	_trophy_check()
@@ -5057,7 +5058,7 @@ func _team_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	_button("Rename", acts, func():
 		root.queue_free()
 		var nick := (await _ask_name("Rename %s:" % c.name, c.display_name())).strip_edges()
-		if nick == "" or nick == c.name:
+		if nick == "" or nick.to_lower() == c.name.to_lower():
 			c.nickname = ""
 		else:
 			c.nickname = nick

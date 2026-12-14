@@ -207,6 +207,9 @@ static func evolve(c: Critter, to: String) -> void:
 	for ev in DB.DEFS[c.id].get("evolutions", []):   # a held evolution item is used up, like a stone
 		if String(ev.to) == to and ev.method == "held" and c.held == String(ev.value):
 			c.held = ""
+	var old_species_name := String(DB.DEFS.get(c.id, {}).get("name", c.name))
+	if c.nickname != "" and c.nickname.to_lower() == old_species_name.to_lower():
+		c.nickname = ""
 	var d: Dictionary = DB.DEFS[to]
 	c.id = to
 	c.name = d.name
