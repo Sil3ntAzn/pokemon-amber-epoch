@@ -355,6 +355,8 @@ func _on_event(e: Dictionary) -> void:
 				hit_flashes.append({"pos": u.pos + Vector2(0, -20), "col": col, "life": 0.24, "max": 0.24, "r": 36.0, "cross": true})
 				if e.signature:
 					Sfx.play("charge")
+				if env:
+					env.pulse_arena(col, 0.65 if e.signature else 0.35)
 		"release":
 			_vis(u).release_t = 0.0
 			_pose_release(u, e.move)
@@ -478,6 +480,8 @@ func _on_event(e: Dictionary) -> void:
 					_text(t.pos + Vector2(0, -62), "NOT VERY EFFECTIVE", Color("#ffd23f"), true, 1.0)
 			if randf() < (0.45 if is_big else 0.25):
 				_text(t.pos + Vector2(randf_range(-30, 30), -30), HIT_WORDS[randi() % HIT_WORDS.size()], Color("#fff4c2") if is_big else Color("#ffffff"), false, 0.6)
+			if is_big and env:
+				env.pulse_arena(col, 0.85 if (e.se or is_crit) else 0.45)
 			if e.amount >= E.hit.shake_min_damage:
 				_shake(minf(E.hit.shake_max, e.amount * E.hit.shake_per_damage))
 		"decal":
@@ -956,8 +960,8 @@ func _draw() -> void:
 			continue
 		_draw_unit(u, {"intro": -intro_off if u.s == 0 else intro_off})
 	_draw_catch()
-	if env and not ground:
-		env.draw_front(off, W, H, tint)
+	if env:
+		env.draw_front(off, W, H, tint, not ground)
 		_xf(off)
 	for k in slashes:
 		var c: Color = k.col
@@ -1267,38 +1271,56 @@ func _draw_bg(W: float, H: float) -> void:
 	if not epic.is_empty():
 		_draw_epic_floor(W, H)
 	if ring:
-		_xf(Vector2(W / 2, H / 2 + 20), 0, Vector2(1, 0.45))
-		draw_circle(Vector2.ZERO, 260, Color(0.35, 0.25, 0.15, 0.18))
-		draw_arc(Vector2.ZERO, 260, 0, TAU, 64, Color(1, 1, 1, 0.25), 4.0)
+		_xf(Vector2(W / 2, H / 2 + 20), 0, Vector2(1, 0.48))
+		var rp: float = 0.32 + (0.28 * float(env.arena_pulse) if env else 0.0)
+		var rcol: Color = env.arena_pulse_col if (env and env.arena_pulse > 0.08) else Color("#ffe066")
+		draw_circle(Vector2.ZERO, 260, Color(0.08, 0.10, 0.18, 0.16))
+		draw_arc(Vector2.ZERO, 260, 0, TAU, 64, Color(rcol, rp), 4.0)
+		draw_arc(Vector2.ZERO, 248, 0, TAU, 64, Color(1, 1, 1, 0.16), 1.5)
+		# Center Poké Ball Emblem on trainer ring floor
+		draw_arc(Vector2.ZERO, 76, 0, TAU, 44, Color(1, 1, 1, 0.26), 3.0)
+		draw_line(Vector2(-76, 0), Vector2(-24, 0), Color(1, 1, 1, 0.24), 3.0)
+		draw_line(Vector2(24, 0), Vector2(76, 0), Color(1, 1, 1, 0.24), 3.0)
+		draw_arc(Vector2.ZERO, 24, 0, TAU, 28, Color(rcol, 0.38), 2.5)
 		_xf(Vector2.ZERO)
-	# Crisp visible PB Ranked Arena Boundary Line (exact playable bounds from sim.play_rect())
+	# Crisp PB Ranked Arena Boundary Line (exact playable bounds from sim.play_rect())
 	var pr := sim.play_rect()
 	var br := Rect2(pr.position.x - 18.0, pr.position.y - 36.0, pr.size.x + 36.0, pr.size.y + 48.0)
-	draw_rect(br, Color(0.04, 0.05, 0.09, 0.35), false, 6.0)
-	draw_rect(br, Color(0.98, 0.94, 0.78, 0.55), false, 2.5)
-	# Bold stadium corner brackets so the fighting ring edges are unmistakable
-	var cl := 26.0
-	var bcol := Color(1.0, 0.86, 0.45, 0.85)
+	var mid_x := br.get_center().x
+	draw_rect(br, Color(0.03, 0.04, 0.09, 0.42), false, 7.0)
+	# Side-split PB Ranked rim: cool blue left half (player), crimson right half (opponent)
+	draw_line(br.position, Vector2(mid_x, br.position.y), Color(0.35, 0.72, 1.0, 0.65), 2.5)
+	draw_line(Vector2(br.position.x, br.end.y), Vector2(mid_x, br.end.y), Color(0.35, 0.72, 1.0, 0.65), 2.5)
+	draw_line(br.position, Vector2(br.position.x, br.end.y), Color(0.35, 0.72, 1.0, 0.65), 2.5)
+	draw_line(Vector2(mid_x, br.position.y), Vector2(br.end.x, br.position.y), Color(1.0, 0.38, 0.48, 0.65), 2.5)
+	draw_line(Vector2(mid_x, br.end.y), br.end, Color(1.0, 0.38, 0.48, 0.65), 2.5)
+	draw_line(Vector2(br.end.x, br.position.y), br.end, Color(1.0, 0.38, 0.48, 0.65), 2.5)
+	# Bold glowing stadium corner brackets so the fighting ring edges pop cleanly
+	var cl := 28.0
+	var bcol := Color(1.0, 0.88, 0.42, 0.92)
+	if env and env.arena_pulse > 0.12:
+		bcol = bcol.lerp(env.arena_pulse_col.lightened(0.25), env.arena_pulse * 0.65)
 	for corner in [
 		[br.position, Vector2(cl, 0), Vector2(0, cl)],
 		[Vector2(br.end.x, br.position.y), Vector2(-cl, 0), Vector2(0, cl)],
 		[Vector2(br.position.x, br.end.y), Vector2(cl, 0), Vector2(0, -cl)],
 		[br.end, Vector2(-cl, 0), Vector2(0, -cl)],
 	]:
-		draw_line(corner[0], corner[0] + corner[1], bcol, 4.0)
-		draw_line(corner[0], corner[0] + corner[2], bcol, 4.0)
-	draw_line(Vector2(br.get_center().x, br.position.y + 4.0), Vector2(br.get_center().x, br.end.y - 4.0), Color(1, 1, 1, 0.16), 2.0)
-	var lc := Color(sim.arena.get("line", "#ffffff"))
-	lc.a = 0.28 if not ground and epic.is_empty() else 0.0
-	draw_rect(Rect2(W / 2 - 2, 40, 4, H - 70), lc)
-	for i in 64:
-		var ang := i / 64.0 * TAU
-		draw_rect(Rect2(((Vector2(W / 2, H / 2 + 10) + Vector2(cos(ang) * 70, sin(ang) * 40)) / 4.0).round() * 4.0, Vector2(4, 4)), lc)
-	# vignette
+		draw_line(corner[0], corner[0] + corner[1], bcol, 4.2)
+		draw_line(corner[0], corner[0] + corner[2], bcol, 4.2)
+		draw_circle(corner[0], 3.5, Color(1, 1, 1, 0.9))
+	draw_line(Vector2(mid_x, br.position.y + 4.0), Vector2(mid_x, br.end.y - 4.0), Color(1, 1, 1, 0.20), 2.0)
+	if not ring and String(sim.arena.get("markings", "")) != "coliseum":
+		_xf(br.get_center(), 0, Vector2(1, 0.52))
+		draw_arc(Vector2.ZERO, 64, 0, TAU, 40, Color(1, 1, 1, 0.18), 2.5)
+		draw_arc(Vector2.ZERO, 20, 0, TAU, 24, Color(bcol, 0.24), 2.0)
+		_xf(Vector2.ZERO)
+	# Smooth cinematic top & bottom framing vignette
 	for i in 6:
-		var c := Color(0, 0, 0, 0.06)
-		draw_rect(Rect2(0, 0, W, 8 + i * 6), c)
-		draw_rect(Rect2(0, H - 8 - i * 6, W, 8 + i * 6), c)
+		var va := 0.055 * (1.0 - float(i) / 6.0)
+		var c := Color(0.02, 0.02, 0.06, va)
+		draw_rect(Rect2(0, 0, W, 10 + i * 7), c)
+		draw_rect(Rect2(0, H - 10 - i * 7, W, 10 + i * 7), c)
 
 
 func _draw_trainers(W: float, H: float) -> void:

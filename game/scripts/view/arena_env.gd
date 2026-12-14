@@ -19,6 +19,9 @@ var steps := {}                   # uid -> {"last": Vector2, "acc": float, "stat
 var warns: Array = []             # vent warnings {pos, r, t, dur, col}
 var plumes: Array = []            # eruptions {pos, r, t, col}
 var streaks: Array = []           # wind / climax ember streaks {pos, vel, len, col}
+var motes: Array = []             # biome-matched floating atmosphere (embers, leaves, mist, stadium dust)
+var arena_pulse := 0.0            # reactive stadium floor/light pulse on big hits & signatures
+var arena_pulse_col := Color("#ffe066")
 var clock := 0.0
 var omen := {}
 
@@ -43,6 +46,48 @@ func setup(v, s: BattleSim) -> void:
 		n += int(omen.get("streaks", 10))
 	for i in n:
 		streaks.append(_new_streak(true))
+	motes.clear()
+	for i in 24:
+		motes.append(_new_mote(true))
+
+
+func pulse_arena(col: Color, strength := 0.7) -> void:
+	arena_pulse = maxf(arena_pulse, clampf(strength, 0.0, 1.0))
+	arena_pulse_col = col
+
+
+func _new_mote(anywhere: bool) -> Dictionary:
+	var W := sim.W
+	var H := sim.H
+	var col := Color("#fff3c4")
+	var vel := Vector2(randf_range(-14, 18), randf_range(-18, -6))
+	var sz := randf_range(2.0, 4.2)
+	match ground:
+		"ash":
+			col = Color("#ff8a3d").lerp(Color("#ffe066"), randf())
+			vel = Vector2(randf_range(-28, 28), randf_range(-52, -22))
+			sz = randf_range(2.0, 4.0)
+		"leaf":
+			col = Color("#9be564").lerp(Color("#ffe57f"), randf() * 0.65)
+			vel = Vector2(randf_range(-24, 16), randf_range(12, 28))
+			sz = randf_range(2.6, 4.8)
+		"snow":
+			col = Color("#e3f6ff").lerp(Color.WHITE, randf())
+			vel = Vector2(randf_range(-20, 12), randf_range(18, 40))
+			sz = randf_range(2.0, 3.8)
+		"splash":
+			col = Color("#8fe8ff").lerp(Color.WHITE, randf() * 0.5)
+			vel = Vector2(randf_range(-16, 16), randf_range(-22, -8))
+			sz = randf_range(2.2, 4.2)
+		"stone":
+			col = Color("#ffe599").lerp(Color("#80e8ff"), randf() * 0.4)
+			vel = Vector2(randf_range(-12, 12), randf_range(-14, -5))
+			sz = randf_range(1.8, 3.4)
+		_:
+			col = Color("#ffe6a8").lerp(Color.WHITE, randf() * 0.45)
+			vel = Vector2(randf_range(-16, 16), randf_range(-14, -4))
+	var p := Vector2(randf() * W, randf() * H) if anywhere else Vector2(randf() * W, H + 8.0 if vel.y < 0.0 else -8.0)
+	return {"pos": p, "vel": vel, "sz": sz, "col": col, "ph": randf() * TAU}
 
 
 static var _cache := {}
@@ -98,6 +143,15 @@ func step(dt: float) -> void:
 			var ns := _new_streak(false)
 			s.pos = ns.pos
 			s.vel = ns.vel
+	arena_pulse = maxf(0.0, arena_pulse - dt * 2.2)
+	for m in motes:
+		m.ph = float(m.ph) + dt * 2.2
+		m.pos += (m.vel + Vector2(sin(float(m.ph)) * 10.0, 0.0)) * dt
+		if m.pos.x < -16 or m.pos.x > sim.W + 16 or m.pos.y < -16 or m.pos.y > sim.H + 16:
+			var nm := _new_mote(false)
+			m.pos = nm.pos
+			m.vel = nm.vel
+			m.col = nm.col
 	_footsteps()
 
 
@@ -201,6 +255,15 @@ func draw_back(off: Vector2, W: float, H: float, tint: Color) -> void:
 		view.draw_texture_rect(floor_tex, _cover(floor_tex, W, H), false, fl)
 	elif view.bg:
 		view.draw_texture_rect(view.bg, _cover(view.bg, W, H), false, t)
+	# Atmospheric depth haze separating horizon from battle floor + subtle reactive energy glow
+	var haze_col := Color(0.95, 0.78, 0.55, 0.07) if ground in ["dust", "ash"] else (Color(0.55, 0.85, 1.0, 0.07) if ground in ["splash", "snow"] else Color(0.75, 0.92, 0.72, 0.06))
+	if not omen.is_empty():
+		haze_col = Color(Color(omen.get("sky", "#c0283a")), 0.14)
+	view._xf(off)
+	view.draw_rect(Rect2(0, 0, W, H * 0.28), haze_col)
+	if arena_pulse > 0.01:
+		var pc := arena_pulse_col
+		view.draw_rect(Rect2(0, 0, W, H), Color(pc, 0.10 * arena_pulse))
 	_draw_zones(off)
 	if String(sim.arena.get("markings", "")) == "coliseum":
 		_draw_coliseum(off, W, H)
@@ -258,23 +321,35 @@ func _draw_zones(off: Vector2) -> void:
 
 func _draw_coliseum(off: Vector2, W: float, H: float) -> void:
 	var r: Rect2 = sim.field_rect()
-	var c := Color(1, 1, 1, 0.28)
+	var c := Color(1, 1, 1, 0.32)
+	var pulse_c := arena_pulse_col if arena_pulse > 0.05 else Color("#ffd84d")
+	var pa := 0.45 + 0.35 * arena_pulse
 	view._xf(off)
-	view.draw_line(Vector2(r.get_center().x, r.position.y + 10), Vector2(r.get_center().x, r.end.y - 10), c, 4.0)
+	# Left (Player Blue) & Right (Foe Crimson) stadium half glow strips
+	view.draw_rect(Rect2(r.position.x + 6, r.position.y + 6, 6, r.size.y - 12), Color(0.28, 0.65, 1.0, 0.38))
+	view.draw_rect(Rect2(r.end.x - 12, r.position.y + 6, 6, r.size.y - 12), Color(1.0, 0.32, 0.42, 0.38))
+	view.draw_line(Vector2(r.get_center().x, r.position.y + 8), Vector2(r.get_center().x, r.end.y - 8), c, 4.0)
 	for k in [0.25, 0.75]:   # side lanes
 		var x: float = r.position.x + r.size.x * k
 		var y: float = r.position.y + 14
 		while y < r.end.y - 14:
-			view.draw_line(Vector2(x, y), Vector2(x, y + 14), Color(1, 0.84, 0.31, 0.22), 3.0)
+			view.draw_line(Vector2(x, y), Vector2(x, y + 14), Color(1, 0.84, 0.31, 0.25), 3.0)
 			y += 28
+	# PB Ranked perspective Center Poké Ball Battlefield Seal
 	view._xf(off + r.get_center(), 0, Vector2(1, 0.55))
-	view.draw_arc(Vector2.ZERO, 90, 0, TAU, 48, Color(1, 0.84, 0.31, 0.45), 4.0)
-	view.draw_arc(Vector2.ZERO, 36, 0, TAU, 32, Color(0.22, 0.91, 1.0, 0.4), 3.0)
+	view.draw_circle(Vector2.ZERO, 94, Color(pulse_c, 0.08 + 0.12 * arena_pulse))
+	view.draw_arc(Vector2.ZERO, 92, 0, TAU, 52, Color(pulse_c, pa), 4.5)
+	view.draw_arc(Vector2.ZERO, 84, 0, TAU, 48, Color(1, 1, 1, 0.22), 1.5)
+	view.draw_line(Vector2(-92, 0), Vector2(-34, 0), Color(1, 1, 1, 0.36), 4.0)
+	view.draw_line(Vector2(34, 0), Vector2(92, 0), Color(1, 1, 1, 0.36), 4.0)
+	view.draw_circle(Vector2.ZERO, 34, Color(0.08, 0.10, 0.20, 0.35))
+	view.draw_arc(Vector2.ZERO, 34, 0, TAU, 36, Color(0.28, 0.92, 1.0, 0.55 + 0.3 * arena_pulse), 3.5)
+	view.draw_circle(Vector2.ZERO, 14, Color(1, 1, 1, 0.25 + 0.35 * arena_pulse))
 	view._xf(off)
 
 
-## Over the critters: vent plumes, the front prop layer, wind and climax streaks, Grand Final spotlights.
-func draw_front(off: Vector2, W: float, H: float, tint: Color) -> void:
+## Over the critters: vent plumes, front prop layer, atmospheric motes, wind/ember streaks, and volumetric stadium spotlights.
+func draw_front(off: Vector2, W: float, H: float, tint: Color, draw_props := true) -> void:
 	for p in plumes:
 		var u: float = p.t / 0.45
 		var a := 1.0 - pow(u, 1.6)
@@ -285,15 +360,36 @@ func draw_front(off: Vector2, W: float, H: float, tint: Color) -> void:
 		view.draw_line(p.pos, p.pos - Vector2(0, h), Color(c, a * 0.4), w * 1.4)
 		view.draw_line(p.pos, p.pos - Vector2(0, h), Color(c.lightened(0.3), a * 0.85), w * 0.8)
 		view.draw_line(p.pos, p.pos - Vector2(0, h), Color(1, 0.97, 0.8, a * 0.95), w * 0.35)
-	if layered() and front:
+	if draw_props and layered() and front:
 		view._xf(off - _drift(float(L.get("front_drift", 0.09))))
 		view.draw_texture_rect(front, _cover(front, W, H), false, tint * wtint)
 	view._xf(off)
+	# Biome-matched drifting atmospheric motes (embers, leaves, mist, stadium sparkles)
+	for m in motes:
+		var tw := 0.45 + 0.55 * absf(sin(float(m.ph)))
+		var mc: Color = m.col
+		mc.a = (0.55 if ground == "ash" else 0.38) * tw
+		if ground == "ash":
+			view.draw_circle(m.pos, float(m.sz) * 1.8, Color(mc, mc.a * 0.3))
+			view.draw_circle(m.pos, float(m.sz) * 0.75, mc)
+		else:
+			view.draw_circle(m.pos, float(m.sz) * 0.85, mc)
 	for s in streaks:
 		view.draw_line(s.pos, s.pos - s.vel.normalized() * s.len, s.col, 3.0)
 		if s.col.a > 0.5:
 			view.draw_circle(s.pos, 2.5, Color(1, 0.95, 0.75, 0.9))
-	if bool(sim.arena.get("final", false)):   # Grand Final: two sweeping spotlights
-		var sw := sin(clock * 0.6) * 60.0
-		view.draw_colored_polygon(PackedVector2Array([Vector2(W * 0.12, 0), Vector2(W * 0.18, 0), Vector2(W * 0.40 + sw, H), Vector2(W * 0.24 + sw, H)]), Color(1.0, 0.94, 0.72, 0.07))
-		view.draw_colored_polygon(PackedVector2Array([Vector2(W * 0.82, 0), Vector2(W * 0.88, 0), Vector2(W * 0.76 - sw, H), Vector2(W * 0.60 - sw, H)]), Color(0.22, 0.91, 1.0, 0.07))
+	# Volumetric PB Ranked Stadium Spotlights or Outdoor Sunbeams
+	var is_stadium: bool = bool(sim.arena.get("final", false)) or String(sim.arena.get("markings", "")) == "coliseum" or bool(view.ring)
+	var sw := sin(clock * 0.55) * 48.0
+	if is_stadium:
+		var boost := 0.075 + 0.045 * arena_pulse
+		var c_left := Color(1.0, 0.92, 0.65, boost) if arena_pulse < 0.1 else Color(arena_pulse_col.lightened(0.3), boost)
+		var c_right := Color(0.30, 0.88, 1.0, boost) if arena_pulse < 0.1 else Color(arena_pulse_col.lightened(0.3), boost)
+		view.draw_colored_polygon(PackedVector2Array([Vector2(W * 0.08, 0), Vector2(W * 0.16, 0), Vector2(W * 0.42 + sw, H), Vector2(W * 0.22 + sw, H)]), c_left)
+		view.draw_colored_polygon(PackedVector2Array([Vector2(W * 0.84, 0), Vector2(W * 0.92, 0), Vector2(W * 0.78 - sw, H), Vector2(W * 0.58 - sw, H)]), c_right)
+	elif not view.ground:
+		# Soft diagonal natural sunbeams across outdoor arenas
+		var sbc := Color(1.0, 0.94, 0.72, 0.045) if ground != "ash" else Color(1.0, 0.52, 0.22, 0.055)
+		for bi in 2:
+			var bx := W * (0.18 + float(bi) * 0.42) + sin(clock * 0.3 + float(bi)) * 18.0
+			view.draw_colored_polygon(PackedVector2Array([Vector2(bx, 0), Vector2(bx + 68.0, 0), Vector2(bx + 170.0, H), Vector2(bx + 75.0, H)]), sbc)
