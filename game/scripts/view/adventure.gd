@@ -299,32 +299,78 @@ func partner_talk() -> void:
 	await say(lines.map(func(x): return {"s": "", "t": x}))
 
 
+## Returns a character-unique dialogue theme: {bg, border, por_bg, role, glyph, pitch}.
+func _speaker_theme(sid: String, who: Dictionary) -> Dictionary:
+	var k := sid.to_lower()
+	var wcol := Color(String(who.get("color", "#ffd55c")))
+	match k:
+		"rowan":
+			return {"bg": Color(0.11, 0.06, 0.09, 0.95), "border": Color("#ff5e6c"), "por_bg": Color(0.20, 0.09, 0.13, 0.96), "role": "RIVAL", "glyph": "⚡", "pitch": 1.15}
+		"professor":
+			return {"bg": Color(0.05, 0.11, 0.09, 0.95), "border": Color("#6ee098"), "por_bg": Color(0.09, 0.19, 0.15, 0.96), "role": "POKéMON PROFESSOR", "glyph": "✦", "pitch": 0.94}
+		"wren":
+			return {"bg": Color(0.12, 0.08, 0.06, 0.95), "border": Color("#ffb078"), "por_bg": Color(0.22, 0.14, 0.10, 0.96), "role": "FAMILY", "glyph": "♥", "pitch": 1.08}
+		"hale":
+			return {"bg": Color(0.10, 0.09, 0.06, 0.96), "border": Color("#ffd36b"), "por_bg": Color(0.18, 0.15, 0.09, 0.96), "role": "DIRECTOR", "glyph": "♛", "pitch": 0.88}
+		"flint", "marla", "vesper", "talon_grunt":
+			return {"bg": Color(0.11, 0.05, 0.08, 0.96), "border": Color("#e63956"), "por_bg": Color(0.20, 0.07, 0.11, 0.96), "role": "TEAM TALON", "glyph": "❖", "pitch": 0.82 if k != "marla" else 1.04}
+		"aurora":
+			return {"bg": Color(0.07, 0.07, 0.16, 0.96), "border": Color("#ffe066"), "por_bg": Color(0.13, 0.12, 0.28, 0.96), "role": "CHAMPION", "glyph": "♛", "pitch": 1.05}
+		"council_ash", "council_nerei", "council_sylvan", "council_vex":
+			return {"bg": Color(0.08, 0.07, 0.15, 0.96), "border": wcol.lerp(Color("#ffd866"), 0.35), "por_bg": wcol.darkened(0.76), "role": "ELITE COUNCIL", "glyph": "★", "pitch": 0.92}
+		"ezra", "bram", "lys", "tobi", "mika", "juno", "odessa":
+			var gl: String = String({"ezra": "✿", "bram": "▲", "lys": "✧", "tobi": "≋", "mika": "☀", "juno": "❄", "odessa": "◆"}.get(k, "★"))
+			var pt: float = float({"ezra": 1.12, "bram": 0.80, "lys": 1.06, "tobi": 1.04, "mika": 1.14, "juno": 0.96, "odessa": 0.90}.get(k, 1.0))
+			return {"bg": wcol.darkened(0.84).lerp(Color(0.05, 0.06, 0.11), 0.35), "border": wcol, "por_bg": wcol.darkened(0.74), "role": "GYM WARDEN", "glyph": gl, "pitch": pt}
+		"steven":
+			return {"bg": Color(0.06, 0.09, 0.15, 0.96), "border": Color("#88d4ff"), "por_bg": Color(0.11, 0.16, 0.26, 0.96), "role": "HOENN CHAMPION", "glyph": "◆", "pitch": 0.92}
+		"brendan":
+			return {"bg": Color(0.06, 0.11, 0.09, 0.95), "border": Color("#5ce69a"), "por_bg": Color(0.10, 0.20, 0.16, 0.96), "role": "HOENN ACE", "glyph": "⚡", "pitch": 1.12}
+		"you":
+			return {"bg": Color(0.06, 0.09, 0.15, 0.95), "border": Color("#7ec8ff"), "por_bg": Color(0.10, 0.16, 0.26, 0.96), "role": "TRAINER", "glyph": "✦", "pitch": 1.06}
+	if k == "" or k == "narrator":
+		return {"bg": Color(0.05, 0.06, 0.11, 0.92), "border": Color("#8e98b8"), "por_bg": Color(0.08, 0.10, 0.16, 0.95), "role": "", "glyph": "", "pitch": 0.98}
+	return {"bg": wcol.darkened(0.85).lerp(Color(0.05, 0.07, 0.12), 0.45), "border": wcol.lerp(Color("#d8a84a"), 0.35), "por_bg": wcol.darkened(0.76), "role": "", "glyph": "·", "pitch": 1.02}
+
+
 ## Shows dialogue lines; awaitable. lines: [{s, t}] (story/dialogue format).
-## Classic RPG dialogue box: framed portrait pedestal, floating speaker nameplate pill,
-## crisp double-beveled obsidian-and-gold glass panel, typewriter text, and pulsing continue prompt.
+## Immersive character-themed dialogue box: soft bottom scrim, unique palette/role/voice per character,
+## framed portrait pedestal with expressions, typewriter text with speech blips, and page pips.
 func say(lines: Array) -> void:
 	if lines.is_empty():
 		return
+	var scrim := ColorRect.new()
+	scrim.color = Color(0.02, 0.03, 0.06, 0.0)
+	scrim.position = Vector2(0, 448)
+	scrim.size = Vector2(1280, 272)
+	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(scrim)
+	scrim.create_tween().tween_property(scrim, "color:a", 0.38, 0.18)
+
 	var box := PanelContainer.new()
 	var box_sb := StyleBoxFlat.new()
 	box_sb.bg_color = Color(0.06, 0.08, 0.14, 0.95)
 	box_sb.border_color = Color("#d8a84a")
 	box_sb.set_border_width_all(2)
-	box_sb.border_width_top = 3
-	box_sb.set_corner_radius_all(14)
-	box_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.58)
-	box_sb.shadow_size = 10
-	box_sb.shadow_offset = Vector2(0, 4)
+	box_sb.border_width_top = 4
+	box_sb.set_corner_radius_all(16)
+	box_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	box_sb.shadow_size = 14
+	box_sb.shadow_offset = Vector2(0, 6)
 	box_sb.content_margin_left = 20
-	box_sb.content_margin_right = 24
+	box_sb.content_margin_right = 26
 	box_sb.content_margin_top = 16
 	box_sb.content_margin_bottom = 16
 	box.add_theme_stylebox_override("panel", box_sb)
-	box.position = Vector2(68, 502)
+	box.position = Vector2(68, 514)
 	box.size = Vector2(1144, 198)
 	box.custom_minimum_size = Vector2(1144, 198)
+	box.modulate.a = 0.0
 	layer.add_child(box)
 	dlg = box
+	var box_in := box.create_tween().set_parallel(true)
+	box_in.tween_property(box, "position:y", 500.0, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	box_in.tween_property(box, "modulate:a", 1.0, 0.14)
 
 	var plate := PanelContainer.new()
 	var plate_sb := StyleBoxFlat.new()
@@ -332,22 +378,27 @@ func say(lines: Array) -> void:
 	plate_sb.border_color = Color("#e8be63")
 	plate_sb.set_border_width_all(2)
 	plate_sb.border_width_bottom = 0
-	plate_sb.corner_radius_top_left = 10
-	plate_sb.corner_radius_top_right = 10
-	plate_sb.content_margin_left = 18
-	plate_sb.content_margin_right = 18
-	plate_sb.content_margin_top = 6
-	plate_sb.content_margin_bottom = 6
+	plate_sb.corner_radius_top_left = 12
+	plate_sb.corner_radius_top_right = 12
+	plate_sb.content_margin_left = 16
+	plate_sb.content_margin_right = 16
+	plate_sb.content_margin_top = 5
+	plate_sb.content_margin_bottom = 5
 	plate.add_theme_stylebox_override("panel", plate_sb)
-	plate.position = Vector2(266, 464)
+	plate.position = Vector2(266, 460)
 	plate.custom_minimum_size = Vector2(180, 40)
 	layer.add_child(plate)
+	var plate_h := HBoxContainer.new()
+	plate_h.add_theme_constant_override("separation", 10)
+	plate_h.alignment = BoxContainer.ALIGNMENT_CENTER
+	plate.add_child(plate_h)
 	var nm := _label("", 20)
-	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	plate.add_child(nm)
+	plate_h.add_child(nm)
+	var role_lbl := _label("", 12, Color("#cfd6f0"), false)
+	plate_h.add_child(role_lbl)
 
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 20)
+	h.add_theme_constant_override("separation", 22)
 	box.add_child(h)
 
 	# Framed character portrait INSIDE the left side of the dialogue box (zoomed bust, clipped cleanly inside)
@@ -356,7 +407,7 @@ func say(lines: Array) -> void:
 	pf_sb.bg_color = Color(0.10, 0.13, 0.22, 0.96)
 	pf_sb.border_color = Color("#d8a84a")
 	pf_sb.set_border_width_all(2)
-	pf_sb.set_corner_radius_all(10)
+	pf_sb.set_corner_radius_all(12)
 	pf_sb.set_content_margin_all(0)
 	por_frame.add_theme_stylebox_override("panel", pf_sb)
 	por_frame.custom_minimum_size = Vector2(166, 166)
@@ -392,7 +443,7 @@ func say(lines: Array) -> void:
 	por.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vn_wrap.add_child(por)
 
-	# Expression emote badge tucked neatly inside the top-right corner of vn_wrap (NOT por_frame, since PanelContainer stretches direct children!)
+	# Expression emote badge tucked neatly inside the top-right corner of vn_wrap
 	var expr_box := PanelContainer.new()
 	var ex_sb := StyleBoxFlat.new()
 	ex_sb.bg_color = Color(0.98, 0.97, 0.92, 0.96)
@@ -414,6 +465,7 @@ func say(lines: Array) -> void:
 	expr_box.add_child(expr_lbl)
 
 	var tx := RichTextLabel.new()
+	tx.bbcode_enabled = false
 	tx.fit_content = true
 	tx.scroll_active = false
 	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -426,27 +478,44 @@ func say(lines: Array) -> void:
 	tx.add_theme_constant_override("line_separation", 8)
 	h.add_child(tx)
 
+	var page_lbl := _label("", 12, Color("#9aa4c8"), false)
+	page_lbl.position = Vector2(1018, 668)
+	layer.add_child(page_lbl)
+
 	var arrow := _label("▼  Space", 15, Color("#ffd55c"))
-	arrow.position = Vector2(1118, 668)
+	arrow.position = Vector2(1108, 666)
 	layer.add_child(arrow)
 	arrow.visible = false
 	var blink := arrow.create_tween().set_loops()
-	blink.tween_property(arrow, "position:y", 674.0, 0.32)
-	blink.tween_property(arrow, "position:y", 668.0, 0.32)
+	blink.tween_property(arrow, "position:y", 672.0, 0.32)
+	blink.tween_property(arrow, "position:y", 666.0, 0.32)
 
 	var cps: int = {"slow": 1, "normal": 2, "fast": 5, "instant": 9999}.get(String(gs.options.get("text_speed", "normal")) if gs else "normal", 2)
 	var last_speaker := ""
 	for ln in lines:
-		var who: Dictionary = Story.CAST.get(ln.s, Story.CAST.narrator)
+		var sid_s := String(ln.s)
+		var who: Dictionary = Story.CAST.get(sid_s, Story.CAST.narrator)
+		var th := _speaker_theme(sid_s, who)
 		var nmt := _tok(who.get("name", ""))
 		var wcol := Color(who.get("color", "#ffd55c"))
-		nm.text = nmt
-		nm.add_theme_color_override("font_color", wcol)
+		var bcol: Color = th.border
+		var gl := String(th.glyph)
+		nm.text = ("%s %s" % [gl, nmt]) if (gl != "" and nmt != "") else nmt
+		nm.add_theme_color_override("font_color", bcol.lightened(0.25))
+		var rtxt := String(th.role)
+		role_lbl.text = ("·  " + rtxt) if rtxt != "" else ""
+		role_lbl.visible = rtxt != ""
+		role_lbl.add_theme_color_override("font_color", Color(bcol.lightened(0.45), 0.82))
 		plate.visible = nmt != ""
-		plate.size = Vector2(maxf(180.0, float(nmt.length()) * 12.5 + 48.0), 40.0)
-		box_sb.border_color = wcol.lerp(Color("#d8a84a"), 0.55) if nmt != "" else Color("#d8a84a")
-		plate_sb.border_color = wcol.lerp(Color("#d8a84a"), 0.4) if nmt != "" else Color("#e8be63")
-		pf_sb.border_color = wcol.lerp(Color("#d8a84a"), 0.45) if nmt != "" else Color("#d8a84a")
+		plate.size = Vector2(maxf(190.0, float(nm.text.length()) * 12.2 + float(role_lbl.text.length()) * 7.8 + 44.0), 40.0)
+		box_sb.bg_color = th.bg
+		box_sb.border_color = bcol
+		plate_sb.bg_color = Color(th.bg).lightened(0.06)
+		plate_sb.border_color = bcol.lightened(0.15)
+		pf_sb.bg_color = th.por_bg
+		pf_sb.border_color = bcol
+		arrow.add_theme_color_override("font_color", bcol.lightened(0.25))
+		var voice_pitch := float(th.pitch)
 		var pkey := String(who.get("portrait", ""))
 		var tex: Texture2D = Data.showdown_tex(pkey, nmt) if pkey != "" else null
 		if tex == null:
@@ -458,6 +527,7 @@ func say(lines: Array) -> void:
 		var has_por := tex != null
 		por_frame.visible = has_por
 		plate.position.x = 266.0 if has_por else 92.0
+		tx.add_theme_color_override("default_color", Color("#f6f4ec") if nmt != "" else Color("#dce4ff"))
 
 		# Infer visual novel expression from explicit ln.expr or dialogue tone
 		var raw_t := _tok(ln.t)
@@ -480,7 +550,7 @@ func say(lines: Array) -> void:
 			vn_wrap.scale = Vector2.ONE
 			por.modulate = Color.WHITE
 			var base_pos := Vector2(0.0, 6.0)
-			if last_speaker != String(ln.s):
+			if last_speaker != sid_s:
 				por.position = Vector2(-14.0, 12.0)
 				por.modulate.a = 0.0
 				var tin := por.create_tween().set_parallel(true)
@@ -489,7 +559,7 @@ func say(lines: Array) -> void:
 			else:
 				por.position = base_pos
 				por.modulate.a = 1.0
-			last_speaker = String(ln.s)
+			last_speaker = sid_s
 
 			# Apply expression emote & motion reaction inside the portrait frame
 			expr_box.visible = expr != ""
@@ -530,7 +600,10 @@ func say(lines: Array) -> void:
 			expr_box.visible = false
 			last_speaker = ""
 
-		for page in _pages(raw_t):
+		var pg_list := _pages(raw_t)
+		for pi in pg_list.size():
+			var page: String = pg_list[pi]
+			page_lbl.text = "%d / %d" % [pi + 1, pg_list.size()] if pg_list.size() > 1 else ""
 			tx.text = page
 			tx.visible_characters = 0
 			arrow.visible = false
@@ -540,10 +613,12 @@ func say(lines: Array) -> void:
 			var talk_step := 0
 			while is_instance_valid(tx) and tx.visible_characters < total and not skip:
 				tx.visible_characters = mini(total, tx.visible_characters + cps)
+				talk_step += 1
 				if has_por and is_instance_valid(por):
-					talk_step += 1
 					por.position.y = 3.5 if (talk_step % 4 < 2) else 6.0
 				var ch := plain[tx.visible_characters - 1] if tx.visible_characters > 0 and tx.visible_characters <= plain.length() else ""
+				if cps < 9999 and talk_step % 3 == 1 and ch != " " and ch != "\n" and ch != "":
+					Sfx.play_pitched("click", voice_pitch + randf_range(-0.04, 0.04), -24.0)
 				var wait := 0.018
 				if cps < 9999 and ch in [".", "!", "?"]:
 					wait = 0.16
@@ -552,6 +627,8 @@ func say(lines: Array) -> void:
 				if await _wait_or_press(wait):
 					skip = true
 			if not is_instance_valid(tx):
+				scrim.queue_free()
+				page_lbl.queue_free()
 				return
 			if is_instance_valid(por):
 				por.position.y = 6.0
@@ -559,6 +636,8 @@ func say(lines: Array) -> void:
 			arrow.visible = true
 			await _press()
 			Sfx.play("click", -12.0)
+	scrim.queue_free()
+	page_lbl.queue_free()
 	arrow.queue_free()
 	plate.queue_free()
 	box.queue_free()
