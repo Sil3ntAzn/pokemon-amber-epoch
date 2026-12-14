@@ -646,100 +646,804 @@
   "badges": 3,
   "text": "Dive beneath deep island waters to encounter rare prehistoric sea fossils and deep-sea Hoenn Pokemon."
  },
- "tm01_flamethrower": {
-  "name": "TM01 Flamethrower",
+ "tm01_focus_punch": {
+  "name": "TM01 Focus Punch",
   "kind": "tm",
-  "move": "flamethrower",
-  "price": 1800,
-  "badges": 1,
-  "text": "Reusable TM. Teaches the Fire-type move Flamethrower to a party Pokemon."
+  "move": "focus_punch",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Fighting-type TM. Teaches Focus Punch to any party Pokemon."
  },
- "tm02_surf": {
-  "name": "TM02 Surf",
+ "tm02_dragon_claw": {
+  "name": "TM02 Dragon Claw",
   "kind": "tm",
-  "move": "surf",
+  "move": "dragon_claw",
   "price": 1800,
-  "badges": 1,
-  "text": "Reusable TM. Teaches the Water-type move Surf to a party Pokemon."
+  "badges": 2,
+  "text": "Reusable Dragon-type TM. Teaches Dragon Claw to any party Pokemon."
  },
- "tm03_thunderbolt": {
-  "name": "TM03 Thunderbolt",
+ "tm03_water_pulse": {
+  "name": "TM03 Water Pulse",
+  "kind": "tm",
+  "move": "water_pulse",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Water-type TM. Teaches Water Pulse to any party Pokemon."
+ },
+ "tm04_calm_mind": {
+  "name": "TM04 Calm Mind",
+  "kind": "tm",
+  "move": "calm_mind",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Psychic-type TM. Teaches Calm Mind to any party Pokemon."
+ },
+ "tm05_toxic": {
+  "name": "TM05 Toxic",
+  "kind": "tm",
+  "move": "toxic",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Poison-type TM. Teaches Toxic to any party Pokemon."
+ },
+ "tm06_hail": {
+  "name": "TM06 Hail",
+  "kind": "tm",
+  "move": "hail",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Ice-type TM. Teaches Hail to any party Pokemon."
+ },
+ "tm07_bulk_up": {
+  "name": "TM07 Bulk Up",
+  "kind": "tm",
+  "move": "bulk_up",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Fighting-type TM. Teaches Bulk Up to any party Pokemon."
+ },
+ "tm08_bullet_seed": {
+  "name": "TM08 Bullet Seed",
+  "kind": "tm",
+  "move": "bullet_seed",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Grass-type TM. Teaches Bullet Seed to any party Pokemon."
+ },
+ "tm09_sunny_day": {
+  "name": "TM09 Sunny Day",
+  "kind": "tm",
+  "move": "sunny_day",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Fire-type TM. Teaches Sunny Day to any party Pokemon."
+ },
+ "tm10_ice_beam": {
+  "name": "TM10 Ice Beam",
+  "kind": "tm",
+  "move": "ice_beam",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Ice-type TM. Teaches Ice Beam to any party Pokemon."
+ },
+ "tm11_blizzard": {
+  "name": "TM11 Blizzard",
+  "kind": "tm",
+  "move": "blizzard",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Ice-type TM. Teaches Blizzard to any party Pokemon."
+ },
+ "tm12_hyper_beam": {
+  "name": "TM12 Hyper Beam",
+  "kind": "tm",
+  "move": "hyper_beam",
+  "price": 3000,
+  "badges": 5,
+  "text": "Reusable Normal-type TM. Teaches Hyper Beam to any party Pokemon."
+ },
+ "tm13_light_screen": {
+  "name": "TM13 Light Screen",
+  "kind": "tm",
+  "move": "light_screen",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Psychic-type TM. Teaches Light Screen to any party Pokemon."
+ },
+ "tm14_protect": {
+  "name": "TM14 Protect",
+  "kind": "tm",
+  "move": "protect",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Normal-type TM. Teaches Protect to any party Pokemon."
+ },
+ "tm15_rain_dance": {
+  "name": "TM15 Rain Dance",
+  "kind": "tm",
+  "move": "rain_dance",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Water-type TM. Teaches Rain Dance to any party Pokemon."
+ },
+ "tm16_giga_drain": {
+  "name": "TM16 Giga Drain",
+  "kind": "tm",
+  "move": "giga_drain",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Grass-type TM. Teaches Giga Drain to any party Pokemon."
+ },
+ "tm17_solar_beam": {
+  "name": "TM17 Solar Beam",
+  "kind": "tm",
+  "move": "solar_beam",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Grass-type TM. Teaches Solar Beam to any party Pokemon."
+ },
+ "tm18_iron_tail": {
+  "name": "TM18 Iron Tail",
+  "kind": "tm",
+  "move": "iron_tail",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Steel-type TM. Teaches Iron Tail to any party Pokemon."
+ },
+ "tm19_thunderbolt": {
+  "name": "TM19 Thunderbolt",
   "kind": "tm",
   "move": "thunderbolt",
   "price": 1800,
-  "badges": 1,
-  "text": "Reusable TM. Teaches the Electric-type move Thunderbolt to a party Pokemon."
- },
- "tm04_ice_beam": {
-  "name": "TM04 Ice Beam",
-  "kind": "tm",
-  "move": "ice_beam",
-  "price": 2000,
   "badges": 2,
-  "text": "Reusable TM. Teaches the Ice-type move Ice Beam to a party Pokemon."
+  "text": "Reusable Electric-type TM. Teaches Thunderbolt to any party Pokemon."
  },
- "tm05_earthquake": {
-  "name": "TM05 Earthquake",
+ "tm20_thunder": {
+  "name": "TM20 Thunder",
+  "kind": "tm",
+  "move": "thunder",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Electric-type TM. Teaches Thunder to any party Pokemon."
+ },
+ "tm21_earthquake": {
+  "name": "TM21 Earthquake",
   "kind": "tm",
   "move": "earthquake",
-  "price": 2400,
+  "price": 2200,
   "badges": 3,
-  "text": "Reusable TM. Teaches the Ground-type move Earthquake to a party Pokemon."
+  "text": "Reusable Ground-type TM. Teaches Earthquake to any party Pokemon."
  },
- "tm06_energy_ball": {
-  "name": "TM06 Energy Ball",
+ "tm22_dig": {
+  "name": "TM22 Dig",
+  "kind": "tm",
+  "move": "dig",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Ground-type TM. Teaches Dig to any party Pokemon."
+ },
+ "tm23_psychic": {
+  "name": "TM23 Psychic",
+  "kind": "tm",
+  "move": "psychic",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Psychic-type TM. Teaches Psychic to any party Pokemon."
+ },
+ "tm24_shadow_ball": {
+  "name": "TM24 Shadow Ball",
+  "kind": "tm",
+  "move": "shadow_ball",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Ghost-type TM. Teaches Shadow Ball to any party Pokemon."
+ },
+ "tm25_brick_break": {
+  "name": "TM25 Brick Break",
+  "kind": "tm",
+  "move": "brick_break",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Fighting-type TM. Teaches Brick Break to any party Pokemon."
+ },
+ "tm26_reflect": {
+  "name": "TM26 Reflect",
+  "kind": "tm",
+  "move": "reflect",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Psychic-type TM. Teaches Reflect to any party Pokemon."
+ },
+ "tm27_shock_wave": {
+  "name": "TM27 Shock Wave",
+  "kind": "tm",
+  "move": "shock_wave",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Electric-type TM. Teaches Shock Wave to any party Pokemon."
+ },
+ "tm28_flamethrower": {
+  "name": "TM28 Flamethrower",
+  "kind": "tm",
+  "move": "flamethrower",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Fire-type TM. Teaches Flamethrower to any party Pokemon."
+ },
+ "tm29_sludge_bomb": {
+  "name": "TM29 Sludge Bomb",
+  "kind": "tm",
+  "move": "sludge_bomb",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Poison-type TM. Teaches Sludge Bomb to any party Pokemon."
+ },
+ "tm30_sandstorm": {
+  "name": "TM30 Sandstorm",
+  "kind": "tm",
+  "move": "sandstorm",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Rock-type TM. Teaches Sandstorm to any party Pokemon."
+ },
+ "tm31_fire_blast": {
+  "name": "TM31 Fire Blast",
+  "kind": "tm",
+  "move": "fire_blast",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Fire-type TM. Teaches Fire Blast to any party Pokemon."
+ },
+ "tm32_rock_tomb": {
+  "name": "TM32 Rock Tomb",
+  "kind": "tm",
+  "move": "rock_tomb",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Rock-type TM. Teaches Rock Tomb to any party Pokemon."
+ },
+ "tm33_aerial_ace": {
+  "name": "TM33 Aerial Ace",
+  "kind": "tm",
+  "move": "aerial_ace",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Flying-type TM. Teaches Aerial Ace to any party Pokemon."
+ },
+ "tm34_facade": {
+  "name": "TM34 Facade",
+  "kind": "tm",
+  "move": "facade",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Normal-type TM. Teaches Facade to any party Pokemon."
+ },
+ "tm35_rest": {
+  "name": "TM35 Rest",
+  "kind": "tm",
+  "move": "rest",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Psychic-type TM. Teaches Rest to any party Pokemon."
+ },
+ "tm36_thief": {
+  "name": "TM36 Thief",
+  "kind": "tm",
+  "move": "thief",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Dark-type TM. Teaches Thief to any party Pokemon."
+ },
+ "tm37_steel_wing": {
+  "name": "TM37 Steel Wing",
+  "kind": "tm",
+  "move": "steel_wing",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Steel-type TM. Teaches Steel Wing to any party Pokemon."
+ },
+ "tm38_overheat": {
+  "name": "TM38 Overheat",
+  "kind": "tm",
+  "move": "overheat",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Fire-type TM. Teaches Overheat to any party Pokemon."
+ },
+ "tm39_roost": {
+  "name": "TM39 Roost",
+  "kind": "tm",
+  "move": "roost",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Flying-type TM. Teaches Roost to any party Pokemon."
+ },
+ "tm40_focus_blast": {
+  "name": "TM40 Focus Blast",
+  "kind": "tm",
+  "move": "focus_blast",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Fighting-type TM. Teaches Focus Blast to any party Pokemon."
+ },
+ "tm41_energy_ball": {
+  "name": "TM41 Energy Ball",
   "kind": "tm",
   "move": "energy_ball",
   "price": 1800,
+  "badges": 2,
+  "text": "Reusable Grass-type TM. Teaches Energy Ball to any party Pokemon."
+ },
+ "tm42_false_swipe": {
+  "name": "TM42 False Swipe",
+  "kind": "tm",
+  "move": "false_swipe",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Normal-type TM. Teaches False Swipe to any party Pokemon."
+ },
+ "tm43_charge_beam": {
+  "name": "TM43 Charge Beam",
+  "kind": "tm",
+  "move": "charge_beam",
+  "price": 1400,
   "badges": 1,
-  "text": "Reusable TM. Teaches the Grass-type move Energy Ball to a party Pokemon."
+  "text": "Reusable Electric-type TM. Teaches Charge Beam to any party Pokemon."
  },
- "tm07_dragon_claw": {
-  "name": "TM07 Dragon Claw",
+ "tm44_dragon_pulse": {
+  "name": "TM44 Dragon Pulse",
   "kind": "tm",
-  "move": "dragon_claw",
-  "price": 2200,
+  "move": "dragon_pulse",
+  "price": 1800,
   "badges": 2,
-  "text": "Reusable TM. Teaches the Dragon-type move Dragon Claw to a party Pokemon."
+  "text": "Reusable Dragon-type TM. Teaches Dragon Pulse to any party Pokemon."
  },
- "tm08_shadow_ball": {
-  "name": "TM08 Shadow Ball",
+ "tm45_drain_punch": {
+  "name": "TM45 Drain Punch",
   "kind": "tm",
-  "move": "shadow_ball",
-  "price": 2000,
+  "move": "drain_punch",
+  "price": 1800,
   "badges": 2,
-  "text": "Reusable TM. Teaches the Ghost-type move Shadow Ball to a party Pokemon."
+  "text": "Reusable Fighting-type TM. Teaches Drain Punch to any party Pokemon."
  },
- "tm09_psychic": {
-  "name": "TM09 Psychic",
+ "tm46_will_o_wisp": {
+  "name": "TM46 Will-O-Wisp",
   "kind": "tm",
-  "move": "psychic",
-  "price": 2200,
-  "badges": 2,
-  "text": "Reusable TM. Teaches the Psychic-type move Psychic to a party Pokemon."
+  "move": "will_o_wisp",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Fire-type TM. Teaches Will-O-Wisp to any party Pokemon."
  },
- "tm10_rock_slide": {
-  "name": "TM10 Rock Slide",
+ "tm47_silver_wind": {
+  "name": "TM47 Silver Wind",
   "kind": "tm",
-  "move": "rock_slide",
-  "price": 1600,
-  "badges": 0,
-  "text": "Reusable TM. Teaches the Rock-type move Rock Slide to a party Pokemon."
+  "move": "silver_wind",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Bug-type TM. Teaches Silver Wind to any party Pokemon."
  },
- "tm11_brick_break": {
-  "name": "TM11 Brick Break",
+ "tm48_explosion": {
+  "name": "TM48 Explosion",
   "kind": "tm",
-  "move": "brick_break",
-  "price": 1600,
-  "badges": 0,
-  "text": "Reusable TM. Teaches the Fighting-type move Brick Break to a party Pokemon."
+  "move": "explosion",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Normal-type TM. Teaches Explosion to any party Pokemon."
  },
- "tm12_dazzling_gleam": {
-  "name": "TM12 Dazzling Gleam",
+ "tm49_shadow_claw": {
+  "name": "TM49 Shadow Claw",
   "kind": "tm",
-  "move": "dazzling_gleam",
+  "move": "shadow_claw",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Ghost-type TM. Teaches Shadow Claw to any party Pokemon."
+ },
+ "tm50_giga_impact": {
+  "name": "TM50 Giga Impact",
+  "kind": "tm",
+  "move": "giga_impact",
+  "price": 3000,
+  "badges": 5,
+  "text": "Reusable Normal-type TM. Teaches Giga Impact to any party Pokemon."
+ },
+ "tm51_rock_polish": {
+  "name": "TM51 Rock Polish",
+  "kind": "tm",
+  "move": "rock_polish",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Rock-type TM. Teaches Rock Polish to any party Pokemon."
+ },
+ "tm52_stone_edge": {
+  "name": "TM52 Stone Edge",
+  "kind": "tm",
+  "move": "stone_edge",
   "price": 2200,
   "badges": 3,
-  "text": "Reusable TM. Teaches the Fairy-type move Dazzling Gleam to a party Pokemon."
+  "text": "Reusable Rock-type TM. Teaches Stone Edge to any party Pokemon."
+ },
+ "tm53_avalanche": {
+  "name": "TM53 Avalanche",
+  "kind": "tm",
+  "move": "avalanche",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Ice-type TM. Teaches Avalanche to any party Pokemon."
+ },
+ "tm54_thunder_wave": {
+  "name": "TM54 Thunder Wave",
+  "kind": "tm",
+  "move": "thunder_wave",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Electric-type TM. Teaches Thunder Wave to any party Pokemon."
+ },
+ "tm55_gyro_ball": {
+  "name": "TM55 Gyro Ball",
+  "kind": "tm",
+  "move": "gyro_ball",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Steel-type TM. Teaches Gyro Ball to any party Pokemon."
+ },
+ "tm56_swords_dance": {
+  "name": "TM56 Swords Dance",
+  "kind": "tm",
+  "move": "swords_dance",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Normal-type TM. Teaches Swords Dance to any party Pokemon."
+ },
+ "tm57_stealth_rock": {
+  "name": "TM57 Stealth Rock",
+  "kind": "tm",
+  "move": "stealth_rock",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Rock-type TM. Teaches Stealth Rock to any party Pokemon."
+ },
+ "tm58_dark_pulse": {
+  "name": "TM58 Dark Pulse",
+  "kind": "tm",
+  "move": "dark_pulse",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Dark-type TM. Teaches Dark Pulse to any party Pokemon."
+ },
+ "tm59_rock_slide": {
+  "name": "TM59 Rock Slide",
+  "kind": "tm",
+  "move": "rock_slide",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Rock-type TM. Teaches Rock Slide to any party Pokemon."
+ },
+ "tm60_x_scissor": {
+  "name": "TM60 X-Scissor",
+  "kind": "tm",
+  "move": "x_scissor",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Bug-type TM. Teaches X-Scissor to any party Pokemon."
+ },
+ "tm61_poison_jab": {
+  "name": "TM61 Poison Jab",
+  "kind": "tm",
+  "move": "poison_jab",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Poison-type TM. Teaches Poison Jab to any party Pokemon."
+ },
+ "tm62_dream_eater": {
+  "name": "TM62 Dream Eater",
+  "kind": "tm",
+  "move": "dream_eater",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Psychic-type TM. Teaches Dream Eater to any party Pokemon."
+ },
+ "tm63_grass_knot": {
+  "name": "TM63 Grass Knot",
+  "kind": "tm",
+  "move": "grass_knot",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Grass-type TM. Teaches Grass Knot to any party Pokemon."
+ },
+ "tm64_u_turn": {
+  "name": "TM64 U-turn",
+  "kind": "tm",
+  "move": "u_turn",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Bug-type TM. Teaches U-turn to any party Pokemon."
+ },
+ "tm65_flash_cannon": {
+  "name": "TM65 Flash Cannon",
+  "kind": "tm",
+  "move": "flash_cannon",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Steel-type TM. Teaches Flash Cannon to any party Pokemon."
+ },
+ "tm66_wild_charge": {
+  "name": "TM66 Wild Charge",
+  "kind": "tm",
+  "move": "wild_charge",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Electric-type TM. Teaches Wild Charge to any party Pokemon."
+ },
+ "tm67_surf": {
+  "name": "TM67 Surf",
+  "kind": "tm",
+  "move": "surf",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Water-type TM. Teaches Surf to any party Pokemon."
+ },
+ "tm68_waterfall": {
+  "name": "TM68 Waterfall",
+  "kind": "tm",
+  "move": "waterfall",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Water-type TM. Teaches Waterfall to any party Pokemon."
+ },
+ "tm69_dazzling_gleam": {
+  "name": "TM69 Dazzling Gleam",
+  "kind": "tm",
+  "move": "dazzling_gleam",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Fairy-type TM. Teaches Dazzling Gleam to any party Pokemon."
+ },
+ "tm70_scald": {
+  "name": "TM70 Scald",
+  "kind": "tm",
+  "move": "scald",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Water-type TM. Teaches Scald to any party Pokemon."
+ },
+ "tm71_volt_switch": {
+  "name": "TM71 Volt Switch",
+  "kind": "tm",
+  "move": "volt_switch",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Electric-type TM. Teaches Volt Switch to any party Pokemon."
+ },
+ "tm72_acrobatics": {
+  "name": "TM72 Acrobatics",
+  "kind": "tm",
+  "move": "acrobatics",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Flying-type TM. Teaches Acrobatics to any party Pokemon."
+ },
+ "tm73_bulldoze": {
+  "name": "TM73 Bulldoze",
+  "kind": "tm",
+  "move": "bulldoze",
+  "price": 1000,
+  "badges": 0,
+  "text": "Reusable Ground-type TM. Teaches Bulldoze to any party Pokemon."
+ },
+ "tm74_frost_breath": {
+  "name": "TM74 Frost Breath",
+  "kind": "tm",
+  "move": "frost_breath",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Ice-type TM. Teaches Frost Breath to any party Pokemon."
+ },
+ "tm75_snarl": {
+  "name": "TM75 Snarl",
+  "kind": "tm",
+  "move": "snarl",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Dark-type TM. Teaches Snarl to any party Pokemon."
+ },
+ "tm76_play_rough": {
+  "name": "TM76 Play Rough",
+  "kind": "tm",
+  "move": "play_rough",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Fairy-type TM. Teaches Play Rough to any party Pokemon."
+ },
+ "tm77_close_combat": {
+  "name": "TM77 Close Combat",
+  "kind": "tm",
+  "move": "close_combat",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Fighting-type TM. Teaches Close Combat to any party Pokemon."
+ },
+ "tm78_flare_blitz": {
+  "name": "TM78 Flare Blitz",
+  "kind": "tm",
+  "move": "flare_blitz",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Fire-type TM. Teaches Flare Blitz to any party Pokemon."
+ },
+ "tm79_brave_bird": {
+  "name": "TM79 Brave Bird",
+  "kind": "tm",
+  "move": "brave_bird",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Flying-type TM. Teaches Brave Bird to any party Pokemon."
+ },
+ "tm80_iron_head": {
+  "name": "TM80 Iron Head",
+  "kind": "tm",
+  "move": "iron_head",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Steel-type TM. Teaches Iron Head to any party Pokemon."
+ },
+ "tm81_zen_headbutt": {
+  "name": "TM81 Zen Headbutt",
+  "kind": "tm",
+  "move": "zen_headbutt",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Psychic-type TM. Teaches Zen Headbutt to any party Pokemon."
+ },
+ "tm82_hurricane": {
+  "name": "TM82 Hurricane",
+  "kind": "tm",
+  "move": "hurricane",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Flying-type TM. Teaches Hurricane to any party Pokemon."
+ },
+ "tm83_hydro_pump": {
+  "name": "TM83 Hydro Pump",
+  "kind": "tm",
+  "move": "hydro_pump",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Water-type TM. Teaches Hydro Pump to any party Pokemon."
+ },
+ "tm84_draco_meteor": {
+  "name": "TM84 Draco Meteor",
+  "kind": "tm",
+  "move": "draco_meteor",
+  "price": 3000,
+  "badges": 5,
+  "text": "Reusable Dragon-type TM. Teaches Draco Meteor to any party Pokemon."
+ },
+ "tm85_nasty_plot": {
+  "name": "TM85 Nasty Plot",
+  "kind": "tm",
+  "move": "nasty_plot",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Dark-type TM. Teaches Nasty Plot to any party Pokemon."
+ },
+ "tm86_dragon_dance": {
+  "name": "TM86 Dragon Dance",
+  "kind": "tm",
+  "move": "dragon_dance",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Dragon-type TM. Teaches Dragon Dance to any party Pokemon."
+ },
+ "tm87_aura_sphere": {
+  "name": "TM87 Aura Sphere",
+  "kind": "tm",
+  "move": "aura_sphere",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Fighting-type TM. Teaches Aura Sphere to any party Pokemon."
+ },
+ "tm88_air_slash": {
+  "name": "TM88 Air Slash",
+  "kind": "tm",
+  "move": "air_slash",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Flying-type TM. Teaches Air Slash to any party Pokemon."
+ },
+ "tm89_bug_buzz": {
+  "name": "TM89 Bug Buzz",
+  "kind": "tm",
+  "move": "bug_buzz",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Bug-type TM. Teaches Bug Buzz to any party Pokemon."
+ },
+ "tm90_earth_power": {
+  "name": "TM90 Earth Power",
+  "kind": "tm",
+  "move": "earth_power",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Ground-type TM. Teaches Earth Power to any party Pokemon."
+ },
+ "tm91_moonblast": {
+  "name": "TM91 Moonblast",
+  "kind": "tm",
+  "move": "moonblast",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Fairy-type TM. Teaches Moonblast to any party Pokemon."
+ },
+ "tm92_outrage": {
+  "name": "TM92 Outrage",
+  "kind": "tm",
+  "move": "outrage",
+  "price": 2600,
+  "badges": 4,
+  "text": "Reusable Dragon-type TM. Teaches Outrage to any party Pokemon."
+ },
+ "tm93_leaf_blade": {
+  "name": "TM93 Leaf Blade",
+  "kind": "tm",
+  "move": "leaf_blade",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Grass-type TM. Teaches Leaf Blade to any party Pokemon."
+ },
+ "tm94_ice_punch": {
+  "name": "TM94 Ice Punch",
+  "kind": "tm",
+  "move": "ice_punch",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Ice-type TM. Teaches Ice Punch to any party Pokemon."
+ },
+ "tm95_fire_punch": {
+  "name": "TM95 Fire Punch",
+  "kind": "tm",
+  "move": "fire_punch",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Fire-type TM. Teaches Fire Punch to any party Pokemon."
+ },
+ "tm96_thunder_punch": {
+  "name": "TM96 Thunder Punch",
+  "kind": "tm",
+  "move": "thunder_punch",
+  "price": 1400,
+  "badges": 1,
+  "text": "Reusable Electric-type TM. Teaches Thunder Punch to any party Pokemon."
+ },
+ "tm97_crunch": {
+  "name": "TM97 Crunch",
+  "kind": "tm",
+  "move": "crunch",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Dark-type TM. Teaches Crunch to any party Pokemon."
+ },
+ "tm98_liquidation": {
+  "name": "TM98 Liquidation",
+  "kind": "tm",
+  "move": "liquidation",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Water-type TM. Teaches Liquidation to any party Pokemon."
+ },
+ "tm99_psychic_fangs": {
+  "name": "TM99 Psychic Fangs",
+  "kind": "tm",
+  "move": "psychic_fangs",
+  "price": 1800,
+  "badges": 2,
+  "text": "Reusable Psychic-type TM. Teaches Psychic Fangs to any party Pokemon."
+ },
+ "tm100_phantom_force": {
+  "name": "TM100 Phantom Force",
+  "kind": "tm",
+  "move": "phantom_force",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable Ghost-type TM. Teaches Phantom Force to any party Pokemon."
  }
 }

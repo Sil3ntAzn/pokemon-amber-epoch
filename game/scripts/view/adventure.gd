@@ -2526,37 +2526,97 @@ func _quest_log() -> void:
 	await choice_done
 
 
+var _shop_tab := 0
+
+
 func _shop() -> void:
-	# Trading Post: every item with a price whose badge requirement is met
+	# Classic Pokémon Mart / Trading Post with category tabs + smooth ScrollContainer
+	var tabs := ["Poké Balls", "Medicine & Items", "DNA Splicers", "TM Mart"]
+	_shop_tab = clampi(_shop_tab, 0, tabs.size() - 1)
 	var stock := []
 	for id in Rpg.ITEMS:
 		var d = Rpg.ITEMS[id]
-		if d is Dictionary and int(d.get("price", 0)) > 0 and gs.badges.size() >= int(d.get("badges", 99)):
+		if not (d is Dictionary) or int(d.get("price", 0)) <= 0 or gs.badges.size() < int(d.get("badges", 99)):
+			continue
+		var kd := String(d.get("kind", ""))
+		var match_tab := false
+		match _shop_tab:
+			0: match_tab = kd == "charm"
+			1: match_tab = kd in ["heal", "revive", "repel", "escape", "evo", "hold"]
+			2: match_tab = kd in ["fusion", "reverse"]
+			3: match_tab = kd == "tm"
+		if match_tab:
 			stock.append(id)
 	_modal(func(v: VBoxContainer, m: Control):
-		v.add_child(_label("Market stall  ·  $%d" % gs.money, 26, Color("#ffcf3f")))
+		var hdr := HBoxContainer.new()
+		v.add_child(hdr)
+		var ttl := _label("POKé MART  ·  ₽%d" % gs.money, 24, Color("#ffcf3f"))
+		ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hdr.add_child(ttl)
+		_button("Close [Esc]", hdr, func():
+			m.queue_free()
+			choice_done.emit(false))
+		var tb := HBoxContainer.new()
+		tb.add_theme_constant_override("separation", 8)
+		v.add_child(tb)
+		for ti in tabs.size():
+			var ti_cap: int = ti
+			var tbtn := _button(tabs[ti], tb, func():
+				_shop_tab = ti_cap
+				m.queue_free()
+				choice_done.emit(true)
+				_shop(), ti == _shop_tab)
+			tbtn.modulate = Color("#ffe066") if ti == _shop_tab else Color.WHITE
+		var sc := ScrollContainer.new()
+		sc.custom_minimum_size = Vector2(760, 420)
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		v.add_child(sc)
+		var lv := VBoxContainer.new()
+		lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lv.add_theme_constant_override("separation", 6)
+		sc.add_child(lv)
+		if stock.is_empty():
+			lv.add_child(_label("Earn more Gym Badges to unlock more items in this category!", 14, Color("#b8c4dc"), false))
 		for it in stock:
 			var d: Dictionary = Rpg.ITEMS[it]
+			var is_tm := String(d.get("kind", "")) == "tm"
+			var have := int(gs.bag.get(it, 0))
 			var h := HBoxContainer.new()
-			v.add_child(h)
+			h.add_theme_constant_override("separation", 8)
+			lv.add_child(h)
 			h.add_child(_charm_icon(it))
-			var l := _label("%s  $%d  (have %d)" % [d.name, int(d.price), int(gs.bag.get(it, 0))], 16, Color.WHITE, false)
-			l.custom_minimum_size = Vector2(360, 0)
+			var sub_txt := " (OWNED)" if (is_tm and have > 0) else (" (have %d)" % have)
+			var l := _label("%s  ·  ₽%d%s" % [d.name, int(d.price), sub_txt], 15, Color("#98e8b0") if (is_tm and have > 0) else Color.WHITE, false)
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			l.tooltip_text = String(d.get("text", ""))
 			h.add_child(l)
-			for n in [1, 5]:
-				_button("Buy %d" % n, h, func():
-					if gs.money >= int(d.price) * n:
-						gs.money -= int(d.price) * n
-						gs.give(it, n)
+			var it_cap: String = it
+			var pr_cap: int = int(d.price)
+			if is_tm:
+				var bb := _button("OWNED" if have > 0 else "Buy TM", h, func():
+					if gs.money >= pr_cap:
+						gs.money -= pr_cap
+						gs.give(it_cap, 1)
 						Sfx.play("buy")
 						m.queue_free()
 						choice_done.emit(true)
 						_shop()
 					else:
 						toast("Not enough money."))
-		_button("Done", v, func():
-			m.queue_free()
-			choice_done.emit(false), true))
+				bb.disabled = have > 0
+			else:
+				for n in [1, 5]:
+					var n_cap: int = n
+					_button("Buy %d" % n, h, func():
+						if gs.money >= pr_cap * n_cap:
+							gs.money -= pr_cap * n_cap
+							gs.give(it_cap, n_cap)
+							Sfx.play("buy")
+							m.queue_free()
+							choice_done.emit(true)
+							_shop()
+						else:
+							toast("Not enough money.")))
 	while await choice_done:
 		pass
 
