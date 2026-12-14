@@ -3507,116 +3507,91 @@ func _menu() -> void:
 					root.queue_free()
 					_team_menu())
 
-	# --- Right-Docked Classic Pokémon Pause Menu Frame (Crimson & Amber-Gold Pokémon Styling)
+	# --- Right-Docked Clean, Calm Pokémon Pause Menu (9 spacious rows, easy on the eyes)
 	var outer := PanelContainer.new()
 	var osb := StyleBoxFlat.new()
-	osb.bg_color = Color("#9e222a")
-	osb.border_color = Color("#ecc054")
+	osb.bg_color = Color("#243044")
+	osb.border_color = Color("#d8b66c")
 	osb.set_border_width_all(3)
-	osb.set_corner_radius_all(14)
-	osb.set_content_margin_all(5)
-	osb.shadow_color = Color(0, 0, 0, 0.58)
-	osb.shadow_size = 18
+	osb.set_corner_radius_all(16)
+	osb.set_content_margin_all(6)
+	osb.shadow_color = Color(0, 0, 0, 0.48)
+	osb.shadow_size = 20
 	outer.add_theme_stylebox_override("panel", osb)
-	outer.position = Vector2(1290, 12)
-	outer.size = Vector2(320, 696)
+	outer.position = Vector2(1290, 62)
+	outer.size = Vector2(316, 566)
 	root.add_child(outer)
-	outer.create_tween().tween_property(outer, "position:x", 942.0, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	outer.create_tween().tween_property(outer, "position:x", 944.0, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	var inner := PanelContainer.new()
 	var insb := StyleBoxFlat.new()
-	insb.bg_color = Color("#fbf8ef")
-	insb.border_color = Color("#d8c28c")
+	insb.bg_color = Color("#f6f4ec")
+	insb.border_color = Color("#ded6c2")
 	insb.set_border_width_all(2)
-	insb.set_corner_radius_all(10)
-	insb.content_margin_left = 10
-	insb.content_margin_right = 10
-	insb.content_margin_top = 8
-	insb.content_margin_bottom = 8
+	insb.set_corner_radius_all(11)
+	insb.content_margin_left = 12
+	insb.content_margin_right = 12
+	insb.content_margin_top = 10
+	insb.content_margin_bottom = 10
 	inner.add_theme_stylebox_override("panel", insb)
 	outer.add_child(inner)
 
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 3)
+	v.add_theme_constant_override("separation", 6)
 	inner.add_child(v)
 
-	# Classic Pokémon Trainer Header Card (Poké Ball badge, Trainer Name, Badges & ₽)
+	# Calm Slate-Navy Trainer Header Card
 	var hdr := PanelContainer.new()
 	var hsb := StyleBoxFlat.new()
-	hsb.bg_color = Color("#1e2a44")
-	hsb.border_color = Color("#e8bc52")
-	hsb.set_border_width_all(2)
-	hsb.set_corner_radius_all(8)
-	hsb.content_margin_left = 10
-	hsb.content_margin_right = 10
-	hsb.content_margin_top = 5
-	hsb.content_margin_bottom = 5
+	hsb.bg_color = Color("#202b3d")
+	hsb.border_color = Color("#c8a85e")
+	hsb.set_border_width_all(1)
+	hsb.set_corner_radius_all(9)
+	hsb.content_margin_left = 12
+	hsb.content_margin_right = 12
+	hsb.content_margin_top = 7
+	hsb.content_margin_bottom = 7
 	hdr.add_theme_stylebox_override("panel", hsb)
 	v.add_child(hdr)
 	var hv := VBoxContainer.new()
-	hv.add_theme_constant_override("separation", 1)
+	hv.add_theme_constant_override("separation", 2)
 	hdr.add_child(hv)
 	var htop := HBoxContainer.new()
 	hv.add_child(htop)
-	var t_lbl := _label("◉  %s" % gs.player_name.to_upper(), 14, Color("#ffe082"))
+	var t_lbl := _label("◉  %s" % gs.player_name.to_upper(), 14, Color("#f2d588"))
 	t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	htop.add_child(t_lbl)
-	htop.add_child(_label("₽%d" % gs.money, 13, Color("#9fe07a"), false))
-	hv.add_child(_label("Badges: %d/8  ·  Cap Lv%d  ·  %s" % [gs.badges.size(), gs.level_cap(), "Night" if gs.is_night() else "Day"], 11, Color("#c8d6ee"), false))
+	htop.add_child(_label("₽%d" % gs.money, 13, Color("#98dca4"), false))
+	hv.add_child(_label("Badges %d/8  ·  Cap Lv%d  ·  %s" % [gs.badges.size(), gs.level_cap(), "Night" if gs.is_night() else "Day"], 11, Color("#c2d0e4"), false))
 
 	var menu_rows: Array = [
-		["POKéDEX", "%d caught" % gs.dex.values().count("caught"), Color("#dc4242"), "📖", func():
+		["POKéDEX", "%d caught" % gs.dex.values().count("caught"), Color("#c85a5a"), "📖", func():
 			root.queue_free()
 			_dex_menu()],
-		["POKéMON", "%d/6  [P]" % gs.team.size(), Color("#36b264"), "◉", func():
+		["POKéMON", "%d/6  [P]" % gs.team.size(), Color("#4ca670"), "◉", func():
 			root.queue_free()
 			_team_menu()],
-		["BAG", "%d items" % gs.bag.size(), Color("#e0922e"), "🎒", func():
+		["BAG", "%d items" % gs.bag.size(), Color("#cc8c42"), "🎒", func():
 			root.queue_free()
 			_bag_menu()],
-		["PC BOX", "%d stored" % gs.box.size(), Color("#3e92c8"), "▦", func():
+		["PC BOX", "%d stored" % gs.box.size(), Color("#528ec0"), "▦", func():
 			root.queue_free()
 			_box_menu()],
-		["DNA FUSION", "Splice & Fuse", Color("#8a5cc8"), "🧬", func():
-			root.queue_free()
-			_fusion_lab_menu()],
-		["QUEST LOG", "Story & Legends", Color("#d89a28"), "★", func():
+		["QUESTS", "Story & Goals", Color("#b88836"), "★", func():
 			root.queue_free()
 			await _quest_log()
 			busy = false],
-		["DEXNAV", "Area Wilds", Color("#289c66"), "◎", func():
-			root.queue_free()
-			_area_radar_menu()],
-		["EGGS", "%d/%d Nursery" % [gs.eggs.size(), GameState.MAX_EGGS], Color("#e69c32"), "🥚", func():
-			root.queue_free()
-			_eggs_menu()],
-		["HOENN / IF2", "Radar & Trade", Color("#2aa49c"), "✦", func():
-			root.queue_free()
-			_if2_hub_menu()],
-		["TRAINER", "Records", Color("#4e6eb4"), "♦", func():
-			root.queue_free()
-			_records_menu()],
-		["ACHIEVEMENTS", "%d/%d" % [gs.trophies.size(), DB._read("res://data/trophies.json").list.size()], Color("#d8a020"), "🏆", func():
+		["ACHIEVEMENTS", "%d/%d" % [gs.trophies.size(), DB._read("res://data/trophies.json").list.size()], Color("#c4962c"), "🏆", func():
 			root.queue_free()
 			_achievements_menu()],
-		["WARDROBE", "Outfits", Color("#c65492"), "❖", func():
+		["POKé GEAR", "Eggs · Fusion · DexNav", Color("#58968e"), "✦", func():
 			root.queue_free()
-			await _wardrobe(false)
-			busy = false],
-		["DOJO", "Practice", Color("#d65c36"), "⚔", func():
-			root.queue_free()
-			await training_dojo()
-			busy = false],
-		["SAVE", "[F5]", Color("#329454"), "💾", func():
+			_poke_gear_menu()],
+		["SAVE", "[F5]", Color("#4c9468"), "💾", func():
 			gs.save()
 			toast("Game saved!")],
-		["OPTIONS", "Rules & Audio", Color("#5e6e84"), "⚙", _options],
+		["OPTIONS", "Rules & Audio", Color("#647286"), "⚙", _options],
 	]
-	if gs.bag.get("skyreed_whistle", 0) > 0:
-		menu_rows.insert(7, ["FAST TRAVEL", "Whistle", Color("#4288d6"), "✈", func():
-			root.queue_free()
-			busy = false
-			_fast_travel()])
 
 	var first_btn: Button = null
 	for row in menu_rows:
@@ -3626,13 +3601,13 @@ func _menu() -> void:
 		var ico_txt: String = row[3]
 		var cb: Callable = row[4]
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(282, 36)
+		b.custom_minimum_size = Vector2(276, 44)
 		b.focus_mode = Control.FOCUS_ALL
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color("#ffffff")
-		sb.border_color = Color("#e2dccb")
+		sb.bg_color = Color("#fcfbf7")
+		sb.border_color = Color("#e4decb")
 		sb.set_border_width_all(1)
-		sb.set_corner_radius_all(8)
+		sb.set_corner_radius_all(9)
 		var sh := StyleBoxFlat.new()
 		sh.bg_color = accent.lerp(Color("#ffffff"), 0.82)
 		sh.border_color = accent
@@ -4051,6 +4026,52 @@ func _eggs_menu(note := "", note_col := Color("#ffe082")) -> void:
 						m.queue_free()
 						_eggs_menu("The Nursery found an Egg from %s & %s! Walk 45 steps to hatch it!" % [p1.display_name(), pc.display_name()], Color("#69f0ae")))
 				pb.disabled = not can_add)
+
+
+## Clean 2-column Poké Gear hub for secondary trainer tools (keeps the main Pause Menu clutter-free!).
+func _poke_gear_menu() -> void:
+	_modal(func(v: VBoxContainer, m: Control):
+		var head := HBoxContainer.new()
+		v.add_child(head)
+		var title := _label("POKé GEAR  ·  TRAINER TOOLS", 22, Color("#f2d588"))
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(title)
+		_button("Close", head, func():
+			m.queue_free()
+			busy = false, true)
+		var g := GridContainer.new()
+		g.columns = 2
+		g.add_theme_constant_override("h_separation", 10)
+		g.add_theme_constant_override("v_separation", 10)
+		v.add_child(g)
+		_button("🥚 Eggs & Nursery (%d/%d)" % [gs.eggs.size(), GameState.MAX_EGGS], g, func():
+			m.queue_free()
+			_eggs_menu())
+		_button("🧬 DNA Fusion Lab", g, func():
+			m.queue_free()
+			_fusion_lab_menu())
+		_button("◎ Area DexNav", g, func():
+			m.queue_free()
+			_area_radar_menu())
+		_button("✦ Hoenn / IF2 Hub", g, func():
+			m.queue_free()
+			_if2_hub_menu())
+		if gs.bag.get("skyreed_whistle", 0) > 0:
+			_button("✈ Fast Travel (Whistle)", g, func():
+				m.queue_free()
+				busy = false
+				_fast_travel())
+		_button("❖ Wardrobe (Outfits)", g, func():
+			m.queue_free()
+			await _wardrobe(false)
+			busy = false)
+		_button("⚔ Training Dojo", g, func():
+			m.queue_free()
+			await training_dojo()
+			busy = false)
+		_button("♦ Trainer Records", g, func():
+			m.queue_free()
+			_records_menu()))
 
 
 ## Dedicated Achievements Showcase screen (accessible from the Pause Menu) showing unlocked & locked achievements with progress bars.
