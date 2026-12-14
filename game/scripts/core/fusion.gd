@@ -30,12 +30,21 @@ static func can_fuse(head: Critter, body: Critter) -> Dictionary:
 	return {"ok": true, "reason": ""}
 
 
+const CUSTOM_FUSION_NAMES := {
+	"solaryx|rayquaza": "Solarquaza",
+	"rayquaza|solaryx": "Rayquaryx",
+}
+
+
 ## Syllable-aware portmanteau name (e.g., Tyrantrum + Cindrako -> Tyrantlet).
 static func fuse_name(head_name: String, body_name: String) -> String:
 	var h := head_name.strip_edges()
 	var b := body_name.strip_edges()
 	if h == "" or b == "":
 		return h + b
+	var custom_key := "%s|%s" % [h.to_lower(), b.to_lower()]
+	if CUSTOM_FUSION_NAMES.has(custom_key):
+		return String(CUSTOM_FUSION_NAMES[custom_key])
 	if h.to_lower() == b.to_lower():
 		return h + "²"
 	var hcut := _prefix_cut(h)

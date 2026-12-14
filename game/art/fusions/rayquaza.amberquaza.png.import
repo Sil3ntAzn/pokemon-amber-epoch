@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cux1jm518rhlr"
-path="res://.godot/imported/amberquaza.rayquaza_alt2.png-c8828d918d7f017ccce12e7621ea7fa3.ctex"
+uid="uid://thes60w3p8y8"
+path="res://.godot/imported/rayquaza.amberquaza.png-b0b8cfcdca9e8ac1c0889d41c7d80aa9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/fusions/amberquaza.rayquaza_alt2.png"
-dest_files=["res://.godot/imported/amberquaza.rayquaza_alt2.png-c8828d918d7f017ccce12e7621ea7fa3.ctex"]
+source_file="res://art/fusions/rayquaza.amberquaza.png"
+dest_files=["res://.godot/imported/rayquaza.amberquaza.png-b0b8cfcdca9e8ac1c0889d41c7d80aa9.ctex"]
 
 [params]
 
