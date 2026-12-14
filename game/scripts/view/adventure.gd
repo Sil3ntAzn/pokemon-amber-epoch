@@ -4120,8 +4120,6 @@ func _menu() -> void:
 	scrim.pressed.connect(close)
 	root.add_child(scrim)
 
-	# --- Left Top Compact Classic Pokemon Location / Trainer Pill (like IF2 / Gen 4-5)
-	var info_box := PanelContainer.new()
 	# --- Left Top Stylized Trainer Banner Card (Frosted Obsidian Glass + Amber-Gold Trim)
 	var info_box := PanelContainer.new()
 	var isb := StyleBoxFlat.new()
