@@ -138,6 +138,7 @@ func _panel(col := Color(0.04, 0.05, 0.12, 0.94), border := Color("#363b6e")) ->
 
 func _modal(build: Callable) -> Control:
 	var m := ColorRect.new()
+	m.set_meta("box", true)
 	m.color = Color(0.02, 0.03, 0.07, 0.75)
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(m)
@@ -2904,7 +2905,7 @@ func _run_battle(sim: BattleSim, info: Dictionary) -> Dictionary:
 		var scol: Color = {"warden": Color("#3f9e4e"), "rival": Color("#d88a2c"), "talon": Color("#8e2c3c"), "elite": Color("#5a4ab8"), "champion": Color("#d8b02c")}.get(String(info.get("kind", "")), Color("#5a4ab8"))
 		await Cinematic.showdown(layer, String(info.get("enemy_name", "")), String(info.get("enemy_title", "")),
 			Data.showdown_tex(String(info.get("enemy_sprite", "")), String(info.get("enemy_name", ""))), Data.showdown_tex(gs.look, "you"), scol, gs.player_name)
-	elif info.get("unique", false):
+	elif sim.trainer_battle or info.get("unique", false):
 		var tcol := Color("#c8402c")
 		match String(info.get("kind", "")):
 			"warden": tcol = Color("#2c8a4e")
@@ -3601,8 +3602,8 @@ func _menu() -> void:
 	osb.shadow_color = Color(0, 0, 0, 0.45)
 	osb.shadow_size = 16
 	outer.add_theme_stylebox_override("panel", osb)
-	outer.position = Vector2(1290, 56)
-	outer.size = Vector2(308, 568)
+	outer.position = Vector2(1290, 38)
+	outer.size = Vector2(308, 616)
 	root.add_child(outer)
 	outer.create_tween().tween_property(outer, "position:x", 952.0, 0.14).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
@@ -3660,6 +3661,9 @@ func _menu() -> void:
 		["PC BOX", "%d stored" % gs.box.size(), Color("#4288c4"), "▦", func():
 			root.queue_free()
 			_box_menu()],
+		[gs.player_name.to_upper(), "Trainer Card · %d/8" % gs.badges.size(), Color("#386898"), "🪪", func():
+			root.queue_free()
+			_trainer_card_menu()],
 		["QUESTS", "Story & Goals", Color("#b88832"), "★", func():
 			root.queue_free()
 			await _quest_log()
@@ -3667,7 +3671,7 @@ func _menu() -> void:
 		["ACHIEVEMENTS", "%d/%d" % [gs.trophies.size(), DB._read("res://data/trophies.json").list.size()], Color("#c89428"), "🏆", func():
 			root.queue_free()
 			_achievements_menu()],
-		["POKé GEAR", "Eggs · DexNav · Badges", Color("#3c8e88"), "✦", func():
+		["POKé GEAR", "Eggs · DexNav · Records", Color("#3c8e88"), "✦", func():
 			root.queue_free()
 			_poke_gear_menu()],
 		["SAVE", "[F5]", Color("#3c9460"), "💾", func():
@@ -5479,16 +5483,233 @@ func _bag_menu(pocket_override := -1) -> void:
 			first_row.grab_focus.call_deferred()
 
 
+## Classic Pokémon Infinite Fusion / Gen 4-5 Trainer Card with 8-Slot Badge Case & Party Preview.
+func _trainer_card_menu() -> void:
+	busy = true
+	var root := Control.new()
+	root.set_meta("box", true)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+
+	var nb := gs.badges.size()
+	var is_champ := bool(gs.flags.get("champion_beaten", false) or gs.flags.get("champion", false) or gs.flags.get("postgame", false))
+	var tier_name := "MASTER CARD ★" if is_champ else ("GOLD CARD" if nb >= 8 else ("SILVER CARD" if nb >= 4 else "BRONZE CARD"))
+	var card_bg := Color("#232734") if is_champ else (Color("#d4a438") if nb >= 8 else (Color("#7088a4") if nb >= 4 else Color("#346898")))
+	var card_border := Color("#ffd86b") if is_champ else (Color("#fff0a8") if nb >= 8 else (Color("#dce8f6") if nb >= 4 else Color("#8cc4f0")))
+	var inner_bg := Color("#1c202c") if is_champ else Color("#f8f6ee")
+	var txt_main := Color("#f6f2e4") if is_champ else Color("#1e2a3c")
+	var txt_sub := Color("#b8c4da") if is_champ else Color("#4a5c74")
+
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color("#1e3852")
+	root.add_child(bg)
+	for sy in range(0, 720, 24):
+		var st := ColorRect.new()
+		st.position = Vector2(0, sy)
+		st.size = Vector2(1280, 10)
+		st.color = Color(1.0, 1.0, 1.0, 0.04)
+		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(st)
+
+	var card := PanelContainer.new()
+	var csb := StyleBoxFlat.new()
+	csb.bg_color = card_bg
+	csb.border_color = card_border
+	csb.set_border_width_all(4)
+	csb.set_corner_radius_all(18)
+	csb.set_content_margin_all(14)
+	csb.shadow_color = Color(0, 0, 0, 0.5)
+	csb.shadow_size = 24
+	card.add_theme_stylebox_override("panel", csb)
+	card.position = Vector2(140, 48)
+	card.size = Vector2(1000, 624)
+	root.add_child(card)
+
+	var inner := PanelContainer.new()
+	var isb := StyleBoxFlat.new()
+	isb.bg_color = inner_bg
+	isb.border_color = card_border
+	isb.set_border_width_all(2)
+	isb.set_corner_radius_all(12)
+	isb.set_content_margin_all(18)
+	inner.add_theme_stylebox_override("panel", isb)
+	card.add_child(inner)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	inner.add_child(v)
+
+	# Header Row
+	var hdr := HBoxContainer.new()
+	v.add_child(hdr)
+	var id_no := posmod(String(gs.player_name + "_" + gs.look).hash(), 65535)
+	var ttl := _label("TRAINER CARD   ·   %s   ·   IDNo. %05d" % [tier_name, id_no], 22, Color("#ffd86b") if is_champ else Color("#244c78"))
+	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr.add_child(ttl)
+	_button("Close [Esc]", hdr, func():
+		root.queue_free()
+		busy = false)
+
+	# Middle Row: Trainer Stats on Left + Portrait on Right
+	var mid := HBoxContainer.new()
+	mid.add_theme_constant_override("separation", 20)
+	v.add_child(mid)
+	var stats_v := VBoxContainer.new()
+	stats_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stats_v.add_theme_constant_override("separation", 7)
+	mid.add_child(stats_v)
+	var secs := int(gs.play_seconds)
+	var caught := gs.dex.values().filter(func(x): return x == "caught").size()
+	var tot_trophies: int = DB._read("res://data/trophies.json").list.size()
+	var stat_rows := [
+		["NAME", gs.player_name],
+		["MONEY", "₽ %d" % gs.money],
+		["POKéDEX", "%d Caught  ·  %d Seen  ·  %d Fusions" % [caught, gs.dex.size(), gs.fusion_dex.size()]],
+		["PLAY TIME", "%d:%02d  ·  Level Cap Lv.%d" % [secs / 3600, (secs / 60) % 60, gs.level_cap()]],
+		["ACHIEVEMENTS", "%d / %d Unlocked  ·  Battle Tower Best: Floor %d" % [gs.trophies.size(), tot_trophies, _tower_best()]],
+	]
+	for sr in stat_rows:
+		var rp := PanelContainer.new()
+		var rsb := StyleBoxFlat.new()
+		rsb.bg_color = Color("#282e3e") if is_champ else Color("#ffffff")
+		rsb.border_color = Color("#4a546e") if is_champ else Color("#d2dae4")
+		rsb.set_border_width_all(1)
+		rsb.set_corner_radius_all(8)
+		rsb.content_margin_left = 12
+		rsb.content_margin_right = 12
+		rsb.content_margin_top = 6
+		rsb.content_margin_bottom = 6
+		rp.add_theme_stylebox_override("panel", rsb)
+		stats_v.add_child(rp)
+		var rh := HBoxContainer.new()
+		rp.add_child(rh)
+		var kl := _label(sr[0], 13, txt_sub, false)
+		kl.custom_minimum_size = Vector2(140, 0)
+		rh.add_child(kl)
+		var vl := _label(sr[1], 15, txt_main, false)
+		vl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rh.add_child(vl)
+
+	var pframe := PanelContainer.new()
+	var pfsb := StyleBoxFlat.new()
+	pfsb.bg_color = Color("#2a3448") if is_champ else Color("#dcecf8")
+	pfsb.border_color = card_border
+	pfsb.set_border_width_all(3)
+	pfsb.set_corner_radius_all(12)
+	pfsb.set_content_margin_all(8)
+	pframe.add_theme_stylebox_override("panel", pfsb)
+	pframe.custom_minimum_size = Vector2(190, 198)
+	mid.add_child(pframe)
+	var pt := TextureRect.new()
+	pt.texture = Data.portrait_tex(gs.look)
+	pt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pt.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	pframe.add_child(pt)
+
+	# Current Party Strip
+	var pstrip := HBoxContainer.new()
+	pstrip.add_theme_constant_override("separation", 8)
+	v.add_child(pstrip)
+	pstrip.add_child(_label("PARTY:", 13, txt_sub, false))
+	for i in 6:
+		var slot := PanelContainer.new()
+		var ssb := StyleBoxFlat.new()
+		ssb.bg_color = Color("#282e3e") if is_champ else Color("#eef3fa")
+		ssb.border_color = Color("#586884") if is_champ else Color("#98b2cc")
+		ssb.set_border_width_all(1)
+		ssb.set_corner_radius_all(8)
+		slot.add_theme_stylebox_override("panel", ssb)
+		slot.custom_minimum_size = Vector2(130, 56)
+		pstrip.add_child(slot)
+		if i < gs.team.size():
+			var tc: Critter = gs.team[i]
+			var sh := HBoxContainer.new()
+			sh.add_theme_constant_override("separation", 4)
+			slot.add_child(sh)
+			var ti := TextureRect.new()
+			ti.texture = _frame_tex(Data.sprite_key(tc), Data.variant_of(tc))
+			ti.custom_minimum_size = Vector2(44, 44)
+			ti.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			ti.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			ti.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sh.add_child(ti)
+			var tl := _label("%s\nLv.%d" % [tc.display_name().left(9), tc.level], 11, txt_main, false)
+			tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			sh.add_child(tl)
+		else:
+			var el := _label("—", 13, txt_sub, false)
+			el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			el.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			slot.add_child(el)
+
+	# 8-Slot Kindle Isles Badge Case
+	v.add_child(_label("KINDLE ISLES BADGE CASE  (%d / 8)" % nb, 14, Color("#ffd86b") if is_champ else Color("#244c78"), false))
+	var bgrid := GridContainer.new()
+	bgrid.columns = 4
+	bgrid.add_theme_constant_override("h_separation", 10)
+	bgrid.add_theme_constant_override("v_separation", 10)
+	v.add_child(bgrid)
+	var all_badges := [
+		["Sprout Badge", "Bram · Grass", Color("#44b45c"), "🌿"],
+		["Ember Badge", "Ezra · Fire", Color("#e05a32"), "🔥"],
+		["Lantern Badge", "Lys · Ghost", Color("#8a54c8"), "🕯"],
+		["Turbine Badge", "Tobi · Electric", Color("#e2b422"), "⚡"],
+		["Dynasty Badge", "Mika · Rock", Color("#b48244"), "⛰"],
+		["Wyrm Badge", "Odessa · Dragon", Color("#5c68d8"), "🐉"],
+		["Tide Badge", "Juno · Water", Color("#2e92d4"), "🌊"],
+		["Summit Badge", "Rook · Fighting", Color("#60b8c8"), "❄"],
+	]
+	for bdef in all_badges:
+		var earned: bool = String(bdef[0]) in gs.badges
+		var bcol: Color = bdef[2]
+		var bp := PanelContainer.new()
+		var bsb := StyleBoxFlat.new()
+		bsb.bg_color = bcol.darkened(0.15) if earned else (Color("#242a38") if is_champ else Color("#e4e8ee"))
+		bsb.border_color = Color("#ffe878") if earned else (Color("#3e4658") if is_champ else Color("#bcc6d4"))
+		bsb.set_border_width_all(2 if earned else 1)
+		bsb.set_corner_radius_all(10)
+		bsb.set_content_margin_all(8)
+		bp.add_theme_stylebox_override("panel", bsb)
+		bp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bp.custom_minimum_size = Vector2(210, 68)
+		bgrid.add_child(bp)
+		var bh := HBoxContainer.new()
+		bh.add_theme_constant_override("separation", 10)
+		bp.add_child(bh)
+		var em := _label(bdef[3] if earned else "◇", 24, Color.WHITE if earned else Color("#8894a8"), false)
+		em.custom_minimum_size = Vector2(36, 0)
+		em.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		bh.add_child(em)
+		var bv := VBoxContainer.new()
+		bv.alignment = BoxContainer.ALIGNMENT_CENTER
+		bh.add_child(bv)
+		bv.add_child(_label(bdef[0] if earned else "Locked Badge", 14, Color.WHITE if earned else txt_sub, false))
+		bv.add_child(_label(bdef[1], 11, Color("#eef6ff") if earned else Color("#8894a8"), false))
+
+
 ## Records: trophies (data/trophies.json) and every owned critter's career, sortable.
 func _records_menu(sort_key := "kos") -> void:
 	var T: Array = DB._read("res://data/trophies.json").list
 	_modal(func(v: VBoxContainer, m: Control):
-		v.add_child(_label("Records  ·  trophies %d / %d" % [gs.trophies.size(), T.size()], 26, Color("#ffcf3f")))
+		var hdr := HBoxContainer.new()
+		v.add_child(hdr)
+		var ttl := _label("Trainer Records  ·  Trophies %d / %d" % [gs.trophies.size(), T.size()], 24, Color("#ffcf3f"))
+		ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hdr.add_child(ttl)
+		_button("Close [Esc]", hdr, func():
+			m.queue_free()
+			busy = false)
+		var tsc := ScrollContainer.new()
+		tsc.custom_minimum_size = Vector2(1040, 210)
+		tsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		v.add_child(tsc)
 		var g := GridContainer.new()
 		g.columns = 4
 		g.add_theme_constant_override("h_separation", 8)
 		g.add_theme_constant_override("v_separation", 8)
-		v.add_child(g)
+		tsc.add_child(g)
 		for t in T:
 			var got: bool = gs.trophies.has(t.id)
 			var pc := _panel(Color(0.14, 0.12, 0.08, 0.96) if got else Color(0.08, 0.09, 0.12, 0.85), Color("#ffd54f") if got else Color(0.24, 0.26, 0.32))
@@ -6711,14 +6932,24 @@ func _boss_music(tname: String, ar: Dictionary, kind := "trainer") -> String:
 	for k in ARENAS.get("boss_music", {}):
 		if tname.contains(String(k)):
 			return String(ARENAS.boss_music[k])
-	var am := String(ar.get("music", "music_battle"))
-	if am == "music_battle":
-		if kind == "rival" and ResourceLoader.exists("res://audio/music_rival.ogg"):
+	if kind == "rival" or (gs != null and gs.rival_name != "" and tname.contains(gs.rival_name)):
+		if ResourceLoader.exists("res://audio/music_rival.wav") or ResourceLoader.exists("res://audio/music_rival.ogg"):
 			return "music_rival"
-		if kind == "talon" and ResourceLoader.exists("res://audio/music_talon.ogg"):
+	if kind == "talon":
+		if tname.contains("Hale"):
+			return "music_hale"
+		if tname.contains("Vesper") or tname.contains("Flint") or tname.contains("Marla") or tname.contains("Commander") or tname.contains("Admin"):
+			return "music_talon_boss"
+		if ResourceLoader.exists("res://audio/music_talon.wav") or ResourceLoader.exists("res://audio/music_talon.ogg"):
 			return "music_talon"
-		if kind == "warden":
-			return "music_warden"
+		return "music_talon_boss"
+	if kind == "warden":
+		return "music_warden"
+	if kind == "elite":
+		return "music_council"
+	if kind == "champion":
+		return "music_champion"
+	var am := String(ar.get("music", "music_battle"))
 	return am
 
 
