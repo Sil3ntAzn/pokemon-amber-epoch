@@ -1260,7 +1260,7 @@ func _slots_menu(pick_for_new := false) -> void:
 						m.queue_free()
 						_modal(func(v2: VBoxContainer, m2: Control):
 							v2.add_child(_label("Start New Game+ from Slot %d (%s · %d Pokémon)?" % [src_sl, sm.name, int(sm.get("total_caught", 0))], 18, Color("#ffd54f")))
-							v2.add_child(_label("All Pokémon from this save will be waiting in your PC Box. Choose a save slot:", 13, Color("#c8cee8"), false))
+							v2.add_child(_label("All Pokémon from this save transfer to your PC Box at Lv5 (first-stage form, keeping shinies, held items, outfits & Dex). Choose a slot:", 13, Color("#c8cee8"), false))
 							var h2 := HBoxContainer.new()
 							v2.add_child(h2)
 							for dst in range(1, GameState.SLOTS + 1):
@@ -1367,7 +1367,7 @@ func new_game(ng_src_slot := 0) -> void:
 			"Extinction Mode: a Pokémon that faints is gone for good, and only the first wild Pokémon on each map can be caught",
 		]
 		if not ng_sources.is_empty():
-			opts.append("★ New Game+: carry over your previously caught Pokémon into your PC Box!")
+			opts.append("★ New Game+: transfer all caught Pokémon to your PC Box at Lv5 (first-stage form, keeping shinies, held items & Dex)")
 		opts.append("← Back to Title")
 		var mode := await _choice("How do you want to play?", opts)
 		if mode == opts.size() - 1:
@@ -1473,7 +1473,7 @@ func new_game(ng_src_slot := 0) -> void:
 	enter_map(st.map, Vector2i(int(st.pos[0]), int(st.pos[1])), st.facing)
 	if carried_count > 0:
 		gs.save()
-		toast("★ New Game+! %d Pokémon from your previous adventure are waiting in your PC Box!" % carried_count)
+		toast("★ New Game+! %d Pokémon (reset to Lv5 base form) are waiting in your PC Box!" % carried_count)
 
 
 func _character_creation() -> void:

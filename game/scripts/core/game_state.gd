@@ -348,8 +348,9 @@ static func slot_summary(s: int) -> Dictionary:
 		"ng_plus": int(d.get("flags", {}).get("ng_plus_count", 0))}
 
 
-## Imports every Pokémon caught in `src_slot` (team + box) into `target_gs.box` for New Game+.
-## Also carries over Pokédex, Fusion Dex, Shiny Dex, Trophies, and unlocked Outfits.
+## Imports every Pokémon caught in `src_slot` (team + box) into `target_gs.box` for New Game+
+## (Pokémon Infinite Fusion rules): reset to Level 5 & reverted to first-stage evolution while
+## preserving shinies, hidden abilities, nicknames, held items, outfits, trophies, and Dex progress.
 static func ng_plus_import(src_slot: int, target_gs: GameState) -> int:
 	Rpg.ensure()
 	var d := _read(src_slot)
@@ -359,9 +360,31 @@ static func ng_plus_import(src_slot: int, target_gs: GameState) -> int:
 	for raw in d.get("team", []) + d.get("box", []):
 		if typeof(raw) != TYPE_DICTIONARY:
 			continue
-		var c := d2c(raw)
-		if c == null:
+		var orig := d2c(raw)
+		if orig == null:
 			continue
+		var c: Critter = null
+		if orig.is_fused():
+			var bh := base_species_of(orig.fusion_head)
+			var bb := base_species_of(orig.fusion_body)
+			if DB.DEFS.has(bh) and DB.DEFS.has(bb):
+				var h5 := Rpg.make(bh, 5, false)
+				var b5 := Rpg.make(bb, 5, false)
+				h5.shiny = orig.shiny
+				h5.hidden = orig.hidden
+				b5.hidden = orig.hidden
+				c = Fusion.fuse(h5, b5, 0, true)
+				if c != null:
+					c.sprite_alt = orig.sprite_alt if (bh == orig.fusion_head and bb == orig.fusion_body) else 0
+		if c == null:
+			var bid := base_species_of(orig.id)
+			if not DB.DEFS.has(bid):
+				bid = orig.id
+			c = Rpg.make(bid, 5, false)
+		c.shiny = orig.shiny
+		c.hidden = orig.hidden
+		c.nickname = orig.nickname
+		c.held = orig.held
 		c.cur_hp = c.hp
 		target_gs.box.append(c)
 		carried += 1
