@@ -610,16 +610,40 @@ func _input(e: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if e.keycode in [KEY_P, KEY_ESCAPE] and world != null and dlg == null:
-			var open_team: Node = null
-			for ch in layer.get_children():
-				if (ch.has_meta("team") or (ch.has_meta("box") and e.keycode == KEY_ESCAPE)) and not ch.is_queued_for_deletion():
-					open_team = ch
-			if open_team != null:   # P or Esc closes the Team screen (Esc also closes the Box, saving)
-				open_team.queue_free()
-				if open_team.has_meta("box"):
+			var top_modal: Node = null
+			var children := layer.get_children()
+			for idx in range(children.size() - 1, -1, -1):
+				var ch: Node = children[idx]
+				if ch.is_queued_for_deletion():
+					continue
+				if e.keycode == KEY_ESCAPE and (ch.has_meta("no_esc") or ch.has_meta("esc_close") or ch.has_meta("box") or ch.has_meta("team")):
+					top_modal = ch
+					break
+				if e.keycode == KEY_P and ch.has_meta("team"):
+					top_modal = ch
+					break
+			if top_modal != null:
+				if e.keycode == KEY_ESCAPE and top_modal.has_meta("no_esc"):
+					get_viewport().set_input_as_handled()
+					return
+				if e.keycode == KEY_ESCAPE and top_modal.has_meta("esc_close"):
+					var cb = top_modal.get_meta("esc_close")
+					if cb is Callable:
+						cb.call()
+					get_viewport().set_input_as_handled()
+					return
+				var save_after := top_modal.has_meta("save_on_esc")
+				top_modal.queue_free()
+				if save_after:
 					gs.save()
 					toast("Saved.")
-				busy = false
+				var still_open := false
+				for ch2 in layer.get_children():
+					if ch2 != top_modal and not ch2.is_queued_for_deletion() and (ch2.has_meta("team") or ch2.has_meta("box") or ch2.has_meta("esc_close") or ch2.has_meta("no_esc")):
+						still_open = true
+						break
+				if not still_open:
+					busy = false
 				get_viewport().set_input_as_handled()
 				return
 			if e.keycode == KEY_P and not busy and not world.locked and world.p_t >= 1.0:
@@ -1110,10 +1134,12 @@ func _options() -> void:
 					Sfx.play("click"))
 			h.add_child(sl)
 			h.add_child(vl)
-		_button("Done", v, func():
+		var close_opt := func():
 			if GameState.has_save() and g != null and gs == null:
 				g.save()
-			m.queue_free(), true))
+			m.queue_free()
+		m.set_meta("esc_close", close_opt)
+		_button("Done", v, close_opt, true))
 
 
 func _extras() -> void:
@@ -1378,6 +1404,7 @@ func new_game() -> void:
 func _character_creation() -> void:
 	var result := {"look": "player_a"}
 	var m := _modal(func(v: VBoxContainer, mm: Control):
+		mm.set_meta("no_esc", true)
 		v.add_child(_label("Who are you?", 30, Color("#ffcf3f")))
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 30)
@@ -1420,6 +1447,10 @@ func _character_creation() -> void:
 func _yes_no(prompt: String) -> bool:
 	var out := {"v": false}
 	_modal(func(v: VBoxContainer, mm: Control):
+		var no_cb := func():
+			mm.queue_free()
+			choice_done.emit(false)
+		mm.set_meta("esc_close", no_cb)
 		v.add_child(_label(prompt, 22, Color("#ffcf3f")))
 		var row := HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1428,9 +1459,7 @@ func _yes_no(prompt: String) -> bool:
 			out.v = true
 			mm.queue_free()
 			choice_done.emit(true), true)
-		_button("No", row, func():
-			mm.queue_free()
-			choice_done.emit(false)))
+		_button("No", row, no_cb))
 	await choice_done
 	return out.v
 
@@ -1439,6 +1468,9 @@ func _yes_no(prompt: String) -> bool:
 func _choice(prompt: String, opts: Array) -> int:
 	var out := {"v": opts.size() - 1}
 	_modal(func(v: VBoxContainer, mm: Control):
+		mm.set_meta("esc_close", func():
+			mm.queue_free()
+			choice_done.emit(true))
 		v.add_child(_label(prompt, 22, Color("#ffcf3f")))
 		var row := HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1457,6 +1489,7 @@ func _choice(prompt: String, opts: Array) -> int:
 func _ask_name(prompt: String, default: String) -> String:
 	var out := {"v": default, "closed": false}
 	_modal(func(v: VBoxContainer, mm: Control):
+		mm.set_meta("no_esc", true)
 		v.add_child(_label(prompt, 24, Color("#ffcf3f")))
 		var le := LineEdit.new()
 		le.text = default
@@ -1502,6 +1535,10 @@ func enter_map(mid: String, pos: Vector2i, facing: String) -> void:
 	world = World.new()
 	world_root.add_child(world)
 	world.load_map(mid, gs)
+	gs.region = String(world.M.get("region", "kindle"))
+	if gs.region == "hoenn":
+		gs.flags["hoenn_visited"] = true
+		_sync_story_quests()
 	world.place_player(pos, facing)
 	world.warp.connect(_on_warp)
 	world.trigger.connect(func(sid): _run_script_id(sid))
@@ -1812,12 +1849,20 @@ func _on_fish(at: Vector2i) -> void:
 
 # ================================================================== scripts
 
+func _has_open_modal() -> bool:
+	for ch in layer.get_children():
+		if not ch.is_queued_for_deletion() and (ch.has_meta("team") or ch.has_meta("box") or ch.has_meta("esc_close") or ch.has_meta("no_esc")):
+			return true
+	return false
+
+
 func _run_script_id(sid: String) -> void:
 	if busy or not SCRIPTS.has(sid):
 		return
 	busy = true
 	await run_cmds(SCRIPTS[sid])
-	busy = false
+	if not _has_open_modal():
+		busy = false
 
 
 func run_cmds(cmds: Array) -> void:
@@ -2081,6 +2126,13 @@ func run_cmd(c: Dictionary) -> bool:
 				await run_cmds(c.get("then", []))
 			else:
 				await run_cmds(c.get("else", []))
+		"choice":
+			var opts: Array = c.get("options", [])
+			var branches: Array = c.get("branches", [])
+			if opts.size() > 0:
+				var picked := await _choice(String(c.get("prompt", "Choose:")), opts)
+				if picked >= 0 and picked < branches.size():
+					await run_cmds(branches[picked])
 		"give":
 			gs.give(c.item, int(c.get("n", 1)))
 			Sfx.play("buy")
@@ -2276,6 +2328,10 @@ func run_cmd(c: Dictionary) -> bool:
 				return true
 		"shop":
 			await _shop()
+		"pokenav":
+			_pokenav_menu()
+		"fusion_lab":
+			_fusion_lab_menu(false, "fuse")
 		"boutique":
 			await _wardrobe(true)
 		"end_slice":
@@ -2341,9 +2397,11 @@ func _wardrobe(shop: bool) -> void:
 				Sfx.play("evolve")
 				m.queue_free()
 				choice_done.emit(true))
-		_button("Done", v, func():
+		var close_ward := func():
 			m.queue_free()
-			choice_done.emit(false), true))
+			choice_done.emit(false)
+		m.set_meta("esc_close", close_ward)
+		_button("Done", v, close_ward, true))
 	if await choice_done:
 		await _wardrobe(shop)
 
@@ -2371,9 +2429,11 @@ func _fast_travel() -> void:
 				pick.v = String(mid)
 				m.queue_free()
 				choice_done.emit(true))
-		_button("Cancel", v, func():
+		var cancel_fly := func():
 			m.queue_free()
-			choice_done.emit(false), true))
+			choice_done.emit(false)
+		m.set_meta("esc_close", cancel_fly)
+		_button("Cancel", v, cancel_fly, true))
 	if not await choice_done or pick.v == "":
 		busy = false
 		return
@@ -2480,9 +2540,14 @@ func _sync_story_quests() -> void:
 			gs.quests["hoenn_voyage"] = maxi(int(gs.quests["hoenn_voyage"]), 1)
 
 
-func _quest_log() -> void:
+func _quest_log() -> bool:
 	_sync_story_quests()
+	var opened_sub := {"v": false}
 	_modal(func(v: VBoxContainer, m: Control):
+		var close_q := func():
+			m.queue_free()
+			choice_done.emit(false)
+		m.set_meta("esc_close", close_q)
 		v.add_child(_label("Story & Quests", 26, Color("#ffcf3f")))
 		if gs.quests.is_empty():
 			v.add_child(_label("No quests yet. Talk to people in town!", 16, Color("#9aa0cf"), false))
@@ -2517,13 +2582,13 @@ func _quest_log() -> void:
 					enter_map("sanctum_sylveris", Vector2i(7, 18), "up"), true)
 			elif qid == "hoenn_voyage" and st >= 1:
 				_button("Open Hoenn Expedition Hub", qv, func():
+					opened_sub.v = true
 					m.queue_free()
 					choice_done.emit(false)
-					_if2_hub_menu(), true)
-		_button("Close", v, func():
-			m.queue_free()
-			choice_done.emit(false), true))
+					_pokenav_menu(), true)
+		_button("Close", v, close_q, true))
 	await choice_done
+	return opened_sub.v
 
 
 var _shop_tab := 0
@@ -2532,98 +2597,99 @@ var _shop_tab := 0
 func _shop() -> void:
 	# Classic Pokémon Mart / Trading Post with category tabs + smooth ScrollContainer
 	var tabs := ["Poké Balls", "Medicine & Items", "DNA Splicers", "TM Mart"]
-	_shop_tab = clampi(_shop_tab, 0, tabs.size() - 1)
-	var stock := []
-	for id in Rpg.ITEMS:
-		var d = Rpg.ITEMS[id]
-		if not (d is Dictionary) or int(d.get("price", 0)) <= 0 or gs.badges.size() < int(d.get("badges", 99)):
-			continue
-		var kd := String(d.get("kind", ""))
-		var match_tab := false
-		match _shop_tab:
-			0: match_tab = kd == "charm"
-			1: match_tab = kd in ["heal", "revive", "repel", "escape", "evo", "hold"]
-			2: match_tab = kd in ["fusion", "reverse"]
-			3: match_tab = kd == "tm"
-		if match_tab:
-			stock.append(id)
-	_modal(func(v: VBoxContainer, m: Control):
-		var hdr := HBoxContainer.new()
-		v.add_child(hdr)
-		var ttl := _label("POKé MART  ·  ₽%d" % gs.money, 24, Color("#ffcf3f"))
-		ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hdr.add_child(ttl)
-		_button("Close [Esc]", hdr, func():
-			m.queue_free()
-			choice_done.emit(false))
-		var tb := HBoxContainer.new()
-		tb.add_theme_constant_override("separation", 8)
-		v.add_child(tb)
-		for ti in tabs.size():
-			var ti_cap: int = ti
-			var tbtn := _button(tabs[ti], tb, func():
-				_shop_tab = ti_cap
+	while true:
+		_shop_tab = clampi(_shop_tab, 0, tabs.size() - 1)
+		var stock := []
+		for id in Rpg.ITEMS:
+			var d = Rpg.ITEMS[id]
+			if not (d is Dictionary) or int(d.get("price", 0)) <= 0 or gs.badges.size() < int(d.get("badges", 99)):
+				continue
+			var kd := String(d.get("kind", ""))
+			var match_tab := false
+			match _shop_tab:
+				0: match_tab = kd == "charm"
+				1: match_tab = kd in ["heal", "revive", "repel", "escape", "evo", "hold"]
+				2: match_tab = kd in ["fusion", "reverse"]
+				3: match_tab = kd == "tm"
+			if match_tab:
+				stock.append(id)
+		_modal(func(v: VBoxContainer, m: Control):
+			var close_shop := func():
 				m.queue_free()
-				choice_done.emit(true)
-				_shop(), ti == _shop_tab)
-			tbtn.modulate = Color("#ffe066") if ti == _shop_tab else Color.WHITE
-		var sc := ScrollContainer.new()
-		sc.custom_minimum_size = Vector2(760, 420)
-		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		v.add_child(sc)
-		var lv := VBoxContainer.new()
-		lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lv.add_theme_constant_override("separation", 6)
-		sc.add_child(lv)
-		if stock.is_empty():
-			lv.add_child(_label("Earn more Gym Badges to unlock more items in this category!", 14, Color("#b8c4dc"), false))
-		for it in stock:
-			var d: Dictionary = Rpg.ITEMS[it]
-			var is_tm := String(d.get("kind", "")) == "tm"
-			var have := int(gs.bag.get(it, 0))
-			var h := HBoxContainer.new()
-			h.add_theme_constant_override("separation", 8)
-			lv.add_child(h)
-			h.add_child(_charm_icon(it))
-			var sub_txt := " (OWNED)" if (is_tm and have > 0) else (" (have %d)" % have)
-			var l := _label("%s  ·  ₽%d%s" % [d.name, int(d.price), sub_txt], 15, Color("#98e8b0") if (is_tm and have > 0) else Color.WHITE, false)
-			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			l.tooltip_text = String(d.get("text", ""))
-			h.add_child(l)
-			var it_cap: String = it
-			var pr_cap: int = int(d.price)
-			if is_tm:
-				var bb := _button("OWNED" if have > 0 else "Buy TM", h, func():
-					if gs.money >= pr_cap:
-						gs.money -= pr_cap
-						gs.give(it_cap, 1)
-						Sfx.play("buy")
-						m.queue_free()
-						choice_done.emit(true)
-						_shop()
-					else:
-						toast("Not enough money."))
-				bb.disabled = have > 0
-			else:
-				for n in [1, 5]:
-					var n_cap: int = n
-					_button("Buy %d" % n, h, func():
-						if gs.money >= pr_cap * n_cap:
-							gs.money -= pr_cap * n_cap
-							gs.give(it_cap, n_cap)
+				choice_done.emit(false)
+			m.set_meta("esc_close", close_shop)
+			var hdr := HBoxContainer.new()
+			v.add_child(hdr)
+			var ttl := _label("POKé MART  ·  ₽%d" % gs.money, 24, Color("#ffcf3f"))
+			ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			hdr.add_child(ttl)
+			_button("Close [Esc]", hdr, close_shop)
+			var tb := HBoxContainer.new()
+			tb.add_theme_constant_override("separation", 8)
+			v.add_child(tb)
+			for ti in tabs.size():
+				var ti_cap: int = ti
+				var tbtn := _button(tabs[ti], tb, func():
+					_shop_tab = ti_cap
+					m.queue_free()
+					choice_done.emit(true), ti == _shop_tab)
+				tbtn.modulate = Color("#ffe066") if ti == _shop_tab else Color.WHITE
+			var sc := ScrollContainer.new()
+			sc.custom_minimum_size = Vector2(760, 420)
+			sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			v.add_child(sc)
+			var lv := VBoxContainer.new()
+			lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			lv.add_theme_constant_override("separation", 6)
+			sc.add_child(lv)
+			if stock.is_empty():
+				lv.add_child(_label("Earn more Gym Badges to unlock more items in this category!", 14, Color("#b8c4dc"), false))
+			for it in stock:
+				var d: Dictionary = Rpg.ITEMS[it]
+				var is_tm := String(d.get("kind", "")) == "tm"
+				var have := int(gs.bag.get(it, 0))
+				var h := HBoxContainer.new()
+				h.add_theme_constant_override("separation", 8)
+				lv.add_child(h)
+				h.add_child(_charm_icon(it))
+				var sub_txt := " (OWNED)" if (is_tm and have > 0) else (" (have %d)" % have)
+				var l := _label("%s  ·  ₽%d%s" % [d.name, int(d.price), sub_txt], 15, Color("#98e8b0") if (is_tm and have > 0) else Color.WHITE, false)
+				l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				l.tooltip_text = String(d.get("text", ""))
+				h.add_child(l)
+				var it_cap: String = it
+				var pr_cap: int = int(d.price)
+				if is_tm:
+					var bb := _button("OWNED" if have > 0 else "Buy TM", h, func():
+						if gs.money >= pr_cap:
+							gs.money -= pr_cap
+							gs.give(it_cap, 1)
 							Sfx.play("buy")
 							m.queue_free()
 							choice_done.emit(true)
-							_shop()
 						else:
-							toast("Not enough money.")))
-	while await choice_done:
-		pass
+							toast("Not enough money."))
+					bb.disabled = have > 0
+				else:
+					for n in [1, 5]:
+						var n_cap: int = n
+						_button("Buy %d" % n, h, func():
+							if gs.money >= pr_cap * n_cap:
+								gs.money -= pr_cap * n_cap
+								gs.give(it_cap, n_cap)
+								Sfx.play("buy")
+								m.queue_free()
+								choice_done.emit(true)
+							else:
+								toast("Not enough money.")))
+		if not await choice_done:
+			break
 
 
 func _starter_choice() -> void:
 	var picked := {"id": ""}
 	_modal(func(v: VBoxContainer, m: Control):
+		m.set_meta("no_esc", true)
 		v.add_child(_label("Choose your first Pokémon", 30, Color("#ffcf3f")))
 		v.add_child(_label("It stays with you for the whole adventure.", 14, Color("#9aa0cf"), false))
 		var h := HBoxContainer.new()
@@ -3249,10 +3315,12 @@ func _new_entry(c: Critter, where: String) -> void:
 
 func _wait_modal(build: Callable) -> void:
 	_modal(func(v: VBoxContainer, m: Control):
-		build.call(v)
-		var b := _button("OK", v, func():
+		var ok_cb := func():
 			m.queue_free()
-			choice_done.emit(true), true)
+			choice_done.emit(true)
+		m.set_meta("esc_close", ok_cb)
+		build.call(v)
+		var b := _button("OK", v, ok_cb, true)
 		b.grab_focus.call_deferred())
 	await choice_done
 
@@ -3726,8 +3794,9 @@ func _menu() -> void:
 			_trainer_card_menu()],
 		["QUESTS", "Story & Goals", Color("#b88832"), "★", func():
 			root.queue_free()
-			await _quest_log()
-			busy = false],
+			var opened_sub := await _quest_log()
+			if not opened_sub and not _has_open_modal():
+				busy = false],
 		["ACHIEVEMENTS", "%d/%d" % [gs.trophies.size(), DB._read("res://data/trophies.json").list.size()], Color("#c89428"), "🏆", func():
 			root.queue_free()
 			_achievements_menu()],
@@ -4820,6 +4889,7 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	busy = true
 	var root := Control.new()
 	root.set_meta("box", true)
+	root.set_meta("save_on_esc", true)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 	var reopen := func(msg := "", col := Color("#1c6e58")):
@@ -5166,6 +5236,7 @@ func _bag_pocket_for(it: Dictionary) -> int:
 
 
 func _bag_menu(pocket_override := -1) -> void:
+	busy = true
 	if pocket_override >= 0:
 		bag_pocket = pocket_override
 	else:
@@ -5450,10 +5521,10 @@ func _bag_menu(pocket_override := -1) -> void:
 			var badge := _label(pk.tag, 20, pk.bar)
 			icon_holder.add_child(badge)
 		var kd := String(it.get("kind", ""))
-		var can_use := kd in ["heal", "revive", "repel", "escape", "evo", "hold", "fusion", "reverse", "tm"]
+		var can_use := kd in ["heal", "revive", "repel", "escape", "evo", "hold", "fusion", "reverse", "tm", "bike", "dive", "radar"] or item_id in ["old_rod", "good_rod", "super_rod", "skyreed_whistle", "critterdex"]
 		use_btn.visible = can_use
 		if can_use:
-			use_btn.text = "GIVE" if kd == "hold" else ("REVERSE" if kd == "reverse" else ("FUSE" if kd == "fusion" else ("TEACH" if kd == "tm" else "USE")))
+			use_btn.text = "GIVE" if kd == "hold" else ("REVERSE" if kd == "reverse" else ("FUSE" if kd == "fusion" else ("TEACH" if kd == "tm" else ("CAST" if item_id in ["old_rod", "good_rod", "super_rod"] else "USE"))))
 
 	use_btn.pressed.connect(func():
 		var k := String(sel_id[0])
@@ -5550,6 +5621,7 @@ func _trainer_card_menu() -> void:
 	busy = true
 	var root := Control.new()
 	root.set_meta("box", true)
+	root.set_meta("save_on_esc", true)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 
@@ -5838,6 +5910,7 @@ func _dex_menu() -> void:
 	busy = true
 	var root := Control.new()
 	root.set_meta("box", true)
+	root.set_meta("save_on_esc", true)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 
@@ -6117,6 +6190,20 @@ func _use_item(id: String) -> void:
 			toast("Acro Bike %s! (2.2x speed)" % ("ON" if gs.bike_on else "OFF"))
 		"dive":
 			_deep_sea_dive()
+		"key":
+			if id in ["old_rod", "good_rod", "super_rod"]:
+				if world != null:
+					var front: Vector2i = world.player + world._dir_vec(world.facing)
+					if world.is_water(front):
+						_on_fish(front)
+					else:
+						toast("Face a body of water to cast your %s!" % it.name)
+				else:
+					toast("Use the %s outdoors facing water!" % it.name)
+			elif id == "skyreed_whistle":
+				_fast_travel()
+			elif id == "critterdex":
+				_dex_menu()
 		"repel":
 			if gs.take(id):
 				gs.repel_steps = int(it.steps)
@@ -6218,8 +6305,10 @@ func _fusion_lab_menu(super_splicer := false, mode := "fuse", note := "") -> voi
 		var splicer_id := "super_splicers" if super_splicer else "dna_splicers"
 		var n_spl := int(gs.bag.get(splicer_id, 0))
 		var n_rev := int(gs.bag.get("dna_reverser", 0))
-		var ttl := _label("DNA Fusion Lab · Splicers: %d · Reversers: %d · Fusions Logged: %d" % [
-			int(gs.bag.get("dna_splicers", 0)) + int(gs.bag.get("super_splicers", 0)), n_rev, gs.fusion_dex.size()], 18, Color("#ffcf3f"))
+		var has_inf_hdr := int(gs.bag.get("infinite_splicers", 0)) > 0
+		var spl_txt := "∞" if has_inf_hdr else str(int(gs.bag.get("dna_splicers", 0)) + int(gs.bag.get("super_splicers", 0)))
+		var ttl := _label("DNA Fusion Lab · Splicers: %s · Reversers: %d · Fusions Logged: %d" % [
+			spl_txt, n_rev, gs.fusion_dex.size()], 18, Color("#ffcf3f"))
 		ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hdr.add_child(ttl)
 		_button("Close", hdr, func():
@@ -6260,11 +6349,19 @@ func _fusion_lab_menu(super_splicer := false, mode := "fuse", note := "") -> voi
 				row.add_child(inf)
 				var tb := _button("TRIPLE FUSE!", row, func():
 					var has_inf := int(gs.bag.get("infinite_splicers", 0)) > 0
-					if not has_inf and not gs.take("dna_splicers") and not gs.take("super_splicers"):
-						reopen.call(true, "triple", "Need DNA Splicers or Infinite Splicers!")
-						return
+					var used_item := ""
+					if not has_inf:
+						if gs.take("dna_splicers"):
+							used_item = "dna_splicers"
+						elif gs.take("super_splicers"):
+							used_item = "super_splicers"
+						else:
+							reopen.call(true, "triple", "Need DNA Splicers or Infinite Splicers!")
+							return
 					var tf := Fusion.triple_fuse(String(rec.id), rec.matches)
 					if tf == null:
+						if used_item != "":
+							gs.give(used_item, 1)
 						return
 					for pm in rec.matches:
 						gs.team.erase(pm)
@@ -6314,6 +6411,7 @@ func _fusion_lab_menu(super_splicer := false, mode := "fuse", note := "") -> voi
 					_button("Pick Sprite", row, func():
 						var n_alts := maxi(2, Data.fusion_alt_count(fc.fusion_head, fc.fusion_body))
 						_modal(func(sv: VBoxContainer, sm: Control):
+							sm.set_meta("esc_close", func(): sm.queue_free())
 							sv.add_child(_label("Choose Main Sprite for %s" % fc.display_name(), 22, Color("#ffcf3f")))
 							sv.add_child(_label("Pick between custom art, themed reference alts, or live auto-splice (Infinite Fusion 2 style).", 13, Color("#c8cee8"), false))
 							var sh := HBoxContainer.new()
@@ -6683,28 +6781,96 @@ func _secret_base_menu(note := "") -> void:
 
 func _pokenav_menu() -> void:
 	busy = true
-	var champ_done := bool(gs.flags.get("champion_beaten", false)) or gs.badges.size() >= 8
+	var champ_done := bool(gs.flags.get("champion_beaten", false) or gs.flags.get("champion_done", false) or gs.flags.get("champion", false) or gs.flags.get("postgame", false)) or gs.badges.size() >= 8
+	var in_hoenn := gs.region == "hoenn" or (world != null and String(world.M.get("region", "kindle")) == "hoenn")
 	_modal(func(v: VBoxContainer, m: Control):
+		var close_nav := func():
+			m.queue_free()
+			busy = false
+		m.set_meta("esc_close", close_nav)
 		v.add_child(_label("PokeNav · Mesozoic & Hoenn Navigator", 20, Color("#5ec47a")))
-		v.add_child(_label("Region: %s  ·  Time: %s  ·  Badges: %d/8" % [gs.region.capitalize(), gs.time_of_day().capitalize(), gs.badges.size()], 14, Color.WHITE, false))
+		v.add_child(_label("Region: %s  ·  Time: %s  ·  Badges: %d/8" % ["Hoenn Region" if in_hoenn else "Kindle Isles", gs.time_of_day().capitalize(), gs.badges.size()], 14, Color.WHITE, false))
 		v.add_child(_label("Pokedex Caught: %d  ·  Fusions Logged: %d  ·  Poke Radar Chain: %d" % [gs.dex.values().count("caught"), gs.fusion_dex.size(), gs.radar_chain], 13, Color("#a8e6cf"), false))
-		v.add_child(_label("Hoenn Region (Infinite Fusion Post-Game): %s" % ("UNLOCKED — Ready to Sail!" if champ_done else "Defeat Champion Aurora to unlock!"), 14, Color("#ffe680") if champ_done else Color("#ffab91"), false))
+		v.add_child(_label("Hoenn Region (Post-Game): %s" % ("UNLOCKED — Ready to Explore!" if champ_done else "Defeat Champion Aurora to unlock!"), 14, Color("#ffe680") if champ_done else Color("#ffab91"), false))
 		if champ_done:
-			_button("Sail to Hoenn — Wild Hoenn Expedition!", v, func():
-				m.queue_free()
-				busy = false
-				var h_enc: Dictionary = DB._read("res://world/hoenn_encounters.json")
-				var zones := ["route_101", "petalburg_woods", "mt_chimney", "route_111_desert", "shoal_cave", "meteor_falls"]
-				var z: String = zones[DB.rng.randi() % zones.size()]
-				var list: Array = h_enc.get(z, {}).get("grass", [])
-				if list.size() > 0:
+			if in_hoenn:
+				_button("⛵ Return to Kindle Isles (Fernhollow)", v, func():
+					m.queue_free()
+					gs.region = "kindle"
+					gs.save()
+					enter_map("hearthmoor", Vector2i(14, 12), "down")
+					busy = false
+					toast("Returned safely to Fernhollow in the Kindle Isles!"), true)
+			else:
+				_button("⛵ Sail to Hoenn Region — Slateport Harbor!", v, func():
+					m.queue_free()
+					gs.region = "hoenn"
+					gs.flags["hoenn_visited"] = true
+					_sync_story_quests()
+					gs.save()
+					enter_map("hoenn_hub", Vector2i(12, 13), "up")
+					busy = false
+					toast("Welcome to Slateport Harbor in the Hoenn Region!"), true)
+			v.add_child(_label("Hoenn Wild Expedition Zones:", 13, Color("#ffd54f"), false))
+			var zgrid := GridContainer.new()
+			zgrid.columns = 2
+			zgrid.add_theme_constant_override("h_separation", 8)
+			zgrid.add_theme_constant_override("v_separation", 6)
+			v.add_child(zgrid)
+			var zones := [
+				["route_101", "Route 101 (Kanto/Hoenn Starters)"],
+				["petalburg_woods", "Petalburg Woods (Fossils/Grass)"],
+				["mt_chimney", "Mt. Chimney (Volcanic/Dino)"],
+				["route_111_desert", "Route 111 Desert (Tyrantrum/Gible)"],
+				["shoal_cave", "Shoal Cave (Ice/Water Fossils)"],
+				["meteor_falls", "Meteor Falls (Salamence/Aerodactyl)"],
+			]
+			for zp in zones:
+				var zid: String = zp[0]
+				var zlbl: String = zp[1]
+				_button(zlbl, zgrid, func():
+					if gs.healthy().is_empty():
+						toast("Heal your Pokémon before heading out on an expedition!")
+						return
+					m.queue_free()
+					gs.flags["hoenn_visited"] = true
+					_sync_story_quests()
+					var h_enc: Dictionary = DB._read("res://world/hoenn_encounters.json")
+					var list: Array = h_enc.get(zid, {}).get("grass", [])
+					if list.is_empty():
+						busy = false
+						toast("No wild Pokémon found in %s." % zlbl)
+						return
 					var pick: Dictionary = list[DB.rng.randi() % list.size()]
 					var lv := DB.rng.randi_range(int(pick.lv[0]), int(pick.lv[1]))
-					toast("Hoenn Expedition (%s): A wild %s appeared!" % [z.replace("_", " ").capitalize(), DB.DEFS[String(pick.id)].name])
-					battle_wild(Rpg.make(String(pick.id), lv, true)))
-		_button("Close", v, func():
-			m.queue_free()
-			busy = false, true))
+					toast("Hoenn Expedition (%s): A wild %s appeared!" % [zid.replace("_", " ").capitalize(), DB.DEFS[String(pick.id)].name])
+					busy = true
+					await battle_wild(Rpg.make(String(pick.id), lv, true))
+					busy = false)
+			v.add_child(_label("Hoenn Sky Pillar — Weather Trio Legendaries (Lv72):", 13, Color("#ff8a80"), false))
+			var lrow := HBoxContainer.new()
+			lrow.add_theme_constant_override("separation", 8)
+			v.add_child(lrow)
+			for lid in ["rayquaza", "groudon", "kyogre"]:
+				var lid_cap: String = lid
+				var caught_it := bool(gs.flags.get("caught_" + lid_cap, false))
+				var lb := _button("%s%s" % [String(DB.DEFS.get(lid_cap, {"name": lid_cap.capitalize()}).name), " ✔" if caught_it else " (Lv72)"], lrow, func():
+					if gs.healthy().is_empty():
+						toast("Heal your Pokémon before challenging a Hoenn Legendary!")
+						return
+					m.queue_free()
+					gs.flags["hoenn_visited"] = true
+					_sync_story_quests()
+					var lc := Rpg.make(lid_cap, 72, false)
+					toast("Hoenn Sky Pillar: %s descends from the storm!" % lc.name)
+					busy = true
+					var res := await battle_wild(lc, {"legend": true})
+					if bool(res.get("caught", false)):
+						gs.flags["caught_" + lid_cap] = true
+						gs.save()
+					busy = false, not caught_it)
+				lb.disabled = caught_it
+		_button("Close [Esc]", v, close_nav, true))
 
 
 func _contest_menu(note := "") -> void:

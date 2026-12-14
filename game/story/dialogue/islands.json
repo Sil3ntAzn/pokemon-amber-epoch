@@ -1901,5 +1901,17 @@
    "t": "Lightning strikes the split tree three times. On the third, Voltaptera is standing in it, wings spread, sparking like a struck wire."
   }
  ],
+ "hoenn_brendan_pre": [
+  {
+   "s": "youngster",
+   "t": "Hey! You're the new Champion from the Kindle Isles, right? Let's test your squad against Hoenn's finest!"
+  }
+ ],
+ "hoenn_brendan_post": [
+  {
+   "s": "youngster",
+   "t": "Whoa, your team hits like a meteor! Wait till you challenge Champion Steven by the harbor plaza!"
+  }
+ ],
  "_comment": "Written by tools/data/make_islands.py (overworld dialogue for the islands). Edit there, not here."
 }

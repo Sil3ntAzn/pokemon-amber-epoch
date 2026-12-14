@@ -983,30 +983,75 @@
  "ferry_talk": [
   {
    "cmd": "if",
-   "flag": "badge1",
+   "flag": "postgame",
    "then": [
     {
-     "cmd": "scene",
-     "id": "ferry_ready"
-    },
-    {
-     "cmd": "scene",
-     "id": "ferry_sail_cinder"
-    },
-    {
-     "cmd": "warp",
-     "map": "cinder_pier",
-     "pos": [
-      9,
-      10
+     "cmd": "choice",
+     "prompt": "Where shall the ferry take you, Champion?",
+     "options": [
+      "Hoenn Region (Slateport Harbor)",
+      "Scorchrock Jetty (Kindle Isles)",
+      "Stay here"
      ],
-     "facing": "up"
+     "branches": [
+      [
+       {
+        "cmd": "say",
+        "who": "ferry",
+        "text": "All aboard the S.S. Tidal! Setting sail across the deep sea to Slateport Harbor in the Hoenn Region!"
+       },
+       {
+        "cmd": "warp",
+        "map": "hoenn_hub",
+        "pos": [12, 13],
+        "facing": "up"
+       }
+      ],
+      [
+       {
+        "cmd": "scene",
+        "id": "ferry_sail_cinder"
+       },
+       {
+        "cmd": "warp",
+        "map": "cinder_pier",
+        "pos": [9, 10],
+        "facing": "up"
+       }
+      ],
+      []
+     ]
     }
    ],
    "else": [
     {
-     "cmd": "scene",
-     "id": "ferry_talk"
+     "cmd": "if",
+     "flag": "badge1",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "ferry_ready"
+      },
+      {
+       "cmd": "scene",
+       "id": "ferry_sail_cinder"
+      },
+      {
+       "cmd": "warp",
+       "map": "cinder_pier",
+       "pos": [
+        9,
+        10
+       ],
+       "facing": "up"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "ferry_talk"
+      }
+     ]
     }
    ]
   }
@@ -3480,18 +3525,64 @@
  ],
  "crown_ferry_talk": [
   {
-   "cmd": "say",
-   "who": "ferry",
-   "text": "Back to Sparkcrag? Say the word."
-  },
-  {
-   "cmd": "warp",
-   "map": "voltspire",
-   "pos": [
-    6,
-    26
+   "cmd": "if",
+   "flag": "postgame",
+   "then": [
+    {
+     "cmd": "choice",
+     "prompt": "Champion! Where shall we sail?",
+     "options": [
+      "Hoenn Region (Slateport Harbor)",
+      "Sparkcrag (Kindle Isles)",
+      "Stay here"
+     ],
+     "branches": [
+      [
+       {
+        "cmd": "say",
+        "who": "ferry",
+        "text": "Full steam ahead! Next stop: Slateport Harbor in the Hoenn Region!"
+       },
+       {
+        "cmd": "warp",
+        "map": "hoenn_hub",
+        "pos": [12, 13],
+        "facing": "up"
+       }
+      ],
+      [
+       {
+        "cmd": "say",
+        "who": "ferry",
+        "text": "Back to Sparkcrag? Say the word."
+       },
+       {
+        "cmd": "warp",
+        "map": "voltspire",
+        "pos": [6, 26],
+        "facing": "down"
+       }
+      ],
+      []
+     ]
+    }
    ],
-   "facing": "down"
+   "else": [
+    {
+     "cmd": "say",
+     "who": "ferry",
+     "text": "Back to Sparkcrag? Say the word."
+    },
+    {
+     "cmd": "warp",
+     "map": "voltspire",
+     "pos": [
+      6,
+      26
+     ],
+     "facing": "down"
+    }
+   ]
   }
  ],
  "rook_gate_talk": [
@@ -4267,6 +4358,11 @@
        "set": "postgame"
       },
       {
+       "cmd": "say",
+       "who": "professor",
+       "text": "Congratulations, Champion! The S.S. Tidal Ferry to the Hoenn Region is now boarding at the harbor — or open PokéNav in your Quests / Poké Gear anytime to sail to Slateport Harbor!"
+      },
+      {
        "cmd": "heal"
       },
       {
@@ -4617,6 +4713,171 @@
   },
   {
    "cmd": "save"
+  }
+ ],
+ "hoenn_ferry_talk": [
+  {
+   "cmd": "choice",
+   "prompt": "S.S. Tidal Ferry: Sail back to the Kindle Isles?",
+   "options": [
+    "Fernhollow (Kindle Isles)",
+    "Crown Village (Kindle Isles)",
+    "Stay in Hoenn"
+   ],
+   "branches": [
+    [
+     {
+      "cmd": "say",
+      "who": "ferry",
+      "text": "Casting off for Fernhollow in the Kindle Isles! Welcome home, Champion."
+     },
+     {
+      "cmd": "warp",
+      "map": "hearthmoor",
+      "pos": [14, 12],
+      "facing": "down"
+     }
+    ],
+    [
+     {
+      "cmd": "say",
+      "who": "ferry",
+      "text": "Setting course for Crown Landing in the Kindle Isles!"
+     },
+     {
+      "cmd": "warp",
+      "map": "crown_village",
+      "pos": [16, 18],
+      "facing": "down"
+     }
+    ],
+    []
+   ]
+  }
+ ],
+ "hoenn_heal_talk": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Slateport Harbor Campfire! Your entire party rests by the sea breeze and recovers full HP!"
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "hoenn_mart_talk": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Welcome to the Slateport Harbor Poké Mart! Stock up on Poké Balls, DNA Splicers, Medicine, and TMs!"
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "hoenn_guide_talk": [
+  {
+   "cmd": "say",
+   "who": "scout",
+   "text": "Welcome to Hoenn! I can chart your expedition to Route 101, Petalburg Woods, Mt. Chimney, Route 111 Desert, Shoal Cave, Meteor Falls, or Sky Pillar for Rayquaza, Groudon, and Kyogre!"
+  },
+  {
+   "cmd": "pokenav"
+  }
+ ],
+ "hoenn_fusion_talk": [
+  {
+   "cmd": "say",
+   "who": "professor",
+   "text": "Fascinating! DNA Fusion works seamlessly between Kindle Isles dinosaurs and classic Hoenn Pokémon. Want to open the Fusion Lab?"
+  },
+  {
+   "cmd": "fusion_lab"
+  }
+ ],
+ "hoenn_steven_talk": [
+  {
+   "cmd": "if",
+   "flag": "hoenn_champion",
+   "then": [
+    {
+     "cmd": "choice",
+     "prompt": "Champion Steven: Ready for a Hoenn Champion rematch?",
+     "options": [
+      "Battle Champion Steven!",
+      "Maybe later"
+     ],
+     "branches": [
+      [
+       {
+        "cmd": "battle",
+        "trainer": "hoenn_champion_steven",
+        "lose_ok": true
+       },
+       {
+        "cmd": "if",
+        "flag": "last_battle_won",
+        "then": [
+         {
+          "cmd": "say",
+          "who": "ezra",
+          "text": "Remarkable! Even across two regions, your bond with your Pokémon shines brighter than any gemstone."
+         },
+         {
+          "cmd": "save"
+         }
+        ]
+       }
+      ],
+      []
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "ezra",
+     "text": "I am Steven, Champion of the Hoenn Region. Word of your triumph over Champion Aurora reached Slateport Harbor! Show me the power of Kindle Isles and DNA Fusion!"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "hoenn_champion_steven",
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "hoenn_champion"
+      },
+      {
+       "cmd": "give",
+       "item": "infinite_splicers",
+       "n": 1
+      },
+      {
+       "cmd": "say",
+       "who": "ezra",
+       "text": "Incredible! You have conquered both the Kindle Isles and Hoenn! Take these Infinite Splicers — fuse freely without limit across every region!"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "ezra",
+       "text": "A fine effort! Rest at the harbor campfire, experiment with DNA Fusion, and challenge me again whenever you're ready."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

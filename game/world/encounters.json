@@ -2290,5 +2290,33 @@
     "time": "any"
    }
   ]
+ },
+ "hoenn_hub": {
+  "max_wild": 4,
+  "grass_chance": 0.14,
+  "roam_tiles": [
+   "grass",
+   "grass2",
+   "sand"
+  ],
+  "grass": [
+   {"id": "bulbasaur", "lv": [55, 59], "w": 12, "time": "any"},
+   {"id": "charmander", "lv": [55, 59], "w": 12, "time": "any"},
+   {"id": "squirtle", "lv": [55, 59], "w": 12, "time": "any"},
+   {"id": "pikachu", "lv": [56, 60], "w": 14, "time": "any"},
+   {"id": "tropius", "lv": [58, 62], "w": 14, "time": "any"},
+   {"id": "gible", "lv": [58, 62], "w": 12, "time": "any"},
+   {"id": "tyrunt", "lv": [58, 62], "w": 10, "time": "any"},
+   {"id": "amaura", "lv": [58, 62], "w": 10, "time": "any"},
+   {"id": "aerodactyl", "lv": [62, 66], "w": 6, "time": "any"},
+   {"id": "salamence", "lv": [64, 68], "w": 4, "time": "any"}
+  ],
+  "water": [
+   {"id": "squirtle", "lv": [54, 58], "w": 25, "rod": 1, "time": "any"},
+   {"id": "omastar", "lv": [58, 62], "w": 20, "rod": 1, "time": "any"},
+   {"id": "kabutops", "lv": [58, 62], "w": 20, "rod": 1, "time": "any"},
+   {"id": "lapras", "lv": [60, 65], "w": 20, "rod": 1, "time": "any"},
+   {"id": "blastoise", "lv": [62, 66], "w": 15, "rod": 1, "time": "any"}
+  ]
  }
 }

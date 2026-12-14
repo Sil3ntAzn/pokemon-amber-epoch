@@ -1292,5 +1292,24 @@
    "intro": "Champion Aurora: {legend} chose you. Then meet the one that chose me. Zenithar!"
   }
  },
+ "hoenn_champion_steven": {
+  "name": "Hoenn Champion Steven",
+  "sprite": "ezra",
+  "portrait": "ezra",
+  "title": "Hoenn Champion",
+  "team": [
+   ["aerodactyl", 68],
+   ["cradily", 68],
+   ["armaldo", 69],
+   ["tyranitar", 70],
+   ["garchomp", 70],
+   ["aeonyx.rayquaza", 72]
+  ],
+  "arena_kind": "champion",
+  "money": 5000,
+  "boss": true,
+  "switch_iq": 0.75,
+  "intro": "Champion Steven: Welcome to Hoenn, {player}! Show me the bond you forged in the Kindle Isles!"
+ },
  "_ace_comment": "ace_phase: the trainer's last critter changes once at hp share 'at' (BattleSim.ace_phases): banner text, stage boost, optional weather, optional rockfall (telegraphed rocks on your side, combat.json rockfall). ace_held: a held relic for that ace (items.json)."
 }
