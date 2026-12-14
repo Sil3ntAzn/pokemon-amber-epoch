@@ -2466,7 +2466,7 @@ func run_cmd(c: Dictionary) -> bool:
 				await say([{"s": "local", "t": "No fossils today? Come back if you find one. They turn up in caves and old digs."}])
 		"heal":
 			gs.heal_all()
-			if world:
+			if world and String(world.M.id) != "lab":
 				gs.heal_point = [String(world.M.id), world.player.x, world.player.y]
 				gs.travel_points[String(world.M.id)] = [world.player.x, world.player.y]
 			Sfx.play("buff")
@@ -3643,14 +3643,18 @@ func _after_battle(sim: BattleSim, res: Dictionary, defeated: Array, trainer: bo
 			return
 	if res.get("winner", -1) == 1 and not lose_ok and not res.get("fled", false):
 		res.whiteout = true
-		await say([{"s": "narrator", "t": "Your team is exhausted... You hurry back to the nearest healing spot."}])
+		if gs.heal_point.size() > 0 and String(gs.heal_point[0]) == "lab":
+			gs.heal_point = ["farmhouse_ground", 4, 5]
+		var is_home := gs.heal_point.size() > 0 and String(gs.heal_point[0]) == "farmhouse_ground"
+		await say([{"s": "narrator", "t": "Your team is exhausted... You hurry back to Aunt Wren's house." if is_home else "Your team is exhausted... You hurry back to the nearest healing spot."}])
 		gs.heal_all()
 		gs.money = int(gs.money / 2)
 		busy = false
 		enter_map(String(gs.heal_point[0]), Vector2i(int(gs.heal_point[1]), int(gs.heal_point[2])), "down")
 		await get_tree().process_frame
 		busy = true
-		await scene("wren_heal")
+		if is_home:
+			await scene("wren_heal")
 	elif lose_ok and res.get("winner", -1) != 0:
 		gs.heal_all()
 

@@ -1002,11 +1002,18 @@ func _release(u: BattleUnit) -> void:
 			if mv.has("stage"):
 				_apply_stage(u, u, mv.stage)
 			if mv.has("buff"):
-				_apply_stage(u, u, {mv.buff.stat: int(mv.buff.get("stages", 1))})
+				change_stage(u, String(mv.buff.stat), int(mv.buff.get("stages", 1)), u)
 			if float(mv.get("heal", 0.0)) > 0.0:
 				var h := maxi(1, int(round(u.max_hp * float(mv.heal))))
 				u.hp = mini(u.max_hp, u.hp + h)
-				emit("heal", {"unit": u, "amount": h})
+				emit("heal", {"unit": u, "amount": h, "text": String(mv.get("name", "Heal"))})
+			if mv.has("weather"):
+				var new_w := String(mv.weather)
+				if not bool(C.weather.get(weather, {}).get("primal", false)) and C.weather.has(new_w):
+					weather = new_w
+					weather_left = float(C.get("weather_time", 18.0))
+					emit("weather", {"weather": weather, "unit": u})
+					emit("ability", {"unit": u, "text": String(mv.get("name", new_w)), "ab_kind": "weather", "weather": weather})
 			if mv.has("hazard"):
 				var hk := String(mv.hazard)
 				var es := 1 - u.s
@@ -1496,14 +1503,19 @@ func land(u: BattleUnit, t: BattleUnit, mv: Dictionary, mult := 1.0) -> void:
 		x *= float(gt.get("mult", 1.45))
 	x *= _boost(u, t, mv)
 	x *= u.rel("phys" if String(mv.get("kind", "")) in ["melee", "dash"] else "spec", 1.0) * t.rel("taken", 1.0)   # held relics
-	_crit = rng.randf() < float(C.crit.chance) + u.rel("crit", 0.0) + float(mv.get("crit_bonus", 0.0))
-	if _crit:
-		x *= float(C.crit.mult)
-	var dmg := maxi(int(C.damage.minimum), int(round(x)))
-	var landed := apply_damage(t, dmg, u, mv, se, "move", mv.get("fx", ""))
-	_crit = false
-	if landed and se and u.src and u.s == 0:
-		u.src.feats.se_hits = int(u.src.feats.get("se_hits", 0)) + 1
+	var is_status_only := float(mv.get("power", 0.0)) <= 0.0
+	var landed := false
+	if is_status_only:
+		landed = t != null and t.hp > 0 and not t.hidden and t.state != "tethered"
+	else:
+		_crit = rng.randf() < float(C.crit.chance) + u.rel("crit", 0.0) + float(mv.get("crit_bonus", 0.0))
+		if _crit:
+			x *= float(C.crit.mult)
+		var dmg := maxi(int(C.damage.minimum), int(round(x)))
+		landed = apply_damage(t, dmg, u, mv, se, "move", mv.get("fx", ""))
+		_crit = false
+		if landed and se and u.src and u.s == 0:
+			u.src.feats.se_hits = int(u.src.feats.get("se_hits", 0)) + 1
 	u.energy = minf(C.energy.max, u.energy + C.energy.on_hit_dealt)
 	if landed:
 		if mv.has("status") and rng.randf() < float(mv.status.chance):
@@ -1715,7 +1727,7 @@ func change_stage(t: BattleUnit, stat: String, amount: int, src: BattleUnit = nu
 
 
 func _apply_stage(u: BattleUnit, tg: BattleUnit, st: Dictionary) -> void:
-	match st.who:
+	match String(st.get("who", "self")):
 		"self":
 			if int(st.amount) > 0:
 				if u.boost_uses >= int(C.caps.boost_uses):
@@ -1723,8 +1735,9 @@ func _apply_stage(u: BattleUnit, tg: BattleUnit, st: Dictionary) -> void:
 					return
 				u.boost_uses += 1
 			change_stage(u, st.stat, int(st.amount), u)
-		"target":
-			change_stage(tg, st.stat, int(st.amount), u)
+		"target", "foe":
+			if tg != null:
+				change_stage(tg, st.stat, int(st.amount), u)
 		"allies":
 			for a in alive_units(u.s):
 				change_stage(a, st.stat, int(st.amount), u)
