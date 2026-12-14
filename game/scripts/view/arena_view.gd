@@ -1841,7 +1841,7 @@ func _draw_unit(u: BattleUnit, o: Dictionary) -> void:
 	if u.src and u.src.level > 0:
 		_outlined(Vector2(bx, by - 3), "Lv%d%s" % [u.src.level, " *" if u.src.shiny else ""], 10, Color("#ffe680") if u.src.shiny else Color.WHITE, false)
 		if odds_charm != "" and u.s == 1 and sim.wild and sim.tether.is_empty():
-			var ch := Rpg.catch_chance(u, odds_charm, sim.lead, {"t": sim.t, "night_or_cave": sim.night_or_cave})
+			var ch := Rpg.catch_chance(u, odds_charm, sim.lead, {"t": sim.t, "night_or_cave": sim.night_or_cave, "already_caught": sim.already_caught})
 			var lab := Rpg.odds_label(ch)
 			_outlined(Vector2(p.x, by - 14), "Catch: " + String(lab[0]), 11, Color(lab[1]), true)
 	_badge(Vector2(bx - 8, by + 3), Color("#ffb020"), u.atk)

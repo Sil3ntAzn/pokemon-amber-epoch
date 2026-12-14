@@ -695,16 +695,16 @@ func _update_unit(u: BattleUnit) -> void:
 	u.face = 1 if to.x >= 0 else -1
 	if dojo in ["still", "repeat"] and u.s == 1:   # Training Dojo dummy
 		if dojo == "repeat" and not dojo_move.is_empty():
-			var rr: float = float(dojo_move.range) * (1.0 if dojo_move.kind in ["melee", "dash"] else float(u.st().range))
+			var dojo_body := 82.0 * clampf((u.size + tg.size) * 0.5, 0.80, 1.35) + 12.0
+			var rr: float = maxf(dojo_body, float(dojo_move.range) * (1.0 if dojo_move.kind in ["melee", "dash"] else float(u.st().range)))
+			_dojo_timer = maxf(0.0, _dojo_timer - dt)
 			if d > rr:
 				u.pos += dir * spd * dt
 				u.moving = true
-			else:
-				_dojo_timer -= dt
-				if _dojo_timer <= 0.0:
-					_dojo_timer = dojo_interval
-					u.energy = float(C.energy.max)
-					_begin_attack(u, dojo_move)
+			elif _dojo_timer <= 0.0:
+				_dojo_timer = dojo_interval
+				u.energy = float(C.energy.max)
+				_begin_attack(u, dojo_move)
 		_separate(u)
 		_clamp(u)
 		return

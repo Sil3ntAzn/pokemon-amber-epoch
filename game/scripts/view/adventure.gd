@@ -5023,7 +5023,7 @@ func _team_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	nv.add_theme_constant_override("separation", 4)
 	top.add_child(nv)
 	nv.add_child(_label("%s%s   Lv.%d" % [c.display_name(), " ✦" if c.shiny else "", c.level], 24, Color.WHITE))
-	var meta := "%s" % d.name
+	var meta := "%s + %s Fusion" % [DB.DEFS[c.fusion_head].name, DB.DEFS[c.fusion_body].name] if c.is_fused() else ("%s" % d.name)
 	if c.held != "":
 		meta += "  ·  Held Item: %s" % Rpg.ITEMS.get(c.held, {"name": c.held}).name
 	nv.add_child(_label(meta, 13, Color("#eef6ff"), false))
@@ -5048,7 +5048,9 @@ func _team_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	var capped := c.level >= gs.level_cap()
 	dv.add_child(_label("EXP  %d / %d%s" % [c.xp, need, "   (Level Cap %d — earn more Badges)" % gs.level_cap() if capped else "   (%d EXP to Lv.%d)" % [maxi(0, need - c.xp), c.level + 1]], 13, Color("#28648c"), false))
 	dv.add_child(_bar(float(c.xp) / float(maxi(1, need)), Color("#38a8e8"), 10))
-	dv.add_child(_label("Attack: %d     ·     Friendship / Bond: %d%s" % [c.atk, c.bond, "  ♥ Trusts you!" if Rpg.bond_level(c) >= 3 else ""], 14, Color("#283848"), false))
+	var s6_t := Fusion.stats6(c.fusion_head, c.fusion_body, maxi(1, c.level)) if c.is_fused() else Rpg.stats6(c.id, maxi(1, c.level))
+	dv.add_child(_label("ATK %d  ·  DEF %d  ·  SpA %d  ·  SpD %d  ·  SPE %d" % [int(s6_t.atk), int(s6_t.def), int(s6_t.spa), int(s6_t.spd), int(s6_t.spe)], 13, Color("#1f3a52"), false))
+	dv.add_child(_label("Combat Power: %d     ·     Friendship / Bond: %d%s" % [c.atk, c.bond, "  ♥ Trusts you!" if Rpg.bond_level(c) >= 3 else ""], 13, Color("#3a4e62"), false))
 
 	var sp_def: Dictionary = DB.DEFS.get(c.id, {})
 	var act_tid: String = c.fusion_trait if (c.is_fused() and c.fusion_trait != "") else (String(sp_def.get("hidden_trait", "")) if (c.hidden and String(sp_def.get("hidden_trait", "")) != "") else String(sp_def.get("trait", "")))
