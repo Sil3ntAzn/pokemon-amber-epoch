@@ -6428,12 +6428,7 @@ func _fusion_lab_menu(super_splicer := false, mode := "fuse", note := "") -> voi
 								cv.add_theme_constant_override("separation", 6)
 								card.add_child(cv)
 								var key_ai := "%s.%s#%d" % [fc.fusion_head, fc.fusion_body, ai] if ai > 0 else "%s.%s" % [fc.fusion_head, fc.fusion_body]
-								var tr := TextureRect.new()
-								tr.texture = _frame_tex(key_ai, "shiny" if fc.shiny else "")
-								tr.custom_minimum_size = Vector2(104, 104)
-								tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-								tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-								tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+								var tr := _title_anim(key_ai, "shiny" if fc.shiny else "", Vector2(104, 104))
 								cv.add_child(tr)
 								var lbl := "Main Custom" if ai == 0 else ("Auto-Splice" if ai == n_alts - 1 else "Reference Alt #%d" % ai)
 								var l1 := _label(lbl, 13, Color("#ffe082") if is_cur else Color.WHITE, false)
@@ -6498,12 +6493,7 @@ func _fusion_lab_menu(super_splicer := false, mode := "fuse", note := "") -> voi
 				cols.add_child(mid)
 				var prev := Fusion.preview(_fuse_head, _fuse_body, super_splicer)
 				if prev.ok:
-					var spr := TextureRect.new()
-					spr.texture = _frame_tex("%s.%s" % [prev.head_id, prev.body_id], "shiny" if prev.shiny else "")
-					spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-					spr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-					spr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-					spr.custom_minimum_size = Vector2(128, 128)
+					var spr := _title_anim("%s.%s" % [prev.head_id, prev.body_id], "shiny" if prev.shiny else "", Vector2(128, 128))
 					mid.add_child(spr)
 					mid.add_child(_label("%s  Lv%d%s" % [String(prev.name).to_upper(), int(prev.level), " ★" if prev.shiny else ""], 20, Color("#ffe680") if prev.shiny else Color.WHITE))
 					mid.add_child(_label("Types: %s · HP %d · ATK %d" % ["/".join(prev.types), int(prev.hp), int(prev.atk)], 13, Color("#a8e6cf"), false))

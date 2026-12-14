@@ -1234,7 +1234,7 @@ func _anim_for(u: BattleUnit, v: Dictionary) -> Array:
 		return ["attack", mini(na - 1, 4)]
 	if v.release_t < 0.46:
 		return ["attack", na - 1]
-	if u.moving and _has_walk(u.id):   # lively 6-frame PB Ranked walk cycle
+	if u.moving and ("." in sid or _has_walk(u.id)):   # lively 6-frame PB Ranked walk cycle
 		var wk := Data.sheet(sid, "walk")
 		return ["walk", int(tt * maxf(10.0, Data.anim_fps(u.id, "walk"))) % Data.frames(wk)]
 	var idle := Data.sheet(sid, "idle")
@@ -1485,7 +1485,7 @@ func _draw_unit(u: BattleUnit, o: Dictionary) -> void:
 	_xf(Vector2.ZERO)
 	# after-images
 	for a in v.after:
-		_draw_frame(u.id, a.anim, 0, "white", a.pos + off, Vector2(a.face, 1) * size_k, a.life * 1.6 * 0.5, 0.0, Color("66e0ff"))
+		_draw_frame(Data.sprite_key(u), a.anim, 0, "white", a.pos + off, Vector2(a.face, 1) * size_k, a.life * 1.6 * 0.5, 0.0, Color("66e0ff"))
 	var an := _anim_for(u, v)
 	var bob := -hover
 	var sc := Vector2(u.face, 1)
@@ -2187,9 +2187,11 @@ func _draw_caught_card(W: float, H: float) -> void:
 	if grow < 0.9:
 		return
 	_outlined(Vector2(c.x, r.position.y + 25), "CAUGHT!" if not catch_fx.get("shiny", false) else "SHINY CATCH!", 22, Color.WHITE, true)
-	var cell := float(Data.sheet(u.id, "idle").get_height()) * PX   # fit the card whatever the sprite's size
+	var csid := Data.sprite_key(u)
+	var ctex := Data.sheet(csid, "idle")
+	var cell := float(ctex.get_height()) * PX   # fit the card whatever the sprite's size
 	var bob := sin(k * 3.0) * 3.0
-	_draw_frame(u.id, "idle", int(k * 4.0) % 2, Data.variant_of(u), c + Vector2(0, 66 + bob), Vector2(1, 1) * clampf(105.0 / cell, 0.5, 2.2))
+	_draw_frame(csid, "idle", int(k * 6.0) % Data.frames(ctex), Data.variant_of(u), c + Vector2(0, 66 + bob), Vector2(1, 1) * clampf(105.0 / cell, 0.5, 2.2))
 	_outlined(Vector2(c.x, r.end.y - 14), u.name, 18, Color("#2a2140"), true)
 	CharmArt.draw(self, String(catch_fx.charm), Vector2(r.end.x - 26, r.position.y + 17), 10.0, sin(k * 2.0) * 0.3, sim.t)
 	for i in 6:   # twinkles around the card

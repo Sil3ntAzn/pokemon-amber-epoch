@@ -125,25 +125,146 @@ func fusion_alt_count(head_id: String, body_id: String) -> int:
 	return n + 1
 
 
+## Synthesizes crisp, foot-anchored multi-frame PB Ranked animation strips from a single-frame
+## custom fusion sprite (matching tools/fix_sprites_and_animations.py for all 7 battle states).
+func _animate_fusion_strip(tex: Texture2D, state: String, gait := "walk") -> Texture2D:
+	if tex == null or frames(tex) > 1:
+		return tex
+	var im: Image = tex.get_image().duplicate()
+	if im.is_compressed():
+		im.decompress()
+	im.convert(Image.FORMAT_RGBA8)
+	var cell := im.get_height()
+	if cell <= 0 or im.get_width() <= 0:
+		return tex
+	var specs: Array
+	match state:
+		"walk":
+			specs = [
+				[1.00, 1.00,  0,  0,  0.0],
+				[0.93, 1.08,  3, -5, -6.0],
+				[0.96, 1.04,  4, -3, -4.0],
+				[1.08, 0.91,  1,  1,  0.0],
+				[0.93, 1.08, -2, -5,  6.0],
+				[1.06, 0.93,  0,  1,  2.0],
+			]
+		"attack":
+			specs = [
+				[0.90, 1.10, -6,  0,  10.0],
+				[0.86, 1.14, -8,  1,  14.0],
+				[1.22, 0.85,  9, -3, -12.0],
+				[1.16, 0.90, 11, -2,  -8.0],
+				[1.08, 0.95,  6,  0,  -4.0],
+				[1.02, 0.99,  2,  0,  -1.0],
+			]
+		"hit":
+			specs = [
+				[1.14, 0.84, -7,  0, 16.0],
+				[1.08, 0.90, -9,  1, 20.0],
+				[0.98, 1.02, -4,  0,  8.0],
+			]
+		"dodge":
+			specs = [
+				[1.12, 0.82, -4,  3,  8.0],
+				[0.88, 0.86, -9,  2, 16.0],
+				[0.96, 1.04, -3, -2,  4.0],
+			]
+		"guard":
+			specs = [
+				[1.10, 0.88, -2, 2, 2.0],
+				[1.14, 0.85, -3, 2, 4.0],
+			]
+		"faint":
+			specs = [
+				[1.05, 0.94, -3, 1, 14.0],
+				[1.10, 0.85, -5, 3, 30.0],
+				[1.14, 0.76, -4, 5, 55.0],
+				[1.16, 0.68, -2, 7, 78.0],
+			]
+		_:
+			if gait in ["fly", "float"]:
+				specs = [
+					[1.00, 1.00,  0, -2,  0.0],
+					[1.04, 0.95,  1, -5, -3.0],
+					[1.02, 0.98,  2, -7, -4.0],
+					[0.98, 1.03,  1, -5, -1.0],
+					[0.96, 1.05,  0, -2,  2.0],
+					[0.99, 1.02, -1, -1,  1.0],
+				]
+			else:
+				specs = [
+					[1.00, 1.00,  0,  0,  0.0],
+					[1.06, 0.93,  1,  1, -3.0],
+					[1.09, 0.90,  2,  1, -4.0],
+					[1.03, 0.97,  1,  0, -1.0],
+					[0.96, 1.05, -1, -2,  3.0],
+					[0.98, 1.02,  0, -1,  1.5],
+				]
+	var bbox := _opaque_bbox(im, 0, cell)
+	var bx := float(bbox.position.x)
+	var by := float(bbox.position.y)
+	var bw := float(bbox.size.x)
+	var bh := float(bbox.size.y)
+	var src_cx := bx + bw * 0.5
+	var src_foot_y := by + bh
+	var n := specs.size()
+	var out := Image.create(n * cell, cell, false, Image.FORMAT_RGBA8)
+	for fi in n:
+		var sp: Array = specs[fi]
+		var sx := float(sp[0])
+		var sy := float(sp[1])
+		var dx := float(sp[2])
+		var dy := float(sp[3])
+		var rot_deg := float(sp[4])
+		var nw := maxf(4.0, bw * sx)
+		var nh := maxf(4.0, bh * sy)
+		var rad := deg_to_rad(-rot_deg)
+		var ca := cos(rad)
+		var sa := sin(rad)
+		var rw := absf(nw * ca) + absf(nh * sa)
+		var rh := absf(nw * sa) + absf(nh * ca)
+		var dst_cx := src_cx + dx
+		var dst_cy := src_foot_y + dy - rh * 0.5
+		var x0 := clampi(int(floor(dst_cx - rw * 0.5)) - 1, 0, cell - 1)
+		var x1 := clampi(int(ceil(dst_cx + rw * 0.5)) + 1, 0, cell - 1)
+		var y0 := clampi(int(floor(dst_cy - rh * 0.5)) - 1, 0, cell - 1)
+		var y1 := clampi(int(ceil(dst_cy + rh * 0.5)) + 1, 0, cell - 1)
+		var dst_off := fi * cell
+		for py in range(y0, y1 + 1):
+			var ry := float(py) + 0.5 - dst_cy
+			for px in range(x0, x1 + 1):
+				var rx := float(px) + 0.5 - dst_cx
+				var ux := rx * ca + ry * sa
+				var uy := -rx * sa + ry * ca
+				var sx_p := ux / sx + bw * 0.5
+				var sy_p := uy / sy + bh * 0.5
+				if sx_p >= 0.0 and sx_p < bw and sy_p >= 0.0 and sy_p < bh:
+					var c := im.get_pixel(int(bx) + int(sx_p), int(by) + int(sy_p))
+					if c.a >= 0.05:
+						out.set_pixel(dst_off + px, py, c)
+	return ImageTexture.create_from_image(out)
+
+
 ## Live Infinite Fusion sprite splicer: checks custom overrides first (user://custom_sprites/ or res://art/fusions/),
 ## supports alt sprite indices ("head.body#1"), otherwise splices Head onto Body with palette harmonization.
 func _fusion_base(head_id: String, body_id: String, state: String, alt := 0) -> Texture2D:
 	var pair := "%s.%s" % [head_id, body_id]
 	var suf := "_alt%d" % alt if alt > 0 else ""
+	var gait := String(DB.DEFS.get(body_id, {}).get("gait", DB.DEFS.get(head_id, {}).get("gait", "walk")))
 	for p in [
 		"user://custom_sprites/%s%s_%s.png" % [pair, suf, state],
 		"user://custom_sprites/%s%s.png" % [pair, suf],
 	]:
 		var ut := _load_user_png(p)
 		if ut != null:
-			return ut
+			return _animate_fusion_strip(ut, state, gait)
 	for p in [
 		"res://art/fusions/%s%s_%s.png" % [pair, suf, state],
 		"res://art/fusions/%s%s.png" % [pair, suf],
 	]:
 		var rt := _load_png(p)
 		if rt != null:
-			return rt
+			return _animate_fusion_strip(rt, state, gait)
 	if alt > 0:
 		# Fallback to auto-spliced sprite when alt == 1 and custom base exists, giving a distinct second look!
 		pass
@@ -154,7 +275,7 @@ func _fusion_base(head_id: String, body_id: String, state: String, alt := 0) -> 
 		]:
 			var rt2 := _load_png(p)
 			if rt2 != null:
-				return rt2
+				return _animate_fusion_strip(rt2, state, gait)
 	var htex := _load_png("res://art/critters/%s_%s.png" % [head_id, state])
 	if htex == null:
 		htex = _load_png("res://art/critters/%s_idle.png" % head_id)
@@ -222,7 +343,7 @@ func _fusion_base(head_id: String, body_id: String, state: String, alt := 0) -> 
 				if hc.a < 0.08:
 					continue
 				out.set_pixel(bx0 + dest_x + hx, dest_y + hy, hc)
-	return ImageTexture.create_from_image(out)
+	return _animate_fusion_strip(ImageTexture.create_from_image(out), state, gait)
 
 
 ## A critter's animation strip. state: idle / attack / hit / dodge / guard / faint.

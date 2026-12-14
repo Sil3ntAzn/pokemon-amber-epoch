@@ -944,10 +944,11 @@ func follower_emote(sym: String, col: Color) -> void:
 
 
 func _draw_follower() -> void:
-	var base_id := follow_id.get_slice(".", 0) if "." in follow_id else follow_id
-	var body_id := follow_id.get_slice(".", 1) if "." in follow_id else follow_id
+	var clean_fid := follow_id.get_slice("#", 0)
+	var base_id := clean_fid.get_slice(".", 0) if "." in clean_fid else clean_fid
+	var body_id := clean_fid.get_slice(".", 1) if "." in clean_fid else clean_fid
 	var moving_f := p_t < 1.0
-	var st_f := "walk" if moving_f and ResourceLoader.exists("res://art/critters/%s_walk.png" % base_id) and not ("." in follow_id) else "idle"
+	var st_f := "walk" if moving_f and ("." in clean_fid or ResourceLoader.exists("res://art/critters/%s_walk.png" % base_id)) else "idle"
 	var tex := Data.sheet(follow_id, st_f, "shiny" if follow_shiny else "")
 	var cell := float(tex.get_height())
 	var n := Data.frames(tex)
