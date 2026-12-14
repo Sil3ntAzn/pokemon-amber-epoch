@@ -732,39 +732,75 @@ func _on_event(e: Dictionary) -> void:
 			_text(e.pos + Vector2(0, -10), "Missed!", Color("#cfd3ff"), true)
 			Sfx.play("dodge")
 		"tether_start":
-			catch_fx = {"unit": u, "charm": String(sim.tether.get("charm", "tether_charm")), "hit": u.pos + Vector2(0, -26), "ground": u.pos + Vector2(0, -8),
-				"t": 0.0, "shake_t": -9.0, "result": "", "rt": 0.0}
-			rings.append({"pos": u.pos + Vector2(0, -26), "r0": 6.0, "r1": 60.0, "life": 0.35, "dur": 0.35, "col": Color.WHITE, "thick": 4.0})
-			_burst(u.pos + Vector2(0, -18), Color("#ffe680"), {"count": 16, "speed": 140, "life": 0.5, "size": 3, "gravity": 0})
+			var c_look := CharmArt.look(String(sim.tether.get("charm", "tether_charm")))
+			var c_col := Color(String(c_look.get("shell", "#ffe066")))
+			catch_fx = {"unit": u, "charm": String(sim.tether.get("charm", "tether_charm")), "hit": u.pos + Vector2(0, -34), "ground": u.pos + Vector2(0, -8),
+				"t": 0.0, "shake_t": -9.0, "shake_n": 0, "result": "", "rt": 0.0, "landed": false}
+			sig_dim = maxf(sig_dim, 0.28)
+			cam_punch = maxf(cam_punch, 0.06)
+			hit_flashes.append({"pos": u.pos + Vector2(0, -30), "col": c_col, "life": 0.35, "max": 0.35, "r": 58.0, "cross": true})
+			rings.append({"pos": u.pos + Vector2(0, -28), "r0": 6.0, "r1": 78.0, "life": 0.4, "dur": 0.4, "col": Color.WHITE, "thick": 4.5})
+			rings.append({"pos": u.pos + Vector2(0, -28), "r0": 10.0, "r1": 96.0, "life": 0.5, "dur": 0.5, "col": c_col, "thick": 3.5})
+			_burst(u.pos + Vector2(0, -18), Color("#ffe680"), {"count": 22, "speed": 170, "life": 0.55, "size": 3.5, "gravity": 0})
+			if vfx:
+				vfx.spawn_sparks(u.pos + Vector2(0, -28), c_col.lightened(0.3), 18, 260.0)
+			if env:
+				env.pulse_arena(c_col, 0.65)
 			if e.shiny:
-				_burst(u.pos + Vector2(0, -18), Color.WHITE, {"count": 24, "speed": 200, "life": 0.8, "size": 2, "gravity": -40})
+				_burst(u.pos + Vector2(0, -18), Color.WHITE, {"count": 28, "speed": 220, "life": 0.85, "size": 2.5, "gravity": -40})
 			Sfx.play("block")
 		"tether_shake":
+			var sh_col := Color("#7ff0ff") if int(e.i) <= 1 else (Color("#ffe066") if int(e.i) == 2 else Color("#ff9e2c"))
 			if not catch_fx.is_empty():
 				catch_fx.shake_t = catch_fx.t
-			_text(u.pos + Vector2(0, -70), "Shake %d" % e.i, Color("#ffe680"), true, 0.8)
-			_shake(2)
+				catch_fx.shake_n = int(e.i)
+				var gp: Vector2 = catch_fx.ground
+				rings.append({"pos": gp, "r0": 8.0, "r1": 42.0 + float(e.i) * 14.0, "life": 0.42, "dur": 0.42, "col": sh_col, "thick": 3.2, "flat": true})
+				if int(e.i) >= 3:
+					rings.append({"pos": gp, "r0": 4.0, "r1": 68.0, "life": 0.5, "dur": 0.5, "col": Color.WHITE, "thick": 2.5, "flat": true})
+				hit_flashes.append({"pos": gp + Vector2(0, -6), "col": sh_col, "life": 0.24, "max": 0.24, "r": 26.0 + float(e.i) * 8.0, "cross": int(e.i) >= 2})
+				if vfx:
+					vfx.spawn_sparks(gp + Vector2(0, -6), sh_col, 8 + int(e.i) * 4, 180.0 + float(e.i) * 35.0)
+			cam_punch = maxf(cam_punch, 0.025 + 0.02 * float(e.i))
+			if env:
+				env.pulse_arena(sh_col, 0.35 + 0.15 * float(e.i))
+			_text(u.pos + Vector2(0, -70), "Shake %d..." % e.i, sh_col, true, 0.85)
+			_shake(2.5 + float(e.i) * 0.8)
 			Sfx.play("guard")
 		"break_free":
 			if not catch_fx.is_empty():
 				catch_fx.result = "free"
 				catch_fx.rt = catch_fx.t
-				rings.append({"pos": catch_fx.ground, "r0": 6.0, "r1": 70.0, "life": 0.4, "dur": 0.4, "col": Color.WHITE, "thick": 5.0})
+				rings.append({"pos": catch_fx.ground, "r0": 6.0, "r1": 85.0, "life": 0.42, "dur": 0.42, "col": Color.WHITE, "thick": 5.0})
+				rings.append({"pos": catch_fx.ground, "r0": 10.0, "r1": 110.0, "life": 0.48, "dur": 0.48, "col": Color("#ff6b4a"), "thick": 3.5})
+				hit_flashes.append({"pos": catch_fx.ground, "col": Color("#ff6b4a"), "life": 0.3, "max": 0.3, "r": 54.0, "cross": true})
+				if vfx:
+					vfx.spawn_sparks(catch_fx.ground, Color("#ff8a5c"), 22, 310.0)
 			_text(u.pos + Vector2(0, -60), "Broke free!", Color("#ff8a5c"), true)
-			_burst(u.pos + Vector2(0, -18), Color("#ffe680"), {"count": 20, "speed": 200, "life": 0.5, "size": 3, "gravity": 150})
-			_shake(6)
+			_burst(u.pos + Vector2(0, -18), Color("#ffe680"), {"count": 24, "speed": 220, "life": 0.55, "size": 3.5, "gravity": 150})
+			_shake(8)
 			Sfx.play("charm_break")
 		"caught":
 			if not catch_fx.is_empty():
 				catch_fx.result = "caught"
 				catch_fx.rt = catch_fx.t
-				rings.append({"pos": catch_fx.ground, "r0": 4.0, "r1": 46.0, "life": 0.4, "dur": 0.4, "col": Color("#fff4c0"), "thick": 4.0})
+				var gp2: Vector2 = catch_fx.ground
+				rings.append({"pos": gp2, "r0": 4.0, "r1": 74.0, "life": 0.48, "dur": 0.48, "col": Color("#fff4c0"), "thick": 4.5})
+				rings.append({"pos": gp2, "r0": 8.0, "r1": 118.0, "life": 0.62, "dur": 0.62, "col": Color("#ffd84d"), "thick": 3.5})
+				hit_flashes.append({"pos": gp2 + Vector2(0, -8), "col": Color("#ffe066"), "life": 0.48, "max": 0.48, "r": 72.0, "cross": true})
+				if vfx:
+					vfx.spawn_sparks(gp2 + Vector2(0, -8), Color("#ffe680"), 28, 320.0)
+					vfx._spawn_shockwave(gp2, 110.0, Color("#ffe066"), 0.42)
+			flash_screen = maxf(flash_screen, 0.42)
+			cam_punch = maxf(cam_punch, 0.09)
+			if env:
+				env.pulse_arena(Color("#ffe066"), 0.9)
 			Sfx.play("click")
 			if catch_fx.is_empty():
 				banner = {"text": "CAUGHT IT!  %s" % u.name.to_upper(), "life": 3.0}
 			else:
 				catch_fx.shiny = e.shiny
-			_burst(u.pos + Vector2(0, -18), Color("#ffe680"), {"count": 30, "speed": 180, "life": 0.8, "size": 3, "gravity": -30})
+			_burst(u.pos + Vector2(0, -18), Color("#ffe680"), {"count": 36, "speed": 210, "life": 0.85, "size": 3.5, "gravity": -35})
 			Sfx.jingle("catch_jingle")   # the music pauses for the catch fanfare, then the new friend's cry
 			var cry_id := u.id
 			get_tree().create_timer(2.2).timeout.connect(func(): Sfx.play("cry_" + cry_id, 0.0, 0.0))
@@ -816,16 +852,43 @@ func _draw_glow() -> void:
 	if sim == null or (not impact.is_empty() and float(impact.t) < float(impact.dur)):
 		return
 	glow.draw_set_transform_matrix(glow_xf)
-	if not sim.charm.is_empty():   # thrown charm: amber trail and flare (from the capture-orb design)
+	if not sim.charm.is_empty():   # thrown Poké Ball: vibrant comet trail & radiant flare
+		var clook := CharmArt.look(String(sim.charm.get("id", "tether_charm")))
+		var ccol := Color(String(clook.get("shell", "#ff5252")))
 		charm_trail.append(sim.charm.pos)
-		if charm_trail.size() > 10:
+		if charm_trail.size() > 14:
 			charm_trail.remove_at(0)
 		if charm_trail.size() > 1:
-			glow.draw_polyline(charm_trail, Color(1.0, 0.75, 0.23, 0.65), 4.5, true)
-		glow.draw_circle(sim.charm.pos, 18.0, Color(1.0, 0.6, 0.0, 0.28))
-		glow.draw_circle(sim.charm.pos, 11.0, Color(1.0, 0.6, 0.0, 0.6))
+			glow.draw_polyline(charm_trail, Color(ccol, 0.45), 9.0, true)
+			glow.draw_polyline(charm_trail, Color(1.0, 0.94, 0.72, 0.85), 3.5, true)
+		glow.draw_circle(sim.charm.pos, 24.0, Color(ccol, 0.34))
+		glow.draw_circle(sim.charm.pos, 13.0, Color(1.0, 0.96, 0.8, 0.65))
 	elif charm_trail.size() > 0:
 		charm_trail.clear()
+	# Epic Poké Ball capture glow (absorption beam, shake tension glow, and caught starburst!)
+	if not catch_fx.is_empty():
+		var ct: float = float(catch_fx.t)
+		var clook2 := CharmArt.look(String(catch_fx.charm))
+		var ccol2 := Color(String(clook2.get("shell", "#ff5252")))
+		if ct < ABSORB:
+			var ak := clampf(ct / ABSORB, 0.0, 1.0)
+			var u0: BattleUnit = catch_fx.unit
+			var bpos: Vector2 = catch_fx.hit
+			var cone := PackedVector2Array([bpos, u0.pos + Vector2(-34.0 * (1.0 - ak * 0.5), 4.0), u0.pos + Vector2(34.0 * (1.0 - ak * 0.5), 4.0)])
+			glow.draw_colored_polygon(cone, Color(ccol2.lightened(0.25), 0.38 * (1.0 - ak * 0.3)))
+			glow.draw_circle(bpos, 32.0 + 10.0 * sin(ct * 35.0), Color(ccol2, 0.45))
+			glow.draw_circle(bpos, 18.0, Color(1, 1, 1, 0.85))
+		elif catch_fx.result == "caught":
+			var ck2: float = ct - float(catch_fx.rt)
+			var gp_g: Vector2 = catch_fx.ground
+			var pulse_c := 0.7 + 0.3 * sin(ct * 8.0)
+			glow.draw_circle(gp_g, 36.0 * pulse_c, Color(1.0, 0.88, 0.35, 0.38))
+			glow.draw_circle(gp_g, 18.0, Color(1, 1, 1, 0.65 * clampf(1.2 - ck2, 0.25, 1.0)))
+		elif catch_fx.result == "":
+			var since_g: float = ct - float(catch_fx.shake_t)
+			if since_g >= 0.0 and since_g < 0.75:
+				var sa := (1.0 - since_g / 0.75)
+				glow.draw_circle(catch_fx.ground, 24.0 + (1.0 - sa) * 18.0, Color(ccol2.lightened(0.3), 0.35 * sa))
 	if not sim.clash.is_empty():
 		var pa: Vector2 = sim.clash.a.pos + Vector2(0, -20)
 		var pb: Vector2 = sim.clash.b.pos + Vector2(0, -20)
@@ -1332,7 +1395,7 @@ func _draw_trainers(W: float, H: float) -> void:
 		draw_circle(Vector2.ZERO, 26, Color(0, 0, 0, 0.35))
 		_xf(Vector2.ZERO)
 		if tex:
-			var sc_t := PX if tex.get_height() >= 60 else (2.0 if adventure_hud else PX)
+			var sc_t := (96.0 / float(tex.get_height())) if tex.get_height() >= 96 else (PX if tex.get_height() >= 60 else (2.0 if adventure_hud else PX))
 			var sz := tex.get_size() * sc_t
 			var flip := -1.0 if s == 1 else 1.0
 			_xf(Vector2(x, y), 0, Vector2(flip, 1))
@@ -2245,21 +2308,28 @@ const ABSORB := 0.4
 const DROP := 0.55
 
 
-## The critter turns to light and is pulled into the charm, then is hidden while it struggles inside.
+## The critter turns to radiant energy and is pulled into the Poké Ball in a swirling capture beam!
 func _draw_absorb(u: BattleUnit) -> void:
 	var k: float = clampf(catch_fx.t / ABSORB, 0, 1)
 	if k >= 1.0:
 		return
-	var size_k := _size_k(u.id)
-	var p: Vector2 = u.pos.lerp(catch_fx.hit + Vector2(0, 12), k * k)
-	_draw_frame(u.id, "idle", 0, "white", p, Vector2(u.face, 1) * size_k * (1.0 - k * 0.95), 1.0 - k * 0.2)
-	for i in 6:   # streaks of light flowing into the charm
-		var a: float = TAU * i / 6.0 + float(catch_fx.t) * 8.0
-		var from: Vector2 = u.pos + Vector2(0, -18) + Vector2.from_angle(a) * 30.0 * (1.0 - k)
-		draw_line(from, from.lerp(catch_fx.hit, 0.6 + 0.4 * k), Color(1, 1, 1, 0.7 * (1.0 - k)), 3.0)
+	var sid := Data.sprite_key(u)
+	var size_k := _size_k_u(u)
+	var ucol := Data.type_color(u.type)
+	var p: Vector2 = u.pos.lerp(catch_fx.hit + Vector2(0, 10), k * k)
+	# Swirling crimson/gold capture beam cone + glowing energy ribbons
+	var cone := PackedVector2Array([catch_fx.hit, u.pos + Vector2(-30.0 * (1.0 - k * 0.6), 4.0), u.pos + Vector2(30.0 * (1.0 - k * 0.6), 4.0)])
+	draw_colored_polygon(cone, Color(1.0, 0.35, 0.35, 0.22 * (1.0 - k * 0.3)))
+	_draw_frame(sid, "idle", 0, "white", p, Vector2(u.face, 1) * size_k * (1.0 - k * 0.94), 1.0 - k * 0.15, k * 0.6 * u.face, Color(1.0, 0.92, 0.95).lerp(ucol.lightened(0.5), 0.35))
+	for i in 12:   # spiraling ribbons of light flowing into the Poké Ball
+		var a: float = TAU * float(i) / 12.0 + float(catch_fx.t) * 11.0
+		var rad := (42.0 if i % 2 == 0 else 28.0) * (1.0 - k)
+		var from: Vector2 = u.pos + Vector2(0, -18) + Vector2(cos(a) * rad, sin(a) * rad * 0.65)
+		var rc := Color(1.0, 0.95, 0.78, 0.85 * (1.0 - k)) if i % 2 == 0 else Color(ucol.lightened(0.45), 0.8 * (1.0 - k))
+		draw_line(from, from.lerp(catch_fx.hit, 0.65 + 0.35 * k), rc, 3.2)
 
 
-## Charm position, tilt and extras for the current moment of the catch.
+## Poké Ball position, tilt, tension shakes, and epic caught starburst!
 func _draw_catch() -> void:
 	if catch_fx.is_empty():
 		return
@@ -2270,107 +2340,134 @@ func _draw_catch() -> void:
 	var ground: Vector2 = catch_fx.ground
 	var pos := hit
 	var rot := 0.0
-	var r := 12.0
+	var r := 13.5
 	if t < ABSORB:
-		rot = t * 18.0
-		draw_circle(hit, 18.0 + 6.0 * sin(t * 30.0), Color(1, 1, 1, 0.35))
+		rot = t * 20.0
+		draw_circle(hit, 22.0 + 7.0 * sin(t * 34.0), Color(1, 0.95, 0.85, 0.42))
 	elif t < ABSORB + DROP:
-		# fall to the ground with two shrinking bounces
+		# fall to the ground with two crisp shrinking bounces
 		var k := (t - ABSORB) / DROP
 		var y := 0.0
 		if k < 0.5:
 			y = lerpf(hit.y, ground.y, (k / 0.5) * (k / 0.5))
 		elif k < 0.8:
-			y = ground.y - sin((k - 0.5) / 0.3 * PI) * 12.0
+			if not catch_fx.get("landed", false):
+				catch_fx.landed = true
+				rings.append({"pos": ground + Vector2(0, r * 0.6), "r0": 6.0, "r1": 34.0, "life": 0.28, "dur": 0.28, "col": Color(1, 1, 1, 0.7), "thick": 2.2, "flat": true})
+			y = ground.y - sin((k - 0.5) / 0.3 * PI) * 16.0
 		else:
-			y = ground.y - sin((k - 0.8) / 0.2 * PI) * 4.0
+			y = ground.y - sin((k - 0.8) / 0.2 * PI) * 5.0
 		pos = Vector2(hit.x, y)
-		rot = (1.0 - k) * 2.0
+		rot = (1.0 - k) * 2.4
 	else:
 		pos = ground
 	var on_ground := t >= ABSORB + DROP
 	if on_ground:
-		_xf(ground + Vector2(0, r * 0.95), 0, Vector2(1, 0.3))
-		draw_circle(Vector2.ZERO, r * 1.1, Color(0, 0, 0, 0.35))
+		_xf(ground + Vector2(0, r * 0.95), 0, Vector2(1, 0.32))
+		draw_circle(Vector2.ZERO, r * 1.25, Color(0, 0, 0, 0.42))
 		_xf(Vector2.ZERO)
-	# rocking on each shake
+	# rocking + tension button glow on each shake
 	var since: float = t - float(catch_fx.shake_t)
 	if since >= 0.0 and since < 0.9 and catch_fx.result == "":
-		rot = sin(since * 15.0) * 0.55 * exp(-since * 3.2)
+		rot = sin(since * 16.0) * 0.62 * exp(-since * 3.0)
 	if catch_fx.result == "free":
 		_draw_charm_burst(cid, L, t - float(catch_fx.rt), pos, r)
 		return
 	CharmArt.draw(self, cid, pos, r, rot, sim.t)
-	if on_ground and catch_fx.result == "" and int(t * 3.0) % 2 == 0:   # gem blinks while it struggles
-		draw_circle(pos, r * 0.45, Color(1, 1, 1, 0.35))
+	if on_ground and catch_fx.result == "":
+		var btn_a := 0.45 + 0.45 * absf(sin(t * 7.0))
+		var b_col := Color(1.0, 0.32, 0.32, btn_a) if int(catch_fx.get("shake_n", 0)) < 2 else Color(1.0, 0.84, 0.25, btn_a)
+		draw_circle(pos, r * 0.32, b_col)
+		if since >= 0.0 and since < 0.45:
+			var sa := 1.0 - since / 0.45
+			for si in 6:
+				var ang := TAU * float(si) / 6.0 + since * 3.0
+				var p0 := pos + Vector2.from_angle(ang) * (r + 3.0 + since * 28.0)
+				var p1 := pos + Vector2.from_angle(ang) * (r + 10.0 + since * 36.0)
+				draw_line(p0, p1, Color(1.0, 0.94, 0.62, sa), 2.2)
 	if catch_fx.result == "caught":
 		var ck: float = t - float(catch_fx.rt)
-		if ck < 1.2:   # click: stars burst out of the charm
-			for i in 5:
-				var a := -PI / 2.0 + (i - 2) * 0.55
-				var sp := Vector2.from_angle(a) * (20.0 + ck * 70.0)
-				_draw_star(pos + sp + Vector2(0, ck * ck * 30.0), 6.0 * (1.0 - ck / 1.2) + 2.0, 5, ck * 4.0, Color(1.0, 0.95, 0.6, 1.0 - ck / 1.2))
-		draw_arc(pos, r * 1.5 + sin(t * 4.0) * 2.0, 0, TAU, 24, Color(Color(L.shell).lightened(0.5), 0.6), 2.0)
+		if ck < 1.4:   # epic click: 10 golden/rainbow stars burst out in a fountain!
+			for i in 10:
+				var a := -PI / 2.0 + (float(i) - 4.5) * 0.34
+				var spd := 75.0 + float(i % 3) * 26.0
+				var sp := Vector2.from_angle(a) * (16.0 + ck * spd)
+				var scol := Color.from_hsv(fmod(float(i) * 0.12 + ck, 1.0), 0.75, 1.0, 1.0 - ck / 1.4) if catch_fx.get("shiny", false) else Color(1.0, 0.92, 0.45, 1.0 - ck / 1.4)
+				_draw_star(pos + sp + Vector2(0, ck * ck * 44.0), 7.5 * (1.0 - ck / 1.4) + 2.5, 5, ck * 5.0 + float(i), scol)
+		draw_arc(pos, r * 1.65 + sin(t * 5.0) * 2.5, 0, TAU, 28, Color(Color("#ffe066"), 0.75), 2.5)
+		draw_arc(pos, r * 2.15 + cos(t * 4.0) * 2.0, 0, TAU, 28, Color(Color(L.shell).lightened(0.45), 0.45), 1.8)
 
 
-## The shell splits into two halves that fly apart while the critter pops back out.
+## The shell splits into two halves that fly apart while the critter bursts back out.
 func _draw_charm_burst(cid: String, L: Dictionary, k: float, pos: Vector2, r: float) -> void:
 	if k > 0.7:
 		return
 	var a := clampf(1.0 - k / 0.7, 0, 1)
 	for side in [-1.0, 1.0]:
-		var off := Vector2(side * (8.0 + k * 90.0), -k * 60.0 + k * k * 160.0)
+		var off := Vector2(side * (8.0 + k * 105.0), -k * 68.0 + k * k * 175.0)
 		var half := PackedVector2Array()
 		for i in 13:
 			var ang: float = -PI / 2.0 + float(side) * PI * float(i) / 12.0
 			half.append(pos + off + Vector2.from_angle(ang) * r)
 		draw_colored_polygon(half, Color(Color(L.shell), a))
 		draw_polyline(half, Color(Color(L.ridge).darkened(0.4), a), 2.0)
-	draw_circle(pos, r * (1.0 + k * 6.0), Color(1, 1, 1, 0.6 * a))
+	draw_circle(pos, r * (1.2 + k * 7.5), Color(1, 0.92, 0.85, 0.65 * a))
 
 
-## After the click: a card pops in with turning light rays, the critter, its name and "Caught!".
+## After the click: an epic collector-grade card pops in with turning sunburst rays, live animated Pokémon, and sparkles!
 func _draw_caught_card(W: float, H: float) -> void:
 	if catch_fx.is_empty() or catch_fx.result != "caught":
 		return
-	var k: float = float(catch_fx.t) - float(catch_fx.rt) - 0.75
+	var k: float = float(catch_fx.t) - float(catch_fx.rt) - 0.65
 	if k < 0.0:
 		return
 	var u: BattleUnit = catch_fx.unit
+	var is_sh := bool(catch_fx.get("shiny", false))
 	var L := CharmArt.look(String(catch_fx.charm))
-	var accent := Color(L.shell).lightened(0.35)
-	var pop := 1.0 + sin(minf(k / 0.35, 1.0) * PI) * 0.12 if k < 0.35 else 1.0
-	var grow := minf(k / 0.22, 1.0) * pop
-	var c := Vector2(W / 2.0, H / 2.0 - 10.0)
-	draw_rect(Rect2(0, 0, W, H), Color(0, 0, 0, 0.45 * minf(k / 0.3, 1.0)))
-	# light rays
-	var r1 := 260.0 * grow
+	var ucol := Data.type_color(u.type)
+	var accent := Color("#ffcf3f") if is_sh else Color(L.shell).lightened(0.2)
+	var pop := 1.0 + sin(minf(k / 0.32, 1.0) * PI) * 0.14 if k < 0.32 else 1.0
+	var grow := minf(k / 0.20, 1.0) * pop
+	var c := Vector2(W / 2.0, H / 2.0 - 8.0)
+	draw_rect(Rect2(0, 0, W, H), Color(0.02, 0.02, 0.07, 0.56 * minf(k / 0.28, 1.0)))
+	# Turning golden / rainbow sunburst rays behind the card
+	var r1 := 320.0 * grow
 	if r1 > 2.0:
-		for i in 16:
-			var a: float = TAU * i / 16.0 + k * 0.6
-			draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a - 0.08) * r1, c + Vector2.from_angle(a + 0.08) * r1]), Color(1.0, 0.95, 0.7, 0.16))
-	# card
-	var sz := Vector2(300, 220) * grow
+		for i in 20:
+			var a: float = TAU * float(i) / 20.0 + k * 0.55
+			var ray_c := Color.from_hsv(fmod(float(i) * 0.05 + k * 0.35, 1.0), 0.7, 1.0, 0.22) if is_sh else Color(1.0, 0.92, 0.58, 0.18 if i % 2 == 0 else 0.10)
+			draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a - 0.07) * r1, c + Vector2.from_angle(a + 0.07) * r1]), ray_c)
+	# Sleek Collector-Grade Card
+	var sz := Vector2(340, 244) * grow
 	var r := Rect2(c - sz / 2.0, sz)
-	draw_rect(r.grow(4), Color("#1a1430"))
-	draw_rect(r, Color("#fdf6e3"))
-	draw_rect(Rect2(r.position, Vector2(sz.x, 34 * grow)), accent)
-	draw_rect(r.grow(4), Color("#ffcf3f"), false, 3.0)
+	draw_rect(r.grow(6), Color(accent, 0.35))
+	draw_rect(r.grow(4), Color("#141229"))
+	draw_rect(r, Color("#1a1d36"))
+	draw_rect(Rect2(r.position + Vector2(8, 42 * grow), Vector2(sz.x - 16, sz.y - 50 * grow)), Color("#fdf7e6"))
+	draw_rect(Rect2(r.position, Vector2(sz.x, 40 * grow)), accent)
+	draw_rect(r.grow(4), Color("#ffe066") if is_sh else Color("#ffcf3f"), false, 3.5)
 	if grow < 0.9:
 		return
-	_outlined(Vector2(c.x, r.position.y + 25), "CAUGHT!" if not catch_fx.get("shiny", false) else "SHINY CATCH!", 22, Color.WHITE, true)
+	var title_txt := "★ SHINY CATCH! ★" if is_sh else "GOTCHA! CAUGHT!"
+	_outlined(Vector2(c.x, r.position.y + 28), title_txt, 22, Color("#fff8d6") if is_sh else Color.WHITE, true)
+	# Glowing type-colored aura behind the live-animated captured Pokémon
+	draw_circle(c + Vector2(0, 14), 56.0, Color(ucol, 0.22))
+	draw_arc(c + Vector2(0, 14), 56.0, 0, TAU, 36, Color(ucol, 0.55), 2.5)
 	var csid := Data.sprite_key(u)
 	var ctex := Data.sheet(csid, "idle")
 	var cell := float(ctex.get_height()) * PX   # fit the card whatever the sprite's size
-	var bob := sin(k * 3.0) * 3.0
-	_draw_frame(csid, "idle", int(k * 6.0) % Data.frames(ctex), Data.variant_of(u), c + Vector2(0, 66 + bob), Vector2(1, 1) * clampf(105.0 / cell, 0.5, 2.2))
-	_outlined(Vector2(c.x, r.end.y - 14), u.name, 18, Color("#2a2140"), true)
-	CharmArt.draw(self, String(catch_fx.charm), Vector2(r.end.x - 26, r.position.y + 17), 10.0, sin(k * 2.0) * 0.3, sim.t)
-	for i in 6:   # twinkles around the card
-		var ph := k * 2.5 + i * 1.3
+	var bob := sin(k * 3.5) * 3.5
+	_draw_frame(csid, "idle", int(k * 7.0) % Data.frames(ctex), Data.variant_of(u), c + Vector2(0, 68 + bob), Vector2(1, 1) * clampf(114.0 / cell, 0.55, 2.2))
+	var lv_s := "  Lv%d" % u.src.level if (u.src and u.src.level > 0) else ""
+	_outlined(Vector2(c.x, r.end.y - 16), "%s%s" % [u.name.to_upper(), lv_s], 19, Color("#241b3d"), true)
+	CharmArt.draw(self, String(catch_fx.charm), Vector2(r.end.x - 26, r.position.y + 20), 11.5, sin(k * 2.4) * 0.35, sim.t)
+	CharmArt.draw(self, String(catch_fx.charm), Vector2(r.position.x + 26, r.position.y + 20), 11.5, -sin(k * 2.4) * 0.35, sim.t)
+	for i in 10:   # twinkling starfield around the card
+		var ph := k * 2.8 + float(i) * 0.9
 		var tw := absf(sin(ph))
-		var p := c + Vector2.from_angle(i * 1.05 + 0.4) * Vector2(190, 120)
-		_draw_star(p, 3.0 + tw * 6.0, 4, ph * 0.3, Color(1, 0.95, 0.6, tw))
+		var p := c + Vector2.from_angle(float(i) * TAU / 10.0 + k * 0.25) * Vector2(205, 134)
+		var tc := Color.from_hsv(fmod(float(i) * 0.1 + k * 0.5, 1.0), 0.75, 1.0, tw) if is_sh else Color(1, 0.95, 0.58, tw)
+		_draw_star(p, 3.5 + tw * 7.0, 4, ph * 0.35, tc)
 
 
 # ------------------------------------------------------------------ grand arenas (legends and bosses)
