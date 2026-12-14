@@ -281,6 +281,7 @@ static func reverse(c: Critter, ability_index := -1) -> bool:
 	c.fusion_head = old_body
 	c.fusion_body = old_head
 	c.id = c.fusion_head
+	c.sprite_alt = 0
 	c.name = fuse_name(DB.DEFS[c.fusion_head].name, DB.DEFS[c.fusion_body].name)
 	c.types = fuse_types(c.fusion_head, c.fusion_body)
 	c.type = String(c.types[0])

@@ -979,11 +979,14 @@ func _title_showcase(root: Control, ids: Array, variant: String) -> void:
 		holder.add_child(a)
 		a.create_tween().tween_property(a, "modulate:a", 1.0, 0.4)
 		if "." in cid:
-			var ps := cid.split(".")
-			name_l.text = "%s  ·  DNA FUSION" % Fusion.fuse_name(String(DB.DEFS[ps[0]].name), String(DB.DEFS[ps[1]].name))
+			var base_cid := cid.split("#")[0]
+			var ps := base_cid.split(".")
+			var h_name := String(DB.DEFS[ps[0]].name) if DB.DEFS.has(ps[0]) else ps[0].capitalize()
+			var b_name := String(DB.DEFS[ps[1]].name) if ps.size() > 1 and DB.DEFS.has(ps[1]) else (ps[1].capitalize() if ps.size() > 1 else "")
+			name_l.text = "%s  ·  DNA FUSION" % Fusion.fuse_name(h_name, b_name)
 			fuse_row.add_child(_title_anim(ps[0], "", Vector2(36, 36)))
 			fuse_row.add_child(_label("+", 18, Color("#f5d47a")))
-			fuse_row.add_child(_title_anim(ps[1], "", Vector2(36, 36)))
+			fuse_row.add_child(_title_anim(ps[1] if ps.size() > 1 else ps[0], "", Vector2(36, 36)))
 		else:
 			name_l.text = String(DB.DEFS[cid].name)
 			var cat := String(DB.DEFS[cid].get("category", ""))
@@ -2693,20 +2696,92 @@ func battle_trainer(tr: Dictionary, lose_ok: bool, opts := {}) -> Dictionary:
 	tr = Rpg.league_answer(tr, gs.team)   # the Council and the Champion answer a legend with a stronger team
 	var enemy := Shop.PlayerState.new()
 	enemy.name = tr.name
+	var has_fused := false
 	for t in tr.team:
 		var cid: String = String(t[0])
 		var gold := cid.ends_with("*")
 		cid = cid.trim_suffix("*")
 		if cid == "rival_starter":
 			cid = Rpg.evolved_for_level(gs.rival_starter if gs.rival_starter != "" else "finnip", int(t[1]))
-		var c := Rpg.make(cid, int(t[1]), false)
+		var lv := int(t[1])
+		var c: Critter = null
+		if "." in cid:
+			var alt_i := 0
+			var base_cid := cid
+			if "#" in cid:
+				var hp := cid.split("#")
+				base_cid = hp[0]
+				alt_i = int(hp[1])
+			var ps := base_cid.split(".")
+			if ps.size() >= 2 and DB.DEFS.has(ps[0]) and DB.DEFS.has(ps[1]):
+				var p1 := Rpg.make(ps[0], lv, false)
+				var p2 := Rpg.make(ps[1], lv, false)
+				c = Fusion.fuse(p1, p2, 0, true)
+				if c != null:
+					c.sprite_alt = alt_i
+					has_fused = true
+					gs.see(ps[0])
+					gs.see(ps[1])
+		if c == null:
+			c = Rpg.make(cid, lv, false)
+			gs.see(cid)
 		if gold:
 			c.gold = true
 			c.atk += 2
 			c.hp = int(c.hp * 1.4)
 			c.cur_hp = c.hp
 		enemy.board.append(c)
-		gs.see(cid)
+	# Every trainer with >3 Pokemon fields at least one combined newly-made Amber Epoch Pokemon!
+	if enemy.board.size() > 3 and not has_fused:
+		var slot := maxi(0, enemy.board.size() - 2)
+		var orig: Critter = enemy.board[slot]
+		var tname := String(tr.get("name", "")).to_lower()
+		var pair := ""
+		if "ash" in tname or "flint" in tname:
+			pair = "tyrannoblaze.charizard"
+		elif "nerei" in tname or "juno" in tname:
+			pair = "megalomaw.blastoise"
+		elif "sylvan" in tname or "rook" in tname:
+			pair = "triceragrove.tyranitar"
+		elif "aurora" in tname:
+			pair = "ambervoir.charizard"
+		elif "hale" in tname:
+			pair = "amberquaza.rayquaza"
+		elif "vesper" in tname or "vex" in tname:
+			pair = "aeonyx.cryodon"
+		elif "tobi" in tname or "fulgaron" in tname or "accord" in tname:
+			pair = "voltaptera.pikachu"
+		elif "odessa" in tname or "poacher" in tname:
+			pair = "tyrannoblaze.megalomaw"
+		elif "mika" in tname:
+			pair = "aeonyx.tyranitar"
+		elif "lys" in tname or "lantern" in tname:
+			pair = "cryodon.lapras"
+		else:
+			var pool := [
+				"tyrannoblaze.megalomaw", "megalomaw.tyrannoblaze", "tyrannoblaze.triceragrove",
+				"triceragrove.tyrannoblaze", "megalomaw.triceragrove", "triceragrove.megalomaw",
+				"tyrannoblaze.charizard", "megalomaw.blastoise", "tyrannoblaze.pikachu",
+				"megalomaw.garchomp", "triceragrove.tyranitar", "aeonyx.rayquaza",
+				"cryodon.lapras", "voltaptera.pikachu", "ambervoir.charizard",
+				"aeonyx.cryodon", "cryodon.voltaptera", "voltaptera.aeonyx",
+			]
+			pair = pool[abs(tname.hash()) % pool.size()]
+		var pp := pair.split(".")
+		if pp.size() == 2 and DB.DEFS.has(pp[0]) and DB.DEFS.has(pp[1]):
+			var fh := Rpg.make(pp[0], orig.level, false)
+			var fb := Rpg.make(pp[1], orig.level, false)
+			var fc := Fusion.fuse(fh, fb, 0, true)
+			if fc != null:
+				fc.sprite_alt = abs(tname.hash()) % 2
+				if orig.gold:
+					fc.gold = true
+					fc.atk += 2
+					fc.hp = int(fc.hp * 1.4)
+					fc.cur_hp = fc.hp
+				enemy.board[slot] = fc
+				gs.see(pp[0])
+				gs.see(pp[1])
 	var kind: String = tr.get("arena_kind", "trainer")
 	var ek := ""   # boss fights get a grand arena (arenas.json epic_kinds)
 	if tr.get("arena", "") == "":
