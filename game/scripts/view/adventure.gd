@@ -3590,90 +3590,90 @@ func _menu() -> void:
 					root.queue_free()
 					_team_menu())
 
-	# --- Right-Docked Clean, Calm Pokémon Pause Menu (9 spacious rows, easy on the eyes)
+	# --- Right-Docked Classic Pokémon Pause Menu (FireRed/HGSS/Infinite Fusion style)
 	var outer := PanelContainer.new()
 	var osb := StyleBoxFlat.new()
-	osb.bg_color = Color("#243044")
-	osb.border_color = Color("#d8b66c")
+	osb.bg_color = Color("#345c8a")
+	osb.border_color = Color("#1e3654")
 	osb.set_border_width_all(3)
-	osb.set_corner_radius_all(16)
-	osb.set_content_margin_all(6)
-	osb.shadow_color = Color(0, 0, 0, 0.48)
-	osb.shadow_size = 20
+	osb.set_corner_radius_all(12)
+	osb.set_content_margin_all(5)
+	osb.shadow_color = Color(0, 0, 0, 0.45)
+	osb.shadow_size = 16
 	outer.add_theme_stylebox_override("panel", osb)
-	outer.position = Vector2(1290, 62)
-	outer.size = Vector2(316, 566)
+	outer.position = Vector2(1290, 56)
+	outer.size = Vector2(308, 568)
 	root.add_child(outer)
-	outer.create_tween().tween_property(outer, "position:x", 944.0, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	outer.create_tween().tween_property(outer, "position:x", 952.0, 0.14).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	var inner := PanelContainer.new()
 	var insb := StyleBoxFlat.new()
-	insb.bg_color = Color("#f6f4ec")
-	insb.border_color = Color("#ded6c2")
+	insb.bg_color = Color("#fafaf4")
+	insb.border_color = Color("#7ca4cc")
 	insb.set_border_width_all(2)
-	insb.set_corner_radius_all(11)
-	insb.content_margin_left = 12
-	insb.content_margin_right = 12
-	insb.content_margin_top = 10
-	insb.content_margin_bottom = 10
+	insb.set_corner_radius_all(8)
+	insb.content_margin_left = 10
+	insb.content_margin_right = 10
+	insb.content_margin_top = 8
+	insb.content_margin_bottom = 8
 	inner.add_theme_stylebox_override("panel", insb)
 	outer.add_child(inner)
 
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
+	v.add_theme_constant_override("separation", 5)
 	inner.add_child(v)
 
-	# Calm Slate-Navy Trainer Header Card
+	# Classic Pokémon Top Blue-Teal Header Strip
 	var hdr := PanelContainer.new()
 	var hsb := StyleBoxFlat.new()
-	hsb.bg_color = Color("#202b3d")
-	hsb.border_color = Color("#c8a85e")
-	hsb.set_border_width_all(1)
-	hsb.set_corner_radius_all(9)
-	hsb.content_margin_left = 12
-	hsb.content_margin_right = 12
-	hsb.content_margin_top = 7
-	hsb.content_margin_bottom = 7
+	hsb.bg_color = Color("#386898")
+	hsb.border_color = Color("#24466b")
+	hsb.set_border_width_all(2)
+	hsb.set_corner_radius_all(7)
+	hsb.content_margin_left = 10
+	hsb.content_margin_right = 10
+	hsb.content_margin_top = 6
+	hsb.content_margin_bottom = 6
 	hdr.add_theme_stylebox_override("panel", hsb)
 	v.add_child(hdr)
 	var hv := VBoxContainer.new()
-	hv.add_theme_constant_override("separation", 2)
+	hv.add_theme_constant_override("separation", 1)
 	hdr.add_child(hv)
 	var htop := HBoxContainer.new()
 	hv.add_child(htop)
-	var t_lbl := _label("◉  %s" % gs.player_name.to_upper(), 14, Color("#f2d588"))
+	var t_lbl := _label("◉  %s" % gs.player_name.to_upper(), 14, Color("#ffffff"))
 	t_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	htop.add_child(t_lbl)
-	htop.add_child(_label("₽%d" % gs.money, 13, Color("#98dca4"), false))
-	hv.add_child(_label("Badges %d/8  ·  Cap Lv%d  ·  %s" % [gs.badges.size(), gs.level_cap(), "Night" if gs.is_night() else "Day"], 11, Color("#c2d0e4"), false))
+	htop.add_child(_label("₽%d" % gs.money, 13, Color("#ffe878"), false))
+	hv.add_child(_label("Badges %d/8  ·  Cap Lv%d  ·  %s" % [gs.badges.size(), gs.level_cap(), "Night" if gs.is_night() else "Day"], 11, Color("#d4e8ff"), false))
 
 	var menu_rows: Array = [
-		["POKéDEX", "%d caught" % gs.dex.values().count("caught"), Color("#c85a5a"), "📖", func():
+		["POKéDEX", "%d caught" % gs.dex.values().count("caught"), Color("#d04444"), "📖", func():
 			root.queue_free()
 			_dex_menu()],
-		["POKéMON", "%d/6  [P]" % gs.team.size(), Color("#4ca670"), "◉", func():
+		["POKéMON", "%d/6  [P]" % gs.team.size(), Color("#3ca468"), "◉", func():
 			root.queue_free()
 			_team_menu()],
-		["BAG", "%d items" % gs.bag.size(), Color("#cc8c42"), "🎒", func():
+		["BAG", "%d items" % gs.bag.size(), Color("#d88a32"), "🎒", func():
 			root.queue_free()
 			_bag_menu()],
-		["PC BOX", "%d stored" % gs.box.size(), Color("#528ec0"), "▦", func():
+		["PC BOX", "%d stored" % gs.box.size(), Color("#4288c4"), "▦", func():
 			root.queue_free()
 			_box_menu()],
-		["QUESTS", "Story & Goals", Color("#b88836"), "★", func():
+		["QUESTS", "Story & Goals", Color("#b88832"), "★", func():
 			root.queue_free()
 			await _quest_log()
 			busy = false],
-		["ACHIEVEMENTS", "%d/%d" % [gs.trophies.size(), DB._read("res://data/trophies.json").list.size()], Color("#c4962c"), "🏆", func():
+		["ACHIEVEMENTS", "%d/%d" % [gs.trophies.size(), DB._read("res://data/trophies.json").list.size()], Color("#c89428"), "🏆", func():
 			root.queue_free()
 			_achievements_menu()],
-		["POKé GEAR", "Eggs · Fusion · DexNav", Color("#58968e"), "✦", func():
+		["POKé GEAR", "Eggs · DexNav · Badges", Color("#3c8e88"), "✦", func():
 			root.queue_free()
 			_poke_gear_menu()],
-		["SAVE", "[F5]", Color("#4c9468"), "💾", func():
+		["SAVE", "[F5]", Color("#3c9460"), "💾", func():
 			gs.save()
 			toast("Game saved!")],
-		["OPTIONS", "Rules & Audio", Color("#647286"), "⚙", _options],
+		["OPTIONS", "Rules & Audio", Color("#5c6c84"), "⚙", _options],
 	]
 
 	var first_btn: Button = null
@@ -3684,18 +3684,18 @@ func _menu() -> void:
 		var ico_txt: String = row[3]
 		var cb: Callable = row[4]
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(276, 44)
+		b.custom_minimum_size = Vector2(272, 44)
 		b.focus_mode = Control.FOCUS_ALL
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color("#fcfbf7")
-		sb.border_color = Color("#e4decb")
+		sb.bg_color = Color("#ffffff")
+		sb.border_color = Color("#d8dce4")
 		sb.set_border_width_all(1)
-		sb.set_corner_radius_all(9)
+		sb.set_corner_radius_all(7)
 		var sh := StyleBoxFlat.new()
-		sh.bg_color = accent.lerp(Color("#ffffff"), 0.82)
-		sh.border_color = accent
+		sh.bg_color = Color("#e2f0ff")
+		sh.border_color = Color("#3870b0")
 		sh.set_border_width_all(2)
-		sh.set_corner_radius_all(8)
+		sh.set_corner_radius_all(7)
 		b.add_theme_stylebox_override("normal", sb)
 		b.add_theme_stylebox_override("hover", sh)
 		b.add_theme_stylebox_override("focus", sh)
@@ -3709,8 +3709,8 @@ func _menu() -> void:
 		pad_l.custom_minimum_size = Vector2(4, 0)
 		pad_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		rh.add_child(pad_l)
-		var arrow := _label("▶", 12, Color("#d83838"), false)
-		arrow.custom_minimum_size = Vector2(12, 0)
+		var arrow := _label("▶", 13, Color("#d83434"), false)
+		arrow.custom_minimum_size = Vector2(14, 0)
 		arrow.modulate.a = 0.0
 		arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		rh.add_child(arrow)
@@ -3719,25 +3719,19 @@ func _menu() -> void:
 		bsb.bg_color = accent
 		bsb.set_corner_radius_all(6)
 		badge_p.add_theme_stylebox_override("panel", bsb)
-		badge_p.custom_minimum_size = Vector2(24, 24)
+		badge_p.custom_minimum_size = Vector2(26, 26)
 		badge_p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		badge_p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var bico := _label(ico_txt, 12, Color.WHITE, false)
+		var bico := _label(ico_txt, 13, Color.WHITE, false)
 		bico.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		bico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		badge_p.add_child(bico)
 		rh.add_child(badge_p)
-		var dot := ColorRect.new()
-		dot.custom_minimum_size = Vector2(12, 12)
-		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		dot.color = accent
-		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		rh.add_child(dot)
-		var lbl := _label(title, 15, Color("#222a38"), false)
+		var lbl := _label(title, 15, Color("#1e2a3c"), false)
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		rh.add_child(lbl)
-		var slbl := _label(sub, 11, Color("#66748c"), false)
+		var slbl := _label(sub, 11, Color("#5a6c86"), false)
 		slbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		rh.add_child(slbl)
 		var pad_r := Control.new()
@@ -4381,215 +4375,364 @@ func _change_moves_menu(c: Critter, note := "") -> void:
 
 ## Team screen: cards on the left (click to select), details on the right with HP and XP bars,
 ## stats, move pills, and actions (Lead, ▲ ▼, Berry Tonic, evolution items). P opens it on the map.
-func _team_menu(note := "", note_col := Color("#80deea")) -> void:
+func _team_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	team_sel = clampi(team_sel, 0, maxi(0, gs.team.size() - 1))
-	_modal(func(v: VBoxContainer, m: Control):
-		var reopen := func(msg := "", col := Color("#80deea")):
-			m.queue_free()
-			_team_menu(msg, col)
-		var head := HBoxContainer.new()
-		v.add_child(head)
-		var title := _label("Team", 22, Color("#ffcf3f"))
-		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		head.add_child(title)
-		head.add_child(_label("first 3 start battles · the lead walks behind you · Box: %d   " % gs.box.size(), 12, Color("#9aa0cf"), false))
-		_button("Close [P / Esc]", head, func():
-			m.queue_free()
-			busy = false)
-		var body := HBoxContainer.new()
-		body.add_theme_constant_override("separation", 16)
-		v.add_child(body)
-		var left := VBoxContainer.new()
-		left.add_theme_constant_override("separation", 6)
-		body.add_child(left)
-		for i in gs.team.size():
-			var c: Critter = gs.team[i]
-			var card := Button.new()
-			card.custom_minimum_size = Vector2(300, 60)
-			card.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			card.icon = _frame_tex(Data.sprite_key(c), Data.variant_of(c))
-			card.expand_icon = false
-			card.add_theme_constant_override("icon_max_width", 48)
-			var tag := "  [LEAD]" if i == 0 else ("  [BENCH]" if i >= 3 else "")
-			var st := "K.O." if c.cur_hp <= 0 else "%d/%d HP" % [c.cur_hp, c.hp]
-			card.text = "%s%s  Lv%d%s\n%s" % [c.display_name(), " ✦" if c.shiny else "", c.level, tag, st]
-			var sb := StyleBoxFlat.new()
-			sb.set_corner_radius_all(8)
-			sb.set_border_width_all(2)
-			sb.content_margin_left = 6
-			sb.bg_color = Color(0.18, 0.16, 0.12, 0.96) if i == team_sel else Color(0.1, 0.11, 0.15, 0.92)
-			sb.border_color = Color("#ff9e1b") if i == team_sel else (Color("#e74c3c") if c.cur_hp <= 0 else Color(0.28, 0.31, 0.38))
+	busy = true
+	var root := Control.new()
+	root.set_meta("team", true)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+	var reopen := func(msg := "", col := Color("#1c6e58")):
+		if is_instance_valid(root):
+			root.queue_free()
+		_team_menu(msg, col)
+
+	# Classic Emerald/HGSS Teal-Green Pokémon Party Screen Backdrop
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color("#246b68")
+	root.add_child(bg)
+	for sy in range(0, 720, 28):
+		var stripe := ColorRect.new()
+		stripe.position = Vector2(0, sy)
+		stripe.size = Vector2(1280, 12)
+		stripe.color = Color(1.0, 1.0, 1.0, 0.045)
+		stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(stripe)
+
+	# Top Classic Pokémon Header Bar
+	var topbar := PanelContainer.new()
+	var tsb := StyleBoxFlat.new()
+	tsb.bg_color = Color("#184d4b")
+	tsb.border_color = Color("#58b8a8")
+	tsb.border_width_bottom = 3
+	tsb.content_margin_left = 20
+	tsb.content_margin_right = 20
+	tsb.content_margin_top = 8
+	tsb.content_margin_bottom = 8
+	topbar.add_theme_stylebox_override("panel", tsb)
+	topbar.position = Vector2(0, 0)
+	topbar.size = Vector2(1280, 56)
+	root.add_child(topbar)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
+	topbar.add_child(head)
+	var title := _label("◉  POKéMON PARTY", 22, Color("#ffffff"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	head.add_child(_label("First 3 start battles  ·  Lead walks behind you  ·  PC Box: %d" % gs.box.size(), 13, Color("#c4f0e8"), false))
+	_button("Close [P / Esc]", head, func():
+		root.queue_free()
+		busy = false)
+
+	var body := HBoxContainer.new()
+	body.position = Vector2(24, 72)
+	body.size = Vector2(1232, 624)
+	body.add_theme_constant_override("separation", 20)
+	root.add_child(body)
+
+	# --- Left Column: Classic Pokémon Party Slot Cards (1 Lead + 5 Team Slots)
+	var left := VBoxContainer.new()
+	left.custom_minimum_size = Vector2(400, 0)
+	left.add_theme_constant_override("separation", 10)
+	body.add_child(left)
+	for i in 6:
+		var card := Button.new()
+		card.custom_minimum_size = Vector2(400, 92 if i == 0 else 86)
+		card.focus_mode = Control.FOCUS_ALL
+		var has_mon := i < gs.team.size()
+		var sb := StyleBoxFlat.new()
+		sb.set_corner_radius_all(12)
+		sb.set_border_width_all(3)
+		sb.content_margin_left = 10
+		sb.content_margin_right = 12
+		sb.content_margin_top = 6
+		sb.content_margin_bottom = 6
+		if not has_mon:
+			sb.bg_color = Color("#1b5452")
+			sb.border_color = Color("#347a76")
+			card.disabled = true
+			card.add_theme_stylebox_override("disabled", sb)
 			card.add_theme_stylebox_override("normal", sb)
-			card.add_theme_stylebox_override("hover", sb)
-			card.add_theme_stylebox_override("focus", sb)
-			card.add_theme_color_override("font_color", Color.WHITE if c.cur_hp > 0 else Color("#ff8a8a"))
-			card.add_theme_font_size_override("font_size", 14)
-			card.pressed.connect(func():
-				Sfx.play("click")
-				team_sel = i
-				reopen.call())
+			var el := _label("—  Empty Slot  —", 13, Color("#6ca8a2"), false)
+			el.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			el.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			card.add_child(el)
 			left.add_child(card)
-			if i == team_sel:
-				card.grab_focus.call_deferred()
-		if gs.team.is_empty():
+			continue
+		var pc: Critter = gs.team[i]
+		var is_sel := i == team_sel
+		var ko := pc.cur_hp <= 0
+		sb.bg_color = Color("#a83e44") if ko else (Color("#289878") if i == 0 else Color("#2f7ea0"))
+		if is_sel:
+			sb.bg_color = sb.bg_color.lightened(0.14)
+		sb.border_color = Color("#ffe066") if is_sel else (Color("#f08888") if ko else Color("#8cd4dc"))
+		var sh := sb.duplicate() as StyleBoxFlat
+		sh.border_color = Color("#fff099")
+		card.add_theme_stylebox_override("normal", sb)
+		card.add_theme_stylebox_override("hover", sh)
+		card.add_theme_stylebox_override("focus", sh)
+		card.add_theme_stylebox_override("pressed", sh)
+		var ch := HBoxContainer.new()
+		ch.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		ch.add_theme_constant_override("separation", 10)
+		ch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(ch)
+		var ic := TextureRect.new()
+		ic.texture = _frame_tex(Data.sprite_key(pc), Data.variant_of(pc))
+		ic.custom_minimum_size = Vector2(64, 64)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ic.modulate = Color.WHITE if not ko else Color(0.6, 0.55, 0.55, 0.75)
+		ch.add_child(ic)
+		var cv := VBoxContainer.new()
+		cv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cv.alignment = BoxContainer.ALIGNMENT_CENTER
+		cv.add_theme_constant_override("separation", 4)
+		cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ch.add_child(cv)
+		var r1 := HBoxContainer.new()
+		r1.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(r1)
+		var tag := " ★ LEAD" if i == 0 else (" [BENCH]" if i >= 3 else "")
+		var nm := _label("%s%s%s" % [pc.display_name(), " ✦" if pc.shiny else "", tag], 15, Color.WHITE, false)
+		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		r1.add_child(nm)
+		var lv_l := _label("Lv.%d" % pc.level, 14, Color("#ffe878"), false)
+		lv_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		r1.add_child(lv_l)
+		var frac := clampf(float(maxi(0, pc.cur_hp)) / maxf(1.0, float(pc.hp)), 0.0, 1.0)
+		var hp_row := HBoxContainer.new()
+		hp_row.add_theme_constant_override("separation", 6)
+		hp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(hp_row)
+		var hp_tag := _label("HP", 11, Color("#ffd54f"), false)
+		hp_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hp_row.add_child(hp_tag)
+		var hpb := _bar(frac, Color("#3ce074") if frac > 0.5 else (Color("#f6c436") if frac > 0.22 else Color("#f04848")), 10)
+		hpb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hpb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hp_row.add_child(hpb)
+		var hp_num := _label("K.O." if ko else "%d/%d" % [pc.cur_hp, pc.hp], 12, Color("#ffd0d0") if ko else Color("#f0faff"), false)
+		hp_num.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hp_row.add_child(hp_num)
+		var idx_cap := i
+		card.pressed.connect(func():
+			Sfx.play("click")
+			team_sel = idx_cap
+			reopen.call())
+		left.add_child(card)
+		if is_sel:
+			card.grab_focus.call_deferred()
+
+	if gs.team.is_empty():
+		return
+
+	# --- Right Column: Bright Classic Pokémon Summary Card
+	var c: Critter = gs.team[team_sel]
+	var d: Dictionary = DB.DEFS[c.id]
+	var type_col := Data.type_color(c.types[0])
+	var det := PanelContainer.new()
+	var dsb := StyleBoxFlat.new()
+	dsb.bg_color = Color("#f8f7f0")
+	dsb.border_color = Color("#244c54")
+	dsb.set_border_width_all(3)
+	dsb.set_corner_radius_all(14)
+	dsb.set_content_margin_all(16)
+	det.add_theme_stylebox_override("panel", dsb)
+	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(det)
+	var dv := VBoxContainer.new()
+	dv.add_theme_constant_override("separation", 9)
+	det.add_child(dv)
+
+	# Colored Summary Header Banner
+	var sum_hdr := PanelContainer.new()
+	var shsb := StyleBoxFlat.new()
+	shsb.bg_color = type_col.darkened(0.22)
+	shsb.border_color = type_col.darkened(0.45)
+	shsb.set_border_width_all(2)
+	shsb.set_corner_radius_all(10)
+	shsb.set_content_margin_all(10)
+	sum_hdr.add_theme_stylebox_override("panel", shsb)
+	dv.add_child(sum_hdr)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 14)
+	sum_hdr.add_child(top)
+	var spr_box := PanelContainer.new()
+	var spsb := StyleBoxFlat.new()
+	spsb.bg_color = Color("#eef6fc")
+	spsb.border_color = Color("#ffffff")
+	spsb.set_border_width_all(2)
+	spsb.set_corner_radius_all(10)
+	spr_box.add_theme_stylebox_override("panel", spsb)
+	spr_box.custom_minimum_size = Vector2(96, 96)
+	top.add_child(spr_box)
+	var tr := TextureRect.new()
+	tr.texture = _frame_tex(Data.sprite_key(c), Data.variant_of(c))
+	tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	spr_box.add_child(tr)
+	var nv := VBoxContainer.new()
+	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nv.alignment = BoxContainer.ALIGNMENT_CENTER
+	nv.add_theme_constant_override("separation", 4)
+	top.add_child(nv)
+	nv.add_child(_label("%s%s   Lv.%d" % [c.display_name(), " ✦" if c.shiny else "", c.level], 24, Color.WHITE))
+	var meta := "%s" % d.name
+	if c.held != "":
+		meta += "  ·  Held Item: %s" % Rpg.ITEMS.get(c.held, {"name": c.held}).name
+	nv.add_child(_label(meta, 13, Color("#eef6ff"), false))
+	var tl := HBoxContainer.new()
+	tl.add_theme_constant_override("separation", 6)
+	nv.add_child(tl)
+	for ty in c.types:
+		var pill := _label("  %s  " % String(ty).to_upper(), 12, Color.WHITE, false)
+		var ps := StyleBoxFlat.new()
+		ps.bg_color = Data.type_color(ty)
+		ps.border_color = Color.WHITE
+		ps.set_border_width_all(1)
+		ps.set_corner_radius_all(6)
+		pill.add_theme_stylebox_override("normal", ps)
+		tl.add_child(pill)
+
+	# HP, XP & Stats Block
+	var f := float(c.cur_hp) / float(maxi(1, c.hp))
+	dv.add_child(_label("HP   %d / %d" % [c.cur_hp, c.hp], 14, Color("#1e2c3a"), false))
+	dv.add_child(_bar(f, Color("#2ecc71") if f > 0.5 else (Color("#e8b824") if f > 0.22 else Color("#e04444")), 14))
+	var need := Rpg.xp_to_next(c.level, c.id)
+	var capped := c.level >= gs.level_cap()
+	dv.add_child(_label("EXP  %d / %d%s" % [c.xp, need, "   (Level Cap %d — earn more Badges)" % gs.level_cap() if capped else "   (%d EXP to Lv.%d)" % [maxi(0, need - c.xp), c.level + 1]], 13, Color("#28648c"), false))
+	dv.add_child(_bar(float(c.xp) / float(maxi(1, need)), Color("#38a8e8"), 10))
+	dv.add_child(_label("Attack: %d     ·     Friendship / Bond: %d%s" % [c.atk, c.bond, "  ♥ Trusts you!" if Rpg.bond_level(c) >= 3 else ""], 14, Color("#283848"), false))
+
+	var sp_def: Dictionary = DB.DEFS.get(c.id, {})
+	var act_tid: String = c.fusion_trait if (c.is_fused() and c.fusion_trait != "") else (String(sp_def.get("hidden_trait", "")) if (c.hidden and String(sp_def.get("hidden_trait", "")) != "") else String(sp_def.get("trait", "")))
+	var act_tr: Dictionary = DB.TRAITS.get(act_tid, {})
+	if not act_tr.is_empty():
+		var ab_prefix: String = "★ Hidden Ability: " if (c.hidden and not c.is_fused()) else "Ability: "
+		var ab_desc: String = String(act_tr.get("text", act_tr.get("desc", "")))
+		var ab_l := _label("%s%s%s" % [ab_prefix, String(act_tr.get("name", act_tid)), " — " + ab_desc if ab_desc != "" else ""], 13, Color("#24527a"), false)
+		ab_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		dv.add_child(ab_l)
+
+	dv.add_child(_label("KNOWN MOVES", 12, Color("#56687c"), false))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 6)
+	dv.add_child(grid)
+	for mid in [DB.TYPES[c.type].basic] + c.moves:
+		var mvd: Dictionary = DB.MOVES[mid]
+		var pc := PanelContainer.new()
+		pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var ms := StyleBoxFlat.new()
+		ms.bg_color = Color("#ffffff")
+		ms.border_color = Data.type_color(String(mvd.get("type", c.type)))
+		ms.set_border_width_all(1)
+		ms.border_width_left = 5
+		ms.set_corner_radius_all(6)
+		ms.content_margin_left = 10
+		ms.content_margin_right = 8
+		ms.content_margin_top = 5
+		ms.content_margin_bottom = 5
+		pc.add_theme_stylebox_override("panel", ms)
+		pc.add_child(_label("%s  ·  %s" % [mvd.name, mvd.get("type", c.type)], 13, Color("#1e2a38"), false))
+		grid.add_child(pc)
+
+	var fe: Dictionary = c.feats
+	dv.add_child(_label("Battle Record: %d battles · %d wins · %d K.O.s · %d clashes · %d braces" % [int(fe.get("battles", 0)), int(fe.get("wins", 0)), int(fe.get("kos", 0)), int(fe.get("beam_wins", 0)), int(fe.get("parries", 0))], 12, Color("#5c6c80"), false))
+	if note != "":
+		dv.add_child(_label(note, 14, note_col, false))
+
+	var acts := HBoxContainer.new()
+	acts.add_theme_constant_override("separation", 6)
+	dv.add_child(acts)
+	_button("Change Moves", acts, func():
+		root.queue_free()
+		_change_moves_menu(c), true)
+	_button("Rename", acts, func():
+		root.queue_free()
+		var nick := (await _ask_name("Rename %s:" % c.name, c.display_name())).strip_edges()
+		if nick == "" or nick == c.name:
+			c.nickname = ""
+		else:
+			c.nickname = nick
+		_team_menu("Renamed to %s!" % c.display_name(), Color("#1c6e58")), false)
+	var i := team_sel
+	var lead_b := _button("Make Lead", acts, func():
+		if c.cur_hp <= 0:
+			reopen.call("%s has fainted and can't lead. Heal it first." % c.display_name(), Color("#c63434"))
 			return
-		var c: Critter = gs.team[team_sel]
-		var d: Dictionary = DB.DEFS[c.id]
-		var det := _panel(Color(0.1, 0.11, 0.16, 0.95), Data.type_color(c.types[0]).darkened(0.3))
-		det.custom_minimum_size = Vector2(470, 0)
-		body.add_child(det)
-		var dv := VBoxContainer.new()
-		dv.add_theme_constant_override("separation", 7)
-		det.add_child(dv)
-		var top := HBoxContainer.new()
-		top.add_theme_constant_override("separation", 12)
-		dv.add_child(top)
-		var tr := TextureRect.new()
-		tr.texture = _frame_tex(Data.sprite_key(c), Data.variant_of(c))
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.custom_minimum_size = Vector2(88, 88)
-		top.add_child(tr)
-		var nv := VBoxContainer.new()
-		top.add_child(nv)
-		nv.add_child(_label("%s  Lv%d" % [c.display_name(), c.level], 22, Color.WHITE))
-		var meta := "%s · %s" % [d.name, " / ".join(c.types)]
-		if c.held != "":
-			meta += " · holds %s" % Rpg.ITEMS.get(c.held, {"name": c.held}).name
-		nv.add_child(_label(meta, 13, Color(0.76, 0.8, 0.88), false))
-		var tl := HBoxContainer.new()
-		nv.add_child(tl)
-		for ty in c.types:
-			var pill := _label(" %s " % ty, 12, Color.WHITE, false)
-			var ps := StyleBoxFlat.new()
-			ps.bg_color = Data.type_color(ty).darkened(0.15)
-			ps.set_corner_radius_all(6)
-			pill.add_theme_stylebox_override("normal", ps)
-			tl.add_child(pill)
-		var f := float(c.cur_hp) / float(maxi(1, c.hp))
-		dv.add_child(_label("HP  %d / %d" % [c.cur_hp, c.hp], 13, Color.WHITE, false))
-		dv.add_child(_bar(f, Color("#2ecc71") if f > 0.5 else (Color("#f1c40f") if f > 0.22 else Color("#e74c3c")), 16))
-		var need := Rpg.xp_to_next(c.level, c.id)
-		var capped := c.level >= gs.level_cap()
-		dv.add_child(_label("XP  %d / %d%s" % [c.xp, need, "   (level cap %d: win more badges)" % gs.level_cap() if capped else "   (%d to Lv%d)" % [maxi(0, need - c.xp), c.level + 1]], 13, Color("#80deea"), false))
-		dv.add_child(_bar(float(c.xp) / float(maxi(1, need)), Color("#29b6f6"), 10))
-		dv.add_child(_label("Atk %d     Bond %d%s" % [c.atk, c.bond, "  ♥ trusts you" if Rpg.bond_level(c) >= 3 else ""], 14, Color("#ffe082"), false))
-		dv.add_child(_label("MOVES", 11, Color(0.65, 0.7, 0.8), false))
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.add_theme_constant_override("h_separation", 8)
-		grid.add_theme_constant_override("v_separation", 6)
-		dv.add_child(grid)
-		for mid in [DB.TYPES[c.type].basic] + c.moves:
-			var mvd: Dictionary = DB.MOVES[mid]
-			var pc := PanelContainer.new()
-			pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			var ms := StyleBoxFlat.new()
-			ms.bg_color = Color(0.14, 0.16, 0.22, 0.95)
-			ms.border_color = Data.type_color(String(mvd.get("type", c.type)))
-			ms.set_border_width_all(1)
-			ms.border_width_left = 4
-			ms.set_corner_radius_all(6)
-			ms.content_margin_left = 10
-			ms.content_margin_right = 8
-			ms.content_margin_top = 4
-			ms.content_margin_bottom = 4
-			pc.add_theme_stylebox_override("panel", ms)
-			pc.add_child(_label("%s  · %s" % [mvd.name, mvd.get("type", c.type)], 13, Color.WHITE, false))
-			grid.add_child(pc)
-		var sp_def: Dictionary = DB.DEFS.get(c.id, {})
-		var act_tid: String = c.fusion_trait if (c.is_fused() and c.fusion_trait != "") else (String(sp_def.get("hidden_trait", "")) if (c.hidden and String(sp_def.get("hidden_trait", "")) != "") else String(sp_def.get("trait", "")))
-		var act_tr: Dictionary = DB.TRAITS.get(act_tid, {})
-		if not act_tr.is_empty():
-			var ab_prefix: String = "★ Hidden Ability: " if (c.hidden and not c.is_fused()) else "Ability: "
-			var ab_col: Color = Color("#ffd54f") if (c.hidden and not c.is_fused()) else Color("#9cd8ff")
-			var ab_desc: String = String(act_tr.get("text", act_tr.get("desc", "")))
-			dv.add_child(_label("%s%s%s" % [ab_prefix, String(act_tr.get("name", act_tid)), " — " + ab_desc if ab_desc != "" else ""], 13, ab_col, false))
-		var fe: Dictionary = c.feats
-		dv.add_child(_label("Career: %d battles · %d wins · %d K.O.s · %d beam clashes won · %d perfect braces" % [int(fe.get("battles", 0)), int(fe.get("wins", 0)), int(fe.get("kos", 0)), int(fe.get("beam_wins", 0)), int(fe.get("parries", 0))], 12, Color("#9aa0cf"), false))
-		if note != "":
-			dv.add_child(_label(note, 14, note_col, false))
-		var acts := HBoxContainer.new()
-		acts.add_theme_constant_override("separation", 6)
-		dv.add_child(acts)
-		_button("Change Moves", acts, func():
-			m.queue_free()
-			_change_moves_menu(c), true)
-		_button("Rename", acts, func():
-			m.queue_free()
-			var nick := (await _ask_name("Rename %s:" % c.name, c.display_name())).strip_edges()
-			if nick == "" or nick == c.name:
-				c.nickname = ""
-			else:
-				c.nickname = nick
-			_team_menu("Renamed to %s!" % c.display_name(), Color("#ffd54f")), false)
-		var i := team_sel
-		var lead_b := _button("Set as lead", acts, func():
-			if c.cur_hp <= 0:
-				reopen.call("%s has fainted and can't lead. Rest at a Waystation or campfire first." % c.display_name(), Color("#ff6b6b"))
-				return
-			gs.team.remove_at(i)
-			gs.team.insert(0, c)
-			team_sel = 0
-			reopen.call("%s now leads your team!" % c.display_name(), Color("#ffd54f")))
-		lead_b.disabled = i == 0
-		var up := _button("▲", acts, func():
-			gs.team.remove_at(i)
-			gs.team.insert(i - 1, c)
-			team_sel = i - 1
-			reopen.call("Team order updated."))
-		up.disabled = i == 0
-		var dn := _button("▼", acts, func():
-			gs.team.remove_at(i)
-			gs.team.insert(i + 1, c)
-			team_sel = i + 1
-			reopen.call("Team order updated."))
-		dn.disabled = i >= gs.team.size() - 1
-		var tonics := int(gs.bag.get("berry_tonic", 0))
-		var tb := _button("Berry Tonic (%d)" % tonics, acts, func():
-			var old := c.cur_hp
-			gs.take("berry_tonic")
-			c.cur_hp = mini(c.hp, c.cur_hp + int(Rpg.ITEMS.berry_tonic.hp))
-			reopen.call("%s recovered %d HP!" % [c.display_name(), c.cur_hp - old], Color("#69f0ae")))
-		var need_heal := gs.team.any(func(p): return p.cur_hp > 0 and p.cur_hp < p.hp)
-		var qh := _button("Quick Heal Party", acts, func():
-			var used := 0
-			var hp_gain := int(Rpg.ITEMS.berry_tonic.hp)
-			for p in gs.team:
-				while p.cur_hp > 0 and p.cur_hp < p.hp and int(gs.bag.get("berry_tonic", 0)) > 0:
-					gs.take("berry_tonic")
-					p.cur_hp = mini(p.hp, p.cur_hp + hp_gain)
-					used += 1
-			if used > 0:
-				Sfx.play("heal")
-				reopen.call("Quick Heal used %d Berry Tonic%s!" % [used, "" if used == 1 else "s"], Color("#69f0ae"))
-			else:
-				reopen.call("No injured Pokémon or no Berry Tonics left.", Color("#cfd8e3")))
-		qh.disabled = (not need_heal) or tonics <= 0
-		tb.disabled = tonics <= 0 or c.cur_hp <= 0 or c.cur_hp >= c.hp
-		var relics: Array = [""]   # cycle held relics: none -> each relic in the bag (the old one goes back to the bag)
-		for rid in Rpg.ITEMS:
-			if Rpg.ITEMS[rid] is Dictionary and Rpg.ITEMS[rid].has("relic") and (int(gs.bag.get(rid, 0)) > 0 or c.held == rid):
-				relics.append(rid)
-		if relics.size() > 1 and (c.held == "" or c.held in relics):
-			_button("Relic ▸", acts, func():
-				var nxt: String = relics[(relics.find(c.held) + 1) % relics.size()]
-				if c.held != "":
-					gs.give(c.held, 1)
-				c.held = nxt
-				if nxt != "":
-					gs.take(nxt)
-				reopen.call(("%s now holds the %s: %s" % [c.display_name(), Rpg.ITEMS[nxt].name, Rpg.ITEMS[nxt].text]) if nxt != "" else "%s holds nothing now." % c.display_name(), Color("#ffab40")))
-		for ev in d.get("evolutions", []):
-			if ev.method == "item" and int(gs.bag.get(ev.value, 0)) > 0 and Rpg.ITEMS.has(ev.value) \
-					and not Rpg.evolution_ready(c, {"item": ev.value, "time": "night" if gs.is_night() else "day"}).is_empty():
-				_button("Use %s" % Rpg.ITEMS[ev.value].name, acts, func():
-					m.queue_free()
-					if gs.take(ev.value):
-						if not await evolve_scene(c, ev.to):
-							gs.give(ev.value, 1)   # cancelled: the item isn't wasted
-					_team_menu(), true)
-		m.set_meta("team", true))
+		gs.team.remove_at(i)
+		gs.team.insert(0, c)
+		team_sel = 0
+		reopen.call("%s now leads your team!" % c.display_name(), Color("#1c6e58")))
+	lead_b.disabled = i == 0
+	var up := _button("▲", acts, func():
+		gs.team.remove_at(i)
+		gs.team.insert(i - 1, c)
+		team_sel = i - 1
+		reopen.call("Party order updated."))
+	up.disabled = i == 0
+	var dn := _button("▼", acts, func():
+		gs.team.remove_at(i)
+		gs.team.insert(i + 1, c)
+		team_sel = i + 1
+		reopen.call("Party order updated."))
+	dn.disabled = i >= gs.team.size() - 1
+	var acts2 := HBoxContainer.new()
+	acts2.add_theme_constant_override("separation", 6)
+	dv.add_child(acts2)
+	var tonics := int(gs.bag.get("berry_tonic", 0))
+	var tb := _button("Berry Tonic (%d)" % tonics, acts2, func():
+		var old := c.cur_hp
+		gs.take("berry_tonic")
+		c.cur_hp = mini(c.hp, c.cur_hp + int(Rpg.ITEMS.berry_tonic.hp))
+		reopen.call("%s recovered %d HP!" % [c.display_name(), c.cur_hp - old], Color("#1c6e58")))
+	var need_heal := gs.team.any(func(p): return p.cur_hp > 0 and p.cur_hp < p.hp)
+	var qh := _button("Quick Heal Party", acts2, func():
+		var used := 0
+		var hp_gain := int(Rpg.ITEMS.berry_tonic.hp)
+		for p in gs.team:
+			while p.cur_hp > 0 and p.cur_hp < p.hp and int(gs.bag.get("berry_tonic", 0)) > 0:
+				gs.take("berry_tonic")
+				p.cur_hp = mini(p.hp, p.cur_hp + hp_gain)
+				used += 1
+		if used > 0:
+			Sfx.play("heal")
+			reopen.call("Quick Heal used %d Berry Tonic%s!" % [used, "" if used == 1 else "s"], Color("#1c6e58"))
+		else:
+			reopen.call("No injured Pokémon or no Berry Tonics left.", Color("#5c6c80")))
+	qh.disabled = (not need_heal) or tonics <= 0
+	tb.disabled = tonics <= 0 or c.cur_hp <= 0 or c.cur_hp >= c.hp
+	var relics: Array = [""]
+	for rid in Rpg.ITEMS:
+		if Rpg.ITEMS[rid] is Dictionary and Rpg.ITEMS[rid].has("relic") and (int(gs.bag.get(rid, 0)) > 0 or c.held == rid):
+			relics.append(rid)
+	if relics.size() > 1 and (c.held == "" or c.held in relics):
+		_button("Relic ▸", acts2, func():
+			var nxt: String = relics[(relics.find(c.held) + 1) % relics.size()]
+			if c.held != "":
+				gs.give(c.held, 1)
+			c.held = nxt
+			if nxt != "":
+				gs.take(nxt)
+			reopen.call(("%s now holds %s." % [c.display_name(), Rpg.ITEMS[nxt].name]) if nxt != "" else "%s holds nothing now." % c.display_name(), Color("#285888")))
+	for ev in d.get("evolutions", []):
+		if ev.method == "item" and int(gs.bag.get(ev.value, 0)) > 0 and Rpg.ITEMS.has(ev.value) \
+				and not Rpg.evolution_ready(c, {"item": ev.value, "time": "night" if gs.is_night() else "day"}).is_empty():
+			_button("Use %s" % Rpg.ITEMS[ev.value].name, acts2, func():
+				root.queue_free()
+				if gs.take(ev.value):
+					if not await evolve_scene(c, ev.to):
+						gs.give(ev.value, 1)
+				_team_menu(), true)
 
 
 var box_sel := {"src": "team", "i": 0}   # Box screen selection
@@ -4601,7 +4744,7 @@ var box_release := -1                     # uid asked to release once (asks twic
 
 ## The Box: team on the left, stored critters in the middle (search + type filter), details and actions on the right.
 ## Open it from the pause menu or a campfire. Saves when you close it.
-func _box_menu(note := "", note_col := Color("#80deea")) -> void:
+func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	var tmax := int(Rpg.CAP.party.team_max)
 	var lst: Array = gs.team if box_sel.src == "team" else gs.box
 	if lst.is_empty():
@@ -4610,193 +4753,296 @@ func _box_menu(note := "", note_col := Color("#80deea")) -> void:
 	box_sel.i = clampi(int(box_sel.i), 0, maxi(0, lst.size() - 1))
 	var sel: Critter = lst[box_sel.i] if not lst.is_empty() else null
 	var conscious := gs.healthy().size()
-	_modal(func(v: VBoxContainer, m: Control):
-		m.set_meta("box", true)
-		var reopen := func(msg := "", col := Color("#80deea")):
-			m.queue_free()
-			_box_menu(msg, col)
-		var head := HBoxContainer.new()
-		v.add_child(head)
-		var t := _label("PC Box", 22, Color("#ffcf3f"))
-		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		head.add_child(t)
-		_button("Save & close [Esc]", head, func():
-			m.queue_free()
-			gs.save()
-			toast("Saved.")
-			busy = false)
-		var cols := HBoxContainer.new()
-		cols.add_theme_constant_override("separation", 12)
-		v.add_child(cols)
-		# --- team
-		var ct := VBoxContainer.new()
-		ct.custom_minimum_size = Vector2(250, 0)
-		cols.add_child(ct)
-		ct.add_child(_label("TEAM  %d / %d%s" % [gs.team.size(), tmax, "   · click one to swap" if box_swap >= 0 else ""], 13, Color("#ffbe3b"), false))
-		for i in gs.team.size():
-			var c: Critter = gs.team[i]
-			var on: bool = box_sel.src == "team" and box_sel.i == i
-			var b := _critter_card(c, "%s%s" % ["  [LEAD]" if i == 0 else "", "  ⇄" if box_swap >= 0 else ""], on, Color("#ffd54f") if box_swap >= 0 else Color("#ff9e1b"), Vector2(250, 54))
-			b.pressed.connect(func():
-				Sfx.play("click")
-				if box_swap >= 0:
-					var inc: Critter = gs.box[box_swap]
-					if c.cur_hp > 0 and inc.cur_hp <= 0 and conscious <= 1:
-						box_swap = -1
-						reopen.call("You need at least one Pokémon that can still fight on your team.", Color("#ff6b6b"))
-						return
-					gs.team[i] = inc
-					gs.box[box_swap] = c
+	busy = true
+	var root := Control.new()
+	root.set_meta("box", true)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+	var reopen := func(msg := "", col := Color("#1c6e58")):
+		if is_instance_valid(root):
+			root.queue_free()
+		_box_menu(msg, col)
+
+	# Classic Bill's PC Sky-Blue Backdrop
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color("#2a5e8c")
+	root.add_child(bg)
+	for sy in range(0, 720, 24):
+		var stripe := ColorRect.new()
+		stripe.position = Vector2(0, sy)
+		stripe.size = Vector2(1280, 10)
+		stripe.color = Color(1.0, 1.0, 1.0, 0.04)
+		stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(stripe)
+
+	# Top PC Storage System Bar
+	var topbar := PanelContainer.new()
+	var tsb := StyleBoxFlat.new()
+	tsb.bg_color = Color("#1b3f62")
+	tsb.border_color = Color("#7ec4f4")
+	tsb.border_width_bottom = 3
+	tsb.content_margin_left = 20
+	tsb.content_margin_right = 20
+	tsb.content_margin_top = 8
+	tsb.content_margin_bottom = 8
+	topbar.add_theme_stylebox_override("panel", tsb)
+	topbar.position = Vector2(0, 0)
+	topbar.size = Vector2(1280, 56)
+	root.add_child(topbar)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	topbar.add_child(head)
+	var t := _label("▦  POKéMON STORAGE SYSTEM  ·  PC BOX", 20, Color("#ffffff"))
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(t)
+	head.add_child(_label("Party %d/%d  ·  Stored %d" % [gs.team.size(), tmax, gs.box.size()], 13, Color("#c8e8ff"), false))
+	_button("Save & Close [Esc]", head, func():
+		root.queue_free()
+		gs.save()
+		toast("Saved.")
+		busy = false)
+
+	var cols := HBoxContainer.new()
+	cols.position = Vector2(20, 70)
+	cols.size = Vector2(1240, 632)
+	cols.add_theme_constant_override("separation", 14)
+	root.add_child(cols)
+
+	# --- Left Panel: Teal Party Tray
+	var pt_panel := PanelContainer.new()
+	var ptsb := StyleBoxFlat.new()
+	ptsb.bg_color = Color("#246874")
+	ptsb.border_color = Color("#88d4dc")
+	ptsb.set_border_width_all(3)
+	ptsb.set_corner_radius_all(12)
+	ptsb.set_content_margin_all(10)
+	pt_panel.add_theme_stylebox_override("panel", ptsb)
+	pt_panel.custom_minimum_size = Vector2(280, 0)
+	cols.add_child(pt_panel)
+	var ct := VBoxContainer.new()
+	ct.add_theme_constant_override("separation", 6)
+	pt_panel.add_child(ct)
+	ct.add_child(_label("PARTY  %d / %d%s" % [gs.team.size(), tmax, "  · click to swap" if box_swap >= 0 else ""], 14, Color("#ffe878"), false))
+	for i in gs.team.size():
+		var c: Critter = gs.team[i]
+		var on: bool = box_sel.src == "team" and box_sel.i == i
+		var b := _critter_card(c, "%s%s" % ["  [LEAD]" if i == 0 else "", "  ⇄" if box_swap >= 0 else ""], on, Color("#ffd54f") if box_swap >= 0 else Color("#ffe066"), Vector2(254, 62))
+		b.pressed.connect(func():
+			Sfx.play("click")
+			if box_swap >= 0:
+				var inc: Critter = gs.box[box_swap]
+				if c.cur_hp > 0 and inc.cur_hp <= 0 and conscious <= 1:
 					box_swap = -1
-					box_sel = {"src": "team", "i": i}
-					reopen.call("%s joined the team; %s went to the Box." % [inc.display_name(), c.display_name()], Color("#69f0ae"))
+					reopen.call("You need at least one Pokémon that can still fight on your team.", Color("#c63434"))
 					return
-				box_sel = {"src": "team", "i": i}
-				box_release = -1
-				reopen.call())
-			ct.add_child(b)
-		# --- box
-		var cb := VBoxContainer.new()
-		cb.custom_minimum_size = Vector2(430, 0)
-		cols.add_child(cb)
-		var fr := HBoxContainer.new()
-		cb.add_child(fr)
-		var q := LineEdit.new()
-		q.placeholder_text = "Search name or species..."
-		q.text = box_query
-		q.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		q.text_submitted.connect(func(x):
-			box_query = x
-			reopen.call())
-		fr.add_child(q)
-		var types := ["All"]
-		for c in gs.box:
-			for ty in c.types:
-				if not ty in types:
-					types.append(ty)
-		var tf := OptionButton.new()
-		for ty in types:
-			tf.add_item(ty)
-		tf.selected = maxi(0, types.find(box_type))
-		tf.item_selected.connect(func(k):
-			box_type = types[k]
-			reopen.call())
-		fr.add_child(tf)
-		var sc := ScrollContainer.new()
-		sc.custom_minimum_size = Vector2(430, 380)
-		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		cb.add_child(sc)
-		var grid := GridContainer.new()
-		grid.columns = 3
-		grid.add_theme_constant_override("h_separation", 6)
-		grid.add_theme_constant_override("v_separation", 6)
-		sc.add_child(grid)
-		var shown := 0
-		var ql := box_query.strip_edges().to_lower()
-		for i in gs.box.size():
-			var c: Critter = gs.box[i]
-			if box_type != "All" and not box_type in c.types:
-				continue
-			if ql != "" and not (c.display_name().to_lower().contains(ql) or String(DB.DEFS[c.id].name).to_lower().contains(ql)):
-				continue
-			shown += 1
-			var on: bool = box_sel.src == "box" and box_sel.i == i
-			var b := _critter_card(c, "", on or box_swap == i, Color("#ffd54f") if box_swap == i else Color("#38e8ff"), Vector2(138, 54))
-			b.pressed.connect(func():
-				Sfx.play("click")
+				gs.team[i] = inc
+				gs.box[box_swap] = c
 				box_swap = -1
-				box_release = -1
-				box_sel = {"src": "box", "i": i}
-				reopen.call())
-			grid.add_child(b)
-		cb.add_child(_label("BOX  %d shown · %d stored" % [shown, gs.box.size()] if gs.box.size() > 0 else "The PC Box is empty. Pokémon you catch with a full team are sent here.", 12, Color("#80deea"), false))
-		# --- details
-		var det := _panel(Color(0.1, 0.11, 0.16, 0.95))
-		det.custom_minimum_size = Vector2(330, 0)
-		cols.add_child(det)
-		var dv := VBoxContainer.new()
-		dv.add_theme_constant_override("separation", 6)
-		det.add_child(dv)
-		if sel == null:
-			dv.add_child(_label("Nothing selected", 16, Color("#9aa0cf"), false))
-			return
-		var top := HBoxContainer.new()
-		dv.add_child(top)
-		var tr := TextureRect.new()
-		tr.texture = _frame_tex(Data.sprite_key(sel), Data.variant_of(sel))
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.custom_minimum_size = Vector2(72, 72)
-		top.add_child(tr)
-		var nv := VBoxContainer.new()
-		top.add_child(nv)
-		nv.add_child(_label("%s  Lv%d" % [sel.display_name(), sel.level], 19, Color.WHITE))
-		nv.add_child(_label("[%s] %s · %s" % ["TEAM" if box_sel.src == "team" else "BOX", DB.DEFS[sel.id].name, "/".join(sel.types)], 12, Color(0.76, 0.8, 0.88), false))
-		var f := float(sel.cur_hp) / float(maxi(1, sel.hp))
-		dv.add_child(_label("HP  %d / %d" % [sel.cur_hp, sel.hp], 12, Color.WHITE, false))
-		dv.add_child(_bar(f, Color("#2ecc71") if f > 0.5 else (Color("#f1c40f") if f > 0.22 else Color("#e74c3c")), 14))
-		var need := Rpg.xp_to_next(sel.level, sel.id)
-		dv.add_child(_label("XP  %d / %d" % [sel.xp, need], 12, Color("#80deea"), false))
-		dv.add_child(_bar(float(sel.xp) / float(maxi(1, need)), Color("#29b6f6"), 8))
-		dv.add_child(_label("Atk %d   Bond %d" % [sel.atk, sel.bond], 13, Color("#ffe082"), false))
-		var mg := GridContainer.new()
-		mg.columns = 2
-		dv.add_child(mg)
-		for mid in [DB.TYPES[sel.type].basic] + sel.moves:
-			var ml := _label(" %s " % DB.MOVES[mid].name, 12, Color.WHITE, false)
-			var ms := StyleBoxFlat.new()
-			ms.bg_color = Color(0.14, 0.16, 0.22)
-			ms.border_color = Data.type_color(String(DB.MOVES[mid].get("type", sel.type)))
-			ms.border_width_left = 3
-			ms.set_corner_radius_all(4)
-			ml.add_theme_stylebox_override("normal", ms)
-			ml.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			mg.add_child(ml)
-		if note != "":
-			var nl := _label(note, 13, note_col, false)
-			nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			nl.custom_minimum_size = Vector2(300, 0)
-			dv.add_child(nl)
-		var i: int = box_sel.i
-		if box_sel.src == "team":
-			var dep := _button("Move to Box", dv, func():
-				gs.team.remove_at(i)
-				gs.box.append(sel)
-				box_sel = {"src": "box", "i": gs.box.size() - 1}
-				reopen.call("%s is resting in the Box." % sel.display_name()))
-			dep.disabled = gs.team.size() <= 1 or (sel.cur_hp > 0 and conscious <= 1)
-			var ld := _button("Set as lead", dv, func():
-				gs.team.remove_at(i)
-				gs.team.insert(0, sel)
-				box_sel = {"src": "team", "i": 0}
-				reopen.call("%s now walks with you!" % sel.display_name(), Color("#ffd54f")))
-			ld.disabled = i == 0 or sel.cur_hp <= 0
-		else:
-			var full := gs.team.size() >= tmax
-			_button("Swap with a party Pokémon..." if full else "Add to team", dv, func():
-				if full:
-					box_swap = i
-					reopen.call("Party full: click a party Pokémon on the left to swap with %s." % sel.display_name(), Color("#ffd54f"))
-					return
-				gs.box.remove_at(i)
-				gs.team.append(sel)
-				box_sel = {"src": "team", "i": gs.team.size() - 1}
-				reopen.call("%s joined your team!" % sel.display_name(), Color("#69f0ae")), true)
-		var asking: bool = box_release == sel.uid
-		var rel := _button("Confirm release" if asking else "Release", dv, func():
-			if box_release != sel.uid:
-				box_release = sel.uid
-				reopen.call("Release %s into the wild? It can't be undone. Press Confirm release." % sel.display_name(), Color("#ff8a65"))
+				box_sel = {"src": "team", "i": i}
+				reopen.call("%s joined the party; %s went to the Box." % [inc.display_name(), c.display_name()], Color("#1c6e58"))
 				return
+			box_sel = {"src": "team", "i": i}
 			box_release = -1
-			(gs.team if box_sel.src == "team" else gs.box).remove_at(i)
-			box_sel.i = maxi(0, i - 1)
-			reopen.call("%s went back to the wild. Bye!" % sel.display_name(), Color("#ffd54f")))
-		rel.disabled = sel.keep or (box_sel.src == "team" and (gs.team.size() <= 1 or (sel.cur_hp > 0 and conscious <= 1)))
-		if sel.keep:
-			rel.tooltip_text = "%s will never leave you." % sel.display_name()
-		if asking:
-			rel.add_theme_color_override("font_color", Color("#ff6b6b")))
+			reopen.call())
+		ct.add_child(b)
+
+	# --- Middle Panel: Classic Meadow Wallpaper Box Grid
+	var bx_panel := PanelContainer.new()
+	var bxsb := StyleBoxFlat.new()
+	bxsb.bg_color = Color("#cbe8b6")
+	bxsb.border_color = Color("#4a7e3e")
+	bxsb.set_border_width_all(3)
+	bxsb.set_corner_radius_all(12)
+	bxsb.set_content_margin_all(12)
+	bx_panel.add_theme_stylebox_override("panel", bxsb)
+	bx_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(bx_panel)
+	var cb := VBoxContainer.new()
+	cb.add_theme_constant_override("separation", 8)
+	bx_panel.add_child(cb)
+	var box_hdr := PanelContainer.new()
+	var bhsb := StyleBoxFlat.new()
+	bhsb.bg_color = Color("#4a8440")
+	bhsb.border_color = Color("#2f5a28")
+	bhsb.set_border_width_all(2)
+	bhsb.set_corner_radius_all(8)
+	bhsb.set_content_margin_all(6)
+	box_hdr.add_theme_stylebox_override("panel", bhsb)
+	cb.add_child(box_hdr)
+	var bh_lbl := _label("◀     BOX 1 : MEADOW WALLPAPER     ▶", 15, Color("#ffffff"))
+	bh_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box_hdr.add_child(bh_lbl)
+	var fr := HBoxContainer.new()
+	fr.add_theme_constant_override("separation", 6)
+	cb.add_child(fr)
+	var q := LineEdit.new()
+	q.placeholder_text = "Search Pokémon name or species..."
+	q.text = box_query
+	q.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	q.text_submitted.connect(func(x):
+		box_query = x
+		reopen.call())
+	fr.add_child(q)
+	var types := ["All"]
+	for c in gs.box:
+		for ty in c.types:
+			if not ty in types:
+				types.append(ty)
+	var tf := OptionButton.new()
+	for ty in types:
+		tf.add_item(ty)
+	tf.selected = maxi(0, types.find(box_type))
+	tf.item_selected.connect(func(k):
+		box_type = types[k]
+		reopen.call())
+	fr.add_child(tf)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	cb.add_child(sc)
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	sc.add_child(grid)
+	var shown := 0
+	var ql := box_query.strip_edges().to_lower()
+	for i in gs.box.size():
+		var c: Critter = gs.box[i]
+		if box_type != "All" and not box_type in c.types:
+			continue
+		if ql != "" and not (c.display_name().to_lower().contains(ql) or String(DB.DEFS[c.id].name).to_lower().contains(ql)):
+			continue
+		shown += 1
+		var on: bool = box_sel.src == "box" and box_sel.i == i
+		var b := _critter_card(c, "", on or box_swap == i, Color("#e8a020") if box_swap == i else Color("#2878b8"), Vector2(132, 60))
+		b.pressed.connect(func():
+			Sfx.play("click")
+			box_swap = -1
+			box_release = -1
+			box_sel = {"src": "box", "i": i}
+			reopen.call())
+		grid.add_child(b)
+	cb.add_child(_label("Showing %d of %d stored Pokémon" % [shown, gs.box.size()] if gs.box.size() > 0 else "This PC Box is empty. Pokémon caught with a full party are stored here.", 12, Color("#244820"), false))
+
+	# --- Right Panel: Bright Ivory Pokémon PC Inspector
+	var det := PanelContainer.new()
+	var dsb := StyleBoxFlat.new()
+	dsb.bg_color = Color("#f8f7f0")
+	dsb.border_color = Color("#244668")
+	dsb.set_border_width_all(3)
+	dsb.set_corner_radius_all(12)
+	dsb.set_content_margin_all(14)
+	det.add_theme_stylebox_override("panel", dsb)
+	det.custom_minimum_size = Vector2(348, 0)
+	cols.add_child(det)
+	var dv := VBoxContainer.new()
+	dv.add_theme_constant_override("separation", 7)
+	det.add_child(dv)
+	if sel == null:
+		dv.add_child(_label("Select a Pokémon to inspect.", 15, Color("#56687e"), false))
+		return
+	var hdr_p := PanelContainer.new()
+	var hpsb := StyleBoxFlat.new()
+	hpsb.bg_color = Data.type_color(sel.types[0]).darkened(0.2)
+	hpsb.set_corner_radius_all(8)
+	hpsb.set_content_margin_all(8)
+	hdr_p.add_theme_stylebox_override("panel", hpsb)
+	dv.add_child(hdr_p)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	hdr_p.add_child(top)
+	var spr_bg := PanelContainer.new()
+	var sbsb := StyleBoxFlat.new()
+	sbsb.bg_color = Color("#eef6fc")
+	sbsb.set_corner_radius_all(8)
+	spr_bg.add_theme_stylebox_override("panel", sbsb)
+	spr_bg.custom_minimum_size = Vector2(76, 76)
+	top.add_child(spr_bg)
+	var tr := TextureRect.new()
+	tr.texture = _frame_tex(Data.sprite_key(sel), Data.variant_of(sel))
+	tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	spr_bg.add_child(tr)
+	var nv := VBoxContainer.new()
+	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nv.alignment = BoxContainer.ALIGNMENT_CENTER
+	top.add_child(nv)
+	nv.add_child(_label("%s  Lv.%d" % [sel.display_name(), sel.level], 18, Color.WHITE))
+	nv.add_child(_label("[%s] %s · %s" % ["PARTY" if box_sel.src == "team" else "BOX", DB.DEFS[sel.id].name, "/".join(sel.types)], 12, Color("#eef6ff"), false))
+	var f := float(sel.cur_hp) / float(maxi(1, sel.hp))
+	dv.add_child(_label("HP  %d / %d" % [sel.cur_hp, sel.hp], 13, Color("#1e2c3a"), false))
+	dv.add_child(_bar(f, Color("#2ecc71") if f > 0.5 else (Color("#e8b824") if f > 0.22 else Color("#e04444")), 12))
+	var need := Rpg.xp_to_next(sel.level, sel.id)
+	dv.add_child(_label("EXP  %d / %d" % [sel.xp, need], 12, Color("#28648c"), false))
+	dv.add_child(_bar(float(sel.xp) / float(maxi(1, need)), Color("#38a8e8"), 8))
+	dv.add_child(_label("Attack: %d   ·   Bond: %d" % [sel.atk, sel.bond], 13, Color("#283848"), false))
+	var mg := GridContainer.new()
+	mg.columns = 2
+	mg.add_theme_constant_override("h_separation", 6)
+	mg.add_theme_constant_override("v_separation", 5)
+	dv.add_child(mg)
+	for mid in [DB.TYPES[sel.type].basic] + sel.moves:
+		var ml := _label(" %s " % DB.MOVES[mid].name, 12, Color("#1e2a38"), false)
+		var ms := StyleBoxFlat.new()
+		ms.bg_color = Color("#ffffff")
+		ms.border_color = Data.type_color(String(DB.MOVES[mid].get("type", sel.type)))
+		ms.set_border_width_all(1)
+		ms.border_width_left = 4
+		ms.set_corner_radius_all(5)
+		ms.content_margin_left = 6
+		ms.content_margin_top = 3
+		ms.content_margin_bottom = 3
+		ml.add_theme_stylebox_override("normal", ms)
+		ml.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mg.add_child(ml)
+	if note != "":
+		var nl := _label(note, 13, note_col, false)
+		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nl.custom_minimum_size = Vector2(310, 0)
+		dv.add_child(nl)
+	var i: int = box_sel.i
+	if box_sel.src == "team":
+		var dep := _button("Deposit to Box", dv, func():
+			gs.team.remove_at(i)
+			gs.box.append(sel)
+			box_sel = {"src": "box", "i": gs.box.size() - 1}
+			reopen.call("%s is resting in the Box." % sel.display_name()))
+		dep.disabled = gs.team.size() <= 1 or (sel.cur_hp > 0 and conscious <= 1)
+		var ld := _button("Make Party Lead", dv, func():
+			gs.team.remove_at(i)
+			gs.team.insert(0, sel)
+			box_sel = {"src": "team", "i": 0}
+			reopen.call("%s now walks with you!" % sel.display_name(), Color("#1c6e58")))
+		ld.disabled = i == 0 or sel.cur_hp <= 0
+	else:
+		var full := gs.team.size() >= tmax
+		_button("Swap with a Party Pokémon..." if full else "Withdraw to Party", dv, func():
+			if full:
+				box_swap = i
+				reopen.call("Party full: click a party Pokémon on the left to swap with %s." % sel.display_name(), Color("#a86414"))
+				return
+			gs.box.remove_at(i)
+			gs.team.append(sel)
+			box_sel = {"src": "team", "i": gs.team.size() - 1}
+			reopen.call("%s joined your party!" % sel.display_name(), Color("#1c6e58")), true)
+	var asking: bool = box_release == sel.uid
+	var rel := _button("Confirm Release" if asking else "Release Pokémon", dv, func():
+		if box_release != sel.uid:
+			box_release = sel.uid
+			reopen.call("Release %s into the wild? It can't be undone. Press Confirm Release." % sel.display_name(), Color("#c63434"))
+			return
+		box_release = -1
+		(gs.team if box_sel.src == "team" else gs.box).remove_at(i)
+		box_sel.i = maxi(0, i - 1)
+		reopen.call("%s went back to the wild. Bye!" % sel.display_name(), Color("#285888")))
+	rel.disabled = sel.keep or (box_sel.src == "team" and (gs.team.size() <= 1 or (sel.cur_hp > 0 and conscious <= 1)))
+	if sel.keep:
+		rel.tooltip_text = "%s will never leave you." % sel.display_name()
+	if asking:
+		rel.add_theme_color_override("font_color", Color("#ff6b6b"))
 
 
 ## A critter button for the Box: icon, name, level and HP.
@@ -5306,96 +5552,207 @@ func _dex_menu() -> void:
 	var total := all_defs.size()
 	var seen := gs.dex.size()
 	var caught := gs.dex.values().filter(func(x): return x == "caught").size()
-	_modal(func(v: VBoxContainer, m: Control):
-		v.add_child(_label("POKEDEX  ·  Seen %d / %d  ·  Caught %d / %d" % [seen, total, caught, total], 24, Color("#ffcf3f")))
-		var detail := _panel(Color(0.06, 0.07, 0.13, 0.96), Color("#c8983e"))
-		detail.custom_minimum_size = Vector2(760, 128)
-		v.add_child(detail)
-		var dh := HBoxContainer.new()
-		dh.add_theme_constant_override("separation", 14)
-		detail.add_child(dh)
-		var dspr := TextureRect.new()
-		dspr.custom_minimum_size = Vector2(96, 96)
-		dspr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		dspr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		dspr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		dh.add_child(dspr)
-		var dv := VBoxContainer.new()
-		dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		dv.add_theme_constant_override("separation", 3)
-		dh.add_child(dv)
-		var dtitle := _label("Hover or click any discovered species to inspect its Pokedex data.", 16, Color("#ffe082"))
-		var dmeta := _label("Height, Weight (kg), Types, Ability, Signature Move & Lore", 13, Color("#b8bfe0"), false)
-		var ddesc := _label("", 13, Color("#e4e8f8"), false)
-		ddesc.autowrap_mode = TextServer.AUTOWRAP_WORD
-		dv.add_child(dtitle)
-		dv.add_child(dmeta)
-		dv.add_child(ddesc)
-		var show_entry := func(num: int, d: Dictionary, st: String):
-			if st == "":
-				dspr.texture = null
-				dtitle.text = "#%03d  ???" % num
-				dmeta.text = "Not yet encountered."
-				ddesc.text = ""
-				return
-			dspr.texture = _frame_tex(d.id, "")
-			dspr.modulate = Color.WHITE if st == "caught" else Color(0.18, 0.20, 0.30, 1)
-			var tstr := "/".join(d.get("types", [d.type]))
-			var h_m := float(d.get("height", 1.0))
-			var w_kg := float(d.get("weight", 50.0))
-			var total_in := int(round(h_m * 39.3701))
-			var h_ft := total_in / 12
-			var h_in := total_in % 12
-			var w_lbs := w_kg * 2.20462
-			var cat := String(d.get("category", ""))
-			dtitle.text = "#%03d  %s  —  %s  ·  %s" % [num, d.name, cat, tstr]
-			var tr_name := String(DB.COMBAT.get("traits", {}).get(String(d.get("trait", "")), {}).get("name", String(d.get("trait", ""))))
-			var htr_id := String(d.get("hidden_trait", ""))
-			var htr_name := String(DB.COMBAT.get("traits", {}).get(htr_id, {}).get("name", htr_id))
-			var sig_name := String(DB.MOVES.get(String(d.get("signature", "")), {}).get("name", ""))
-			var hab := String(d.get("habitat", "Kindle Isles"))
-			dmeta.text = "HT: %.1f m (%d'%02d\") · WT: %.1f kg (%.1f lbs) · ATK %d / HP %d\nAbility: %s%s%s · Habitat: %s" % [h_m, h_ft, h_in, w_kg, w_lbs, int(d.atk), int(d.hp), tr_name, " · ★ Hidden: " + htr_name if htr_name != "" else "", " · Sig: " + sig_name if sig_name != "" else "", hab]
-			Sfx.play("cry_" + String(d.id), -4.0, 0.0)
-			var body := String(d.get("dex", "")) if st == "caught" else "Seen in battle. Catch to unlock full Pokedex research."
-			for ev in d.get("evolutions", []):
-				if ev.has("hint"):
-					body += "  |  " + String(ev.hint)
-			var lg: Dictionary = gs.dex_log.get(d.id, {})
-			if not lg.is_empty():
-				body += "  |  Record: %dW/%dB, %d KOs" % [int(lg.get("wins", 0)), int(lg.get("battles", 0)), int(lg.get("kos", 0))]
-			ddesc.text = body
-		var sc := ScrollContainer.new()
-		sc.custom_minimum_size = Vector2(760, 330)
-		v.add_child(sc)
-		var grid := GridContainer.new()
-		grid.columns = 12
-		sc.add_child(grid)
-		var idx := 0
-		for d in all_defs:
-			idx += 1
-			var st: String = gs.dex.get(d.id, "")
-			var btn := Button.new()
-			btn.custom_minimum_size = Vector2(58, 58)
-			btn.flat = true
-			var tr := TextureRect.new()
-			tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			tr.texture = _frame_tex(d.id, "")
-			tr.modulate = Color.WHITE if st == "caught" else (Color(0.14, 0.16, 0.26, 1) if st == "seen" else Color(0.05, 0.05, 0.09, 0.35))
-			btn.add_child(tr)
-			var n_cap := idx
-			var d_cap: Dictionary = d
-			var st_cap := st
-			btn.mouse_entered.connect(func(): show_entry.call(n_cap, d_cap, st_cap))
-			btn.pressed.connect(func(): show_entry.call(n_cap, d_cap, st_cap))
-			btn.tooltip_text = ("#%03d %s · %.1fm · %.1fkg" % [n_cap, d.name, float(d.get("height", 1.0)), float(d.get("weight", 50.0))]) if st != "" else "#%03d ???" % n_cap
-			grid.add_child(btn)
-		_button("Back", v, func():
-			m.queue_free()
-			busy = false, true))
+	busy = true
+	var root := Control.new()
+	root.set_meta("box", true)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+
+	# Iconic Classic Crimson Red Pokédex Hardware Shell
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color("#c82626")
+	root.add_child(bg)
+
+	# Top Pokédex Hardware Header with Glowing Blue Lens + R/Y/G LEDs
+	var topbar := PanelContainer.new()
+	var tsb := StyleBoxFlat.new()
+	tsb.bg_color = Color("#a01818")
+	tsb.border_color = Color("#6e0e0e")
+	tsb.border_width_bottom = 4
+	tsb.content_margin_left = 20
+	tsb.content_margin_right = 20
+	tsb.content_margin_top = 8
+	tsb.content_margin_bottom = 8
+	topbar.add_theme_stylebox_override("panel", tsb)
+	topbar.position = Vector2(0, 0)
+	topbar.size = Vector2(1280, 68)
+	root.add_child(topbar)
+	var hdr := HBoxContainer.new()
+	hdr.add_theme_constant_override("separation", 12)
+	topbar.add_child(hdr)
+	var lens := PanelContainer.new()
+	var lsb := StyleBoxFlat.new()
+	lsb.bg_color = Color("#38c4ff")
+	lsb.border_color = Color("#ffffff")
+	lsb.set_border_width_all(4)
+	lsb.set_corner_radius_all(24)
+	lens.add_theme_stylebox_override("panel", lsb)
+	lens.custom_minimum_size = Vector2(46, 46)
+	lens.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hdr.add_child(lens)
+	for lc in [Color("#ff5252"), Color("#ffd740"), Color("#69f0ae")]:
+		var led := PanelContainer.new()
+		var ledsb := StyleBoxFlat.new()
+		ledsb.bg_color = lc
+		ledsb.border_color = Color("#4a1010")
+		ledsb.set_border_width_all(2)
+		ledsb.set_corner_radius_all(8)
+		led.add_theme_stylebox_override("panel", ledsb)
+		led.custom_minimum_size = Vector2(16, 16)
+		led.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hdr.add_child(led)
+	var ttl := _label("  POKéDEX  ·  Seen %d / %d  ·  Caught %d / %d" % [seen, total, caught, total], 22, Color.WHITE)
+	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr.add_child(ttl)
+	_button("Close [Esc]", hdr, func():
+		root.queue_free()
+		busy = false)
+
+	# Recessed Pokédex LCD Frame
+	var lcd := PanelContainer.new()
+	var lcdsb := StyleBoxFlat.new()
+	lcdsb.bg_color = Color("#f6f5ed")
+	lcdsb.border_color = Color("#2c3442")
+	lcdsb.set_border_width_all(5)
+	lcdsb.set_corner_radius_all(14)
+	lcdsb.set_content_margin_all(14)
+	lcd.add_theme_stylebox_override("panel", lcdsb)
+	lcd.position = Vector2(24, 82)
+	lcd.size = Vector2(1232, 616)
+	root.add_child(lcd)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	lcd.add_child(v)
+
+	# Top LCD Entry Inspector
+	var detail := PanelContainer.new()
+	var detsb := StyleBoxFlat.new()
+	detsb.bg_color = Color("#ffffff")
+	detsb.border_color = Color("#c8d0dc")
+	detsb.set_border_width_all(2)
+	detsb.set_corner_radius_all(10)
+	detsb.set_content_margin_all(12)
+	detail.add_theme_stylebox_override("panel", detsb)
+	detail.custom_minimum_size = Vector2(0, 148)
+	v.add_child(detail)
+	var dh := HBoxContainer.new()
+	dh.add_theme_constant_override("separation", 16)
+	detail.add_child(dh)
+	var sbay := PanelContainer.new()
+	var sbsb := StyleBoxFlat.new()
+	sbsb.bg_color = Color("#dceef8")
+	sbsb.border_color = Color("#7ca8cc")
+	sbsb.set_border_width_all(2)
+	sbsb.set_corner_radius_all(10)
+	sbay.add_theme_stylebox_override("panel", sbsb)
+	sbay.custom_minimum_size = Vector2(112, 112)
+	dh.add_child(sbay)
+	var dspr := TextureRect.new()
+	dspr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dspr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	dspr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sbay.add_child(dspr)
+	var dv := VBoxContainer.new()
+	dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dv.add_theme_constant_override("separation", 4)
+	dh.add_child(dv)
+	var dtitle := _label("Select or hover any discovered Pokémon to read its Pokédex entry.", 18, Color("#c02626"), false)
+	var dmeta := _label("Height, Weight, Types, Ability, Signature Move & Habitat", 13, Color("#3a5270"), false)
+	var ddesc := _label("", 13, Color("#243040"), false)
+	ddesc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dv.add_child(dtitle)
+	dv.add_child(dmeta)
+	dv.add_child(ddesc)
+	var show_entry := func(num: int, d: Dictionary, st: String):
+		if st == "":
+			dspr.texture = null
+			dtitle.text = "No.%03d   ?????" % num
+			dmeta.text = "Not yet encountered."
+			ddesc.text = ""
+			return
+		dspr.texture = _frame_tex(d.id, "")
+		dspr.modulate = Color.WHITE if st == "caught" else Color(0.18, 0.22, 0.30, 1)
+		var tstr := " / ".join(d.get("types", [d.type]))
+		var h_m := float(d.get("height", 1.0))
+		var w_kg := float(d.get("weight", 50.0))
+		var total_in := int(round(h_m * 39.3701))
+		var h_ft := total_in / 12
+		var h_in := total_in % 12
+		var w_lbs := w_kg * 2.20462
+		var cat := String(d.get("category", ""))
+		dtitle.text = "No.%03d   %s   —   %s   [%s]" % [num, d.name, cat, tstr]
+		var tr_name := String(DB.COMBAT.get("traits", {}).get(String(d.get("trait", "")), {}).get("name", String(d.get("trait", ""))))
+		var htr_id := String(d.get("hidden_trait", ""))
+		var htr_name := String(DB.COMBAT.get("traits", {}).get(htr_id, {}).get("name", htr_id))
+		var sig_name := String(DB.MOVES.get(String(d.get("signature", "")), {}).get("name", ""))
+		var hab := String(d.get("habitat", "Kindle Isles"))
+		dmeta.text = "HT: %.1f m (%d'%02d\")  ·  WT: %.1f kg (%.1f lbs)  ·  ATK %d / HP %d\nAbility: %s%s%s  ·  Habitat: %s" % [h_m, h_ft, h_in, w_kg, w_lbs, int(d.atk), int(d.hp), tr_name, " · ★ Hidden: " + htr_name if htr_name != "" else "", " · Sig: " + sig_name if sig_name != "" else "", hab]
+		Sfx.play("cry_" + String(d.id), -4.0, 0.0)
+		var body_txt := String(d.get("dex", "")) if st == "caught" else "Seen in battle. Catch to unlock full Pokédex research."
+		for ev in d.get("evolutions", []):
+			if ev.has("hint"):
+				body_txt += "  |  " + String(ev.hint)
+		var lg: Dictionary = gs.dex_log.get(d.id, {})
+		if not lg.is_empty():
+			body_txt += "  |  Record: %dW/%dB, %d KOs" % [int(lg.get("wins", 0)), int(lg.get("battles", 0)), int(lg.get("kos", 0))]
+		ddesc.text = body_txt
+
+	# Bottom LCD Species Grid
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var grid := GridContainer.new()
+	grid.columns = 12
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	sc.add_child(grid)
+	var idx := 0
+	for d in all_defs:
+		idx += 1
+		var st: String = gs.dex.get(d.id, "")
+		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(90, 78)
+		btn.focus_mode = Control.FOCUS_NONE
+		var bsb := StyleBoxFlat.new()
+		bsb.bg_color = Color("#ffffff") if st == "caught" else (Color("#e8ecf2") if st == "seen" else Color("#dfe3ea"))
+		bsb.border_color = Color("#d84848") if st == "caught" else Color("#b8c2d0")
+		bsb.set_border_width_all(2 if st == "caught" else 1)
+		bsb.set_corner_radius_all(8)
+		var bsh := bsb.duplicate() as StyleBoxFlat
+		bsh.bg_color = Color("#e0f2ff")
+		bsh.border_color = Color("#2878c8")
+		bsh.set_border_width_all(2)
+		btn.add_theme_stylebox_override("normal", bsb)
+		btn.add_theme_stylebox_override("hover", bsh)
+		btn.add_theme_stylebox_override("pressed", bsh)
+		var cv := VBoxContainer.new()
+		cv.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.alignment = BoxContainer.ALIGNMENT_CENTER
+		cv.add_theme_constant_override("separation", 1)
+		btn.add_child(cv)
+		var tr := TextureRect.new()
+		tr.custom_minimum_size = Vector2(54, 52)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.texture = _frame_tex(d.id, "")
+		tr.modulate = Color.WHITE if st == "caught" else (Color(0.22, 0.26, 0.34, 0.85) if st == "seen" else Color(0.12, 0.14, 0.20, 0.22))
+		cv.add_child(tr)
+		var nl := _label(("#%03d ◉" % idx) if st == "caught" else "#%03d" % idx, 10, Color("#c02626") if st == "caught" else Color("#5c687a"), false)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(nl)
+		var n_cap := idx
+		var d_cap: Dictionary = d
+		var st_cap := st
+		btn.mouse_entered.connect(func(): show_entry.call(n_cap, d_cap, st_cap))
+		btn.pressed.connect(func(): show_entry.call(n_cap, d_cap, st_cap))
+		btn.tooltip_text = ("No.%03d %s · %.1fm · %.1fkg" % [n_cap, d.name, float(d.get("height", 1.0)), float(d.get("weight", 50.0))]) if st != "" else "No.%03d ???" % n_cap
+		grid.add_child(btn)
 
 
 ## Time-of-day tint for an arena; indoor arenas are always lit.
