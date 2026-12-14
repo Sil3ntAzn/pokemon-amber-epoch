@@ -653,7 +653,9 @@ func _refresh() -> void:
 		if n <= 0 and sim.hold_back and sim.tether.is_empty() and sim.charm.is_empty() and charm_ids.all(func(x): return int(gs.bag.get(x, 0)) <= 0):
 			sim.hold_back = false
 			view.banner = {"text": "OUT OF POKE BALLS: HOLD BACK OFF", "life": 2.0}
-	btns.speed.text = "%dx" % int(view.speed)
+	var ts_i := maxi(1, int(round(Engine.time_scale)))
+	btns.speed.text = ("Turbo %dx [F]" % ts_i) if ts_i > 1 else "1x [F]"
+	btns.speed.modulate = Color("#ffd166") if ts_i > 1 else Color.WHITE
 	btns.mode.text = ("MANUAL [Tab]" if sim.manual else "AUTO [Tab]")
 	var gn := "Brace [G]" if sim.manual else "Guard up [G]"
 	if sim.manual:
@@ -902,14 +904,24 @@ func _run() -> void:
 
 
 func _speed() -> void:
-	view.speed = 1.0 if view.speed >= 2.0 else 2.0
+	var sp: float = {1.0: 2.0, 2.0: 3.0}.get(roundf(Engine.time_scale), 1.0)
+	Engine.time_scale = sp
+	view.speed = 1.0
+	view.banner = {"text": ("TURBO %dx" % int(sp)) if sp > 1.0 else "NORMAL SPEED 1x", "life": 1.2}
+	Sfx.play("click")
 
 
 func _input(e: InputEvent) -> void:
 	# Intercept TAB before Godot's GUI focus navigation (ui_focus_next) consumes it!
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_TAB and not sim.over:
-		_toggle_mode()
-		get_viewport().set_input_as_handled()
+	# Shift+Tab or F cycles Turbo speed (1x/2x/3x) at any time during battle.
+	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode == KEY_F or (e.keycode == KEY_TAB and e.shift_pressed):
+			_speed()
+			get_viewport().set_input_as_handled()
+			return
+		if e.keycode == KEY_TAB and not sim.over:
+			_toggle_mode()
+			get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(e: InputEvent) -> void:

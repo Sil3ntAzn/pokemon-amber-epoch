@@ -683,11 +683,17 @@ func _input(e: InputEvent) -> void:
 	# quality of life seen in fan games: Tab = turbo (1x/2x/3x), F5 = quick save on the overworld
 	if e is InputEventKey and e.pressed and not e.echo and gs != null:
 		if e.keycode == KEY_TAB:
-			var sp: float = {1.0: 2.0, 2.0: 3.0}.get(Engine.time_scale, 1.0)
-			Engine.time_scale = sp
-			toast("Turbo %dx" % int(sp))
-			get_viewport().set_input_as_handled()
-			return
+			var in_battle := false
+			for ch in layer.get_children():
+				if ch is AdvBattle and not ch.is_queued_for_deletion():
+					in_battle = true
+					break
+			if not in_battle:
+				var sp: float = {1.0: 2.0, 2.0: 3.0}.get(roundf(Engine.time_scale), 1.0)
+				Engine.time_scale = sp
+				toast("Turbo %dx" % int(sp))
+				get_viewport().set_input_as_handled()
+				return
 		if e.keycode in [KEY_P, KEY_ESCAPE] and world != null and dlg == null:
 			var top_modal: Node = null
 			var children := layer.get_children()
