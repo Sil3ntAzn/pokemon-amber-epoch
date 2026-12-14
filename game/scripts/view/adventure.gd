@@ -1558,6 +1558,181 @@ func _new_game_confirm() -> void:
 		new_game()
 
 
+## Sleek side-by-side glass card selector for New Game / Extinction Mode / New Game+.
+## Each card dict: {title, tag, icon, accent, bullets: Array[String], cta}. Returns index, or -1 for Back.
+func _pick_mode_cards(heading: String, subheading: String, cards: Array) -> int:
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color(0.035, 0.045, 0.085, 0.96)
+	root.add_child(bg)
+
+	# Subtle warm amber radial header glow
+	var top_glow := ColorRect.new()
+	top_glow.position = Vector2(0, 0)
+	top_glow.size = Vector2(1280, 170)
+	top_glow.color = Color(0.14, 0.11, 0.06, 0.28)
+	top_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(top_glow)
+
+	var v := VBoxContainer.new()
+	v.position = Vector2(60, 44)
+	v.size = Vector2(1160, 632)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 18)
+	root.add_child(v)
+
+	var hdr := _label(heading, 34, Color("#ffcf3f"))
+	hdr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(hdr)
+	var sub := _label(subheading, 15, Color("#b6c0e4"), false)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(sub)
+
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 24)
+	v.add_child(row)
+
+	var picked := {"idx": -2}
+	var card_w := 340 if cards.size() >= 3 else 390
+	var first_btn: Button = null
+
+	for i in cards.size():
+		var cd: Dictionary = cards[i]
+		var accent: Color = cd.get("accent", Color("#ffcf3f"))
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(card_w, 376)
+		b.focus_mode = Control.FOCUS_ALL
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.08, 0.095, 0.16, 0.94)
+		sb.border_color = Color(accent.r, accent.g, accent.b, 0.45)
+		sb.set_border_width_all(2)
+		sb.border_width_top = 6
+		sb.set_corner_radius_all(16)
+		sb.set_content_margin_all(22)
+		sb.shadow_color = Color(0, 0, 0, 0.42)
+		sb.shadow_size = 14
+		var sh := sb.duplicate()
+		sh.bg_color = Color(0.11, 0.13, 0.22, 0.98)
+		sh.border_color = accent
+		sh.set_border_width_all(3)
+		sh.border_width_top = 7
+		sh.shadow_color = Color(accent.r, accent.g, accent.b, 0.30)
+		sh.shadow_size = 20
+		b.add_theme_stylebox_override("normal", sb)
+		b.add_theme_stylebox_override("hover", sh)
+		b.add_theme_stylebox_override("focus", sh)
+		b.add_theme_stylebox_override("pressed", sh)
+
+		var cv := VBoxContainer.new()
+		cv.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cv.add_theme_constant_override("separation", 10)
+		cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(cv)
+
+		# Tag pill
+		var tag_p := PanelContainer.new()
+		tag_p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		tag_p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tsb := StyleBoxFlat.new()
+		tsb.bg_color = Color(accent.r, accent.g, accent.b, 0.18)
+		tsb.border_color = Color(accent.r, accent.g, accent.b, 0.55)
+		tsb.set_border_width_all(1)
+		tsb.set_corner_radius_all(8)
+		tsb.content_margin_left = 12
+		tsb.content_margin_right = 12
+		tsb.content_margin_top = 4
+		tsb.content_margin_bottom = 4
+		tag_p.add_theme_stylebox_override("panel", tsb)
+		var tag_l := _label(String(cd.get("tag", "")), 11, accent.lightened(0.2), false)
+		tag_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag_p.add_child(tag_l)
+		cv.add_child(tag_p)
+
+		# Icon glyph
+		var ico := _label(String(cd.get("icon", "✦")), 42, accent)
+		ico.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(ico)
+
+		# Card Title
+		var ttl := _label(String(cd.get("title", "")), 22, Color.WHITE)
+		ttl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ttl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(ttl)
+
+		# Subtle divider
+		var div := ColorRect.new()
+		div.custom_minimum_size = Vector2(0, 2)
+		div.color = Color(accent.r, accent.g, accent.b, 0.25)
+		div.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(div)
+
+		# Crisp short bullet list
+		var bv := VBoxContainer.new()
+		bv.add_theme_constant_override("separation", 8)
+		bv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(bv)
+		for line in cd.get("bullets", []):
+			var bl := _label("•  " + String(line), 14, Color("#dce2f7"), false)
+			bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bv.add_child(bl)
+
+		var sp := Control.new()
+		sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(sp)
+
+		# Bottom CTA pill
+		var cta_p := PanelContainer.new()
+		cta_p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var csb := StyleBoxFlat.new()
+		csb.bg_color = Color(accent.r, accent.g, accent.b, 0.22)
+		csb.border_color = accent
+		csb.set_border_width_all(1)
+		csb.set_corner_radius_all(10)
+		csb.content_margin_top = 8
+		csb.content_margin_bottom = 8
+		cta_p.add_theme_stylebox_override("panel", csb)
+		var cta_l := _label(String(cd.get("cta", "SELECT")), 14, Color.WHITE)
+		cta_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cta_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cta_p.add_child(cta_l)
+		cv.add_child(cta_p)
+
+		var idx_cap := i
+		b.pressed.connect(func():
+			Sfx.play("click")
+			picked.idx = idx_cap)
+		row.add_child(b)
+		if first_btn == null:
+			first_btn = b
+
+	var back_row := HBoxContainer.new()
+	back_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(back_row)
+	var cancel_fn := func():
+		Sfx.play("click")
+		picked.idx = -1
+	_button("← Back to Title  [Esc]", back_row, cancel_fn)
+	root.set_meta("esc_close", cancel_fn)
+
+	if first_btn != null:
+		first_btn.grab_focus()
+	while picked.idx == -2:
+		await get_tree().process_frame
+		if Input.is_action_just_pressed("ui_cancel"):
+			picked.idx = -1
+	if is_instance_valid(root):
+		root.queue_free()
+	return int(picked.idx)
+
+
 func new_game(ng_src_slot := 0) -> void:
 	gs = GameState.new()
 	gs.quests["amber_chain"] = 0
@@ -1570,28 +1745,61 @@ func new_game(ng_src_slot := 0) -> void:
 		if s_sum.exists and int(s_sum.get("total_caught", 0)) > 0:
 			ng_sources.append({"slot": s_i, "name": String(s_sum.name), "count": int(s_sum.get("total_caught", 0))})
 	var carried_count := 0
+	var normal_card := {
+		"title": "Normal Adventure",
+		"tag": "CLASSIC CAMPAIGN",
+		"icon": "✦",
+		"accent": Color("#60d884"),
+		"bullets": [
+			"Explore Kindle Isles & Hoenn",
+			"Catch & fuse freely in every area",
+			"Heal & retry after any defeat"
+		],
+		"cta": "BEGIN ADVENTURE"
+	}
+	var extinct_card := {
+		"title": "Extinction Mode",
+		"tag": "HARDCORE CHALLENGE",
+		"icon": "✝",
+		"accent": Color("#ff5e6c"),
+		"bullets": [
+			"Fainted Pokémon are lost forever",
+			"1st wild encounter per area only",
+			"Shinies bypass the catch limit"
+		],
+		"cta": "ENTER EXTINCTION"
+	}
 	if ng_src_slot > 0:
-		var ng_rule := await _choice("New Game+ — Choose your rules:", [
-			"Normal Adventure (all previous Pokémon in your PC Box)",
-			"Extinction Mode: fainted Pokémon are gone for good & only 1 catch per area",
-			"← Back to Title"
-		])
-		if ng_rule == 2:
+		var ng_normal := normal_card.duplicate(true)
+		ng_normal.bullets = [
+			"All previous Pokémon in your PC Box",
+			"Reset to Lv.5 base forms",
+			"Keep Shinies, Items, Outfits & Dex"
+		]
+		var ng_rule := await _pick_mode_cards("NEW GAME+", "Choose your ruleset for this New Game+ run", [ng_normal, extinct_card])
+		if ng_rule < 0:
 			gs = null
 			title_screen()
 			return
 		gs.options.one_life = ng_rule == 1
 		carried_count = GameState.ng_plus_import(ng_src_slot, gs)
 	else:
-		var opts := [
-			"Normal Adventure",
-			"Extinction Mode: a Pokémon that faints is gone for good, and only the first wild Pokémon on each map can be caught",
-		]
+		var mode_cards: Array = [normal_card, extinct_card]
 		if not ng_sources.is_empty():
-			opts.append("★ New Game+: transfer all caught Pokémon to your PC Box at Lv5 (first-stage form, keeping shinies, held items & Dex)")
-		opts.append("← Back to Title")
-		var mode := await _choice("How do you want to play?", opts)
-		if mode == opts.size() - 1:
+			mode_cards.append({
+				"title": "New Game+",
+				"tag": "INFINITE FUSION NG+",
+				"icon": "★",
+				"accent": Color("#ffcf3f"),
+				"bullets": [
+					"Import all caught Pokémon to PC Box",
+					"De-evolved to Lv.5 first-stage forms",
+					"Keep Shinies, Held Items & Dex"
+				],
+				"cta": "START NEW GAME+"
+			})
+		var mode := await _pick_mode_cards("CHOOSE YOUR MODE", "Select how you want to experience Pokémon: Amber Epoch", mode_cards)
+		if mode < 0:
 			gs = null
 			title_screen()
 			return
@@ -1608,12 +1816,14 @@ func new_game(ng_src_slot := 0) -> void:
 					title_screen()
 					return
 				pick_slot = int(ng_sources[spick].slot)
-			var ng_rule2 := await _choice("New Game+ — Choose your rules:", [
-				"Normal Adventure (all previous Pokémon in your PC Box)",
-				"Extinction Mode: fainted Pokémon are gone for good & only 1 catch per area",
-				"← Back to Title"
-			])
-			if ng_rule2 == 2:
+			var ng_normal2 := normal_card.duplicate(true)
+			ng_normal2.bullets = [
+				"All previous Pokémon in your PC Box",
+				"Reset to Lv.5 base forms",
+				"Keep Shinies, Items, Outfits & Dex"
+			]
+			var ng_rule2 := await _pick_mode_cards("NEW GAME+ RULES", "Choose Standard or Extinction rules for your New Game+", [ng_normal2, extinct_card])
+			if ng_rule2 < 0:
 				gs = null
 				title_screen()
 				return
