@@ -756,7 +756,7 @@ const OBJECT_FLAVOR := {
 		"Crammed full of Pokémon books! One title reads: 'Fusions & DNA Splicers: A Field Guide.'",
 		"Rows of worn Trainer journals and type-matchup charts. Someone highlighted 'Water beats Fire' twice.",
 		"A thick encyclopedia on the Kindle Isles. A bookmark sticks out of the chapter on Ancient Amber.",
-		"Stack of illustrated Pokémon storybooks! There's a doodle of a tiny Rexlet in the margin.",
+		"Stack of illustrated Pokémon storybooks! There's a doodle of a tiny Cindrako in the margin.",
 	],
 	"if2_lab_shelf": [
 		"Neatly labeled binders of field research: 'Amber Resonance', 'Starter Growth Curves', and 'Fossil Revival'.",

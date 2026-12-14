@@ -4133,7 +4133,7 @@
     },
     {
       "id": "rexlet",
-      "name": "Rexlet",
+      "name": "Cindrako",
       "type": "Fire",
       "tier": 1,
       "atk": 3,
@@ -4191,7 +4191,7 @@
     },
     {
       "id": "blazejaw",
-      "name": "Blazejaw",
+      "name": "Pyrovex",
       "type": "Fire",
       "tier": 3,
       "atk": 5,
@@ -4242,7 +4242,7 @@
     },
     {
       "id": "tyrannoblaze",
-      "name": "Tyrannoblaze",
+      "name": "Calderex",
       "type": "Fire",
       "tier": 6,
       "atk": 8,
@@ -4295,7 +4295,7 @@
     },
     {
       "id": "finnip",
-      "name": "Finnip",
+      "name": "Pelagis",
       "type": "Water",
       "tier": 1,
       "atk": 3,
@@ -4354,7 +4354,7 @@
     },
     {
       "id": "razorjaw",
-      "name": "Razorjaw",
+      "name": "Selachor",
       "type": "Water",
       "tier": 3,
       "atk": 5,
@@ -4405,7 +4405,7 @@
     },
     {
       "id": "megalomaw",
-      "name": "Megalomaw",
+      "name": "Charybdon",
       "type": "Water",
       "tier": 6,
       "atk": 8,
@@ -4458,7 +4458,7 @@
     },
     {
       "id": "trikelet",
-      "name": "Trikelet",
+      "name": "Bryodon",
       "type": "Grass",
       "tier": 1,
       "atk": 3,
@@ -4516,7 +4516,7 @@
     },
     {
       "id": "thornhorn",
-      "name": "Thornhorn",
+      "name": "Verdaceros",
       "type": "Grass",
       "tier": 3,
       "atk": 4,
@@ -4567,7 +4567,7 @@
     },
     {
       "id": "triceragrove",
-      "name": "Triceragrove",
+      "name": "Arboradon",
       "type": "Grass",
       "tier": 6,
       "atk": 7,

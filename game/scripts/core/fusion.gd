@@ -30,7 +30,7 @@ static func can_fuse(head: Critter, body: Critter) -> Dictionary:
 	return {"ok": true, "reason": ""}
 
 
-## Syllable-aware portmanteau name (e.g., Tyrantrum + Rexlet -> Tyrantlet).
+## Syllable-aware portmanteau name (e.g., Tyrantrum + Cindrako -> Tyrantlet).
 static func fuse_name(head_name: String, body_name: String) -> String:
 	var h := head_name.strip_edges()
 	var b := body_name.strip_edges()
