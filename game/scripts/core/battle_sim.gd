@@ -199,6 +199,14 @@ func step() -> void:
 	_check_end()
 
 
+## Speed stat agility factor: fast Pokemon (Aerodactyl, Voltrix, Pikachu) move & attack faster; slow tanks feel heavier.
+func _spe_mult(u: BattleUnit) -> float:
+	if u == null or u.src == null or u.src.level <= 0 or u.spe <= 0:
+		return 1.0
+	var avg_spe := floorf((2.0 * 75.0 + 31.0) * float(u.src.level) / 100.0) + 5.0
+	return clampf(sqrt(float(u.spe) / maxf(1.0, avg_spe)), 0.82, 1.24)
+
+
 func _check_end() -> void:
 	if over:
 		return
@@ -665,7 +673,7 @@ func _update_unit(u: BattleUnit) -> void:
 	var to := tg.pos - u.pos
 	var d := maxf(0.001, to.length())
 	var dir := to / d
-	var spd: float = DB.TYPES[u.type].speed * u.stage_mult("spd") * _side_has_trait(1 - u.s, "undertow", float(DB.TRAITS.undertow.enemy_speed)) * u.rel("speed", 1.0)
+	var spd: float = DB.TYPES[u.type].speed * u.stage_mult("spd") * _spe_mult(u) * _side_has_trait(1 - u.s, "undertow", float(DB.TRAITS.undertow.enemy_speed)) * u.rel("speed", 1.0)
 	if not zones.is_empty():
 		spd *= terrain_mult(u.pos)
 	if u.boss:
@@ -899,7 +907,7 @@ func _interval(u: BattleUnit) -> float:
 	var iv: float = DB.RULES.attack_interval * (0.5 if u.frenzy else 1.0)
 	if u.has_status("shock"):
 		iv *= C.statuses.shock.interval_mult
-	iv /= u.stage_mult("spd")
+	iv /= u.stage_mult("spd") * _spe_mult(u)
 	iv *= u.iv_mult
 	iv *= float(u.st().interval)
 	if u.type == "Electric":
@@ -1322,7 +1330,7 @@ func _pilot(u: BattleUnit, dt: float) -> void:
 	if u.target == null or u.target.hp <= 0 or u.retarget <= 0:
 		u.target = pick_target(u)
 		u.retarget = C.unit.retarget
-	var spd: float = DB.TYPES[u.type].speed * u.stage_mult("spd") * float(C.manual.steer_speed)
+	var spd: float = DB.TYPES[u.type].speed * u.stage_mult("spd") * _spe_mult(u) * float(C.manual.steer_speed)
 	if not zones.is_empty():
 		spd *= terrain_mult(u.pos)
 	if u.has_status("shock"):
