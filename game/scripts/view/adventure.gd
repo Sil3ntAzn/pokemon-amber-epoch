@@ -1489,6 +1489,14 @@ func enter_map(mid: String, pos: Vector2i, facing: String) -> void:
 	gs.map = mid
 	gs.pos = pos
 	gs.facing = facing
+	if gs.flags.get("has_starter", false):
+		if not gs.flags.get("got_old_rod", false) and not gs.bag.has("old_rod"):
+			gs.give("old_rod", 1)
+			gs.flags["got_old_rod"] = true
+		if not gs.flags.get("got_starter_splicers", false):
+			gs.give("dna_splicers", 3)
+			gs.give("dna_reverser", 1)
+			gs.flags["got_starter_splicers"] = true
 	Data.set_outfit(gs.look, gs.outfit)
 	world = World.new()
 	world_root.add_child(world)
@@ -4122,9 +4130,6 @@ func _poke_gear_menu() -> void:
 		_button("🥚 Eggs & Nursery (%d/%d)" % [gs.eggs.size(), GameState.MAX_EGGS], g, func():
 			m.queue_free()
 			_eggs_menu())
-		_button("🧬 DNA Fusion Lab", g, func():
-			m.queue_free()
-			_fusion_lab_menu())
 		_button("◎ Area DexNav", g, func():
 			m.queue_free()
 			_area_radar_menu())
@@ -5138,7 +5143,7 @@ func _bag_menu(pocket_override := -1) -> void:
 		var can_use := kd in ["heal", "revive", "repel", "escape", "evo", "hold", "fusion", "reverse"]
 		use_btn.visible = can_use
 		if can_use:
-			use_btn.text = "GIVE" if kd == "hold" else ("FUSE" if kd in ["fusion", "reverse"] else "USE")
+			use_btn.text = "GIVE" if kd == "hold" else ("REVERSE" if kd == "reverse" else ("FUSE" if kd == "fusion" else "USE"))
 
 	use_btn.pressed.connect(func():
 		var k := String(sel_id[0])
@@ -5147,8 +5152,10 @@ func _bag_menu(pocket_override := -1) -> void:
 		var it: Dictionary = Rpg.ITEMS.get(k, {})
 		var kd := String(it.get("kind", ""))
 		root.queue_free()
-		if kd in ["fusion", "reverse"]:
-			_fusion_lab_menu()
+		if kd == "fusion":
+			_fusion_lab_menu(bool(it.get("super", false)), "fuse")
+		elif kd == "reverse":
+			_fusion_lab_menu(false, "reverse")
 		else:
 			busy = false
 			_use_item(k))

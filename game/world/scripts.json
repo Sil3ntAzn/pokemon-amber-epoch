@@ -225,9 +225,31 @@
        "n": 2
       },
       {
+       "cmd": "give",
+       "item": "old_rod"
+      },
+      {
+       "cmd": "flag",
+       "set": "got_old_rod"
+      },
+      {
+       "cmd": "give",
+       "item": "dna_splicers",
+       "n": 3
+      },
+      {
+       "cmd": "give",
+       "item": "dna_reverser",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "got_starter_splicers"
+      },
+      {
        "cmd": "say",
        "who": "professor",
-       "text": "Before you head out, take these 5 Poké Balls and 2 Berry Tonics! You can heal your team anytime at the Recovery Station in the corner of my lab, or back home with Aunt Wren."
+       "text": "Before you head out, take this Starter Kit: 5 Poké Balls, 2 Berry Tonics, an Old Rod for fishing by any water, and 3 DNA Splicers (plus a DNA Reverser) — just use them right from your Bag whenever you want to fuse Pokémon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
       },
       {
        "cmd": "scene",
