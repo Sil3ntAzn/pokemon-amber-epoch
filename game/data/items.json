@@ -4,7 +4,7 @@
   "name": "Poke Ball",
   "kind": "charm",
   "price": 200,
-  "text": "A classic Poke Ball for catching wild Pok\u00e9mon.",
+  "text": "A classic Poke Ball for catching wild Pokémon.",
   "badges": 0
  },
  "keen_charm": {
@@ -47,28 +47,28 @@
   "kind": "charm",
   "price": 400,
   "text": "Works best when thrown in the first 10 seconds of battle.",
-  "badges": 1
+  "badges": 0
  },
  "lure_charm": {
   "name": "Dusk Ball",
   "kind": "charm",
   "price": 400,
   "text": "Works especially well at night and inside caverns.",
-  "badges": 1
+  "badges": 0
  },
  "net_ball": {
   "name": "Net Ball",
   "kind": "charm",
   "price": 400,
   "text": "Works especially well on Water- and Bug-type Pokemon.",
-  "badges": 1
+  "badges": 0
  },
  "dive_ball": {
   "name": "Dive Ball",
   "kind": "charm",
   "price": 400,
   "text": "Works especially well on Water- and Ice-type Pokemon.",
-  "badges": 1
+  "badges": 0
  },
  "heavy_ball": {
   "name": "Heavy Ball",
@@ -176,12 +176,12 @@
  "still_stone": {
   "name": "Still Stone",
   "kind": "hold",
-  "text": "Held: stops a Pok\u00e9mon from evolving."
+  "text": "Held: stops a Pokémon from evolving."
  },
  "resonance_shard": {
   "name": "Resonance Shard",
   "kind": "key",
-  "text": "With max Bond, it can turn a Pok\u00e9mon golden for good."
+  "text": "With max Bond, it can turn a Pokémon golden for good."
  },
  "parcel": {
   "name": "Professor's Parcel",
@@ -191,7 +191,7 @@
  "critterdex": {
   "name": "Pokedex",
   "kind": "key",
-  "text": "Records every Pok\u00e9mon and fusion you see and catch."
+  "text": "Records every Pokémon and fusion you see and catch."
  },
  "running_boots": {
   "name": "Running Boots",
@@ -267,7 +267,7 @@
   "steps": 120,
   "price": 350,
   "badges": 1,
-  "text": "For 120 steps, wild Pok\u00e9mon weaker than your lead won't approach."
+  "text": "For 120 steps, wild Pokémon weaker than your lead won't approach."
  },
  "strong_musk": {
   "name": "Strong Musk",
@@ -275,7 +275,7 @@
   "steps": 250,
   "price": 600,
   "badges": 3,
-  "text": "For 250 steps, wild Pok\u00e9mon weaker than your lead won't approach."
+  "text": "For 250 steps, wild Pokémon weaker than your lead won't approach."
  },
  "glow_rope": {
   "name": "Glow Rope",
@@ -289,7 +289,7 @@
   "kind": "evo",
   "price": 3000,
   "badges": 3,
-  "text": "A woven cord that mimics a link with another trainer. Lets a Pok\u00e9mon that evolves by trading evolve on its own."
+  "text": "A woven cord that mimics a link with another trainer. Lets a Pokémon that evolves by trading evolve on its own."
  },
  "obsidian_claw": {
   "name": "Obsidian Claw",
@@ -303,7 +303,7 @@
   "kind": "hold",
   "price": 2500,
   "badges": 4,
-  "text": "Held: a glowing deep-sea lure. Some fossil Pok\u00e9mon evolve when they level up holding it."
+  "text": "Held: a glowing deep-sea lure. Some fossil Pokémon evolve when they level up holding it."
  },
  "zenith_shard": {
   "name": "Zenith Shard",
@@ -322,14 +322,14 @@
   "kind": "key",
   "rod": 2,
   "window": 0.7,
-  "text": "A sturdier rod. Hooks better Pok\u00e9mon in deeper water."
+  "text": "A sturdier rod. Hooks better Pokémon in deeper water."
  },
  "super_rod": {
   "name": "Super Rod",
   "kind": "key",
   "rod": 3,
   "window": 0.6,
-  "text": "The best rod there is. Rare Pok\u00e9mon bite it."
+  "text": "The best rod there is. Rare Pokémon bite it."
  },
  "skyreed_whistle": {
   "name": "Skyreed Whistle",
@@ -341,28 +341,28 @@
   "kind": "hold",
   "price": 2000,
   "badges": 2,
-  "text": "Held: a pouch of harmless glowing venom. Some Pok\u00e9mon change when they level up holding it."
+  "text": "Held: a pouch of harmless glowing venom. Some Pokémon change when they level up holding it."
  },
  "silk_cocoon": {
   "name": "Silk Cocoon",
   "kind": "hold",
   "price": 2000,
   "badges": 2,
-  "text": "Held: an empty cocoon of tough silk. Some Pok\u00e9mon change when they level up holding it."
+  "text": "Held: an empty cocoon of tough silk. Some Pokémon change when they level up holding it."
  },
  "fossil_chip": {
   "name": "Fossil Chip",
   "kind": "hold",
   "price": 2000,
   "badges": 2,
-  "text": "Held: a chip of ancient bone in amber. Some Pok\u00e9mon change when they level up holding it."
+  "text": "Held: a chip of ancient bone in amber. Some Pokémon change when they level up holding it."
  },
  "clay_idol": {
   "name": "Clay Idol",
   "kind": "hold",
   "price": 2000,
   "badges": 2,
-  "text": "Held: a little figure of island clay. Some Pok\u00e9mon change when they level up holding it."
+  "text": "Held: a little figure of island clay. Some Pokémon change when they level up holding it."
  },
  "amber_egg": {
   "name": "Amber Egg",
@@ -440,7 +440,7 @@
   "kind": "fusion",
   "price": 500,
   "badges": 0,
-  "text": "Fuses any two Pok\u00e9mon (Head + Body) or unfuses a fusion. Level averages toward the higher parent."
+  "text": "Fuses any two Pokémon (Head + Body) or unfuses a fusion. Level averages toward the higher parent."
  },
  "super_splicers": {
   "name": "Super Splicers",
@@ -645,5 +645,101 @@
   "price": 3000,
   "badges": 3,
   "text": "Dive beneath deep island waters to encounter rare prehistoric sea fossils and deep-sea Hoenn Pokemon."
+ },
+ "tm01_flamethrower": {
+  "name": "TM01 Flamethrower",
+  "kind": "tm",
+  "move": "flamethrower",
+  "price": 1800,
+  "badges": 1,
+  "text": "Reusable TM. Teaches the Fire-type move Flamethrower to a party Pokemon."
+ },
+ "tm02_surf": {
+  "name": "TM02 Surf",
+  "kind": "tm",
+  "move": "surf",
+  "price": 1800,
+  "badges": 1,
+  "text": "Reusable TM. Teaches the Water-type move Surf to a party Pokemon."
+ },
+ "tm03_thunderbolt": {
+  "name": "TM03 Thunderbolt",
+  "kind": "tm",
+  "move": "thunderbolt",
+  "price": 1800,
+  "badges": 1,
+  "text": "Reusable TM. Teaches the Electric-type move Thunderbolt to a party Pokemon."
+ },
+ "tm04_ice_beam": {
+  "name": "TM04 Ice Beam",
+  "kind": "tm",
+  "move": "ice_beam",
+  "price": 2000,
+  "badges": 2,
+  "text": "Reusable TM. Teaches the Ice-type move Ice Beam to a party Pokemon."
+ },
+ "tm05_earthquake": {
+  "name": "TM05 Earthquake",
+  "kind": "tm",
+  "move": "earthquake",
+  "price": 2400,
+  "badges": 3,
+  "text": "Reusable TM. Teaches the Ground-type move Earthquake to a party Pokemon."
+ },
+ "tm06_energy_ball": {
+  "name": "TM06 Energy Ball",
+  "kind": "tm",
+  "move": "energy_ball",
+  "price": 1800,
+  "badges": 1,
+  "text": "Reusable TM. Teaches the Grass-type move Energy Ball to a party Pokemon."
+ },
+ "tm07_dragon_claw": {
+  "name": "TM07 Dragon Claw",
+  "kind": "tm",
+  "move": "dragon_claw",
+  "price": 2200,
+  "badges": 2,
+  "text": "Reusable TM. Teaches the Dragon-type move Dragon Claw to a party Pokemon."
+ },
+ "tm08_shadow_ball": {
+  "name": "TM08 Shadow Ball",
+  "kind": "tm",
+  "move": "shadow_ball",
+  "price": 2000,
+  "badges": 2,
+  "text": "Reusable TM. Teaches the Ghost-type move Shadow Ball to a party Pokemon."
+ },
+ "tm09_psychic": {
+  "name": "TM09 Psychic",
+  "kind": "tm",
+  "move": "psychic",
+  "price": 2200,
+  "badges": 2,
+  "text": "Reusable TM. Teaches the Psychic-type move Psychic to a party Pokemon."
+ },
+ "tm10_rock_slide": {
+  "name": "TM10 Rock Slide",
+  "kind": "tm",
+  "move": "rock_slide",
+  "price": 1600,
+  "badges": 0,
+  "text": "Reusable TM. Teaches the Rock-type move Rock Slide to a party Pokemon."
+ },
+ "tm11_brick_break": {
+  "name": "TM11 Brick Break",
+  "kind": "tm",
+  "move": "brick_break",
+  "price": 1600,
+  "badges": 0,
+  "text": "Reusable TM. Teaches the Fighting-type move Brick Break to a party Pokemon."
+ },
+ "tm12_dazzling_gleam": {
+  "name": "TM12 Dazzling Gleam",
+  "kind": "tm",
+  "move": "dazzling_gleam",
+  "price": 2200,
+  "badges": 3,
+  "text": "Reusable TM. Teaches the Fairy-type move Dazzling Gleam to a party Pokemon."
  }
 }

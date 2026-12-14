@@ -5390,10 +5390,10 @@ func _bag_menu(pocket_override := -1) -> void:
 			var badge := _label(pk.tag, 20, pk.bar)
 			icon_holder.add_child(badge)
 		var kd := String(it.get("kind", ""))
-		var can_use := kd in ["heal", "revive", "repel", "escape", "evo", "hold", "fusion", "reverse"]
+		var can_use := kd in ["heal", "revive", "repel", "escape", "evo", "hold", "fusion", "reverse", "tm"]
 		use_btn.visible = can_use
 		if can_use:
-			use_btn.text = "GIVE" if kd == "hold" else ("REVERSE" if kd == "reverse" else ("FUSE" if kd == "fusion" else "USE"))
+			use_btn.text = "GIVE" if kd == "hold" else ("REVERSE" if kd == "reverse" else ("FUSE" if kd == "fusion" else ("TEACH" if kd == "tm" else "USE")))
 
 	use_btn.pressed.connect(func():
 		var k := String(sel_id[0])
@@ -5406,6 +5406,8 @@ func _bag_menu(pocket_override := -1) -> void:
 			_fusion_lab_menu(bool(it.get("super", false)), "fuse")
 		elif kd == "reverse":
 			_fusion_lab_menu(false, "reverse")
+		elif kd == "tm":
+			_use_tm(k)
 		else:
 			busy = false
 			_use_item(k))
@@ -5984,10 +5986,65 @@ func _tint_for(ar: Dictionary) -> String:
 
 
 
+## Reusable TM teaching modal: pick a party Pokémon and teach the TM move (or replace one of its 4 moves).
+func _use_tm(tm_id: String) -> void:
+	var it: Dictionary = Rpg.ITEMS.get(tm_id, {})
+	var mv_id := String(it.get("move", ""))
+	if mv_id == "" or not DB.MOVES.has(mv_id):
+		busy = false
+		return
+	var mvd: Dictionary = DB.MOVES[mv_id]
+	busy = true
+	_modal(func(v: VBoxContainer, m: Control):
+		var hdr := HBoxContainer.new()
+		v.add_child(hdr)
+		var ttl := _label("%s  —  Teach %s (%s)" % [it.name, mvd.name, mvd.get("type", "Normal")], 20, Color("#ffcf3f"))
+		ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hdr.add_child(ttl)
+		_button("Back [Esc]", hdr, func():
+			m.queue_free()
+			busy = false)
+		v.add_child(_label("Reusable TM! Choose a party Pokémon to learn %s:" % mvd.name, 13, Color("#c8d6ec"), false))
+		for c in gs.team:
+			var already: bool = mv_id in c.moves
+			var b := _button("%s Lv.%d  (%s)%s" % [c.display_name(), c.level, "/".join(c.types), "  — Already knows it" if already else ""], v, func():
+				if already:
+					toast("%s already knows %s!" % [c.display_name(), mvd.name])
+					return
+				if c.moves.size() < 4:
+					c.moves.append(mv_id)
+					Sfx.play("buff")
+					gs.save()
+					m.queue_free()
+					busy = false
+					toast("%s learned %s!" % [c.display_name(), mvd.name])
+				else:
+					m.queue_free()
+					_modal(func(v2: VBoxContainer, m2: Control):
+						v2.add_child(_label("Replace which move on %s with %s?" % [c.display_name(), mvd.name], 18, Color("#ffcf3f")))
+						for mi in c.moves.size():
+							var old_id := String(c.moves[mi])
+							var old_name := String(DB.MOVES.get(old_id, {}).get("name", old_id))
+							var mi_cap: int = mi
+							_button("Replace %s  →  %s" % [old_name, mvd.name], v2, func():
+								c.moves[mi_cap] = mv_id
+								Sfx.play("buff")
+								gs.save()
+								m2.queue_free()
+								busy = false
+								toast("%s forgot %s and learned %s!" % [c.display_name(), old_name, mvd.name]))
+						_button("Cancel", v2, func():
+							m2.queue_free()
+							busy = false)))
+			b.disabled = already)
+
+
 ## Use a bag item outside battle: tonics and revives pick a critter, musk starts a repel, the rope goes back to the last heal.
 func _use_item(id: String) -> void:
 	var it: Dictionary = Rpg.ITEMS[id]
 	match String(it.kind):
+		"tm":
+			_use_tm(id)
 		"fusion":
 			_fusion_lab_menu(bool(it.get("super", false)))
 		"reverse":
