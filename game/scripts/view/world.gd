@@ -966,20 +966,21 @@ func _draw_follower() -> void:
 	var cell := float(tex.get_height())
 	var n := Data.frames(tex)
 	var sz := float(DB.DEFS.get(base_id, {}).get("size", 0.8)) * 0.35 + float(DB.DEFS.get(body_id, {}).get("size", 0.8)) * 0.65 if "." in follow_id else float(DB.DEFS.get(base_id, {}).get("size", 0.8))
-	var want := clampf(11.0 + 13.0 * sz, 15.0, 34.0)
+	# Match classic HGSS/Gen 4-5 overworld follower scale against the 19px player sprite
+	var want := clampf(11.0 + 6.5 * sz, 13.0, 22.0)
 	var k := want / cell
 	var p := follower_pos()
 	var feet := (p + Vector2(0.5, 1.0)) * TS
-	var hop := -absf(sin(p_t * PI)) * 2.8 if moving_f else 0.0
+	var hop := -absf(sin(p_t * PI)) * 2.0 if moving_f else 0.0
 	if not f_emote.is_empty():
 		f_emote.t = float(f_emote.t) + get_process_delta_time()
-		hop += -sin(clampf(float(f_emote.t) / 0.23, 0.0, 1.0) * PI) * 10.0
+		hop += -sin(clampf(float(f_emote.t) / 0.23, 0.0, 1.0) * PI) * 8.0
 	var fi := int(t * maxf(9.0 if moving_f else 7.0, Data.anim_fps(base_id, st_f))) % maxi(1, n)
 	draw_set_transform(feet, 0, Vector2(1, 0.35))
 	if follow_shiny:
 		var pulse := 0.55 + 0.45 * sin(t * 5.0)
-		draw_circle(Vector2.ZERO, clampf(want * 0.34, 7.0, 15.0), Color(1.0, 0.88, 0.32, 0.32 * pulse))
-	draw_circle(Vector2.ZERO, clampf(want * 0.19, 4.5, 11.0), Color(0, 0, 0, 0.32))
+		draw_circle(Vector2.ZERO, clampf(want * 0.36, 5.5, 10.0), Color(1.0, 0.88, 0.32, 0.32 * pulse))
+	draw_circle(Vector2.ZERO, clampf(want * 0.22, 4.0, 7.5), Color(0, 0, 0, 0.32))
 	draw_set_transform(feet + Vector2(0, hop), 0, Vector2(k * f_face, k))
 	draw_texture_rect_region(tex, Rect2(-cell / 2, -cell, cell, cell), Rect2(fi * cell, 0, cell, cell), tint)
 	draw_set_transform(Vector2.ZERO)
