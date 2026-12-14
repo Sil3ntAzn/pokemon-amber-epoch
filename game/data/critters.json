@@ -3444,7 +3444,7 @@
         "Rock",
         "Water"
       ],
-      "catch_rate": 0.0,
+      "catch_rate": 0.25,
       "xp_yield": 60,
       "learnset": [
         [
@@ -3642,7 +3642,7 @@
         "Rock",
         "Dragon"
       ],
-      "catch_rate": 0.0,
+      "catch_rate": 0.08,
       "xp_yield": 130,
       "learnset": [
         [
@@ -4038,7 +4038,7 @@
         "Ice",
         "Rock"
       ],
-      "catch_rate": 0.0,
+      "catch_rate": 0.08,
       "xp_yield": 130,
       "learnset": [
         [
@@ -4096,7 +4096,7 @@
         "Electric",
         "Rock"
       ],
-      "catch_rate": 0.0,
+      "catch_rate": 0.08,
       "xp_yield": 130,
       "learnset": [
         [

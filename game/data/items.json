@@ -171,7 +171,9 @@
  "wyrm_scale": {
   "name": "Wyrm Scale",
   "kind": "evo",
-  "text": "A scale shed by a sky dragon."
+  "text": "A scale shed by a sky dragon.",
+  "price": 2100,
+  "badges": 2
  },
  "still_stone": {
   "name": "Still Stone",

@@ -2301,7 +2301,7 @@ func wild_unit() -> BattleUnit:
 
 func _try_flee(u: BattleUnit, dt: float) -> bool:
 	var fl: Dictionary = Rpg.CAP.flee
-	if u.state == "tethered" or u.boss:
+	if u.state == "tethered" or u.boss or Rpg.is_legend(u.id):
 		return false
 	for sid in fl.blocked_by:
 		if u.has_status(sid):
