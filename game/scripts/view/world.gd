@@ -68,6 +68,7 @@ var walk_anim_k := 1.0           # walk-cycle speed (1.45 while running)
 var rustle := {}                # tall grass shaking under the player {pos, t}
 var bubble := {}                # "!" over a trainer
 var battle_mode := false        # drawn as the battle ground: no player, NPCs or wild critters
+var _has_tall_grass := false    # true when this map has tall grass patches (wilds spawn & roam inside them)
 
 
 func load_map(mid: String, game: GameState) -> void:
@@ -130,6 +131,7 @@ func load_map(mid: String, game: GameState) -> void:
 	enc = {}
 	if M.has("encounters"):
 		enc = DB._read("res://world/encounters.json").get(M.encounters, {})
+	_has_tall_grass = _grass_tiles().size() > 0
 	wilds = []
 	if not battle_mode:
 		for i in int(enc.get("max_wild", 0)):
@@ -202,28 +204,33 @@ func pick_entry(table: Array) -> Dictionary:
 	return pool[0]
 
 
-## Open ground where visible wild critters roam (encounters.json roam_tiles; tall grass keeps its hidden encounters).
+## Where visible wild critters spawn & roam: inside tall grass patches on routes,
+## falling back to cave / roam_tiles only on maps without tall grass (caves, ruins, beaches).
 func roam_ok(p: Vector2i) -> bool:
-	if not _in(p) or solid[p.y][p.x] or terrain[p.y][p.x] in ["grass", "cave"]:
-		return false
-	var lg: Array = legend.get(M.tiles[p.y][p.x], ["void"])
-	if not (String(lg[0]) in enc.get("roam_tiles", ["grass", "grass2", "flowers"])):
+	if not _in(p) or solid[p.y][p.x]:
 		return false
 	for w in M.warps:
 		if Vector2i(int(w.at[0]), int(w.at[1])) == p:
 			return false
-	return true
+	if _has_tall_grass:
+		return terrain[p.y][p.x] == "grass"
+	if terrain[p.y][p.x] == "cave":
+		return true
+	var lg: Array = legend.get(M.tiles[p.y][p.x], ["void"])
+	return String(lg[0]) in enc.get("roam_tiles", ["grass", "grass2", "flowers"])
 
 
 func _spawn_wild() -> void:
-	var pick := pick_entry(enc.get("roam", enc.get("grass", [])))
+	var table: Array = enc.get("grass", enc.get("roam", [])) if _has_tall_grass else enc.get("roam", enc.get("grass", []))
+	var pick := pick_entry(table)
 	if pick.is_empty():
 		return
 	var tiles := []
+	var min_d := 2.5 if _has_tall_grass else 4.0
 	for y in int(M.h):
 		for x in int(M.w):
 			var q := Vector2i(x, y)
-			if roam_ok(q) and q.distance_to(player) > 4 and not wilds.any(func(w): return w.pos == q) and not npcs.any(func(n): return n.pos == q):
+			if roam_ok(q) and q.distance_to(player) > min_d and not wilds.any(func(w): return w.pos == q) and not npcs.any(func(n): return n.pos == q):
 				tiles.append(q)
 	if tiles.is_empty():
 		return
@@ -845,6 +852,8 @@ func _draw_obj(o: Dictionary) -> void:
 	var cx := (float(o.at[0]) + float(o.w) / 2.0) * TS
 	if tex:
 		var sz := tex.get_size()
+		if String(o.sprite) == "market_stall" and int(o.get("w", 4)) <= 2:
+			sz = Vector2(32.0, 38.0)
 		var draw_x := cx - sz.x / 2.0
 		if o.has("door") and DOOR_ANCHOR_X.has(String(o.sprite)):
 			var door_cx := (float(o.door[0]) + 0.5) * TS

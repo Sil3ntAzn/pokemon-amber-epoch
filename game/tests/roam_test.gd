@@ -14,12 +14,17 @@ func _run() -> void:
 	root.add_child(w)
 	var gs := GameState.new()
 	w.load_map("route1", gs)
-	# find an open roaming patch 7 tiles wide
+	# verify all initially spawned wilds are inside tall grass
+	for wi in w.wilds:
+		if w.terrain[wi.pos.y][wi.pos.x] != "grass":
+			fails += 1
+			print("FAIL: wild spawned outside tall grass at ", wi.pos)
+	# find a tall-grass roaming patch 5 tiles wide
 	var spot := Vector2i(-1, -1)
 	for y in int(w.M.h):
-		for x in int(w.M.w) - 6:
+		for x in int(w.M.w) - 4:
 			var ok := true
-			for k in 7:
+			for k in 5:
 				ok = ok and w.roam_ok(Vector2i(x + k, y))
 			if ok:
 				spot = Vector2i(x, y)
@@ -27,7 +32,7 @@ func _run() -> void:
 		if spot.x >= 0:
 			break
 	if spot.x < 0:
-		print("FAIL: no open row on route1")
+		print("FAIL: no tall-grass row on route1")
 		quit(1)
 		return
 	w.wilds.clear()
