@@ -208,7 +208,7 @@ func _check_end() -> void:
 		w = 0
 	elif fled:
 		w = -1
-	if a == 0:
+	elif a == 0 and charm.is_empty() and tether.is_empty():
 		w = 1
 	elif b == 0:
 		w = 0

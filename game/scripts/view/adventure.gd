@@ -741,6 +741,11 @@ func _input(e: InputEvent) -> void:
 			toast("Quick saved.")
 			get_viewport().set_input_as_handled()
 			return
+		if e.keycode == KEY_F9 and world != null and dlg == null and not busy:
+			busy = true
+			_slots_menu(false)
+			get_viewport().set_input_as_handled()
+			return
 	if dlg == null:
 		return
 	if (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_Z, KEY_E]) or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
@@ -1362,7 +1367,13 @@ func _extras() -> void:
 		_button("Shiny dex", v, func():
 			m.queue_free()
 			_shiny_dex())
-		_button("← Back to Title  [Esc]", v, func(): m.queue_free()))
+		var close_slots := func():
+			if is_instance_valid(m):
+				m.queue_free()
+			if world != null:
+				busy = false
+		m.set_meta("esc_close", close_slots)
+		_button("← Back  [Esc]" if world != null else "← Back to Title  [Esc]", v, close_slots))
 
 
 func _go_main(mode: String) -> void:
@@ -1393,7 +1404,13 @@ func _shiny_dex() -> void:
 			tr.modulate = Color.WHITE if found.has(c.id) else Color(0, 0, 0, 0.6)
 			tr.tooltip_text = c.name if found.has(c.id) else "???"
 			grid.add_child(tr)
-		_button("← Back to Title  [Esc]", v, func(): m.queue_free()))
+		var close_slots := func():
+			if is_instance_valid(m):
+				m.queue_free()
+			if world != null:
+				busy = false
+		m.set_meta("esc_close", close_slots)
+		_button("← Back  [Esc]" if world != null else "← Back to Title  [Esc]", v, close_slots))
 
 
 ## Three save slots: load one, start a new game in one, or delete one (asks twice).
@@ -1434,6 +1451,7 @@ func _slots_menu(pick_for_new := false) -> void:
 				if not pick_for_new:
 					_button("Load", cv, func():
 						m.queue_free()
+						busy = false
 						gs = GameState.load_save(sl)
 						if gs == null:
 							toast("Slot %d couldn't be read." % sl)
@@ -1447,7 +1465,8 @@ func _slots_menu(pick_for_new := false) -> void:
 							gs = null
 							title_screen()
 							return
-						enter_map(gs.map, gs.pos, gs.facing), true)
+						enter_map(gs.map, gs.pos, gs.facing)
+						toast("Loaded Slot %d!" % sl), true)
 				var h := HBoxContainer.new()
 				cv.add_child(h)
 				if int(sm.get("total_caught", 0)) > 0:
@@ -1505,7 +1524,13 @@ func _slots_menu(pick_for_new := false) -> void:
 					m.queue_free()
 					GameState.slot = sl
 					new_game(), true)
-		_button("← Back to Title  [Esc]", v, func(): m.queue_free()))
+		var close_slots := func():
+			if is_instance_valid(m):
+				m.queue_free()
+			if world != null:
+				busy = false
+		m.set_meta("esc_close", close_slots)
+		_button("← Back  [Esc]" if world != null else "← Back to Title  [Esc]", v, close_slots))
 
 
 func _continue() -> void:
@@ -4006,8 +4031,8 @@ func _menu() -> void:
 	osb.shadow_color = Color(0, 0, 0, 0.45)
 	osb.shadow_size = 16
 	outer.add_theme_stylebox_override("panel", osb)
-	outer.position = Vector2(1290, 38)
-	outer.size = Vector2(308, 616)
+	outer.position = Vector2(1290, 26)
+	outer.size = Vector2(308, 646)
 	root.add_child(outer)
 	outer.create_tween().tween_property(outer, "position:x", 952.0, 0.14).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
@@ -4082,6 +4107,9 @@ func _menu() -> void:
 		["SAVE", "[F5]", Color("#3c9460"), "💾", func():
 			gs.save()
 			toast("Game saved!")],
+		["LOAD", "Save Slots [F9]", Color("#4a7cc4"), "📂", func():
+			root.queue_free()
+			_slots_menu(false)],
 		["OPTIONS", "Rules & Audio", Color("#5c6c84"), "⚙", _options],
 	]
 
@@ -4093,7 +4121,7 @@ func _menu() -> void:
 		var ico_txt: String = row[3]
 		var cb: Callable = row[4]
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(272, 44)
+		b.custom_minimum_size = Vector2(272, 40)
 		b.focus_mode = Control.FOCUS_ALL
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color("#ffffff")
