@@ -3085,6 +3085,7 @@ func battle_wild(c: Critter, opts := {}) -> Dictionary:
 	sim.resize_arena(float(DB.COMBAT.adventure_arena.width), float(DB.COMBAT.adventure_arena.height))
 	_arena_bounds(sim)
 	sim.night_or_cave = gs.is_night()
+	sim.already_caught = String(gs.dex.get(c.id, "")) == "caught"
 	sim.setup_party(1, 1)
 	var tips: Array = []
 	if opts.get("catch_tutorial", false):
@@ -3559,7 +3560,8 @@ func _new_entry(c: Critter, where: String) -> void:
 	var tr_id := String(dd.get("hidden_trait", dd.get("trait", ""))) if c.hidden else String(dd.get("trait", ""))
 	var tr_name := String(DB.TRAITS.get(tr_id, {}).get("name", tr_id))
 	info_v.add_child(_label("HT: %.1f m   ·   WT: %.1f kg   ·   Ability: %s" % [h_m, w_kg, tr_name if tr_name != "" else "None"], 14, Color("#9cd8ff"), false))
-	info_v.add_child(_label("HP %d   ·   ATK %d" % [c.hp, c.atk], 14, Color("#b8e6b8"), false))
+	var s6_c := Fusion.stats6(c.fusion_head, c.fusion_body, maxi(1, c.level)) if c.is_fused() else Rpg.stats6(c.id, maxi(1, c.level))
+	info_v.add_child(_label("HP %d  ·  ATK %d  ·  DEF %d  ·  SpA %d  ·  SpD %d  ·  SPE %d" % [c.hp, int(s6_c.atk), int(s6_c.def), int(s6_c.spa), int(s6_c.spd), int(s6_c.spe)], 13, Color("#b8e6b8"), false))
 
 	var dex_txt := String(dd.get("dex", "A newly catalogued Pokémon of the Kindle Isles."))
 	var dl := _label(dex_txt, 15, Color("#f2f0e6"), false)
@@ -6347,7 +6349,9 @@ func _dex_menu() -> void:
 		var htr_name := String(DB.COMBAT.get("traits", {}).get(htr_id, {}).get("name", htr_id))
 		var sig_name := String(DB.MOVES.get(String(d.get("signature", "")), {}).get("name", ""))
 		var hab := String(d.get("habitat", "Kindle Isles"))
-		dmeta.text = "HT: %.1f m (%d'%02d\")  ·  WT: %.1f kg (%.1f lbs)  ·  ATK %d / HP %d\nAbility: %s%s%s  ·  Habitat: %s" % [h_m, h_ft, h_in, w_kg, w_lbs, int(d.atk), int(d.hp), tr_name, " · ★ Hidden: " + htr_name if htr_name != "" else "", " · Sig: " + sig_name if sig_name != "" else "", hab]
+		var bs_d: Dictionary = d.get("base_stats", {})
+		var bs_txt := "Base: HP %d / Atk %d / Def %d / SpA %d / SpD %d / Spe %d" % [int(bs_d.get("hp", 70)), int(bs_d.get("atk", 70)), int(bs_d.get("def", 70)), int(bs_d.get("spa", 70)), int(bs_d.get("spd", 70)), int(bs_d.get("spe", 70))] if not bs_d.is_empty() else ("ATK %d / HP %d" % [int(d.atk), int(d.hp)])
+		dmeta.text = "HT: %.1f m (%d'%02d\")  ·  WT: %.1f kg (%.1f lbs)  ·  %s\nAbility: %s%s%s  ·  Habitat: %s" % [h_m, h_ft, h_in, w_kg, w_lbs, bs_txt, tr_name, " · ★ Hidden: " + htr_name if htr_name != "" else "", " · Sig: " + sig_name if sig_name != "" else "", hab]
 		Sfx.play("cry_" + String(d.id), -4.0, 0.0)
 		var body_txt := String(d.get("dex", "")) if st == "caught" else "Seen in battle. Catch to unlock full Pokédex research."
 		for ev in d.get("evolutions", []):
@@ -6800,7 +6804,9 @@ func _fusion_lab_menu(super_splicer := false, mode := "fuse", note := "") -> voi
 					var spr := _title_anim("%s.%s" % [prev.head_id, prev.body_id], "shiny" if prev.shiny else "", Vector2(128, 128))
 					mid.add_child(spr)
 					mid.add_child(_label("%s  Lv%d%s" % [String(prev.name).to_upper(), int(prev.level), " ★" if prev.shiny else ""], 20, Color("#ffe680") if prev.shiny else Color.WHITE))
+					var p6 := Fusion.stats6(String(prev.head_id), String(prev.body_id), int(prev.level))
 					mid.add_child(_label("Types: %s · HP %d · ATK %d" % ["/".join(prev.types), int(prev.hp), int(prev.atk)], 13, Color("#a8e6cf"), false))
+					mid.add_child(_label("DEF %d · SpA %d · SpD %d · SPE %d" % [int(p6.def), int(p6.spa), int(p6.spd), int(p6.spe)], 12, Color("#b8d4ff"), false))
 					_button("⇄ Swap Head / Body", mid, func():
 						var tmp := _fuse_head
 						_fuse_head = _fuse_body

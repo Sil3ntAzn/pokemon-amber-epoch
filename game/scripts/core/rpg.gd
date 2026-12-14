@@ -20,6 +20,33 @@ static func R() -> Dictionary:
 	return DB.RPG
 
 
+## Full 6-stat Infinite Fusion 2 / mainline block at a level: {hp, atk, def, spa, spd, spe}.
+static func stats6(cid: String, level: int) -> Dictionary:
+	ensure()
+	var d: Dictionary = DB.DEFS.get(cid, {})
+	var bs: Dictionary = d.get("base_stats", {})
+	var lv: Dictionary = PROG.leveling
+	var L := float(maxi(1, level))
+	var iv := float(lv.iv)
+	var b_hp := float(bs.get("hp", float(d.get("hp", 5)) * float(lv.base_mult)))
+	var b_atk := float(bs.get("atk", float(d.get("atk", 5)) * float(lv.base_mult)))
+	var b_def := float(bs.get("def", float(d.get("hp", 5)) * float(lv.base_mult)))
+	var b_spa := float(bs.get("spa", float(d.get("atk", 5)) * float(lv.base_mult)))
+	var b_spd := float(bs.get("spd", float(d.get("hp", 5)) * float(lv.base_mult)))
+	var b_spe := float(bs.get("spe", 65.0))
+	var hp_v := maxi(10, int((floorf((2.0 * b_hp + iv) * L / 100.0) + L + 10.0) * float(lv.hp_scale)))
+	var calc := func(b: float) -> int:
+		return maxi(5, int(floorf((2.0 * b + iv) * L / 100.0) + 5.0))
+	return {
+		"hp": hp_v,
+		"atk": calc.call(b_atk),
+		"def": calc.call(b_def),
+		"spa": calc.call(b_spa),
+		"spd": calc.call(b_spd),
+		"spe": calc.call(b_spe),
+	}
+
+
 ## [atk, max_hp] of a species at a level: the classic stat formula with perfect IVs (progression.json "leveling").
 static func stats(cid: String, level: int) -> Array:
 	ensure()
@@ -76,6 +103,11 @@ static func make(cid: String, level: int, shiny_roll := true) -> Critter:
 	var st := stats(cid, level)
 	c.atk = st[0]
 	c.hp = st[1]
+	var s6 := stats6(cid, level)
+	c.def_stat = int(s6.def)
+	c.spa = int(s6.spa)
+	c.spd = int(s6.spd)
+	c.spe = int(s6.spe)
 	c.cur_hp = c.hp
 	for l in DB.DEFS[cid].get("learnset", []):
 		if int(l[0]) <= level and not (l[1] in c.moves):
@@ -89,10 +121,15 @@ static func make(cid: String, level: int, shiny_roll := true) -> Critter:
 
 static func recompute(c: Critter) -> void:
 	var st := Fusion.stats(c.fusion_head, c.fusion_body, c.level) if c.is_fused() else stats(c.id, c.level)
+	var s6 := Fusion.stats6(c.fusion_head, c.fusion_body, c.level) if c.is_fused() else stats6(c.id, c.level)
 	var lost := c.hp - c.cur_hp
 	var ds_bonus := int(Fusion.CFG.get("double_shiny_atk_bonus", 1)) if (c.is_fused() and bool(c.fusion_data.get("double_shiny", false))) else 0
 	c.atk = st[0] + (1 if c.gold else 0) + ds_bonus
 	c.hp = st[1]
+	c.def_stat = int(s6.def)
+	c.spa = int(s6.spa)
+	c.spd = int(s6.spd)
+	c.spe = int(s6.spe)
 	c.cur_hp = clampi(c.hp - lost, 0, c.hp)
 
 
@@ -278,7 +315,9 @@ static func catch_chance(u: BattleUnit, charm_id: String, lead: Critter, ctx: Di
 			var hit_weight: bool = bi.has("min_weight") and float(d.get("weight", 50.0)) >= float(bi.min_weight)
 			var hit_after: bool = bi.has("after") and float(ctx.get("t", 0.0)) >= float(bi.after)
 			if (bi.has("status") and u.has_status(bi.status)) or hit_type or hit_weight or hit_after \
-					or (bi.has("before") and float(ctx.get("t", 99.0)) < float(bi.before)) or (bi.get("night_or_cave", false) and ctx.get("night_or_cave", false)):
+					or (bi.has("before") and float(ctx.get("t", 99.0)) < float(bi.before)) \
+					or (bi.get("night_or_cave", false) and ctx.get("night_or_cave", false)) \
+					or (bi.get("already_caught", false) and ctx.get("already_caught", false)):
 				cb *= float(bi.mult)
 	ch *= cb
 	if lead:

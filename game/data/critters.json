@@ -153,7 +153,15 @@
       "hidden_trait": "early_riser",
       "weight": 5.9,
       "height": 0.4,
-      "habitat": "Route 1 · Cycad Trail, Route 5 · Highbough Spans"
+      "habitat": "Route 1 · Cycad Trail, Route 5 · Highbough Spans",
+      "base_stats": {
+        "hp": 31,
+        "atk": 30,
+        "def": 30,
+        "spa": 25,
+        "spd": 36,
+        "spe": 68
+      }
     },
     {
       "id": "cinderkit",
@@ -209,7 +217,15 @@
       "hidden_trait": "sun_bather",
       "weight": 8.6,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 40,
+        "atk": 36,
+        "def": 38,
+        "spa": 29,
+        "spd": 45,
+        "spe": 50
+      }
     },
     {
       "id": "puddlefin",
@@ -255,7 +271,15 @@
       "hidden_trait": "undercurrent",
       "weight": 7.8,
       "height": 0.5,
-      "habitat": "Route 4 · Tarbog Walkways, Route 6 · Thunderfen, Route 9 · Glacial Coast"
+      "habitat": "Route 4 · Tarbog Walkways, Route 6 · Thunderfen, Route 9 · Glacial Coast",
+      "base_stats": {
+        "hp": 40,
+        "atk": 28,
+        "def": 45,
+        "spa": 37,
+        "spd": 45,
+        "spe": 38
+      }
     },
     {
       "id": "sproutling",
@@ -309,7 +333,15 @@
       "hidden_trait": "leaf_eater",
       "weight": 6.4,
       "height": 0.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 40,
+        "atk": 28,
+        "def": 38,
+        "spa": 37,
+        "spd": 45,
+        "spe": 50
+      }
     },
     {
       "id": "wisplet",
@@ -375,7 +407,15 @@
       "gait": "float",
       "weight": 1.2,
       "height": 0.4,
-      "habitat": "Route 1 · Cycad Trail, Route 4 · Tarbog Walkways"
+      "habitat": "Route 1 · Cycad Trail, Route 4 · Tarbog Walkways",
+      "base_stats": {
+        "hp": 30,
+        "atk": 28,
+        "def": 30,
+        "spa": 37,
+        "spd": 30,
+        "spe": 68
+      }
     },
     {
       "id": "pebblit",
@@ -433,7 +473,15 @@
       "hidden_trait": "sand_skin",
       "weight": 19.5,
       "height": 0.5,
-      "habitat": "Route 1 · Cycad Trail, Route 2 · Conifer Brook, Route 3 · Basalt Ledge"
+      "habitat": "Route 1 · Cycad Trail, Route 2 · Conifer Brook, Route 3 · Basalt Ledge",
+      "base_stats": {
+        "hp": 40,
+        "atk": 30,
+        "def": 45,
+        "spa": 25,
+        "spd": 38,
+        "spe": 38
+      }
     },
     {
       "id": "voltmouse",
@@ -493,7 +541,15 @@
       "hidden_trait": "early_riser",
       "weight": 19.3,
       "height": 0.9,
-      "habitat": "Route 6 · Thunderfen"
+      "habitat": "Route 6 · Thunderfen",
+      "base_stats": {
+        "hp": 31,
+        "atk": 36,
+        "def": 30,
+        "spa": 29,
+        "spd": 36,
+        "spe": 76
+      }
     },
     {
       "id": "cinderpup",
@@ -548,7 +604,15 @@
       "hidden_trait": "sun_bather",
       "weight": 19.3,
       "height": 0.9,
-      "habitat": "Route 2 · Conifer Brook"
+      "habitat": "Route 2 · Conifer Brook",
+      "base_stats": {
+        "hp": 31,
+        "atk": 47,
+        "def": 30,
+        "spa": 37,
+        "spd": 36,
+        "spe": 58
+      }
     },
     {
       "id": "shellguard",
@@ -606,7 +670,15 @@
       "gait": "stomp",
       "weight": 39.6,
       "height": 0.9,
-      "habitat": "Fernhollow, Route 3 · Basalt Ledge"
+      "habitat": "Fernhollow, Route 3 · Basalt Ledge",
+      "base_stats": {
+        "hp": 50,
+        "atk": 28,
+        "def": 55,
+        "spa": 37,
+        "spd": 54,
+        "spe": 46
+      }
     },
     {
       "id": "mosslet",
@@ -654,7 +726,15 @@
       "gait": "stomp",
       "weight": 4.5,
       "height": 0.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 31,
+        "atk": 25,
+        "def": 30,
+        "spa": 30,
+        "spd": 36,
+        "spe": 50
+      }
     },
     {
       "id": "mossback",
@@ -706,7 +786,15 @@
       "gait": "stomp",
       "weight": 18.2,
       "height": 0.6,
-      "habitat": "Route 1 · Cycad Trail, Route 4 · Tarbog Walkways, Route 6 · Thunderfen"
+      "habitat": "Route 1 · Cycad Trail, Route 4 · Tarbog Walkways, Route 6 · Thunderfen",
+      "base_stats": {
+        "hp": 40,
+        "atk": 28,
+        "def": 38,
+        "spa": 37,
+        "spd": 45,
+        "spe": 58
+      }
     },
     {
       "id": "mindmote",
@@ -759,7 +847,15 @@
       "gait": "float",
       "weight": 7.4,
       "height": 0.6,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 31,
+        "atk": 28,
+        "def": 30,
+        "spa": 37,
+        "spd": 36,
+        "spe": 76
+      }
     },
     {
       "id": "gloomoth",
@@ -819,7 +915,15 @@
       "gait": "fly",
       "weight": 3.8,
       "height": 0.8,
-      "habitat": "Route 4 · Tarbog Walkways"
+      "habitat": "Route 4 · Tarbog Walkways",
+      "base_stats": {
+        "hp": 31,
+        "atk": 47,
+        "def": 30,
+        "spa": 37,
+        "spd": 30,
+        "spe": 76
+      }
     },
     {
       "id": "rockram",
@@ -880,7 +984,15 @@
       "hidden_trait": "sharp_claws",
       "weight": 30.4,
       "height": 0.9,
-      "habitat": "Route 2 · Conifer Brook, Route 3 · Basalt Ledge, Route 8 · Fangcrest Ridge"
+      "habitat": "Route 2 · Conifer Brook, Route 3 · Basalt Ledge, Route 8 · Fangcrest Ridge",
+      "base_stats": {
+        "hp": 40,
+        "atk": 47,
+        "def": 45,
+        "spa": 37,
+        "spd": 38,
+        "spe": 46
+      }
     },
     {
       "id": "zaplet",
@@ -928,7 +1040,15 @@
       "gait": "fly",
       "weight": 2.8,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 30,
+        "atk": 36,
+        "def": 30,
+        "spa": 29,
+        "spd": 30,
+        "spe": 68
+      }
     },
     {
       "id": "stormhawk",
@@ -972,7 +1092,15 @@
       "gait": "fly",
       "weight": 17.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 40,
+        "atk": 47,
+        "def": 38,
+        "spa": 37,
+        "spd": 45,
+        "spe": 84
+      }
     },
     {
       "id": "kindlehog",
@@ -1018,7 +1146,15 @@
       "adventure_only": true,
       "weight": 4.8,
       "height": 0.5,
-      "habitat": "Route 2 · Conifer Brook"
+      "habitat": "Route 2 · Conifer Brook",
+      "base_stats": {
+        "hp": 31,
+        "atk": 30,
+        "def": 30,
+        "spa": 25,
+        "spd": 36,
+        "spe": 50
+      }
     },
     {
       "id": "blazeboar",
@@ -1070,7 +1206,15 @@
       "hidden_trait": "sharp_claws",
       "weight": 37.9,
       "height": 1.2,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 40,
+        "atk": 57,
+        "def": 38,
+        "spa": 45,
+        "spd": 45,
+        "spe": 66
+      }
     },
     {
       "id": "tidecaller",
@@ -1125,7 +1269,15 @@
       "gait": "slither",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Fernhollow, Route 3 · Basalt Ledge, Route 4 · Tarbog Walkways"
+      "habitat": "Fernhollow, Route 3 · Basalt Ledge, Route 4 · Tarbog Walkways",
+      "base_stats": {
+        "hp": 50,
+        "atk": 36,
+        "def": 55,
+        "spa": 48,
+        "spd": 54,
+        "spe": 54
+      }
     },
     {
       "id": "thornlet",
@@ -1172,7 +1324,15 @@
       "adventure_only": true,
       "weight": 2.9,
       "height": 0.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 30,
+        "atk": 25,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 50
+      }
     },
     {
       "id": "thornbeast",
@@ -1215,7 +1375,15 @@
       "hidden_trait": "toxic_spines",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 31,
+        "atk": 28,
+        "def": 30,
+        "spa": 37,
+        "spd": 36,
+        "spe": 66
+      }
     },
     {
       "id": "phantomask",
@@ -1259,7 +1427,15 @@
       "gait": "float",
       "weight": 8.1,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 31,
+        "atk": 36,
+        "def": 30,
+        "spa": 48,
+        "spd": 36,
+        "spe": 84
+      }
     },
     {
       "id": "psypup",
@@ -1318,7 +1494,15 @@
       ],
       "weight": 19.3,
       "height": 0.9,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 40,
+        "atk": 36,
+        "def": 38,
+        "spa": 48,
+        "spd": 45,
+        "spe": 66
+      }
     },
     {
       "id": "seerhound",
@@ -1363,7 +1547,15 @@
       "adventure_only": true,
       "weight": 54.5,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 52,
+        "def": 54,
+        "spa": 69,
+        "spd": 63,
+        "spe": 82
+      }
     },
     {
       "id": "drakeling",
@@ -1423,7 +1615,15 @@
       "hidden_trait": "sand_skin",
       "weight": 48.8,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 50,
+        "atk": 47,
+        "def": 46,
+        "spa": 37,
+        "spd": 46,
+        "spe": 84
+      }
     },
     {
       "id": "thunderox",
@@ -1477,7 +1677,15 @@
       "gait": "stomp",
       "weight": 74.5,
       "height": 1.6,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 57,
+        "def": 54,
+        "spa": 45,
+        "spd": 63,
+        "spe": 92
+      }
     },
     {
       "id": "pummeroo",
@@ -1524,7 +1732,15 @@
       "adventure_only": true,
       "weight": 7.4,
       "height": 0.6,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 31,
+        "atk": 47,
+        "def": 30,
+        "spa": 37,
+        "spd": 30,
+        "spe": 58
+      }
     },
     {
       "id": "magmaroo",
@@ -1576,7 +1792,15 @@
       "hidden_trait": "ember_hide",
       "weight": 45.8,
       "height": 1.3,
-      "habitat": "Route 11 · Cinder Stair"
+      "habitat": "Route 11 · Cinder Stair",
+      "base_stats": {
+        "hp": 50,
+        "atk": 68,
+        "def": 46,
+        "spa": 54,
+        "spd": 46,
+        "spe": 74
+      }
     },
     {
       "id": "coralit",
@@ -1624,7 +1848,15 @@
       "gait": "stomp",
       "weight": 7.6,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 40,
+        "atk": 25,
+        "def": 45,
+        "spa": 30,
+        "spd": 45,
+        "spe": 46
+      }
     },
     {
       "id": "coralord",
@@ -1669,7 +1901,15 @@
       "gait": "stomp",
       "weight": 101.1,
       "height": 1.5,
-      "habitat": "Ammonite Cliffs"
+      "habitat": "Ammonite Cliffs",
+      "base_stats": {
+        "hp": 78,
+        "atk": 36,
+        "def": 82,
+        "spa": 48,
+        "spd": 81,
+        "spe": 62
+      }
     },
     {
       "id": "fawnbloom",
@@ -1716,7 +1956,15 @@
       "adventure_only": true,
       "weight": 7.4,
       "height": 0.6,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 31,
+        "atk": 28,
+        "def": 30,
+        "spa": 37,
+        "spd": 36,
+        "spe": 58
+      }
     },
     {
       "id": "bloomstag",
@@ -1762,7 +2010,15 @@
       "hidden_trait": "leaf_eater",
       "weight": 45.8,
       "height": 1.3,
-      "habitat": "Route 10 · Fossilway"
+      "habitat": "Route 10 · Fossilway",
+      "base_stats": {
+        "hp": 50,
+        "atk": 44,
+        "def": 46,
+        "spa": 58,
+        "spd": 54,
+        "spe": 74
+      }
     },
     {
       "id": "gravelgolem",
@@ -1816,7 +2072,15 @@
       "gait": "stomp",
       "weight": 300.0,
       "height": 1.7,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 69,
+        "atk": 57,
+        "def": 73,
+        "spa": 45,
+        "spd": 61,
+        "spe": 62
+      }
     },
     {
       "id": "hexlet",
@@ -1865,7 +2129,15 @@
       "gait": "fly",
       "weight": 2.8,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 31,
+        "atk": 25,
+        "def": 30,
+        "spa": 30,
+        "spd": 36,
+        "spe": 76
+      }
     },
     {
       "id": "hexowl",
@@ -1916,7 +2188,15 @@
       "gait": "fly",
       "weight": 17.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 36,
+        "def": 54,
+        "spa": 48,
+        "spd": 63,
+        "spe": 92
+      }
     },
     {
       "id": "glimmite",
@@ -1964,7 +2244,15 @@
       "adventure_only": true,
       "weight": 1.2,
       "height": 0.3,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 31,
+        "atk": 28,
+        "def": 30,
+        "spa": 37,
+        "spd": 36,
+        "spe": 58
+      }
     },
     {
       "id": "spectrail",
@@ -2016,7 +2304,15 @@
       "hidden_trait": "toxic_spines",
       "weight": 12.0,
       "height": 1.3,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 50,
+        "atk": 44,
+        "def": 46,
+        "spa": 58,
+        "spd": 54,
+        "spe": 74
+      }
     },
     {
       "id": "voltwyrm",
@@ -2077,7 +2373,15 @@
       "gait": "slither",
       "weight": 54.5,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 68,
+        "def": 54,
+        "spa": 54,
+        "spd": 54,
+        "spe": 100
+      }
     },
     {
       "id": "infernix",
@@ -2115,7 +2419,15 @@
       "hidden_trait": "sun_bather",
       "weight": 54.5,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 68,
+        "def": 54,
+        "spa": 54,
+        "spd": 63,
+        "spe": 82
+      }
     },
     {
       "id": "leviawave",
@@ -2164,7 +2476,15 @@
       "gait": "slither",
       "weight": 111.6,
       "height": 1.9,
-      "habitat": "Route 4 · Tarbog Walkways, Route 9 · Glacial Coast"
+      "habitat": "Route 4 · Tarbog Walkways, Route 9 · Glacial Coast",
+      "base_stats": {
+        "hp": 88,
+        "atk": 44,
+        "def": 91,
+        "spa": 58,
+        "spd": 90,
+        "spe": 70
+      }
     },
     {
       "id": "elderoak",
@@ -2210,7 +2530,15 @@
       "gait": "stomp",
       "weight": 320.0,
       "height": 2.8,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 69,
+        "atk": 52,
+        "def": 61,
+        "spa": 69,
+        "spd": 72,
+        "spe": 82
+      }
     },
     {
       "id": "shadewraith",
@@ -2263,7 +2591,15 @@
       "gait": "fly",
       "weight": 14.3,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 50,
+        "atk": 68,
+        "def": 46,
+        "spa": 54,
+        "spd": 46,
+        "spe": 100
+      }
     },
     {
       "id": "zapcoil",
@@ -2316,7 +2652,15 @@
       "gait": "slither",
       "weight": 45.8,
       "height": 1.3,
-      "habitat": "Route 6 · Thunderfen"
+      "habitat": "Route 6 · Thunderfen",
+      "base_stats": {
+        "hp": 69,
+        "atk": 57,
+        "def": 61,
+        "spa": 45,
+        "spd": 72,
+        "spe": 100
+      }
     },
     {
       "id": "seermoth",
@@ -2368,7 +2712,15 @@
       "gait": "fly",
       "weight": 14.3,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 78,
+        "atk": 57,
+        "def": 69,
+        "spa": 45,
+        "spd": 69,
+        "spe": 100
+      }
     },
     {
       "id": "skyserpent",
@@ -2413,7 +2765,15 @@
       "gait": "fly",
       "weight": 64.6,
       "height": 1.9,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 78,
+        "atk": 89,
+        "def": 69,
+        "spa": 71,
+        "spd": 69,
+        "spe": 108
+      }
     },
     {
       "id": "titanshell",
@@ -2467,7 +2827,15 @@
       "gait": "stomp",
       "weight": 385.0,
       "height": 2.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 126,
+        "atk": 78,
+        "def": 128,
+        "spa": 62,
+        "spd": 108,
+        "spe": 78
+      }
     },
     {
       "id": "cosmind",
@@ -2514,7 +2882,15 @@
       "gait": "float",
       "weight": 98.3,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 88,
+        "atk": 61,
+        "def": 77,
+        "spa": 80,
+        "spd": 90,
+        "spe": 108
+      }
     },
     {
       "id": "pyrophoenix",
@@ -2565,7 +2941,15 @@
       "gait": "fly",
       "weight": 56.9,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 89,
+        "def": 54,
+        "spa": 71,
+        "spd": 63,
+        "spe": 108
+      }
     },
     {
       "id": "voltaros",
@@ -2613,7 +2997,15 @@
       "hidden_trait": "early_riser",
       "weight": 98.3,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 69,
+        "atk": 78,
+        "def": 61,
+        "spa": 62,
+        "spd": 72,
+        "spe": 108
+      }
     },
     {
       "id": "pyrrhosk",
@@ -2659,7 +3051,15 @@
       "weight": 420.0,
       "height": 3.2,
       "habitat": "Ember Canyon · Magma Lair",
-      "hidden_trait": "ember_eater"
+      "hidden_trait": "ember_eater",
+      "base_stats": {
+        "hp": 126,
+        "atk": 110,
+        "def": 108,
+        "spa": 87,
+        "spd": 126,
+        "spe": 98
+      }
     },
     {
       "id": "morrowisp",
@@ -2705,7 +3105,15 @@
       "weight": 48.0,
       "height": 2.4,
       "habitat": "Lanternmire · Fog Isle Sanctum",
-      "hidden_trait": "eclipse"
+      "hidden_trait": "eclipse",
+      "base_stats": {
+        "hp": 136,
+        "atk": 69,
+        "def": 115,
+        "spa": 91,
+        "spd": 135,
+        "spe": 116
+      }
     },
     {
       "id": "fulgaron",
@@ -2751,7 +3159,15 @@
       "weight": 380.0,
       "height": 2.9,
       "habitat": "Storm City · Turbine Summit",
-      "hidden_trait": "storm_crown"
+      "hidden_trait": "storm_crown",
+      "base_stats": {
+        "hp": 107,
+        "atk": 121,
+        "def": 92,
+        "spa": 96,
+        "spd": 108,
+        "spe": 116
+      }
     },
     {
       "id": "sarcolith",
@@ -2797,7 +3213,15 @@
       "weight": 490.0,
       "height": 3.0,
       "habitat": "Sunbone Citadel · Ancient Palace",
-      "hidden_trait": "stonewill"
+      "hidden_trait": "stonewill",
+      "base_stats": {
+        "hp": 160,
+        "atk": 78,
+        "def": 165,
+        "spa": 62,
+        "spd": 165,
+        "spe": 86
+      }
     },
     {
       "id": "thalassyr",
@@ -2843,7 +3267,15 @@
       "weight": 340.0,
       "height": 4.2,
       "habitat": "Frozen Ruins · Glacial Sea",
-      "hidden_trait": "undercurrent"
+      "hidden_trait": "undercurrent",
+      "base_stats": {
+        "hp": 154,
+        "atk": 77,
+        "def": 156,
+        "spa": 102,
+        "spd": 153,
+        "spe": 86
+      }
     },
     {
       "id": "aurelith",
@@ -2889,7 +3321,15 @@
       "weight": 440.0,
       "height": 3.6,
       "habitat": "Crown Summit · Golden Shrine",
-      "hidden_trait": "thick_scales"
+      "hidden_trait": "thick_scales",
+      "base_stats": {
+        "hp": 145,
+        "atk": 142,
+        "def": 123,
+        "spa": 113,
+        "spd": 123,
+        "spe": 116
+      }
     },
     {
       "id": "elderbough",
@@ -2935,7 +3375,15 @@
       "weight": 480.0,
       "height": 3.8,
       "habitat": "Primeval Forest · Sleeping Grove",
-      "hidden_trait": "living_grove"
+      "hidden_trait": "living_grove",
+      "base_stats": {
+        "hp": 160,
+        "atk": 69,
+        "def": 138,
+        "spa": 91,
+        "spd": 162,
+        "spe": 98
+      }
     },
     {
       "id": "echo",
@@ -2976,7 +3424,15 @@
       "weight": 12.0,
       "height": 1.5,
       "habitat": "Mirror Pools & Ancient Ruins",
-      "hidden_trait": "night_owl"
+      "hidden_trait": "night_owl",
+      "base_stats": {
+        "hp": 116,
+        "atk": 77,
+        "def": 100,
+        "spa": 102,
+        "spd": 117,
+        "spe": 116
+      }
     },
     {
       "id": "pyrevix",
@@ -3023,7 +3479,15 @@
       "hidden_trait": "sun_bather",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 50,
+        "atk": 57,
+        "def": 46,
+        "spa": 45,
+        "spd": 54,
+        "spe": 66
+      }
     },
     {
       "id": "vulpheron",
@@ -3068,7 +3532,15 @@
       "hidden_trait": "static_fur",
       "weight": 98.3,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 98,
+        "atk": 89,
+        "def": 84,
+        "spa": 71,
+        "spd": 99,
+        "spe": 90
+      }
     },
     {
       "id": "tidalisk",
@@ -3116,7 +3588,15 @@
       "gait": "slither",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 44,
+        "def": 64,
+        "spa": 58,
+        "spd": 63,
+        "spe": 54
+      }
     },
     {
       "id": "maristelle",
@@ -3162,7 +3642,15 @@
       "gait": "float",
       "weight": 98.3,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 116,
+        "atk": 69,
+        "def": 119,
+        "spa": 91,
+        "spd": 117,
+        "spe": 108
+      }
     },
     {
       "id": "thornpup",
@@ -3209,7 +3697,15 @@
       "hidden_trait": "leaf_eater",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 50,
+        "atk": 52,
+        "def": 46,
+        "spa": 69,
+        "spd": 54,
+        "spe": 66
+      }
     },
     {
       "id": "verdalune",
@@ -3254,7 +3750,15 @@
       "hidden_trait": "stonewill",
       "weight": 155.2,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 126,
+        "atk": 77,
+        "def": 108,
+        "spa": 102,
+        "spd": 126,
+        "spe": 90
+      }
     },
     {
       "id": "lumiwisp",
@@ -3298,7 +3802,15 @@
       "gait": "float",
       "weight": 1.4,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 44,
+        "def": 54,
+        "spa": 58,
+        "spd": 63,
+        "spe": 92
+      }
     },
     {
       "id": "nyxaurel",
@@ -3347,7 +3859,15 @@
       "weight": 410.0,
       "height": 5.4,
       "habitat": "Eclipse Skies above Crown Summit",
-      "hidden_trait": "fearless"
+      "hidden_trait": "fearless",
+      "base_stats": {
+        "hp": 136,
+        "atk": 131,
+        "def": 115,
+        "spa": 104,
+        "spd": 115,
+        "spe": 116
+      }
     },
     {
       "id": "seedling",
@@ -3387,7 +3907,15 @@
       "height": 0.5,
       "habitat": "Evolution · Kindle Isles",
       "trait": "wildgrowth",
-      "hidden_trait": "sun_bather"
+      "hidden_trait": "sun_bather",
+      "base_stats": {
+        "hp": 30,
+        "atk": 25,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 50
+      }
     },
     {
       "id": "sapling",
@@ -3426,7 +3954,15 @@
       "height": 0.9,
       "habitat": "Evolution · Kindle Isles",
       "trait": "regrowth",
-      "hidden_trait": "sun_bather"
+      "hidden_trait": "sun_bather",
+      "base_stats": {
+        "hp": 40,
+        "atk": 36,
+        "def": 38,
+        "spa": 48,
+        "spd": 45,
+        "spe": 58
+      }
     },
     {
       "id": "spirolith",
@@ -3479,7 +4015,15 @@
       "gait": "float",
       "weight": 16.9,
       "height": 0.7,
-      "habitat": "Fernhollow, Route 3 · Basalt Ledge, Ammonite Cliffs"
+      "habitat": "Fernhollow, Route 3 · Basalt Ledge, Ammonite Cliffs",
+      "base_stats": {
+        "hp": 50,
+        "atk": 36,
+        "def": 55,
+        "spa": 29,
+        "spd": 46,
+        "spe": 76
+      }
     },
     {
       "id": "abyssmaw",
@@ -3524,7 +4068,15 @@
       "gait": "slither",
       "weight": 215.0,
       "height": 2.2,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 78,
+        "atk": 68,
+        "def": 82,
+        "spa": 54,
+        "spd": 69,
+        "spe": 70
+      }
     },
     {
       "id": "talonyx",
@@ -3576,7 +4128,15 @@
       "hidden_trait": "crushing_bite",
       "weight": 16.9,
       "height": 0.7,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 40,
+        "atk": 47,
+        "def": 45,
+        "spa": 37,
+        "spd": 38,
+        "spe": 46
+      }
     },
     {
       "id": "raptoryx",
@@ -3621,7 +4181,15 @@
       "gait": "fly",
       "weight": 48.0,
       "height": 1.5,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 89,
+        "def": 64,
+        "spa": 71,
+        "spd": 54,
+        "spe": 100
+      }
     },
     {
       "id": "aeonyx",
@@ -3683,7 +4251,15 @@
       "weight": 740.0,
       "height": 3.4,
       "habitat": "Sunbone Citadel · Amber Heart Fossil",
-      "hidden_trait": "tyrant_crown"
+      "hidden_trait": "tyrant_crown",
+      "base_stats": {
+        "hp": 100,
+        "atk": 135,
+        "def": 125,
+        "spa": 100,
+        "spd": 95,
+        "spe": 85
+      }
     },
     {
       "id": "fernling",
@@ -3732,7 +4308,15 @@
       "hidden_trait": "leaf_eater",
       "weight": 7.4,
       "height": 0.6,
-      "habitat": "Route 5 · Highbough Spans, Route 6 · Thunderfen"
+      "habitat": "Route 5 · Highbough Spans, Route 6 · Thunderfen",
+      "base_stats": {
+        "hp": 40,
+        "atk": 28,
+        "def": 38,
+        "spa": 37,
+        "spd": 45,
+        "spe": 50
+      }
     },
     {
       "id": "fernodon",
@@ -3776,7 +4360,15 @@
       "gait": "stomp",
       "weight": 54.5,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 78,
+        "atk": 57,
+        "def": 82,
+        "spa": 45,
+        "spd": 81,
+        "spe": 62
+      }
     },
     {
       "id": "pteryl",
@@ -3834,7 +4426,15 @@
       "gait": "fly",
       "weight": 4.5,
       "height": 0.6,
-      "habitat": "Route 2 · Conifer Brook, Route 3 · Basalt Ledge, Route 5 · Highbough Spans"
+      "habitat": "Route 2 · Conifer Brook, Route 3 · Basalt Ledge, Route 5 · Highbough Spans",
+      "base_stats": {
+        "hp": 31,
+        "atk": 36,
+        "def": 30,
+        "spa": 29,
+        "spd": 30,
+        "spe": 68
+      }
     },
     {
       "id": "pterion",
@@ -3878,7 +4478,15 @@
       "gait": "fly",
       "weight": 31.5,
       "height": 1.4,
-      "habitat": "Route 10 · Fossilway"
+      "habitat": "Route 10 · Fossilway",
+      "base_stats": {
+        "hp": 50,
+        "atk": 68,
+        "def": 46,
+        "spa": 54,
+        "spd": 46,
+        "spe": 92
+      }
     },
     {
       "id": "raptling",
@@ -3930,7 +4538,15 @@
       "hidden_trait": "sharp_claws",
       "weight": 6.2,
       "height": 0.7,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 40,
+        "atk": 47,
+        "def": 38,
+        "spa": 37,
+        "spd": 38,
+        "spe": 76
+      }
     },
     {
       "id": "velocirend",
@@ -3973,7 +4589,15 @@
       "hidden_trait": "sharp_claws",
       "weight": 26.5,
       "height": 1.3,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 60,
+        "atk": 89,
+        "def": 54,
+        "spa": 71,
+        "spd": 54,
+        "spe": 100
+      }
     },
     {
       "id": "ambersting",
@@ -4017,7 +4641,15 @@
       "gait": "fly",
       "weight": 39.0,
       "height": 1.0,
-      "habitat": "Route 7 · Redrock Saltpan"
+      "habitat": "Route 7 · Redrock Saltpan",
+      "base_stats": {
+        "hp": 40,
+        "atk": 57,
+        "def": 38,
+        "spa": 45,
+        "spd": 38,
+        "spe": 84
+      }
     },
     {
       "id": "cryodon",
@@ -4075,7 +4707,15 @@
       "weight": 680.0,
       "height": 3.2,
       "habitat": "Frosthearth Glacier · Glacier Skull Fossil",
-      "hidden_trait": "snow_coat"
+      "hidden_trait": "snow_coat",
+      "base_stats": {
+        "hp": 110,
+        "atk": 95,
+        "def": 100,
+        "spa": 135,
+        "spd": 120,
+        "spe": 80
+      }
     },
     {
       "id": "voltaptera",
@@ -4129,7 +4769,15 @@
       "weight": 245.0,
       "height": 3.0,
       "habitat": "Storm City · Storm Wing Fossil",
-      "hidden_trait": "tailwind"
+      "hidden_trait": "tailwind",
+      "base_stats": {
+        "hp": 85,
+        "atk": 115,
+        "def": 80,
+        "spa": 135,
+        "spd": 90,
+        "spe": 135
+      }
     },
     {
       "id": "rexlet",
@@ -4187,7 +4835,15 @@
       "hidden_trait": "tyrant_crown",
       "weight": 12.4,
       "height": 0.6,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 50,
+        "atk": 47,
+        "def": 46,
+        "spa": 37,
+        "spd": 54,
+        "spe": 50
+      }
     },
     {
       "id": "blazejaw",
@@ -4238,7 +4894,15 @@
       "hidden_trait": "tyrant_crown",
       "weight": 37.9,
       "height": 1.2,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 69,
+        "atk": 68,
+        "def": 61,
+        "spa": 54,
+        "spd": 72,
+        "spe": 66
+      }
     },
     {
       "id": "tyrannoblaze",
@@ -4291,7 +4955,15 @@
       "gait": "stomp",
       "weight": 285.0,
       "height": 2.6,
-      "habitat": "Kindle Isles Starter Evolution · Volcanic Slopes"
+      "habitat": "Kindle Isles Starter Evolution · Volcanic Slopes",
+      "base_stats": {
+        "hp": 98,
+        "atk": 100,
+        "def": 84,
+        "spa": 79,
+        "spd": 99,
+        "spe": 90
+      }
     },
     {
       "id": "finnip",
@@ -4350,7 +5022,15 @@
       "gait": "slither",
       "weight": 9.2,
       "height": 0.5,
-      "habitat": "Fernhollow, Route 3 · Basalt Ledge"
+      "habitat": "Fernhollow, Route 3 · Basalt Ledge",
+      "base_stats": {
+        "hp": 40,
+        "atk": 36,
+        "def": 45,
+        "spa": 48,
+        "spd": 45,
+        "spe": 38
+      }
     },
     {
       "id": "razorjaw",
@@ -4401,7 +5081,15 @@
       "hidden_trait": "blood_in_water",
       "weight": 59.9,
       "height": 1.2,
-      "habitat": "Fernhollow"
+      "habitat": "Fernhollow",
+      "base_stats": {
+        "hp": 60,
+        "atk": 52,
+        "def": 64,
+        "spa": 69,
+        "spd": 63,
+        "spe": 54
+      }
     },
     {
       "id": "megalomaw",
@@ -4454,7 +5142,15 @@
       "gait": "stomp",
       "weight": 340.0,
       "height": 3.1,
-      "habitat": "Kindle Isles Starter Evolution · Glacial Coast"
+      "habitat": "Kindle Isles Starter Evolution · Glacial Coast",
+      "base_stats": {
+        "hp": 98,
+        "atk": 77,
+        "def": 101,
+        "spa": 102,
+        "spd": 99,
+        "spe": 78
+      }
     },
     {
       "id": "trikelet",
@@ -4512,7 +5208,15 @@
       "hidden_trait": "living_grove",
       "weight": 16.8,
       "height": 0.7,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 50,
+        "atk": 47,
+        "def": 55,
+        "spa": 37,
+        "spd": 54,
+        "spe": 38
+      }
     },
     {
       "id": "thornhorn",
@@ -4563,7 +5267,15 @@
       "hidden_trait": "living_grove",
       "weight": 45.8,
       "height": 1.3,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 78,
+        "atk": 57,
+        "def": 82,
+        "spa": 45,
+        "spd": 81,
+        "spe": 54
+      }
     },
     {
       "id": "triceragrove",
@@ -4616,7 +5328,15 @@
       "gait": "stomp",
       "weight": 310.0,
       "height": 2.5,
-      "habitat": "Kindle Isles Starter Evolution · Primeval Jungle"
+      "habitat": "Kindle Isles Starter Evolution · Primeval Jungle",
+      "base_stats": {
+        "hp": 116,
+        "atk": 89,
+        "def": 119,
+        "spa": 71,
+        "spd": 117,
+        "spe": 78
+      }
     },
     {
       "id": "zenithar",
@@ -4657,7 +5377,15 @@
       "weight": 520.0,
       "height": 6.2,
       "habitat": "Upper Stratosphere · Crown Summit",
-      "hidden_trait": "sky_sovereign"
+      "hidden_trait": "sky_sovereign",
+      "base_stats": {
+        "hp": 126,
+        "atk": 110,
+        "def": 108,
+        "spa": 87,
+        "spd": 108,
+        "spe": 116
+      }
     },
     {
       "id": "zenithar_ascended",
@@ -4699,7 +5427,15 @@
       "weight": 820.0,
       "height": 8.5,
       "habitat": "Zenith Shard Ascension",
-      "hidden_trait": "sky_sovereign"
+      "hidden_trait": "sky_sovereign",
+      "base_stats": {
+        "hp": 145,
+        "atk": 142,
+        "def": 123,
+        "spa": 113,
+        "spd": 123,
+        "spe": 124
+      }
     },
     {
       "id": "meteorath",
@@ -4740,7 +5476,15 @@
       "weight": 360.0,
       "height": 2.6,
       "habitat": "Impact Crater · Starfall Ridge",
-      "hidden_trait": "crushing_bite"
+      "hidden_trait": "crushing_bite",
+      "base_stats": {
+        "hp": 107,
+        "atk": 85,
+        "def": 92,
+        "spa": 112,
+        "spd": 108,
+        "spe": 116
+      }
     },
     {
       "id": "origenix",
@@ -4781,7 +5525,15 @@
       "weight": 42.0,
       "height": 1.8,
       "habitat": "Primeval Reef · Deep Sea Dive",
-      "hidden_trait": "primordial_soup"
+      "hidden_trait": "primordial_soup",
+      "base_stats": {
+        "hp": 136,
+        "atk": 61,
+        "def": 137,
+        "spa": 80,
+        "spd": 135,
+        "spe": 116
+      }
     },
     {
       "id": "nacrelle",
@@ -4836,7 +5588,15 @@
       "weight": 28.0,
       "height": 1.4,
       "habitat": "Ancient Sea Caves · Deep Sea Dive",
-      "hidden_trait": "soak_skin"
+      "hidden_trait": "soak_skin",
+      "base_stats": {
+        "hp": 136,
+        "atk": 102,
+        "def": 115,
+        "spa": 134,
+        "spd": 135,
+        "spe": 116
+      }
     },
     {
       "id": "ambrix",
@@ -4990,7 +5750,15 @@
       "dex": "A rare hatchling whose amber crest soaks up whatever it lives with: a stone, a habit, a feeling. Seventeen forms are known. Researchers suspect there are more.",
       "weight": 10.7,
       "height": 0.7,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 55,
+        "atk": 55,
+        "def": 50,
+        "spa": 45,
+        "spd": 65,
+        "spe": 55
+      }
     },
     {
       "id": "cindrix",
@@ -5042,7 +5810,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 65,
+        "atk": 130,
+        "def": 60,
+        "spa": 95,
+        "spd": 110,
+        "spe": 65
+      }
     },
     {
       "id": "marinix",
@@ -5094,7 +5870,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 130,
+        "atk": 65,
+        "def": 60,
+        "spa": 110,
+        "spd": 95,
+        "spe": 65
+      }
     },
     {
       "id": "verdrix",
@@ -5146,7 +5930,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 65,
+        "atk": 110,
+        "def": 130,
+        "spa": 60,
+        "spd": 65,
+        "spe": 95
+      }
     },
     {
       "id": "voltrix",
@@ -5198,7 +5990,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 65,
+        "atk": 65,
+        "def": 60,
+        "spa": 110,
+        "spd": 95,
+        "spe": 130
+      }
     },
     {
       "id": "rimerix",
@@ -5250,7 +6050,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Route 9 · Glacial Coast"
+      "habitat": "Route 9 · Glacial Coast",
+      "base_stats": {
+        "hp": 65,
+        "atk": 60,
+        "def": 110,
+        "spa": 130,
+        "spd": 95,
+        "spe": 65
+      }
     },
     {
       "id": "drakorix",
@@ -5302,7 +6110,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 85,
+        "atk": 115,
+        "def": 85,
+        "spa": 105,
+        "spd": 75,
+        "spe": 60
+      }
     },
     {
       "id": "glimrix",
@@ -5355,7 +6171,15 @@
       "gait": "float",
       "weight": 16.3,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 95,
+        "atk": 65,
+        "def": 65,
+        "spa": 110,
+        "spd": 130,
+        "spe": 60
+      }
     },
     {
       "id": "wraithrix",
@@ -5408,7 +6232,15 @@
       "gait": "float",
       "weight": 8.1,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 65,
+        "atk": 75,
+        "def": 60,
+        "spa": 125,
+        "spd": 95,
+        "spe": 105
+      }
     },
     {
       "id": "zephrix",
@@ -5461,7 +6293,15 @@
       "gait": "fly",
       "weight": 17.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 75,
+        "atk": 95,
+        "def": 65,
+        "spa": 90,
+        "spd": 70,
+        "spe": 130
+      }
     },
     {
       "id": "brawlrix",
@@ -5513,7 +6353,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 80,
+        "atk": 130,
+        "def": 85,
+        "spa": 55,
+        "spd": 70,
+        "spe": 105
+      }
     },
     {
       "id": "ferrix",
@@ -5565,7 +6413,15 @@
       "from": "ambrix",
       "weight": 63.4,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 95,
+        "atk": 95,
+        "def": 130,
+        "spa": 60,
+        "spd": 80,
+        "spe": 65
+      }
     },
     {
       "id": "mystrix",
@@ -5617,7 +6473,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 65,
+        "atk": 65,
+        "def": 60,
+        "spa": 130,
+        "spd": 95,
+        "spe": 110
+      }
     },
     {
       "id": "noctrix",
@@ -5669,7 +6533,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 95,
+        "atk": 65,
+        "def": 110,
+        "spa": 60,
+        "spd": 130,
+        "spe": 65
+      }
     },
     {
       "id": "toxrix",
@@ -5721,7 +6593,15 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 80,
+        "atk": 95,
+        "def": 75,
+        "spa": 115,
+        "spd": 80,
+        "spe": 80
+      }
     },
     {
       "id": "chitrix",
@@ -5773,7 +6653,15 @@
       "from": "ambrix",
       "weight": 63.4,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 65,
+        "atk": 115,
+        "def": 75,
+        "spa": 70,
+        "spd": 75,
+        "spe": 125
+      }
     },
     {
       "id": "petrix",
@@ -5825,7 +6713,15 @@
       "from": "ambrix",
       "weight": 48.8,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 100,
+        "atk": 115,
+        "def": 130,
+        "spa": 50,
+        "spd": 75,
+        "spe": 55
+      }
     },
     {
       "id": "terrix",
@@ -5877,7 +6773,15 @@
       "from": "ambrix",
       "weight": 48.8,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles"
+      "habitat": "Evolution · Kindle Isles",
+      "base_stats": {
+        "hp": 105,
+        "atk": 120,
+        "def": 105,
+        "spa": 55,
+        "spd": 75,
+        "spe": 65
+      }
     },
     {
       "id": "tyrunt",
@@ -5940,7 +6844,15 @@
       ],
       "weight": 26.0,
       "height": 0.8,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 58,
+        "atk": 89,
+        "def": 77,
+        "spa": 45,
+        "spd": 45,
+        "spe": 48
+      }
     },
     {
       "id": "tyrantrum",
@@ -6008,7 +6920,15 @@
       "pokemon": true,
       "weight": 270.0,
       "height": 2.5,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 82,
+        "atk": 121,
+        "def": 119,
+        "spa": 69,
+        "spd": 59,
+        "spe": 71
+      }
     },
     {
       "id": "amaura",
@@ -6067,7 +6987,15 @@
       ],
       "weight": 25.2,
       "height": 1.3,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 77,
+        "atk": 59,
+        "def": 50,
+        "spa": 67,
+        "spd": 63,
+        "spe": 46
+      }
     },
     {
       "id": "aurorus",
@@ -6131,7 +7059,15 @@
       "pokemon": true,
       "weight": 225.0,
       "height": 2.7,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 123,
+        "atk": 77,
+        "def": 72,
+        "spa": 99,
+        "spd": 92,
+        "spe": 58
+      }
     },
     {
       "id": "cranidos",
@@ -6191,7 +7127,15 @@
       ],
       "weight": 31.5,
       "height": 0.9,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 67,
+        "atk": 125,
+        "def": 40,
+        "spa": 30,
+        "spd": 30,
+        "spe": 58
+      }
     },
     {
       "id": "rampardos",
@@ -6248,7 +7192,15 @@
       "pokemon": true,
       "weight": 102.5,
       "height": 1.6,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 97,
+        "atk": 165,
+        "def": 60,
+        "spa": 65,
+        "spd": 50,
+        "spe": 58
+      }
     },
     {
       "id": "shieldon",
@@ -6309,7 +7261,15 @@
       ],
       "weight": 57.0,
       "height": 0.5,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 30,
+        "atk": 42,
+        "def": 118,
+        "spa": 42,
+        "spd": 88,
+        "spe": 30
+      }
     },
     {
       "id": "bastiodon",
@@ -6367,7 +7327,15 @@
       "pokemon": true,
       "weight": 149.5,
       "height": 1.3,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 60,
+        "atk": 52,
+        "def": 168,
+        "spa": 47,
+        "spd": 138,
+        "spe": 30
+      }
     },
     {
       "id": "omanyte",
@@ -6428,7 +7396,15 @@
       ],
       "weight": 7.5,
       "height": 0.4,
-      "habitat": "Fernhollow"
+      "habitat": "Fernhollow",
+      "base_stats": {
+        "hp": 35,
+        "atk": 40,
+        "def": 100,
+        "spa": 90,
+        "spd": 55,
+        "spe": 35
+      }
     },
     {
       "id": "omastar",
@@ -6494,7 +7470,15 @@
       "pokemon": true,
       "weight": 35.0,
       "height": 1.0,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 70,
+        "atk": 60,
+        "def": 125,
+        "spa": 115,
+        "spd": 70,
+        "spe": 55
+      }
     },
     {
       "id": "kabuto",
@@ -6555,7 +7539,15 @@
       ],
       "weight": 11.5,
       "height": 0.5,
-      "habitat": "Fernhollow"
+      "habitat": "Fernhollow",
+      "base_stats": {
+        "hp": 30,
+        "atk": 80,
+        "def": 90,
+        "spa": 55,
+        "spd": 45,
+        "spe": 55
+      }
     },
     {
       "id": "kabutops",
@@ -6621,7 +7613,15 @@
       "pokemon": true,
       "weight": 40.5,
       "height": 1.3,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 60,
+        "atk": 115,
+        "def": 105,
+        "spa": 65,
+        "spd": 70,
+        "spe": 80
+      }
     },
     {
       "id": "aerodactyl",
@@ -6685,7 +7685,15 @@
       "pokemon": true,
       "weight": 59.0,
       "height": 1.8,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 80,
+        "atk": 105,
+        "def": 65,
+        "spa": 60,
+        "spd": 75,
+        "spe": 130
+      }
     },
     {
       "id": "mega_aerodactyl",
@@ -6738,7 +7746,15 @@
       "form_of": "aerodactyl",
       "weight": 79.0,
       "height": 2.1,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 80,
+        "atk": 135,
+        "def": 85,
+        "spa": 70,
+        "spd": 95,
+        "spe": 150
+      }
     },
     {
       "id": "anorith",
@@ -6799,7 +7815,15 @@
       ],
       "weight": 12.5,
       "height": 0.7,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 45,
+        "atk": 95,
+        "def": 50,
+        "spa": 40,
+        "spd": 50,
+        "spe": 75
+      }
     },
     {
       "id": "armaldo",
@@ -6857,7 +7881,15 @@
       "pokemon": true,
       "weight": 68.2,
       "height": 1.5,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 75,
+        "atk": 125,
+        "def": 100,
+        "spa": 70,
+        "spd": 80,
+        "spe": 45
+      }
     },
     {
       "id": "lileep",
@@ -6918,7 +7950,15 @@
       ],
       "weight": 23.8,
       "height": 1.0,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 66,
+        "atk": 41,
+        "def": 77,
+        "spa": 61,
+        "spd": 87,
+        "spe": 23
+      }
     },
     {
       "id": "cradily",
@@ -6976,7 +8016,15 @@
       "pokemon": true,
       "weight": 60.4,
       "height": 1.5,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 86,
+        "atk": 81,
+        "def": 97,
+        "spa": 81,
+        "spd": 107,
+        "spe": 43
+      }
     },
     {
       "id": "tropius",
@@ -7038,7 +8086,15 @@
       "pokemon": true,
       "weight": 100.0,
       "height": 2.0,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 99,
+        "atk": 68,
+        "def": 83,
+        "spa": 72,
+        "spd": 87,
+        "spe": 51
+      }
     },
     {
       "id": "lapras",
@@ -7098,7 +8154,15 @@
       "pokemon": true,
       "weight": 220.0,
       "height": 2.5,
-      "habitat": "Fernhollow"
+      "habitat": "Fernhollow",
+      "base_stats": {
+        "hp": 130,
+        "atk": 85,
+        "def": 80,
+        "spa": 85,
+        "spd": 95,
+        "spe": 60
+      }
     },
     {
       "id": "larvitar",
@@ -7159,7 +8223,15 @@
       ],
       "weight": 72.0,
       "height": 0.6,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 50,
+        "atk": 64,
+        "def": 50,
+        "spa": 45,
+        "spd": 50,
+        "spe": 41
+      }
     },
     {
       "id": "pupitar",
@@ -7220,7 +8292,15 @@
       ],
       "weight": 152.0,
       "height": 1.2,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 70,
+        "atk": 84,
+        "def": 70,
+        "spa": 65,
+        "spd": 70,
+        "spe": 51
+      }
     },
     {
       "id": "tyranitar",
@@ -7288,7 +8368,15 @@
       "pokemon": true,
       "weight": 202.0,
       "height": 2.0,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 100,
+        "atk": 134,
+        "def": 110,
+        "spa": 95,
+        "spd": 100,
+        "spe": 61
+      }
     },
     {
       "id": "mega_tyranitar",
@@ -7349,7 +8437,15 @@
       "form_of": "tyranitar",
       "weight": 255.0,
       "height": 2.5,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 100,
+        "atk": 164,
+        "def": 150,
+        "spa": 95,
+        "spd": 120,
+        "spe": 71
+      }
     },
     {
       "id": "gible",
@@ -7410,7 +8506,15 @@
       ],
       "weight": 20.5,
       "height": 0.7,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 58,
+        "atk": 70,
+        "def": 45,
+        "spa": 40,
+        "spd": 45,
+        "spe": 42
+      }
     },
     {
       "id": "gabite",
@@ -7471,7 +8575,15 @@
       ],
       "weight": 56.0,
       "height": 1.4,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 68,
+        "atk": 90,
+        "def": 65,
+        "spa": 50,
+        "spd": 55,
+        "spe": 82
+      }
     },
     {
       "id": "garchomp",
@@ -7535,7 +8647,15 @@
       "pokemon": true,
       "weight": 95.0,
       "height": 1.9,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 108,
+        "atk": 130,
+        "def": 95,
+        "spa": 80,
+        "spd": 85,
+        "spe": 102
+      }
     },
     {
       "id": "mega_garchomp",
@@ -7596,7 +8716,15 @@
       "form_of": "garchomp",
       "weight": 95.0,
       "height": 1.9,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 108,
+        "atk": 170,
+        "def": 115,
+        "spa": 120,
+        "spd": 95,
+        "spe": 92
+      }
     },
     {
       "id": "salamence",
@@ -7652,7 +8780,15 @@
       "pokemon": true,
       "weight": 102.6,
       "height": 1.5,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 98,
+        "atk": 110,
+        "def": 84,
+        "spa": 87,
+        "spd": 84,
+        "spe": 108
+      }
     },
     {
       "id": "groudon",
@@ -7716,7 +8852,15 @@
       "legendary": true,
       "weight": 950.0,
       "height": 3.5,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 140,
+        "spa": 100,
+        "spd": 90,
+        "spe": 90
+      }
     },
     {
       "id": "primal_groudon",
@@ -7770,7 +8914,15 @@
       "form_of": "groudon",
       "weight": 999.7,
       "height": 5.0,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 100,
+        "atk": 180,
+        "def": 160,
+        "spa": 150,
+        "spd": 90,
+        "spe": 90
+      }
     },
     {
       "id": "kyogre",
@@ -7830,7 +8982,15 @@
       "legendary": true,
       "weight": 352.0,
       "height": 4.5,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 100,
+        "atk": 100,
+        "def": 90,
+        "spa": 150,
+        "spd": 140,
+        "spe": 90
+      }
     },
     {
       "id": "primal_kyogre",
@@ -7883,7 +9043,15 @@
       "form_of": "kyogre",
       "weight": 430.0,
       "height": 9.8,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 100,
+        "atk": 150,
+        "def": 90,
+        "spa": 180,
+        "spd": 160,
+        "spe": 90
+      }
     },
     {
       "id": "rayquaza",
@@ -7940,7 +9108,15 @@
       "legendary": true,
       "weight": 206.5,
       "height": 7.0,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 105,
+        "atk": 150,
+        "def": 90,
+        "spa": 150,
+        "spd": 90,
+        "spe": 95
+      }
     },
     {
       "id": "mega_rayquaza",
@@ -7994,7 +9170,15 @@
       "form_of": "rayquaza",
       "weight": 392.0,
       "height": 10.8,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 105,
+        "atk": 180,
+        "def": 100,
+        "spa": 180,
+        "spd": 100,
+        "spe": 115
+      }
     },
     {
       "id": "pikachu",
@@ -8053,7 +9237,15 @@
       "pokemon": true,
       "weight": 6.0,
       "height": 0.4,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 35,
+        "atk": 55,
+        "def": 40,
+        "spa": 50,
+        "spd": 50,
+        "spe": 90
+      }
     },
     {
       "id": "bulbasaur",
@@ -8114,7 +9306,15 @@
       ],
       "weight": 6.9,
       "height": 0.7,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 45,
+        "atk": 49,
+        "def": 49,
+        "spa": 65,
+        "spd": 65,
+        "spe": 45
+      }
     },
     {
       "id": "ivysaur",
@@ -8175,7 +9375,15 @@
       ],
       "weight": 13.0,
       "height": 1.0,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 60,
+        "atk": 62,
+        "def": 63,
+        "spa": 80,
+        "spd": 80,
+        "spe": 60
+      }
     },
     {
       "id": "venusaur",
@@ -8239,7 +9447,15 @@
       "pokemon": true,
       "weight": 100.0,
       "height": 2.0,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 80,
+        "atk": 82,
+        "def": 83,
+        "spa": 100,
+        "spd": 100,
+        "spe": 80
+      }
     },
     {
       "id": "mega_venusaur",
@@ -8290,7 +9506,15 @@
       "form_of": "venusaur",
       "weight": 155.5,
       "height": 2.4,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 123,
+        "spa": 122,
+        "spd": 120,
+        "spe": 80
+      }
     },
     {
       "id": "charmander",
@@ -8346,7 +9570,15 @@
       ],
       "weight": 8.5,
       "height": 0.6,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 39,
+        "atk": 52,
+        "def": 43,
+        "spa": 60,
+        "spd": 50,
+        "spe": 65
+      }
     },
     {
       "id": "charmeleon",
@@ -8406,7 +9638,15 @@
       ],
       "weight": 19.0,
       "height": 1.1,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 58,
+        "atk": 64,
+        "def": 58,
+        "spa": 80,
+        "spd": 65,
+        "spe": 80
+      }
     },
     {
       "id": "charizard",
@@ -8474,7 +9714,15 @@
       "pokemon": true,
       "weight": 90.5,
       "height": 1.7,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 78,
+        "atk": 84,
+        "def": 78,
+        "spa": 109,
+        "spd": 85,
+        "spe": 100
+      }
     },
     {
       "id": "mega_charizard_x",
@@ -8527,7 +9775,15 @@
       "form_of": "charizard",
       "weight": 110.5,
       "height": 1.7,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 78,
+        "atk": 130,
+        "def": 111,
+        "spa": 130,
+        "spd": 85,
+        "spe": 100
+      }
     },
     {
       "id": "squirtle",
@@ -8583,7 +9839,15 @@
       ],
       "weight": 9.0,
       "height": 0.5,
-      "habitat": "Fernhollow"
+      "habitat": "Fernhollow",
+      "base_stats": {
+        "hp": 44,
+        "atk": 48,
+        "def": 65,
+        "spa": 50,
+        "spd": 64,
+        "spe": 43
+      }
     },
     {
       "id": "wartortle",
@@ -8643,7 +9907,15 @@
       ],
       "weight": 22.5,
       "height": 1.0,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 59,
+        "atk": 63,
+        "def": 80,
+        "spa": 65,
+        "spd": 80,
+        "spe": 58
+      }
     },
     {
       "id": "blastoise",
@@ -8706,7 +9978,15 @@
       "pokemon": true,
       "weight": 85.5,
       "height": 1.6,
-      "habitat": "Hoenn Expedition / Evolution"
+      "habitat": "Hoenn Expedition / Evolution",
+      "base_stats": {
+        "hp": 79,
+        "atk": 83,
+        "def": 100,
+        "spa": 85,
+        "spd": 105,
+        "spe": 78
+      }
     },
     {
       "id": "mega_blastoise",
@@ -8760,7 +10040,15 @@
       "form_of": "blastoise",
       "weight": 101.1,
       "height": 1.6,
-      "habitat": "Mega / Primal Ascension Form"
+      "habitat": "Mega / Primal Ascension Form",
+      "base_stats": {
+        "hp": 79,
+        "atk": 103,
+        "def": 120,
+        "spa": 135,
+        "spd": 115,
+        "spe": 78
+      }
     },
     {
       "id": "amberquaza",
@@ -8813,7 +10101,15 @@
       "dex": "A sovereign sky-wyrm forged in the volcanic thermals of the First Age. Its obsidian coils blaze with molten amber rings when the three Legendary Fossils awaken.",
       "weight": 248.0,
       "height": 7.4,
-      "habitat": "Amber Chain Pillar · Volcanic Skies (Story Legend)"
+      "habitat": "Amber Chain Pillar · Volcanic Skies (Story Legend)",
+      "base_stats": {
+        "hp": 105,
+        "atk": 145,
+        "def": 100,
+        "spa": 145,
+        "spd": 90,
+        "spe": 95
+      }
     },
     {
       "id": "ambervoir",
@@ -8874,7 +10170,15 @@
       "dex": "A serene primeval oracle draped in living Mesozoic ferns and sunlit amber. The living amber crystal in its chest preserves the memory of every extinct species.",
       "weight": 54.0,
       "height": 1.7,
-      "habitat": "Elder Grove & Primeval Sanctum (Story Mythical)"
+      "habitat": "Elder Grove & Primeval Sanctum (Story Mythical)",
+      "base_stats": {
+        "hp": 80,
+        "atk": 65,
+        "def": 80,
+        "spa": 140,
+        "spd": 135,
+        "spe": 100
+      }
     },
     {
       "id": "primal_triolith",
@@ -8927,7 +10231,15 @@
       "dex": "Born when the Amber Heart, Glacier Skull, and Storm Wing are spliced together. Its roar shakes all three eras of the Mesozoic.",
       "weight": 960.0,
       "height": 5.8,
-      "habitat": "DNA Fusion Lab (Aeonyx + Cryodon + Voltaptera)"
+      "habitat": "DNA Fusion Lab (Aeonyx + Cryodon + Voltaptera)",
+      "base_stats": {
+        "hp": 125,
+        "atk": 160,
+        "def": 135,
+        "spa": 160,
+        "spd": 130,
+        "spe": 110
+      }
     },
     {
       "id": "apex_triumvirate",
@@ -8982,7 +10294,15 @@
       "dex": "The ultimate bond of the three Kindle Isles starters — volcanic jaws, oceanic armor, and primeval horns in one.",
       "weight": 780.0,
       "height": 4.6,
-      "habitat": "DNA Fusion Lab (Tyrannoblaze + Megalomaw + Triceragrove)"
+      "habitat": "DNA Fusion Lab (Tyrannoblaze + Megalomaw + Triceragrove)",
+      "base_stats": {
+        "hp": 160,
+        "atk": 153,
+        "def": 138,
+        "spa": 121,
+        "spd": 162,
+        "spe": 98
+      }
     },
     {
       "id": "fossilitan",
@@ -9037,7 +10357,15 @@
       "dex": "A legendary Triple Fusion of the three ancient Kanto fossils, combining sky speed, scythe blades, and armored spiral shells.",
       "weight": 520.0,
       "height": 3.8,
-      "habitat": "DNA Fusion Lab (Omastar + Kabutops + Aerodactyl)"
+      "habitat": "DNA Fusion Lab (Omastar + Kabutops + Aerodactyl)",
+      "base_stats": {
+        "hp": 154,
+        "atk": 142,
+        "def": 156,
+        "spa": 113,
+        "spd": 131,
+        "spe": 116
+      }
     },
     {
       "id": "kantotitan",
@@ -9092,7 +10420,15 @@
       "dex": "An iconic Infinite Fusion legend uniting Fire, Water, and Grass starters into one unstoppable titan.",
       "weight": 420.0,
       "height": 3.4,
-      "habitat": "DNA Fusion Lab (Venusaur + Charizard + Blastoise)"
+      "habitat": "DNA Fusion Lab (Venusaur + Charizard + Blastoise)",
+      "base_stats": {
+        "hp": 160,
+        "atk": 110,
+        "def": 138,
+        "spa": 145,
+        "spd": 162,
+        "spe": 98
+      }
     },
     {
       "id": "primordial_triad",
@@ -9147,7 +10483,15 @@
       "dex": "The supreme Hoenn Triple Fusion uniting the titans of land, sea, and sky into a single primordial deity.",
       "weight": 999.9,
       "height": 9.2,
-      "habitat": "DNA Fusion Lab (Groudon + Kyogre + Rayquaza)"
+      "habitat": "DNA Fusion Lab (Groudon + Kyogre + Rayquaza)",
+      "base_stats": {
+        "hp": 160,
+        "atk": 163,
+        "def": 154,
+        "spa": 129,
+        "spd": 154,
+        "spe": 116
+      }
     }
   ],
   "rpg": {

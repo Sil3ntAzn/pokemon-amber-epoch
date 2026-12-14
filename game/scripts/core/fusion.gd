@@ -128,6 +128,46 @@ static func fuse_base_stats(head_id: String, body_id: String) -> Dictionary:
 	return {"atk": base_atk, "hp": base_hp, "tier": tier, "size": size}
 
 
+## Infinite Fusion 2 exact 6-stat formula:
+## HP / SpA / SpD = floor((2*Head + Body)/3); Atk / Def / Spe = floor((Head + 2*Body)/3).
+static func fuse_base_stats6(head_id: String, body_id: String) -> Dictionary:
+	ensure()
+	var hbs: Dictionary = DB.DEFS.get(head_id, {}).get("base_stats", {})
+	var bbs: Dictionary = DB.DEFS.get(body_id, {}).get("base_stats", {})
+	var f_head := func(k: String) -> int:
+		return int(floor((2.0 * float(hbs.get(k, 70)) + float(bbs.get(k, 70))) / 3.0))
+	var f_body := func(k: String) -> int:
+		return int(floor((float(hbs.get(k, 70)) + 2.0 * float(bbs.get(k, 70))) / 3.0))
+	return {
+		"hp": f_head.call("hp"),
+		"atk": f_body.call("atk"),
+		"def": f_body.call("def"),
+		"spa": f_head.call("spa"),
+		"spd": f_head.call("spd"),
+		"spe": f_body.call("spe"),
+	}
+
+
+## Level-scaled 6-stat block for a fused pair using IF2's exact 2/3 + 1/3 weighting.
+static func stats6(head_id: String, body_id: String, level: int) -> Dictionary:
+	ensure()
+	var bs := fuse_base_stats6(head_id, body_id)
+	var lv: Dictionary = Rpg.PROG.leveling
+	var L := float(maxi(1, level))
+	var iv := float(lv.iv)
+	var hp_v := maxi(10, int((floorf((2.0 * float(bs.hp) + iv) * L / 100.0) + L + 10.0) * float(lv.hp_scale)))
+	var calc := func(b: float) -> int:
+		return maxi(5, int(floorf((2.0 * b + iv) * L / 100.0) + 5.0))
+	return {
+		"hp": hp_v,
+		"atk": calc.call(float(bs.atk)),
+		"def": calc.call(float(bs.def)),
+		"spa": calc.call(float(bs.spa)),
+		"spd": calc.call(float(bs.spd)),
+		"spe": calc.call(float(bs.spe)),
+	}
+
+
 ## Level-scaled [atk, max_hp] for a fused species pair at level L.
 static func stats(head_id: String, body_id: String, level: int) -> Array:
 	ensure()

@@ -311,6 +311,22 @@
     "gem": "rainbow",
     "style": "master"
    }
+  },
+  "repeat_ball": {
+   "name": "Repeat Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "already_caught": true,
+    "mult": 3.5
+   },
+   "look": {
+    "top": "#e53935",
+    "bot": "#f4f6fa",
+    "band": "#20242c",
+    "accent": "#ffd54f",
+    "gem": "#ffd54f",
+    "style": "repeat"
+   }
   }
  },
  "calls": {

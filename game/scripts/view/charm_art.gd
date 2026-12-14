@@ -73,6 +73,10 @@ static func draw(ci: CanvasItem, id: String, pos: Vector2, r: float, rot := 0.0,
 			ci.draw_line(Vector2(-r * 0.46, -r * 0.82), Vector2(-r * 0.46, -r * 0.14), acc_col, bw)
 			ci.draw_line(Vector2(r * 0.46, -r * 0.82), Vector2(r * 0.46, -r * 0.14), acc_col, bw)
 			ci.draw_line(Vector2(-r * 0.50, -r * 0.78), Vector2(r * 0.50, -r * 0.78), acc_col, bw * 0.85)
+		"repeat":
+			# Canonical Repeat Ball: concentric yellow & dark rings on red top shell
+			ci.draw_arc(Vector2(0, -r * 0.48), r * 0.42, PI * 1.08, PI * 1.92, 16, band_col, maxf(1.6, r * 0.14))
+			ci.draw_arc(Vector2(0, -r * 0.48), r * 0.26, PI * 1.05, PI * 1.95, 14, acc_col, maxf(1.4, r * 0.12))
 		"master":
 			# Two raised magenta side domes + crisp white 'M' emblem
 			for sx in [-1.0, 1.0]:

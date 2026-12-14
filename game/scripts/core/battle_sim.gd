@@ -81,6 +81,7 @@ var participants := {}             # Critter uid -> Critter that fought on the p
 var made: Array = []               # every BattleUnit created (for HP write-back)
 var lead: Critter = null
 var night_or_cave := false
+var already_caught := false
 var side_style := ["balanced", "balanced"]
 var style_cd := 0.0
 var ko_credit := {}                # Critter uid -> number of knockouts (XP)
@@ -1487,6 +1488,13 @@ func land(u: BattleUnit, t: BattleUnit, mv: Dictionary, mult := 1.0) -> void:
 		return
 	var se := eff > 1.0
 	var x: float = u.atk * float(mv.power) * mult * eff * float(C.damage.get("scale", 1.0))
+	var is_phys := String(mv.get("kind", "")) in ["melee", "dash"]
+	if u.src != null and t.src != null and u.src.level > 0 and t.src.level > 0:
+		var u_s6 := Fusion.stats6(u.fusion_head, u.fusion_body, u.src.level) if u.src.is_fused() else Rpg.stats6(u.id, u.src.level)
+		var off_v := float(u_s6.atk) if is_phys else float(u_s6.spa)
+		var def_v := float(t.def_stat) if is_phys else float(t.spd)
+		if off_v > 0.0 and def_v > 0.0:
+			x *= clampf(sqrt(off_v / def_v), 0.72, 1.38)
 	if mv.type in u.types:
 		x *= DB.STAB
 	if String(mv.get("name", "")) == "Heavy Slam":
@@ -2363,7 +2371,7 @@ func _update_charm() -> void:
 		emit("dodge", {"unit": t, "kind": "charm"})
 		emit("charm_miss", {"pos": p})
 		return
-	var ch := Rpg.catch_chance(t, cid, lead, {"t": self.t, "night_or_cave": night_or_cave})
+	var ch := Rpg.catch_chance(t, cid, lead, {"t": self.t, "night_or_cave": night_or_cave, "already_caught": already_caught})
 	t.state = "tethered"
 	t.fleeing = false
 	t.dash_v = Vector2.ZERO

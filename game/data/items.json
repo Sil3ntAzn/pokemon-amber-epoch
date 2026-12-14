@@ -1447,5 +1447,12 @@
   "price": 3500,
   "badges": 3,
   "text": "Reusable Ghost-type TM. Teaches Phantom Force to any party Pokemon."
+ },
+ "repeat_ball": {
+  "name": "Repeat Ball",
+  "kind": "charm",
+  "price": 700,
+  "badges": 1,
+  "text": "3.5x catch rate on species you have already caught in your Pokédex."
  }
 }

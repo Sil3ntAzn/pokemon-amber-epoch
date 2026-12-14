@@ -17,6 +17,10 @@ var weight := 50.0
 var atk := 0
 var hp := 0
 var max_hp := 0
+var def_stat := 10
+var spa := 10
+var spd := 10
+var spe := 10
 var taunt := false     # the "guard" keyword: enemies must target it first
 var barrier := false
 var toxic := false
@@ -111,6 +115,17 @@ static func from_critter(c: Critter, side: int, p: Vector2, r: RandomNumberGener
 	u.atk = c.atk
 	u.hp = c.hp
 	u.max_hp = c.hp
+	if c.spe <= 0 and c.id != "":
+		var s6 := Fusion.stats6(c.fusion_head, c.fusion_body, maxi(1, c.level)) if c.is_fused() else Rpg.stats6(c.id, maxi(1, c.level))
+		u.def_stat = int(s6.def)
+		u.spa = int(s6.spa)
+		u.spd = int(s6.spd)
+		u.spe = int(s6.spe)
+	else:
+		u.def_stat = maxi(5, c.def_stat)
+		u.spa = maxi(5, c.spa)
+		u.spd = maxi(5, c.spd)
+		u.spe = maxi(5, c.spe)
 	u.taunt = c.guard
 	u.barrier = c.barrier
 	u.toxic = c.toxic
