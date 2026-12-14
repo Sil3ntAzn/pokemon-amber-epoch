@@ -769,8 +769,12 @@ func title_screen() -> void:
 		var lines := ["%s  ·  Badges %d/8  ·  %d:%02d" % [sm.name, int(sm.badges), secs / 3600, (secs / 60) % 60],
 			(place + "  ·  " if place != "" else "") + ("Lead: %s Lv%d" % [sm.lead, sm.lead_lv] if int(sm.lead_lv) > 0 else "No partner yet")]
 		var tag := ""
+		var ngp := int(sm.get("ng_plus", 0))
+		if ngp > 0:
+			tag = "★ NEW GAME+" if ngp == 1 else "★ NG+%d" % ngp
 		if sm.get("one_life", false):
-			tag = ("✝ One-Life Run over · %d lost" if sm.run_over else "✝ One-Life Run · %d lost") % int(sm.lost)
+			var ext_t := ("✝ Extinction Mode over · %d lost" if sm.run_over else "✝ Extinction Mode · %d lost") % int(sm.lost)
+			tag = (tag + "  ·  " + ext_t) if tag != "" else ext_t
 		hero = _title_card(root, Rect2(68, 206, 444, 118), "CONTINUE STORY", lines, Color("#ffcf3f"), _continue, tag, String(sm.lead_id))
 	else:
 		hero = _title_card(root, Rect2(68, 206, 444, 118), "NEW ADVENTURE", ["Explore the Kindle Isles, fuse 168 species & stop Team Talon."], Color("#ffcf3f"), _new_game_confirm, "MESOZOIC CAMPAIGN", "tyrantrum")
@@ -1217,8 +1221,11 @@ func _slots_menu(pick_for_new := false) -> void:
 				cv.add_child(_label(String(sm.name), 24, Color.WHITE))
 				var place := String(DB._read("res://world/maps/%s.json" % sm.map).get("name", "")) if sm.map != "" and FileAccess.file_exists("res://world/maps/%s.json" % sm.map) else ""
 				cv.add_child(_label("Badges %d   ·   Team %d" % [sm.badges, sm.team], 14, Color("#ffe082"), false))
+				if int(sm.get("ng_plus", 0)) > 0:
+					var ng_n := int(sm.get("ng_plus", 1))
+					cv.add_child(_label("★ NEW GAME+" if ng_n == 1 else "★ NEW GAME+ (%d)" % ng_n, 13, Color("#ffd54f"), false))
 				if sm.get("one_life", false):
-					cv.add_child(_label(("One-Life Run over · %d lost" if sm.run_over else "One-Life Run · %d lost") % int(sm.lost), 13, Color("#ff5252") if sm.run_over else Color("#ffab40"), false))
+					cv.add_child(_label(("Extinction Mode over · %d lost" if sm.run_over else "Extinction Mode · %d lost") % int(sm.lost), 13, Color("#ff5252") if sm.run_over else Color("#ffab40"), false))
 				cv.add_child(_label("Lead: %s Lv%d" % [sm.lead, sm.lead_lv] if sm.lead_lv > 0 else "No Pokémon yet", 14, Color("#80deea"), false))
 				if place != "":
 					cv.add_child(_label(place, 13, Color("#c3c8e8"), false))
@@ -1247,6 +1254,24 @@ func _slots_menu(pick_for_new := false) -> void:
 						enter_map(gs.map, gs.pos, gs.facing), true)
 				var h := HBoxContainer.new()
 				cv.add_child(h)
+				if int(sm.get("total_caught", 0)) > 0:
+					var src_sl := sl
+					_button("New Game+", h, func():
+						m.queue_free()
+						_modal(func(v2: VBoxContainer, m2: Control):
+							v2.add_child(_label("Start New Game+ from Slot %d (%s · %d Pokémon)?" % [src_sl, sm.name, int(sm.get("total_caught", 0))], 18, Color("#ffd54f")))
+							v2.add_child(_label("All Pokémon from this save will be waiting in your PC Box. Choose a save slot:", 13, Color("#c8cee8"), false))
+							var h2 := HBoxContainer.new()
+							v2.add_child(h2)
+							for dst in range(1, GameState.SLOTS + 1):
+								var dsm := GameState.slot_summary(dst)
+								var dlbl := "Slot %d (%s)" % [dst, String(dsm.name) if dsm.exists else "Empty"]
+								var dst_cap := dst
+								_button(dlbl, h2, func():
+									m2.queue_free()
+									GameState.slot = dst_cap
+									new_game(src_sl), not dsm.exists)
+							_button("Cancel", v2, func(): m2.queue_free())))
 				_button("New game here", h, func():
 					m.queue_free()
 					_modal(func(v2: VBoxContainer, m2: Control):
@@ -1312,22 +1337,69 @@ func _new_game_confirm() -> void:
 		new_game()
 
 
-func new_game() -> void:
+func new_game(ng_src_slot := 0) -> void:
 	gs = GameState.new()
 	gs.quests["amber_chain"] = 0
 	gs.quests["legendary_fossils"] = 0
 	DB.reset_uid()
 	_clear_layer()
-	var mode := await _choice("How do you want to play?", [
-		"Normal adventure",
-		"One-Life Run: a Pokémon that faints is gone for good, and only the first wild Pokémon on each map can be caught",
-		"← Back to Title"
-	])
-	if mode == 2:
-		gs = null
-		title_screen()
-		return
-	gs.options.one_life = mode == 1
+	var ng_sources: Array = []
+	for s_i in range(1, GameState.SLOTS + 1):
+		var s_sum := GameState.slot_summary(s_i)
+		if s_sum.exists and int(s_sum.get("total_caught", 0)) > 0:
+			ng_sources.append({"slot": s_i, "name": String(s_sum.name), "count": int(s_sum.get("total_caught", 0))})
+	var carried_count := 0
+	if ng_src_slot > 0:
+		var ng_rule := await _choice("New Game+ — Choose your rules:", [
+			"Normal Adventure (all previous Pokémon in your PC Box)",
+			"Extinction Mode: fainted Pokémon are gone for good & only 1 catch per area",
+			"← Back to Title"
+		])
+		if ng_rule == 2:
+			gs = null
+			title_screen()
+			return
+		gs.options.one_life = ng_rule == 1
+		carried_count = GameState.ng_plus_import(ng_src_slot, gs)
+	else:
+		var opts := [
+			"Normal Adventure",
+			"Extinction Mode: a Pokémon that faints is gone for good, and only the first wild Pokémon on each map can be caught",
+		]
+		if not ng_sources.is_empty():
+			opts.append("★ New Game+: carry over your previously caught Pokémon into your PC Box!")
+		opts.append("← Back to Title")
+		var mode := await _choice("How do you want to play?", opts)
+		if mode == opts.size() - 1:
+			gs = null
+			title_screen()
+			return
+		if not ng_sources.is_empty() and mode == 2:
+			var pick_slot: int = int(ng_sources[0].slot)
+			if ng_sources.size() > 1:
+				var sl_opts: Array = []
+				for src in ng_sources:
+					sl_opts.append("Slot %d — %s (%d Pokémon)" % [int(src.slot), String(src.name), int(src.count)])
+				sl_opts.append("← Back to Title")
+				var spick := await _choice("Import previously caught Pokémon from which save?", sl_opts)
+				if spick == sl_opts.size() - 1:
+					gs = null
+					title_screen()
+					return
+				pick_slot = int(ng_sources[spick].slot)
+			var ng_rule2 := await _choice("New Game+ — Choose your rules:", [
+				"Normal Adventure (all previous Pokémon in your PC Box)",
+				"Extinction Mode: fainted Pokémon are gone for good & only 1 catch per area",
+				"← Back to Title"
+			])
+			if ng_rule2 == 2:
+				gs = null
+				title_screen()
+				return
+			gs.options.one_life = ng_rule2 == 1
+			carried_count = GameState.ng_plus_import(pick_slot, gs)
+		else:
+			gs.options.one_life = mode == 1
 	_clear_layer()
 	Sfx.music("music_town")
 	# 2. the professor's welcome in a dark void
@@ -1399,6 +1471,9 @@ func new_game() -> void:
 	_clear_layer()
 	var st: Dictionary = DB._read("res://world/world.json").start
 	enter_map(st.map, Vector2i(int(st.pos[0]), int(st.pos[1])), st.facing)
+	if carried_count > 0:
+		gs.save()
+		toast("★ New Game+! %d Pokémon from your previous adventure are waiting in your PC Box!" % carried_count)
 
 
 func _character_creation() -> void:
@@ -2805,7 +2880,7 @@ func battle_wild(c: Critter, opts := {}) -> Dictionary:
 		if not (c.id in my_starter_ids):
 			starter_locked = true
 	var no_catch: bool = starter_locked or (gs.options.get("one_life", false) and zone != "" and gs.life_zones.has(zone) and not c.shiny and not opts.get("catch_tutorial", false))
-	var lock_note := "  (Rare Starter — catchable in Post-Game sanctuaries!)" if starter_locked else ("  (One-Life: you already met this area's Pokémon)" if no_catch else "")
+	var lock_note := "  (Rare Starter — catchable in Post-Game sanctuaries!)" if starter_locked else ("  (Extinction Mode: you already met this area's Pokémon)" if no_catch else "")
 	var res := await _run_battle(sim, {"kind": "wild", "no_catch": no_catch, "enemy_name": "Wild %s Lv%d" % [c.name, c.level], "intro_text": "A wild %s appeared!%s%s" % [c.name, "  ✦ Shiny!" if c.shiny else "", lock_note],
 		"wild_id": c.id, "tint": _tint_for(ar) if not ar.has("epic") else "#ffffff", "epic": ar.get("epic", {}), "music": _legend_music(c.id, ar, true), "ring": ar.ring, "tips": tips, "catch_tutorial": opts.get("catch_tutorial", false)})
 	if gs.options.get("one_life", false) and zone != "" and not gs.life_zones.has(zone):
@@ -3435,7 +3510,7 @@ func _memorial_menu(run_over: bool, sel := 0) -> void:
 	stone.shader = Shader.new()
 	stone.shader.code = "shader_type canvas_item;\nvoid fragment() {\n\tvec4 c = texture(TEXTURE, UV) * COLOR;\n\tfloat l = dot(c.rgb, vec3(0.299, 0.587, 0.114));\n\tCOLOR = vec4(mix(vec3(0.18, 0.16, 0.14), vec3(0.86, 0.72, 0.50), l), c.a);\n}"
 	_modal(func(v: VBoxContainer, m: Control):
-		v.add_child(_label("The run is over: the Memorial" if run_over else "Memorial", 28, Color("#ff8a80") if run_over else Color("#ffd54f")))
+		v.add_child(_label("Extinction Mode Over — Memorial" if run_over else "Extinction Mode Memorial", 28, Color("#ff8a80") if run_over else Color("#ffd54f")))
 		v.add_child(_label("Badges %d  ·  %d lost  ·  %d areas used for catching" % [gs.badges.size(), gs.memorial.size(), gs.life_zones.size()], 14, Color("#ffab40"), false))
 		var body := HBoxContainer.new()
 		body.add_theme_constant_override("separation", 14)

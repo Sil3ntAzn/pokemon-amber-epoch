@@ -24,8 +24,8 @@ var fusion_dex := {}        # "head.body" -> true (Infinite Fusion records)
 var shiny_dex := {}         # critter id -> true
 var dex_log := {}           # critter id -> {battles, wins, kos, clashes, parries}: the species' battle record (Critterdex)
 var trophies := {}          # trophy id -> unix time unlocked (data/trophies.json)
-var life_zones := {}        # One-Life Run: map id -> {species, outcome} for the first wild critter met there
-var memorial: Array = []    # One-Life Run: critters lost for good {name, species, level, types, cause, place, feats, at}
+var life_zones := {}        # Extinction Mode: map id -> {species, outcome} for the first wild critter met there
+var memorial: Array = []    # Extinction Mode: critters lost for good {name, species, level, types, cause, place, feats, at}
 var flags := {}             # story flags
 var badges: Array = []
 var region := "kindle"
@@ -339,10 +339,56 @@ static func slot_summary(s: int) -> Dictionary:
 		if lname == "":
 			lname = String(DB.DEFS.get(String(lead.get("id", "")), {}).get("name", lead.get("id", "")))
 	return {"exists": true, "name": d.get("player_name", "?"), "badges": d.get("badges", []).size(), "lead": lname,
-		"lead_lv": int(lead.get("level", 0)), "team": d.team.size(), "play_seconds": float(d.get("play_seconds", 0)),
+		"lead_lv": int(lead.get("level", 0)), "team": d.team.size(), "box": d.get("box", []).size(),
+		"total_caught": d.team.size() + d.get("box", []).size(), "play_seconds": float(d.get("play_seconds", 0)),
 		"saved_at": int(d.get("saved_at", 0)), "map": String(d.get("map", "")),
 		"lead_id": String(lead.get("id", "")), "lead_shiny": bool(lead.get("shiny", false)),
-		"one_life": bool(d.get("options", {}).get("one_life", false)), "calm": bool(d.get("options", {}).get("calm_camera", false)), "run_over": bool(d.get("flags", {}).get("run_over", false)), "lost": d.get("memorial", []).size()}
+		"one_life": bool(d.get("options", {}).get("one_life", false)), "calm": bool(d.get("options", {}).get("calm_camera", false)),
+		"run_over": bool(d.get("flags", {}).get("run_over", false)), "lost": d.get("memorial", []).size(),
+		"ng_plus": int(d.get("flags", {}).get("ng_plus_count", 0))}
+
+
+## Imports every Pokémon caught in `src_slot` (team + box) into `target_gs.box` for New Game+.
+## Also carries over Pokédex, Fusion Dex, Shiny Dex, Trophies, and unlocked Outfits.
+static func ng_plus_import(src_slot: int, target_gs: GameState) -> int:
+	Rpg.ensure()
+	var d := _read(src_slot)
+	if d.is_empty():
+		return 0
+	var carried := 0
+	for raw in d.get("team", []) + d.get("box", []):
+		if typeof(raw) != TYPE_DICTIONARY:
+			continue
+		var c := d2c(raw)
+		if c == null:
+			continue
+		c.cur_hp = c.hp
+		target_gs.box.append(c)
+		carried += 1
+		target_gs.dex[c.id] = "caught"
+		if c.is_fused():
+			target_gs.dex[c.fusion_head] = "caught"
+			target_gs.dex[c.fusion_body] = "caught"
+			target_gs.fusion_dex[c.fusion_key()] = true
+		if c.shiny:
+			target_gs.shiny_dex[c.id] = true
+	for k in d.get("dex", {}).keys():
+		if String(d.dex[k]) == "caught" or not target_gs.dex.has(k):
+			target_gs.dex[k] = d.dex[k]
+	for k in d.get("fusion_dex", {}).keys():
+		target_gs.fusion_dex[k] = true
+	for k in d.get("shiny_dex", {}).keys():
+		target_gs.shiny_dex[k] = true
+	for k in d.get("dex_log", {}).keys():
+		target_gs.dex_log[k] = d.dex_log[k].duplicate(true) if typeof(d.dex_log[k]) == TYPE_DICTIONARY else d.dex_log[k]
+	for k in d.get("trophies", {}).keys():
+		target_gs.trophies[k] = d.trophies[k]
+	for out_id in d.get("outfits_owned", []):
+		if not (out_id in target_gs.outfits_owned):
+			target_gs.outfits_owned.append(out_id)
+	target_gs.flags["ng_plus"] = true
+	target_gs.flags["ng_plus_count"] = int(d.get("flags", {}).get("ng_plus_count", 0)) + 1
+	return carried
 
 
 static func delete_slot(s: int) -> void:
