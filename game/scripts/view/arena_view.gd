@@ -75,6 +75,11 @@ var mega_spot := {}             # PB Ranked Mega Evolution spotlight dim + rainb
 var scars: Array = []           # scorch stars and beam streaks that stay on the floor for a while
 var draw_off := Vector2.ZERO     # this frame's shake offset (the env layers draw with it)
 var clouds: Array = []          # storm clouds gathering over a lightning target
+var cam_punch := 0.0            # PB Ranked dynamic zoom kick on big/crit/SE hits
+var sig_dim := 0.0              # brief dramatic arena dim during signature/ultimate windups
+var hit_flashes: Array = []     # additive anime impact bursts & 4-point cross-flares
+var slash_arcs: Array = []      # curved anime melee crescent arcs with white-hot cores
+var combo := [{"n": 0, "t": 0.0, "pop": 0.0}, {"n": 0, "t": 0.0, "pop": 0.0}]
 const HIT_WORDS := ["BONK!", "WHAM!", "POW!", "THWACK!", "BAM!"]
 
 
@@ -267,6 +272,23 @@ func _update_fx(dt: float, real_dt: float) -> void:
 			banner = {}
 	shake = maxf(0.0, shake - real_dt * 30.0)
 	flash_screen = maxf(0.0, flash_screen - real_dt * 3.0)
+	cam_punch = maxf(0.0, cam_punch - real_dt * 0.45)
+	sig_dim = maxf(0.0, sig_dim - real_dt * 1.4)
+	for hf in hit_flashes:
+		hf.life = float(hf.life) - dt
+	hit_flashes = hit_flashes.filter(func(hf): return float(hf.life) > 0.0)
+	for sa in slash_arcs:
+		sa.life = float(sa.life) - dt
+	slash_arcs = slash_arcs.filter(func(sa): return float(sa.life) > 0.0)
+	for ci in 2:
+		combo[ci].pop = maxf(0.0, float(combo[ci].pop) - real_dt * 4.5)
+		if int(combo[ci].n) > 0:
+			combo[ci].t = float(combo[ci].t) - real_dt
+			if float(combo[ci].t) <= 0.0:
+				combo[ci].n = 0
+	for mb_i in 2:
+		if move_banner[mb_i]:
+			move_banner[mb_i].age = float(move_banner[mb_i].get("age", 0.0)) + real_dt
 	var amb: Dictionary = FX.ambient.get(sim.arena.get("ambient", ""), {})
 	for a in ambient:
 		a.ph += real_dt
@@ -324,11 +346,15 @@ func _on_event(e: Dictionary) -> void:
 			if String(e.move.get("vfx", "")) == "lightning" and e.move.get("kind", "") == "bolt" and u.target:
 				clouds.append({"pos": u.target.pos + Vector2(0, -96), "life": float(e.move.windup) + 0.5, "dur": float(e.move.windup) + 0.5, "unit": u.target})
 			var col := Data.type_color(e.move.type)
-			move_banner[u.s] = {"text": String(e.move.name).to_upper() + "!", "life": 1.8, "col": col}
-			_burst(u.pos + Vector2(0, -20), col, E.windup, 1.6 if e.signature else 1.0)
-			if e.signature:
-				rings.append({"pos": u.pos + Vector2(0, -18), "r0": 34.0, "r1": 6.0, "life": e.move.windup, "dur": e.move.windup, "col": col, "thick": 2.0})
-				Sfx.play("charge")
+			move_banner[u.s] = {"text": String(e.move.name).to_upper() + "!", "life": 1.8, "age": 0.0, "col": col, "sig": bool(e.signature or float(e.move.get("power", 0)) >= 75.0)}
+			_burst(u.pos + Vector2(0, -20), col, E.windup, 1.8 if e.signature else 1.2)
+			if e.signature or float(e.move.get("power", 0)) >= 75.0:
+				sig_dim = maxf(sig_dim, 0.32 if e.signature else 0.18)
+				rings.append({"pos": u.pos + Vector2(0, -18), "r0": 46.0, "r1": 6.0, "life": e.move.windup, "dur": e.move.windup, "col": col, "thick": 3.0})
+				rings.append({"pos": u.pos + Vector2(0, -18), "r0": 28.0, "r1": 4.0, "life": e.move.windup * 0.85, "dur": e.move.windup * 0.85, "col": Color.WHITE, "thick": 2.0})
+				hit_flashes.append({"pos": u.pos + Vector2(0, -20), "col": col, "life": 0.24, "max": 0.24, "r": 36.0, "cross": true})
+				if e.signature:
+					Sfx.play("charge")
 		"release":
 			_vis(u).release_t = 0.0
 			_pose_release(u, e.move)
@@ -351,8 +377,12 @@ func _on_event(e: Dictionary) -> void:
 			var bfrom: Vector2 = e.from
 			if String(e.move.get("vfx", "")) == "lightning" and e.get("target"):
 				bfrom = e.target.pos + Vector2(randf_range(-10, 10), -96)
-			bolts.append({"a": bfrom, "b": e.to + (Vector2(randf_range(-34, 34), 0) if e.miss else Vector2.ZERO), "life": E.bolt.life, "seed": randi(),
-				"col": Data.type_color(e.color_type) if e.has("color_type") else (Color(_vfx_of(e.move).c1) if not _vfx_of(e.move).is_empty() else Data.fx_color(e.move.fx))})
+			var bcol := Data.type_color(e.color_type) if e.has("color_type") else (Color(_vfx_of(e.move).c1) if not _vfx_of(e.move).is_empty() else Data.fx_color(e.move.fx))
+			var bto: Vector2 = e.to + (Vector2(randf_range(-34, 34), 0) if e.miss else Vector2.ZERO)
+			bolts.append({"a": bfrom, "b": bto, "life": E.bolt.life, "seed": randi(), "col": bcol})
+			hit_flashes.append({"pos": bto, "col": bcol, "life": 0.22, "max": 0.22, "r": 38.0, "cross": true})
+			if vfx and not e.miss:
+				vfx.spawn_sparks(bto, bcol, 10, 240.0)
 			Sfx.play("zap")
 		"pulse_warn":
 			rings.append({"pos": e.pos + Vector2(0, -14), "r0": e.radius + 6.0, "r1": 4.0, "life": E.pulse.warn_time, "dur": E.pulse.warn_time, "col": Data.fx_color(e.move.fx), "thick": 2.0})
@@ -379,12 +409,15 @@ func _on_event(e: Dictionary) -> void:
 		"impact":
 			var mv: Dictionary = e.move
 			var ivf := _vfx_of(mv)
+			var icol := Data.type_color(mv.get("type", u.type))
+			hit_flashes.append({"pos": e.target.pos + Vector2(0, -18), "col": icol, "life": 0.22, "max": 0.22, "r": 42.0, "cross": float(mv.get("power", 0)) >= 65.0})
 			if not ivf.is_empty():
 				_vcontact(ivf, e.target.pos, u.face)
 				_vimpact(ivf, e.target.pos, u.face)
 				Sfx.play("claw" if ivf.contact in ["jaws", "slash"] else "slam")
 				if ivf.contact in ["jaws", "slash"]:
 					vfx.stamp_claw_gouge(e.target.pos + Vector2(0, 4), 0.4 * u.face, 34.0, 3)
+					slash_arcs.append({"pos": e.target.pos + Vector2(-u.face * 10, -18), "ang": -0.35 if u.face > 0 else PI + 0.35, "r": 48.0, "col": icol, "life": 0.22, "max": 0.22, "face": u.face})
 				else:
 					vfx.stamp_crater(e.target.pos + Vector2(0, 4), 18.0, 4)
 			elif mv.fx == "slam" or mv.kind == "dash":
@@ -393,7 +426,8 @@ func _on_event(e: Dictionary) -> void:
 				vfx.stamp_crater(e.target.pos + Vector2(0, 4), 22.0, 5)
 				Sfx.play("slam")
 			else:
-				vfx.spawn_slash(e.target.pos + Vector2(-u.face * 30, -18), 0.0 if u.face > 0 else PI, 46.0, Data.type_color(mv.get("type", u.type)))
+				vfx.spawn_slash(e.target.pos + Vector2(-u.face * 30, -18), 0.0 if u.face > 0 else PI, 48.0, icol)
+				slash_arcs.append({"pos": e.target.pos + Vector2(-u.face * 12, -18), "ang": -0.25 if u.face > 0 else PI + 0.25, "r": 46.0, "col": icol, "life": 0.20, "max": 0.20, "face": u.face})
 				Sfx.play("claw")
 		"hit":
 			if e.get("guarded", false) and u and u.braced:
@@ -404,26 +438,46 @@ func _on_event(e: Dictionary) -> void:
 			v.flash = E.hit.flash
 			v.flash_col = Color.WHITE
 			var col := Data.type_color(e.type) if e.type != "" else Color("#ffb35c")
-			_burst(t.pos + Vector2(0, -16), col, E.super.particles if e.se else E.hit.particles)
+			var is_crit := bool(e.get("crit", false))
+			var is_big := bool(e.se) or is_crit or int(e.amount) >= 26
+			if e.get("src") != null and not e.get("guarded", false):
+				var atk_s: int = int(e.src.s)
+				if atk_s == 0 or atk_s == 1:
+					combo[atk_s].n = int(combo[atk_s].n) + 1
+					combo[atk_s].t = 2.6
+					combo[atk_s].pop = 1.0
+			_burst(t.pos + Vector2(0, -16), col, E.super.particles if is_big else E.hit.particles, 1.35 if is_big else 1.1)
+			hit_flashes.append({"pos": t.pos + Vector2(0, -18), "col": col, "life": 0.26 if is_big else 0.18, "max": 0.26 if is_big else 0.18, "r": 54.0 if is_big else 30.0, "cross": is_big})
+			if vfx:
+				vfx.spawn_sparks(t.pos + Vector2(0, -18), col.lightened(0.25), 16 if is_big else 8, 320.0 if is_big else 210.0)
+				if is_big:
+					vfx._spawn_shockwave(t.pos + Vector2(0, -18), 76.0 if (e.se or is_crit) else 52.0, col, 0.28)
 			if e.get("vfx", "") != "" and not e.get("kind", "") in ["melee", "dash", "pulse", "nova"] and FX.vfx.has(e.vfx):
-				_vimpact(FX.vfx[e.vfx], t.pos, e.src.face if e.src else 1, e.se)
-			_text(t.pos + Vector2(0, -44), "%d" % e.amount, Color.WHITE if not e.guarded else Color("#9fd0ff"), true)
+				_vimpact(FX.vfx[e.vfx], t.pos, e.src.face if e.src else 1, e.se or is_crit)
+			var dmg_col := Color("#8fd4ff") if e.guarded else (Color("#ff9e2c") if is_crit else (Color("#ffe44d") if e.se else (Color("#b6c4e0") if e.get("weak", false) else Color.WHITE)))
+			_text(t.pos + Vector2(0, -44), "%d" % e.amount, dmg_col, true)
 			texts[-1].dmg = true
-			rings.append({"pos": t.pos + Vector2(0, -16), "r0": 4.0, "r1": 30.0 if e.se else 22.0, "life": 0.28, "dur": 0.28, "col": Color.WHITE, "thick": 2.0})
-			rings.append({"pos": t.pos + Vector2(0, -16), "r0": 2.0, "r1": 40.0 if e.se else 30.0, "life": 0.4, "dur": 0.4, "col": col, "thick": 3.0})
-			if e.get("crit", false):
-				_text(t.pos + Vector2(0, -80), "CRITICAL!", Color("#ff7a3d"), true, 1.0)
-				_shake(E.super.shake)
+			if is_big:
+				texts[-1].big_dmg = true
+			rings.append({"pos": t.pos + Vector2(0, -16), "r0": 4.0, "r1": 38.0 if is_big else 24.0, "life": 0.28, "dur": 0.28, "col": Color.WHITE, "thick": 2.5})
+			rings.append({"pos": t.pos + Vector2(0, -16), "r0": 2.0, "r1": 52.0 if is_big else 32.0, "life": 0.4, "dur": 0.4, "col": col, "thick": 3.5})
+			if is_crit:
+				_text(t.pos + Vector2(0, -82), "CRITICAL!", Color("#ff7a3d"), true, 1.05)
+				_shake(E.super.shake * 1.15)
+				cam_punch = maxf(cam_punch, 0.085)
+				flash_screen = maxf(flash_screen, 0.24)
 			if e.se:
-				_text(t.pos + Vector2(0, -62), "SUPER EFFECTIVE!", Color(E.super.text_color), true, 1.2)
-				_shake(E.super.shake)
+				_text(t.pos + Vector2(0, -64), "SUPER EFFECTIVE!", Color(E.super.text_color), true, 1.2)
+				_shake(E.super.shake * 1.1)
+				cam_punch = maxf(cam_punch, 0.075)
+				flash_screen = maxf(flash_screen, 0.20)
 				Sfx.play("hit_super")
 			else:
 				Sfx.play("hit_guarded" if e.guarded else "hit")
 				if e.get("weak", false):
 					_text(t.pos + Vector2(0, -62), "NOT VERY EFFECTIVE", Color("#ffd23f"), true, 1.0)
-			if randf() < 0.3:
-				_text(t.pos + Vector2(randf_range(-30, 30), -30), HIT_WORDS[randi() % HIT_WORDS.size()], Color("#ffffff"), false, 0.6)
+			if randf() < (0.45 if is_big else 0.25):
+				_text(t.pos + Vector2(randf_range(-30, 30), -30), HIT_WORDS[randi() % HIT_WORDS.size()], Color("#fff4c2") if is_big else Color("#ffffff"), false, 0.6)
 			if e.amount >= E.hit.shake_min_damage:
 				_shake(minf(E.hit.shake_max, e.amount * E.hit.shake_per_damage))
 		"decal":
@@ -778,6 +832,63 @@ func _draw_glow() -> void:
 			glow.draw_line(pr[0], node, Color(pr[1].lightened(0.4), 0.5), 24.0 * pulse)
 		for i in 4:
 			glow.draw_circle(node, (60.0 - i * 13.0) * pulse, Color(1, 0.95, 0.8, 0.12 + i * 0.08))
+	# PB Ranked additive elemental auras (windup charge & full ultimate energy)
+	for u in sim.all_units():
+		if u.hp <= 0 or u.hidden:
+			continue
+		var up: Vector2 = u.pos + Vector2(0, -22)
+		var uc := Data.type_color(u.type)
+		if u.state == "windup":
+			var vv := _vis(u)
+			if vv.has("mv"):
+				uc = Data.type_color(String(vv.mv.get("type", u.type)))
+			var wp := 0.7 + 0.3 * sin(sim.t * 28.0)
+			glow.draw_circle(up, 34.0 * wp, Color(uc, 0.22))
+			glow.draw_circle(up, 18.0 * wp, Color(uc.lightened(0.45), 0.35))
+			glow.draw_arc(up, 28.0 * wp, 0, TAU, 24, Color(1, 1, 1, 0.45), 2.5)
+		elif u.energy >= DB.COMBAT.energy.max * 0.99:
+			var ep := 0.65 + 0.35 * sin(sim.t * 8.0 + u.bob)
+			glow.draw_circle(up, 28.0 * ep, Color(uc, 0.14))
+			glow.draw_arc(up, 24.0 + 4.0 * ep, 0, TAU, 24, Color(uc.lightened(0.35), 0.28), 2.0)
+	# Additive bloom halos & comet trails behind flying projectiles
+	for p in sim.projectiles:
+		var spec: Dictionary = FX.projectiles.get(p.fx, FX.projectiles.fireball)
+		var pc := Color(spec.color)
+		if p.move is Dictionary and p.move.has("type"):
+			pc = Data.type_color(String(p.move.type))
+		var pr: float = float(spec.radius) * (1.4 if p.big else 1.0)
+		var dir: Vector2 = p.dest - p.pos
+		if dir.length_squared() > 1.0:
+			var back := -dir.normalized()
+			glow.draw_line(p.pos, p.pos + back * (pr * 4.2), Color(pc, 0.28), pr * 1.9)
+			glow.draw_line(p.pos, p.pos + back * (pr * 2.6), Color(1, 1, 1, 0.45), pr * 0.85)
+		glow.draw_circle(p.pos, pr * 2.1, Color(pc, 0.22))
+		glow.draw_circle(p.pos, pr * 1.15, Color(1, 1, 1, 0.35))
+	# Additive impact cross-flares & shock halos
+	for hf in hit_flashes:
+		var k: float = clampf(float(hf.life) / maxf(0.01, float(hf.max)), 0.0, 1.0)
+		var r: float = float(hf.r) * (1.35 - 0.5 * k)
+		var c: Color = hf.col
+		glow.draw_circle(hf.pos, r, Color(c, 0.34 * k))
+		glow.draw_circle(hf.pos, r * 0.48, Color(1, 1, 1, 0.65 * k))
+		if hf.get("cross", false):
+			var arm := r * (1.65 - 0.35 * k)
+			glow.draw_line(hf.pos - Vector2(arm, 0), hf.pos + Vector2(arm, 0), Color(c.lightened(0.4), 0.7 * k), 5.0 * k)
+			glow.draw_line(hf.pos - Vector2(0, arm * 0.85), hf.pos + Vector2(0, arm * 0.85), Color(c.lightened(0.4), 0.7 * k), 5.0 * k)
+			glow.draw_line(hf.pos - Vector2(arm * 0.7, 0), hf.pos + Vector2(arm * 0.7, 0), Color(1, 1, 1, 0.9 * k), 2.2 * k)
+			glow.draw_line(hf.pos - Vector2(0, arm * 0.6), hf.pos + Vector2(0, arm * 0.6), Color(1, 1, 1, 0.9 * k), 2.2 * k)
+	# Additive glow on curved melee slash arcs
+	for sa in slash_arcs:
+		var k: float = clampf(float(sa.life) / maxf(0.01, float(sa.max)), 0.0, 1.0)
+		var a0: float = float(sa.ang) - 1.05 * float(sa.face)
+		var a1: float = float(sa.ang) + 1.05 * float(sa.face)
+		glow.draw_arc(sa.pos, float(sa.r), minf(a0, a1), maxf(a0, a1), 20, Color(sa.col, 0.55 * k), 13.0 * k)
+		glow.draw_arc(sa.pos, float(sa.r), minf(a0, a1), maxf(a0, a1), 20, Color(1, 1, 1, 0.85 * k), 4.0 * k)
+	# Additive lightning bloom
+	for b in bolts:
+		var ba := clampf(float(b.life) / 0.14, 0.0, 1.0)
+		glow.draw_line(b.a, b.b, Color(b.col, 0.25 * ba), 16.0)
+		glow.draw_circle(b.b, 24.0 * ba, Color(b.col, 0.38 * ba))
 
 func _draw() -> void:
 	if sim == null:
@@ -794,6 +905,8 @@ func _draw() -> void:
 	if vfx:
 		vfx.transform = glow_xf
 	_draw_bg(W, H)
+	if sig_dim > 0.01:
+		draw_rect(Rect2(-W, -H, W * 3.0, H * 3.0), Color(0.03, 0.03, 0.08, minf(0.36, sig_dim)))
 	for d in decals:
 		var r := RandomNumberGenerator.new()
 		r.seed = d.seed
@@ -851,6 +964,12 @@ func _draw() -> void:
 		c.a = k.life / FX.events.slash.life
 		for i in range(-1, 2):
 			draw_line(k.pos + Vector2(-12 * k.face, -14 + i * 7), k.pos + Vector2(12 * k.face, 6 + i * 7), c, 3)
+	for sa in slash_arcs:
+		var sk: float = clampf(float(sa.life) / maxf(0.01, float(sa.max)), 0.0, 1.0)
+		var a0: float = float(sa.ang) - 1.05 * float(sa.face)
+		var a1: float = float(sa.ang) + 1.05 * float(sa.face)
+		draw_arc(sa.pos, float(sa.r), minf(a0, a1), maxf(a0, a1), 22, Color(sa.col, 0.85 * sk), 7.5 * sk)
+		draw_arc(sa.pos, float(sa.r) * 0.96, minf(a0, a1), maxf(a0, a1), 22, Color(1, 1, 1, 0.95 * sk), 2.5 * sk)
 	_draw_story_air()
 	for p in sim.projectiles:
 		_draw_proj(p)
@@ -1015,7 +1134,8 @@ func _draw() -> void:
 		if t.get("dmg", false):
 			# damage numbers pop in large, then settle (like the reference tournament video)
 			var age: float = float(t.max) - float(t.life)
-			sz = int(lerpf(40.0, 28.0, clampf(age / 0.18, 0.0, 1.0)))
+			var big_d := bool(t.get("big_dmg", false))
+			sz = int(lerpf(48.0 if big_d else 40.0, 32.0 if big_d else 28.0, clampf(age / 0.18, 0.0, 1.0)))
 		_outlined(t.pos, t.text, sz, Color(t.col, a), true)
 	if not impact.is_empty() and float(impact.t) < float(impact.dur):
 		_draw_impact()
@@ -1025,15 +1145,32 @@ func _draw() -> void:
 		var mb = move_banner[s]
 		if mb:
 			var f := Data.font_display
-			var w := f.get_string_size(mb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 26
+			var is_sig := bool(mb.get("sig", false))
+			var w := f.get_string_size(mb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if is_sig else 15).x + 32
 			var al := clampf(float(mb.life) * 3.0, 0.0, 1.0)
-			var x := 10.0 if s == 0 else sim.W - 10.0 - w
+			var slide := 1.0 - pow(1.0 - clampf(float(mb.get("age", 0.2)) / 0.16, 0.0, 1.0), 3.0)
+			var sx_off := (1.0 - slide) * (-70.0 if s == 0 else 70.0)
+			var x := (10.0 if s == 0 else sim.W - 10.0 - w) + sx_off
 			var y := 92.0
-			var pts := PackedVector2Array([Vector2(x + 8, y), Vector2(x + w, y), Vector2(x + w - 8, y + 24), Vector2(x, y + 24)])
-			draw_colored_polygon(pts, Color(0.06, 0.06, 0.12, 0.85 * al))
-			draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[0]]), Color(mb.col, al), 2.0)
-			draw_string_outline(f, Vector2(x + 13, y + 18), mb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, al))
-			draw_string(f, Vector2(x + 13, y + 18), mb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 1, 1, al))
+			var h_mb := 27.0 if is_sig else 24.0
+			var pts := PackedVector2Array([Vector2(x + 9, y), Vector2(x + w, y), Vector2(x + w - 9, y + h_mb), Vector2(x, y + h_mb)])
+			draw_colored_polygon(pts, Color(0.05, 0.06, 0.13, 0.90 * al))
+			# Leading neon type stripe
+			var st_pts := PackedVector2Array([Vector2(x + 9, y), Vector2(x + 15, y), Vector2(x + 6, y + h_mb), Vector2(x, y + h_mb)]) if s == 0 else PackedVector2Array([Vector2(x + w - 6, y), Vector2(x + w, y), Vector2(x + w - 9, y + h_mb), Vector2(x + w - 15, y + h_mb)])
+			draw_colored_polygon(st_pts, Color(mb.col, al))
+			draw_line(Vector2(x + 10, y + 1.5), Vector2(x + w - 2, y + 1.5), Color(1, 1, 1, 0.28 * al), 1.5)
+			draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[0]]), Color(mb.col.lightened(0.25) if is_sig else mb.col, al), 2.2)
+			draw_string_outline(f, Vector2(x + 18, y + (19 if is_sig else 18)), mb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if is_sig else 15, 4, Color(0, 0, 0, al))
+			draw_string(f, Vector2(x + 18, y + (19 if is_sig else 18)), mb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if is_sig else 15, Color("#fff4c2") if is_sig else Color(1, 1, 1, al))
+		# PB Ranked Combo Counter badge (appears cleanly under move banner at 2+ rapid hits)
+		var cb: Dictionary = combo[s]
+		if int(cb.n) >= 2:
+			var cal := clampf(float(cb.t) * 1.8, 0.0, 1.0)
+			var ccol := Color("#ff6b35") if int(cb.n) >= 5 else (Color("#ffd84d") if int(cb.n) >= 3 else Color("#6be8ff"))
+			var csz := int(18.0 + float(cb.pop) * 7.0)
+			var ctxt := "%d HIT COMBO!" % int(cb.n)
+			var cx := 16.0 if s == 0 else sim.W - 16.0 - Data.font_display.get_string_size(ctxt, HORIZONTAL_ALIGNMENT_LEFT, -1, csz).x
+			_outlined(Vector2(cx, 138.0), ctxt, csz, Color(ccol, cal), false)
 	_draw_hud(W, H)
 	var obj := sim.objective()
 	if obj != "":
@@ -1401,10 +1538,11 @@ func _update_cam(delta: float) -> void:
 	var k := 1.0 - exp(-float(CAM.get("follow", 3.0)) * delta)
 	cam_zoom = lerpf(cam_zoom, z, k)
 	cam_focus = focus if cam_focus == Vector2.ZERO else cam_focus.lerp(focus, k)
-	hw = W / (2.0 * cam_zoom)
-	hh = H / (2.0 * cam_zoom)
+	var z_eff := cam_zoom * (1.0 + cam_punch * (0.35 if calm else 1.0))
+	hw = W / (2.0 * z_eff)
+	hh = H / (2.0 * z_eff)
 	var f := Vector2(clampf(cam_focus.x, hw, W - hw), clampf(cam_focus.y, hh, H - hh))
-	cam_xf = Transform2D(0.0, Vector2(cam_zoom, cam_zoom), 0.0, Vector2(W, H) / 2.0 - f * cam_zoom)
+	cam_xf = Transform2D(0.0, Vector2(z_eff, z_eff), 0.0, Vector2(W, H) / 2.0 - f * z_eff)
 
 
 ## Movement style of a species: its own "gait" in critters.json, else small critters hop and bigger ones walk.
@@ -1551,11 +1689,14 @@ func _draw_unit(u: BattleUnit, o: Dictionary) -> void:
 	rot += float(pz[2]) + sway
 	if u.state == "dash":
 		sc = Vector2(u.face * 1.25, 0.85) * size_k
-		# PB Ranked horizontal dash speed-lines behind the charging fighter
-		for si in 4:
-			var sy := feet.y - cell * (0.2 + float(si) * 0.2)
-			var sx := feet.x - u.face * (14.0 + float(si) * 7.0)
-			draw_line(Vector2(sx, sy), Vector2(sx - u.face * (26.0 + float(si % 2) * 14.0), sy), Color(1, 1, 1, 0.72), 2.5)
+		# PB Ranked neon type-colored dash speed-lines behind the charging fighter
+		var dcol := Data.type_color(u.type)
+		for si in 5:
+			var sy := feet.y - cell * (0.16 + float(si) * 0.17)
+			var sx := feet.x - u.face * (12.0 + float(si) * 6.5)
+			var ln := 30.0 + float(si % 2) * 18.0
+			draw_line(Vector2(sx, sy), Vector2(sx - u.face * ln, sy), Color(dcol, 0.72), 4.5)
+			draw_line(Vector2(sx, sy), Vector2(sx - u.face * (ln * 0.75), sy), Color(1, 1, 1, 0.88), 2.0)
 	if v.get("style_pose", 0.0) > 0:
 		sc *= Vector2(1.0 + v.style_pose * 0.4, 1.0 - v.style_pose * 0.3)
 	if u.has_status("fear"):
@@ -1715,9 +1856,18 @@ func _draw_bolt(b: Dictionary) -> void:
 		var k := float(i) / n
 		pts.append(b.a.lerp(b.b, k) + Vector2(r.randf_range(-E.jitter, E.jitter), r.randf_range(-E.jitter, E.jitter)))
 	pts.append(b.b)
-	var a := clampf(b.life / 0.12, 0, 1)
-	draw_polyline(pts, Color(b.col, a * 0.5), E.width + 4)
+	var a := clampf(b.life / 0.14, 0, 1)
+	draw_polyline(pts, Color(b.col, a * 0.45), E.width + 8)
+	draw_polyline(pts, Color(b.col.lightened(0.25), a * 0.8), E.width + 3)
 	draw_polyline(pts, Color(Color(E.core), a), E.width)
+	# Forked anime lightning sub-branches off main arc
+	for bi in range(1, pts.size() - 1):
+		if r.randf() < 0.42:
+			var bp0 := pts[bi]
+			var bp1 := bp0 + Vector2(r.randf_range(-24.0, 24.0), r.randf_range(-18.0, 22.0))
+			var bp2 := bp1 + Vector2(r.randf_range(-16.0, 16.0), r.randf_range(-14.0, 16.0))
+			draw_polyline(PackedVector2Array([bp0, bp1, bp2]), Color(b.col, a * 0.65), 3.0)
+			draw_polyline(PackedVector2Array([bp0, bp1, bp2]), Color(1, 1, 1, a * 0.85), 1.3)
 
 
 func _draw_ambient() -> void:
