@@ -66,6 +66,8 @@ var f_out := false               # false until the player's first step after a w
 var f_emote := {}                # {sym, col, t}: mood bubble and hop after talking to it
 var walk_anim_k := 1.0           # walk-cycle speed (1.45 while running)
 var rustle := {}                # tall grass shaking under the player {pos, t}
+var _grass_steps := 0           # consecutive tall grass steps without an encounter (classic Pokemon pacing)
+var _grass_grace := 0           # short post-battle grace steps so you aren't ambushed on step 1
 var bubble := {}                # "!" over a trainer
 var battle_mode := false        # drawn as the battle ground: no player, NPCs or wild critters
 var _has_tall_grass := false    # true when this map has tall grass patches (wilds spawn & roam inside them)
@@ -504,10 +506,21 @@ func _arrived() -> void:
 				grass_encounter.emit(ce)
 	if _in(player) and terrain[player.y][player.x] == "grass":
 		rustle = {"pos": player, "t": 0.35}
-		if not enc.is_empty() and randf() < float(enc.get("grass_chance", 0.1)):
-			var e := pick_entry(enc.get("grass", []))
-			if not e.is_empty():
-				grass_encounter.emit(e)
+		if not enc.is_empty():
+			var base_ch := float(enc.get("grass_chance", 0.125))
+			if base_ch > 0.0:
+				if _grass_grace > 0:
+					_grass_grace -= 1
+				else:
+					_grass_steps += 1
+					# Authentic Pokemon tall-grass pacing: ~12-14% base rate, gently ramping after 6 dry steps
+					var eff_ch := maxf(0.115, base_ch) + maxf(0.0, float(_grass_steps - 6) * 0.035)
+					if randf() < minf(0.45, eff_ch):
+						var e := pick_entry(enc.get("grass", []))
+						if not e.is_empty():
+							_grass_steps = 0
+							_grass_grace = 2
+							grass_encounter.emit(e)
 
 
 func _try_interact() -> void:

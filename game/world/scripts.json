@@ -13,7 +13,7 @@
  "wren_talk": [
   {
    "cmd": "if",
-   "flag": "got_dex",
+   "flag": "has_starter",
    "then": [
     {
      "cmd": "if",
@@ -68,23 +68,8 @@
    ],
    "else": [
     {
-     "cmd": "if",
-     "flag": "has_starter",
-     "then": [
-      {
-       "cmd": "scene",
-       "id": "wren_errand"
-      },
-      {
-       "cmd": "heal"
-      }
-     ],
-     "else": [
-      {
-       "cmd": "scene",
-       "id": "wren_morning"
-      }
-     ]
+     "cmd": "scene",
+     "id": "wren_morning"
     }
    ]
   }
