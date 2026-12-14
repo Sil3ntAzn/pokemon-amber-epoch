@@ -334,15 +334,25 @@ static func slot_summary(s: int) -> Dictionary:
 	if lead.is_empty() and d.team.size() > 0:
 		lead = d.team[0]
 	var lname := ""
+	var lid := ""
 	if not lead.is_empty():
+		var fh := String(lead.get("fusion_head", ""))
+		var fb := String(lead.get("fusion_body", ""))
+		var falt := int(lead.get("sprite_alt", 0))
+		if fh != "" and fb != "":
+			lid = "%s.%s#%d" % [fh, fb, falt] if falt > 0 else "%s.%s" % [fh, fb]
+		else:
+			lid = String(lead.get("id", ""))
 		lname = String(lead.get("nickname", ""))
+		if lname == "":
+			lname = String(lead.get("name", ""))
 		if lname == "":
 			lname = String(DB.DEFS.get(String(lead.get("id", "")), {}).get("name", lead.get("id", "")))
 	return {"exists": true, "name": d.get("player_name", "?"), "badges": d.get("badges", []).size(), "lead": lname,
 		"lead_lv": int(lead.get("level", 0)), "team": d.team.size(), "box": d.get("box", []).size(),
 		"total_caught": d.team.size() + d.get("box", []).size(), "play_seconds": float(d.get("play_seconds", 0)),
 		"saved_at": int(d.get("saved_at", 0)), "map": String(d.get("map", "")),
-		"lead_id": String(lead.get("id", "")), "lead_shiny": bool(lead.get("shiny", false)),
+		"lead_id": lid, "lead_shiny": bool(lead.get("shiny", false)),
 		"one_life": bool(d.get("options", {}).get("one_life", false)), "calm": bool(d.get("options", {}).get("calm_camera", false)),
 		"run_over": bool(d.get("flags", {}).get("run_over", false)), "lost": d.get("memorial", []).size(),
 		"ng_plus": int(d.get("flags", {}).get("ng_plus_count", 0))}

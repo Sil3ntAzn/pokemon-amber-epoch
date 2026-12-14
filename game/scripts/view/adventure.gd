@@ -627,8 +627,10 @@ func say(lines: Array) -> void:
 				if await _wait_or_press(wait):
 					skip = true
 			if not is_instance_valid(tx):
-				scrim.queue_free()
-				page_lbl.queue_free()
+				for n_cl in [scrim, page_lbl, arrow, plate, box]:
+					if is_instance_valid(n_cl):
+						n_cl.queue_free()
+				dlg = null
 				return
 			if is_instance_valid(por):
 				por.position.y = 6.0
@@ -636,11 +638,9 @@ func say(lines: Array) -> void:
 			arrow.visible = true
 			await _press()
 			Sfx.play("click", -12.0)
-	scrim.queue_free()
-	page_lbl.queue_free()
-	arrow.queue_free()
-	plate.queue_free()
-	box.queue_free()
+	for n_cl2 in [scrim, page_lbl, arrow, plate, box]:
+		if is_instance_valid(n_cl2):
+			n_cl2.queue_free()
 	dlg = null
 
 
@@ -3642,7 +3642,7 @@ func _after_battle(sim: BattleSim, res: Dictionary, defeated: Array, trainer: bo
 			return
 	if res.get("winner", -1) == 1 and not lose_ok and not res.get("fled", false):
 		res.whiteout = true
-		await say([{"s": "narrator", "t": "Your team is exhausted... You hurry back to Aunt Wren's house."}])
+		await say([{"s": "narrator", "t": "Your team is exhausted... You hurry back to the nearest healing spot."}])
 		gs.heal_all()
 		gs.money = int(gs.money / 2)
 		busy = false
@@ -3669,7 +3669,7 @@ func _one_life_losses(sim: BattleSim) -> bool:
 			if u.src == c and u.killed_by != null:
 				var k: Critter = u.killed_by
 				cause = ("Fell to %s's %s (Lv%d)" % [foe_name, k.name, k.level]) if sim.trainer_battle and foe_name != "" else "Fell to a wild %s (Lv%d)" % [k.name, k.level]
-		gs.memorial.append({"name": c.display_name(), "species": c.id, "level": c.level, "types": c.types, "place": place, "moves": c.moves.duplicate(),
+		gs.memorial.append({"name": c.display_name(), "species": Data.sprite_key(c), "level": c.level, "types": c.types, "place": place, "moves": c.moves.duplicate(),
 			"cause": cause, "feats": c.feats.duplicate(), "at": int(Time.get_unix_time_from_system()), "offerings": 0})
 		gs.team.erase(c)
 	if not lost.is_empty():
