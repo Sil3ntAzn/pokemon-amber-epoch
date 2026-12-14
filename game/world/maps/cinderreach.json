@@ -1,0 +1,338 @@
+{
+ "id": "cinderreach",
+ "name": "Ashcradle",
+ "w": 32,
+ "h": 26,
+ "objects": [
+  {
+   "sprite": "ember_ring",
+   "at": [
+    12,
+    4
+   ],
+   "w": 8,
+   "h": 3,
+   "door": [
+    15,
+    6
+   ]
+  },
+  {
+   "sprite": "heal_lodge",
+   "at": [
+    3,
+    13
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    5,
+    15
+   ],
+   "interact": {
+    "script": "lodge_heal"
+   }
+  },
+  {
+   "sprite": "outfitter",
+   "at": [
+    22,
+    5
+   ],
+   "w": 5,
+   "h": 3,
+   "door": [
+    24,
+    7
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    8,
+    19
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    9,
+    20
+   ]
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    18,
+    9
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    19,
+    9
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    28,
+    16
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    2,
+    23
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    17,
+    22
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Ashcradle. Mining town of the red cliffs. Mines closed until the mountain calms down."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    13,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "The Magma Crucible. Warden: Hiker Bram."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    6,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Ambervein Drift. DANGER. Authorised miners only."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    29,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "East: the Basalt Ledge."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    15,
+    25
+   ],
+   "to": "route2",
+   "pos": [
+    10,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    16,
+    25
+   ],
+   "to": "route2",
+   "pos": [
+    11,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    31,
+    12
+   ],
+   "to": "route3",
+   "pos": [
+    1,
+    7
+   ],
+   "facing": "right"
+  },
+  {
+   "at": [
+    31,
+    13
+   ],
+   "to": "route3",
+   "pos": [
+    1,
+    8
+   ],
+   "facing": "right"
+  },
+  {
+   "at": [
+    15,
+    6
+   ],
+   "script": "ember_ring_door"
+  },
+  {
+   "at": [
+    5,
+    15
+   ],
+   "script": "lodge_heal_door"
+  },
+  {
+   "at": [
+    24,
+    7
+   ],
+   "script": "cinder_mart_door"
+  },
+  {
+   "at": [
+    9,
+    20
+   ],
+   "script": "cinder_house_door"
+  },
+  {
+   "at": [
+    4,
+    5
+   ],
+   "script": "tunnel6_door"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "bram_town",
+   "sprite": "bram",
+   "at": [
+    16,
+    21
+   ],
+   "facing": "down",
+   "script": "bram_town_talk",
+   "unless": "c1_arrived"
+  },
+  {
+   "id": "c_miner",
+   "sprite": "npc_blaze",
+   "at": [
+    8,
+    10
+   ],
+   "facing": "down",
+   "script": "c_miner_talk",
+   "wander": 2
+  },
+  {
+   "id": "c_lass",
+   "sprite": "lass",
+   "at": [
+    21,
+    14
+   ],
+   "facing": "left",
+   "script": "c_lass_talk",
+   "wander": 2
+  },
+  {
+   "id": "c_elder",
+   "sprite": "villager",
+   "at": [
+    27,
+    9
+   ],
+   "facing": "down",
+   "script": "c_elder_talk"
+  },
+  {
+   "id": "c_guard",
+   "sprite": "npc_camper",
+   "at": [
+    4,
+    7
+   ],
+   "facing": "down",
+   "script": "tunnel6_guard_talk",
+   "unless": "badge2"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    14,
+    22,
+    4,
+    1
+   ],
+   "script": "c1_arrive_go",
+   "unless": "c1_arrived"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "town_edge"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRaaaaaaaaaaaaaaaaaaaaaaR",
+  "RRRRRRRRRaaaaaaaaaaaaaaaaaaaaaaR",
+  "RRRRRRRRRaAaaaaaaaaaaaaaaaaAaaaR",
+  "RRRRRRRRRaaaaaaaaaaaaaaaaaaaaaaR",
+  "RRRRORRRRaaaaaaaaaaaaaaaaaaaaaaR",
+  "Raaa=aaaaaaaaaaaaaaaaaaaaaaaaaaR",
+  "Raaa===aaaaaaaa==aaaaaaaaaaaaaaR",
+  "Raaa===aaaaaaaa==aaaaaaa==aaaaaR",
+  "Raaa===aaaaaaaa==aaaaaaa==aaaaaR",
+  "Raaa===aaaaaaaa==aaaaaaa==aaaaaR",
+  "Raaa===aaaaaaaa==aaaaaaa==aaaaaR",
+  "Raaaa==========================a",
+  "Raaaa==========================a",
+  "Raaaaaaaaaaaaaa==aaaaaaaaaaaaaaR",
+  "Raaaaaaaaaaaaaa==aaaAaaaaaaaaaaR",
+  "Raaaaaaaaaaaaaa==aaaaaaaaaaaaaaR",
+  "RaaaaaaaaaaaAaa==aaaaaaaaaaaaaaR",
+  "Raaaaaaaaaaaaaa==aaaRRRRRRRRRaaR",
+  "Raaaaaaaaaaaaaa==aaaRRLLLRRRRaaR",
+  "RaaAaaaaaaaaaaa==aaaRRLLLRRRRaaR",
+  "Raaaaaaaaaaaaaa==aaaRRRRRRRRRaaR",
+  "RaaaaaaaaAaaaaa==aaaaaaaaaaaaaaR",
+  "Raaaaaaaaaaaaaa==aaaaaaaaaaAaaaR",
+  "Raaaaaaaaaaaaaa==aaaaaaaaaaaaaaR",
+  "RRRRRRRRRRRRRRRaaRRRRRRRRRRRRRRR"
+ ]
+}

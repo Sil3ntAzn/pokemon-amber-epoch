@@ -1,0 +1,112 @@
+{
+ "id": "rime_landing",
+ "name": "Driftice Quay",
+ "w": 20,
+ "h": 14,
+ "objects": [
+  {
+   "sprite": "pine",
+   "at": [
+    2,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    15,
+    3
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    3,
+    6
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    12,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Driftice Quay. North: Route 9 and Frosthearth."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    9,
+    0
+   ],
+   "to": "route9",
+   "pos": [
+    9,
+    36
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    10,
+    0
+   ],
+   "to": "route9",
+   "pos": [
+    10,
+    36
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rime_captain",
+   "sprite": "npc_tide",
+   "at": [
+    11,
+    10
+   ],
+   "facing": "left",
+   "script": "rime_captain_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "snow",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "frozen"
+ },
+ "region": "kindle",
+ "tiles": [
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnnnnn====nnnnnnnn",
+  "nnnnkkkkkkkkkkkknnnn",
+  "nnnnkkkkkkkkkkkknnnn",
+  "nnnnkkkkkkkkkkkknnnn",
+  "iiiiiiiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiiiiiiii"
+ ]
+}

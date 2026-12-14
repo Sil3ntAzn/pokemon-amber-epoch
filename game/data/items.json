@@ -1,0 +1,649 @@
+{
+ "_comment": "Bag items. kind: charm (capture.json has the numbers), heal (hp), revive (share of max HP), evo (evolution item), key (story item), hold (held item), repel (steps), escape (back to the last heal), fossil (revived at the barn lab; revives = critter id, level). badges = Trading Post stock from that many badges (price 0 = never sold).",
+ "tether_charm": {
+  "name": "Poke Ball",
+  "kind": "charm",
+  "price": 200,
+  "text": "A classic Poke Ball for catching wild Pok\u00e9mon.",
+  "badges": 0
+ },
+ "keen_charm": {
+  "name": "Great Ball",
+  "kind": "charm",
+  "price": 350,
+  "text": "A high-performance Ball with a higher catch rate than a Poke Ball.",
+  "badges": 1
+ },
+ "gilded_charm": {
+  "name": "Ultra Ball",
+  "kind": "charm",
+  "price": 700,
+  "text": "An ultra-performance Ball with a much higher catch rate.",
+  "badges": 3
+ },
+ "premier_ball": {
+  "name": "Premier Ball",
+  "kind": "charm",
+  "price": 200,
+  "text": "A sleek commemorative white Poke Ball with a slight catch bonus.",
+  "badges": 0
+ },
+ "bramble_charm": {
+  "name": "Nest Ball",
+  "kind": "charm",
+  "price": 400,
+  "text": "Works especially well on Rooted or Grass-type Pokemon.",
+  "badges": 1
+ },
+ "hush_charm": {
+  "name": "Dream Ball",
+  "kind": "charm",
+  "price": 400,
+  "text": "Works especially well on sleeping Pokemon.",
+  "badges": 1
+ },
+ "swift_charm": {
+  "name": "Quick Ball",
+  "kind": "charm",
+  "price": 400,
+  "text": "Works best when thrown in the first 10 seconds of battle.",
+  "badges": 1
+ },
+ "lure_charm": {
+  "name": "Dusk Ball",
+  "kind": "charm",
+  "price": 400,
+  "text": "Works especially well at night and inside caverns.",
+  "badges": 1
+ },
+ "net_ball": {
+  "name": "Net Ball",
+  "kind": "charm",
+  "price": 400,
+  "text": "Works especially well on Water- and Bug-type Pokemon.",
+  "badges": 1
+ },
+ "dive_ball": {
+  "name": "Dive Ball",
+  "kind": "charm",
+  "price": 400,
+  "text": "Works especially well on Water- and Ice-type Pokemon.",
+  "badges": 1
+ },
+ "heavy_ball": {
+  "name": "Heavy Ball",
+  "kind": "charm",
+  "price": 450,
+  "text": "A heavy steel Ball that works great on giant Pokemon (150 kg+).",
+  "badges": 2
+ },
+ "timer_ball": {
+  "name": "Timer Ball",
+  "kind": "charm",
+  "price": 450,
+  "text": "Gets much stronger once a battle passes 20 seconds.",
+  "badges": 2
+ },
+ "luxury_ball": {
+  "name": "Luxury Ball",
+  "kind": "charm",
+  "price": 800,
+  "text": "A comfortable black-and-gold Ball that raises starting bond.",
+  "badges": 2
+ },
+ "crown_charm": {
+  "name": "Fossil Ball",
+  "kind": "charm",
+  "price": 0,
+  "text": "A rare amber-trimmed Ball crafted for Mesozoic giants."
+ },
+ "sovereign_charm": {
+  "name": "Master Ball",
+  "kind": "charm",
+  "price": 0,
+  "text": "The ultimate Ball that catches any wild Pokemon without fail."
+ },
+ "berry_tonic": {
+  "name": "Potion",
+  "kind": "heal",
+  "hp": 20,
+  "price": 150,
+  "text": "Restores 20 HP. In battle: Use Item heals your weakest Pokemon.",
+  "badges": 0
+ },
+ "revive_seed": {
+  "name": "Revive",
+  "kind": "revive",
+  "share": 0.5,
+  "price": 600,
+  "text": "Revives a fainted Pokemon with half its HP.",
+  "badges": 1
+ },
+ "ember_core": {
+  "name": "Ember Core",
+  "kind": "evo",
+  "text": "A stone that is always warm.",
+  "price": 2100,
+  "badges": 2
+ },
+ "tide_pearl": {
+  "name": "Tide Pearl",
+  "kind": "evo",
+  "text": "A pearl that hums like the sea.",
+  "price": 2100,
+  "badges": 2
+ },
+ "verdant_seed": {
+  "name": "Verdant Seed",
+  "kind": "evo",
+  "text": "A seed that never stops sprouting.",
+  "price": 2100,
+  "badges": 2
+ },
+ "storm_shard": {
+  "name": "Storm Shard",
+  "kind": "evo",
+  "text": "A crystal crackling with static.",
+  "price": 2100,
+  "badges": 2
+ },
+ "dusk_lantern": {
+  "name": "Dusk Lantern",
+  "kind": "evo",
+  "text": "A lantern that only lights at dusk.",
+  "price": 2100,
+  "badges": 2
+ },
+ "moon_petal": {
+  "name": "Moon Petal",
+  "kind": "evo",
+  "text": "A petal that glows in moonlight.",
+  "price": 2100,
+  "badges": 2
+ },
+ "frost_crystal": {
+  "name": "Frost Crystal",
+  "kind": "evo",
+  "text": "Ice that never melts.",
+  "price": 2100,
+  "badges": 2
+ },
+ "wyrm_scale": {
+  "name": "Wyrm Scale",
+  "kind": "evo",
+  "text": "A scale shed by a sky dragon."
+ },
+ "still_stone": {
+  "name": "Still Stone",
+  "kind": "hold",
+  "text": "Held: stops a Pok\u00e9mon from evolving."
+ },
+ "resonance_shard": {
+  "name": "Resonance Shard",
+  "kind": "key",
+  "text": "With max Bond, it can turn a Pok\u00e9mon golden for good."
+ },
+ "parcel": {
+  "name": "Professor's Parcel",
+  "kind": "key",
+  "text": "A parcel for Professor Von Valencius."
+ },
+ "critterdex": {
+  "name": "Pokedex",
+  "kind": "key",
+  "text": "Records every Pok\u00e9mon and fusion you see and catch."
+ },
+ "running_boots": {
+  "name": "Running Boots",
+  "kind": "key",
+  "text": "Hold Shift to run."
+ },
+ "spiral_fossil": {
+  "name": "Spiral Fossil",
+  "kind": "fossil",
+  "price": 0,
+  "text": "A coiled stone shell. The barn lab can revive it.",
+  "revives": "spirolith",
+  "level": 15
+ },
+ "talon_fossil": {
+  "name": "Talon Fossil",
+  "kind": "fossil",
+  "price": 0,
+  "text": "A stone claw. The barn lab can revive it.",
+  "revives": "talonyx",
+  "level": 15
+ },
+ "amber_heart": {
+  "name": "Amber Heart",
+  "kind": "fossil",
+  "price": 0,
+  "text": "A huge block of amber with something enormous asleep inside. One of the three legendary fossils.",
+  "revives": "aeonyx",
+  "level": 60
+ },
+ "glacier_skull": {
+  "name": "Glacier Skull",
+  "kind": "fossil",
+  "price": 0,
+  "text": "A huge skull locked in glacial ice. One of the three legendary fossils.",
+  "revives": "cryodon",
+  "level": 60
+ },
+ "storm_wing": {
+  "name": "Storm Wing",
+  "kind": "fossil",
+  "price": 0,
+  "text": "A stone wing bone that crackles in storms. One of the three legendary fossils.",
+  "revives": "voltaptera",
+  "level": 60
+ },
+ "super_tonic": {
+  "name": "Super Potion",
+  "kind": "heal",
+  "hp": 60,
+  "price": 450,
+  "badges": 1,
+  "text": "Restores 60 HP."
+ },
+ "max_tonic": {
+  "name": "Max Potion",
+  "kind": "heal",
+  "hp": 9999,
+  "price": 1400,
+  "badges": 4,
+  "text": "Fully restores HP."
+ },
+ "max_revive": {
+  "name": "Max Revive",
+  "kind": "revive",
+  "share": 1.0,
+  "price": 0,
+  "text": "Revives a fainted Pokemon with full HP."
+ },
+ "fern_musk": {
+  "name": "Fern Musk",
+  "kind": "repel",
+  "steps": 120,
+  "price": 350,
+  "badges": 1,
+  "text": "For 120 steps, wild Pok\u00e9mon weaker than your lead won't approach."
+ },
+ "strong_musk": {
+  "name": "Strong Musk",
+  "kind": "repel",
+  "steps": 250,
+  "price": 600,
+  "badges": 3,
+  "text": "For 250 steps, wild Pok\u00e9mon weaker than your lead won't approach."
+ },
+ "glow_rope": {
+  "name": "Glow Rope",
+  "kind": "escape",
+  "price": 550,
+  "badges": 1,
+  "text": "Leads you straight back to the last place you healed."
+ },
+ "link_cord": {
+  "name": "Link Cord",
+  "kind": "evo",
+  "price": 3000,
+  "badges": 3,
+  "text": "A woven cord that mimics a link with another trainer. Lets a Pok\u00e9mon that evolves by trading evolve on its own."
+ },
+ "obsidian_claw": {
+  "name": "Obsidian Claw",
+  "kind": "hold",
+  "price": 2500,
+  "badges": 4,
+  "text": "Held: a raptor that levels up at night holding this evolves."
+ },
+ "abyss_lure": {
+  "name": "Abyss Lure",
+  "kind": "hold",
+  "price": 2500,
+  "badges": 4,
+  "text": "Held: a glowing deep-sea lure. Some fossil Pok\u00e9mon evolve when they level up holding it."
+ },
+ "zenith_shard": {
+  "name": "Zenith Shard",
+  "kind": "hold",
+  "text": "Held by Zenithar: lets it Ascend in battle. Found at the top of the Crown."
+ },
+ "old_rod": {
+  "name": "Old Rod",
+  "kind": "key",
+  "rod": 1,
+  "window": 0.8,
+  "text": "Face water and press the action key to fish. When the '!' pops up, press it again, quick!"
+ },
+ "good_rod": {
+  "name": "Good Rod",
+  "kind": "key",
+  "rod": 2,
+  "window": 0.7,
+  "text": "A sturdier rod. Hooks better Pok\u00e9mon in deeper water."
+ },
+ "super_rod": {
+  "name": "Super Rod",
+  "kind": "key",
+  "rod": 3,
+  "window": 0.6,
+  "text": "The best rod there is. Rare Pok\u00e9mon bite it."
+ },
+ "skyreed_whistle": {
+  "name": "Skyreed Whistle",
+  "kind": "key",
+  "text": "Blow it outdoors and a friendly glider swoops down to carry you to any heal spot you've visited."
+ },
+ "venom_sac": {
+  "name": "Venom Sac",
+  "kind": "hold",
+  "price": 2000,
+  "badges": 2,
+  "text": "Held: a pouch of harmless glowing venom. Some Pok\u00e9mon change when they level up holding it."
+ },
+ "silk_cocoon": {
+  "name": "Silk Cocoon",
+  "kind": "hold",
+  "price": 2000,
+  "badges": 2,
+  "text": "Held: an empty cocoon of tough silk. Some Pok\u00e9mon change when they level up holding it."
+ },
+ "fossil_chip": {
+  "name": "Fossil Chip",
+  "kind": "hold",
+  "price": 2000,
+  "badges": 2,
+  "text": "Held: a chip of ancient bone in amber. Some Pok\u00e9mon change when they level up holding it."
+ },
+ "clay_idol": {
+  "name": "Clay Idol",
+  "kind": "hold",
+  "price": 2000,
+  "badges": 2,
+  "text": "Held: a little figure of island clay. Some Pok\u00e9mon change when they level up holding it."
+ },
+ "amber_egg": {
+  "name": "Amber Egg",
+  "kind": "key",
+  "text": "A warm egg sealed in glowing amber. Dr. Ines in Fernhollow is looking for it."
+ },
+ "_relic_comment": "Relics: hold items with a 'relic' block that work in battle (BattleUnit.rel). Keys: phys/spec (damage dealt by melee+dash moves / all other moves), taken (damage taken), knockback (knockback taken), speed, cooldown (time between moves), dash_cd (seconds added to the manual dash cooldown), crit (added crit chance), clash (beam clash push), regen (share of max HP every regen_every s), parry_heal (share of max HP when a brace catches a hit).",
+ "amber_core": {
+  "name": "Amber Core",
+  "kind": "hold",
+  "price": 3000,
+  "badges": 3,
+  "text": "Held relic: restores 5% of max HP every 4 seconds in battle.",
+  "relic": {
+   "regen": 0.05
+  }
+ },
+ "ember_fang": {
+  "name": "Ember Fang",
+  "kind": "hold",
+  "price": 3000,
+  "badges": 3,
+  "text": "Held relic: melee and dash moves deal 18% more, and crits come 5% more often.",
+  "relic": {
+   "phys": 1.18,
+   "crit": 0.05
+  }
+ },
+ "storm_prism": {
+  "name": "Storm Prism",
+  "kind": "hold",
+  "price": 3000,
+  "badges": 3,
+  "text": "Held relic: ranged moves deal 18% more, and its beams push 15% harder in a clash.",
+  "relic": {
+   "spec": 1.18,
+   "clash": 1.15
+  }
+ },
+ "heavy_carapace": {
+  "name": "Heavy Carapace",
+  "kind": "hold",
+  "price": 3000,
+  "badges": 3,
+  "text": "Held relic: takes 15% less damage and 35% less knockback, but moves 10% slower.",
+  "relic": {
+   "taken": 0.85,
+   "knockback": 0.65,
+   "speed": 0.9
+  }
+ },
+ "quick_feather": {
+  "name": "Quick Feather",
+  "kind": "hold",
+  "price": 3000,
+  "badges": 3,
+  "text": "Held relic: 16% less time between moves, and the manual dash recharges 0.3 s sooner.",
+  "relic": {
+   "cooldown": 0.84,
+   "dash_cd": -0.3
+  }
+ },
+ "parry_fossil": {
+  "name": "Parry Fossil",
+  "kind": "hold",
+  "price": 3000,
+  "badges": 3,
+  "text": "Held relic: catching a hit with a brace restores 8% of max HP.",
+  "relic": {
+   "parry_heal": 0.08
+  }
+ },
+ "dna_splicers": {
+  "name": "DNA Splicers",
+  "kind": "fusion",
+  "price": 500,
+  "badges": 0,
+  "text": "Fuses any two Pok\u00e9mon (Head + Body) or unfuses a fusion. Level averages toward the higher parent."
+ },
+ "super_splicers": {
+  "name": "Super Splicers",
+  "kind": "fusion",
+  "super": true,
+  "price": 1500,
+  "badges": 2,
+  "text": "Advanced DNA Splicers that keep the higher parent's full level when fusing two creatures."
+ },
+ "dna_reverser": {
+  "name": "DNA Reverser",
+  "kind": "reverse",
+  "price": 400,
+  "badges": 0,
+  "text": "Swaps the Head and Body of a fused creature, flipping its stats, types, ability and appearance."
+ },
+ "charizardite_x": {
+  "name": "Charizardite X",
+  "kind": "hold",
+  "price": 4500,
+  "badges": 3,
+  "text": "Mega Stone: held by Charizard to Mega Evolve into Mega Charizard X [M] in battle.",
+  "mega": {
+   "for": "charizard",
+   "form": "mega_charizard_x"
+  }
+ },
+ "venusaurite": {
+  "name": "Venusaurite",
+  "kind": "hold",
+  "price": 4500,
+  "badges": 3,
+  "text": "Mega Stone: held by Venusaur to Mega Evolve into Mega Venusaur [M] in battle.",
+  "mega": {
+   "for": "venusaur",
+   "form": "mega_venusaur"
+  }
+ },
+ "blastoisinite": {
+  "name": "Blastoisinite",
+  "kind": "hold",
+  "price": 4500,
+  "badges": 3,
+  "text": "Mega Stone: held by Blastoise to Mega Evolve into Mega Blastoise [M] in battle.",
+  "mega": {
+   "for": "blastoise",
+   "form": "mega_blastoise"
+  }
+ },
+ "aerodactylite": {
+  "name": "Aerodactylite",
+  "kind": "hold",
+  "price": 4500,
+  "badges": 3,
+  "text": "Mega Stone: held by Aerodactyl to Mega Evolve into Mega Aerodactyl [M] in battle.",
+  "mega": {
+   "for": "aerodactyl",
+   "form": "mega_aerodactyl"
+  }
+ },
+ "tyranitarite": {
+  "name": "Tyranitarite",
+  "kind": "hold",
+  "price": 5000,
+  "badges": 4,
+  "text": "Mega Stone: held by Tyranitar to Mega Evolve into Mega Tyranitar [M] in battle.",
+  "mega": {
+   "for": "tyranitar",
+   "form": "mega_tyranitar"
+  }
+ },
+ "garchompite": {
+  "name": "Garchompite",
+  "kind": "hold",
+  "price": 5000,
+  "badges": 4,
+  "text": "Mega Stone: held by Garchomp to Mega Evolve into Mega Garchomp [M] in battle.",
+  "mega": {
+   "for": "garchomp",
+   "form": "mega_garchomp"
+  }
+ },
+ "red_orb": {
+  "name": "Red Orb",
+  "kind": "hold",
+  "price": 0,
+  "text": "Primal Orb: held by Groudon to trigger Primal Reversion [M] in battle.",
+  "mega": {
+   "for": "groudon",
+   "form": "primal_groudon"
+  }
+ },
+ "blue_orb": {
+  "name": "Blue Orb",
+  "kind": "hold",
+  "price": 0,
+  "text": "Primal Orb: held by Kyogre to trigger Primal Reversion [M] in battle.",
+  "mega": {
+   "for": "kyogre",
+   "form": "primal_kyogre"
+  }
+ },
+ "meteor_jade": {
+  "name": "Meteor Jade",
+  "kind": "hold",
+  "price": 0,
+  "text": "Ancient meteorite: held by Rayquaza to Mega Evolve into Mega Rayquaza [M] in battle.",
+  "mega": {
+   "for": "rayquaza",
+   "form": "mega_rayquaza"
+  }
+ },
+ "jaw_fossil": {
+  "name": "Jaw Fossil",
+  "kind": "fossil",
+  "price": 2500,
+  "badges": 2,
+  "text": "An amber-veined fossil jaw. Revives into a Mesozoic Tyrunt at the lab.",
+  "revives": "tyrunt",
+  "level": 18
+ },
+ "sail_fossil": {
+  "name": "Sail Fossil",
+  "kind": "fossil",
+  "price": 2500,
+  "badges": 2,
+  "text": "A frost-amber fossil sail. Revives into a Mesozoic Amaura at the lab.",
+  "revives": "amaura",
+  "level": 18
+ },
+ "old_amber": {
+  "name": "Old Amber",
+  "kind": "fossil",
+  "price": 3200,
+  "badges": 3,
+  "text": "Prehistoric amber holding ancient DNA. Revives into a Mesozoic Aerodactyl.",
+  "revives": "aerodactyl",
+  "level": 25
+ },
+ "dome_fossil": {
+  "name": "Dome Fossil",
+  "kind": "fossil",
+  "price": 2200,
+  "badges": 1,
+  "text": "An amber-glazed ancient shell. Revives into a Mesozoic Kabuto.",
+  "revives": "kabuto",
+  "level": 15
+ },
+ "helix_fossil": {
+  "name": "Helix Fossil",
+  "kind": "fossil",
+  "price": 2200,
+  "badges": 1,
+  "text": "A coral-crusted spiral shell. Revives into a Mesozoic Omanyte.",
+  "revives": "omanyte",
+  "level": 15
+ },
+ "skull_fossil": {
+  "name": "Skull Fossil",
+  "kind": "fossil",
+  "price": 2500,
+  "badges": 2,
+  "text": "A magma-veined stone skull. Revives into a Mesozoic Cranidos.",
+  "revives": "cranidos",
+  "level": 18
+ },
+ "armor_fossil": {
+  "name": "Armor Fossil",
+  "kind": "fossil",
+  "price": 2500,
+  "badges": 2,
+  "text": "A basalt-plated shield skull. Revives into a Mesozoic Shieldon.",
+  "revives": "shieldon",
+  "level": 18
+ },
+ "infinite_splicers": {
+  "name": "Infinite Splicers",
+  "kind": "fusion",
+  "super": true,
+  "infinite": true,
+  "price": 12000,
+  "badges": 6,
+  "text": "Reusable master DNA Splicers! Fuse or Triple-Fuse endlessly while keeping the highest parent level."
+ },
+ "poke_radar": {
+  "name": "Poke Radar",
+  "kind": "radar",
+  "price": 1800,
+  "badges": 1,
+  "text": "Chains wild encounters of the same species. Boosts Shiny odds up to 4x and guarantees Hidden Abilities at chain 5+!"
+ },
+ "acro_bike": {
+  "name": "Acro Bike",
+  "kind": "bike",
+  "price": 2500,
+  "badges": 1,
+  "text": "Hoenn Acro Bike! Toggle on/off to cruise across the Mesozoic overworld at 2.2x speed."
+ },
+ "dive_gear": {
+  "name": "Dive Gear",
+  "kind": "dive",
+  "price": 3000,
+  "badges": 3,
+  "text": "Dive beneath deep island waters to encounter rare prehistoric sea fossils and deep-sea Hoenn Pokemon."
+ }
+}

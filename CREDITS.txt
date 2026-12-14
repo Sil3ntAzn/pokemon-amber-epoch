@@ -1,0 +1,14 @@
+Kindlewild - credits
+
+Kindlewild is a free, non-commercial fan project inspired by monster-battling games.
+It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures Inc. or The Pokemon Company.
+
+Engine: Godot Engine 4.7 (MIT licence) - godotengine.org
+Critter, trainer and arena art: generated locally with MiniMax H3 Image in ComfyUI, then pixelized
+  with this project's own tools (pixelize.py, build_sheet.py). All designs are original.
+Third-party art: "Monster Taming Game Essentials - MyPixelWorld Special Packs #01" by scarloxy
+  (https://scarloxy.itch.io/mpwsp01), licensed CC BY 4.0 (creativecommons.org/licenses/by/4.0).
+  Used: overworld character walk sheets, town tileset pieces (may be recoloured or edited).
+Sound and music: synthesized from scratch with numpy/scipy (tools/make-sounds.py). No samples.
+Installer: Inno Setup 6 - jrsoftware.org
+Fonts: system fonts (Segoe UI / Segoe UI Black).

@@ -1,0 +1,123 @@
+{
+ "id": "crown_summit",
+ "name": "The Worldhearth",
+ "w": 24,
+ "h": 20,
+ "objects": [
+  {
+   "sprite": "machine",
+   "at": [
+    9,
+    2
+   ],
+   "w": 6,
+   "h": 2,
+   "hide_flag": "ch7_done"
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    11,
+    19
+   ],
+   "to": "summit_path",
+   "pos": [
+    11,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    12,
+    19
+   ],
+   "to": "summit_path",
+   "pos": [
+    12,
+    1
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "hale_top",
+   "sprite": "hale",
+   "at": [
+    11,
+    7
+   ],
+   "facing": "down",
+   "unless": "ch7_done",
+   "script": "idle_hale"
+  },
+  {
+   "id": "rowan_top",
+   "sprite": "rowan",
+   "at": [
+    14,
+    12
+   ],
+   "facing": "up",
+   "unless": "ch7_done",
+   "script": "idle_rowan"
+  },
+  {
+   "id": "prof_top",
+   "sprite": "professor",
+   "at": [
+    9,
+    12
+   ],
+   "facing": "up",
+   "unless": "ch7_done",
+   "script": "idle_prof"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    8,
+    10,
+    8,
+    1
+   ],
+   "script": "f_hale_go",
+   "unless": "ch7_done"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "storm",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "crown"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRRRRRRRRRRR",
+  "RbbbbbbbbbbbbbbbbbbbbbbR",
+  "RbbbbbbbbbbbbbbbbbbbbbbR",
+  "RbbbbbbbbbbbbbbbbbbbbbbR",
+  "RbbbbbbbbbbbbbbbbbbbbbbR",
+  "RbbbbbbbbbbbbbbbbbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "Rbbbbbbb========bbbbbbbR",
+  "RbbbbbbbbbbbbbbbbbbbbbbR",
+  "RRRRRRRRRRRbbRRRRRRRRRRR"
+ ]
+}

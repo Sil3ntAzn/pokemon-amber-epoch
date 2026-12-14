@@ -1,0 +1,253 @@
+{
+ "_comment": "Mesozoic reskin of the Kindle Isles (2026-12-12). Place names and art prompts drafted by Gemini, reviewed by Claude. places: map key -> new display name + look notes for the tile/prop artist. arenas: arena img key -> backdrop prompt for tools/make-scenery.py.",
+ "places": {
+  "accord_archive": {
+   "name": "Pact Spire Vault",
+   "look": "A circular chamber carved inside a towering basalt monolith, lined with fossilized slate tablets, hanging amber lanterns, and bone-framed scroll racks."
+  },
+  "accord_roof": {
+   "name": "Pact Spire Crown",
+   "look": "A windswept flat obsidian terrace atop the ancient basalt spire, ringed with copper lightning-catcher totems and overlooking volcanic peaks."
+  },
+  "accord_warehouse": {
+   "name": "Pact Timber Store",
+   "look": "A heavy cedar-and-rib-bone longhouse packed with woven reed crates, tar-sealed clay amphorae, and stacked obsidian quarry slabs."
+  },
+  "basalt_caverns": {
+   "name": "Hexstone Hollows",
+   "look": "Subterranean tunnels of hexagonal volcanic basalt columns lit by glowing lava fissures and patches of pale cave ferns."
+  },
+  "champion_room": {
+   "name": "Hall of the First Flame",
+   "look": "A grand circular sanctuary of polished black stone with a sunken hearth ring, giant curved tusk arches, and banners of woven fern-silk."
+  },
+  "cinder_pier": {
+   "name": "Scorchrock Jetty",
+   "look": "A charred ironwood dock jutting into steaming volcanic waters, anchored by lava-stone pilings and moored outrigger dugout canoes."
+  },
+  "cinderreach": {
+   "name": "Ashcradle",
+   "look": "A terraced volcanic settlement of mudbrick and basalt-slab dwellings built around bubbling geothermal pools and smoking vents."
+  },
+  "cottage": {
+   "name": "Fernthatch Hut",
+   "look": "A cozy round wattle-and-daub dwelling with a thick cycad-frond roof, drying herbs under the eaves, and a mossy stone hearth."
+  },
+  "council_hall": {
+   "name": "The Circuit Circle",
+   "look": "A colossal open-air amphitheater of carved megaliths and timber galleries where the Circuit Council convenes beneath giant stone sun-dials."
+  },
+  "crown_landing": {
+   "name": "Caldera Mooring",
+   "look": "A rugged black-sand cove with bone-framed boat sheds and stepped obsidian piers leading up toward the central volcano."
+  },
+  "crown_summit": {
+   "name": "The Worldhearth",
+   "look": "The jagged, cloud-piercing rim of the primeval caldera, ringed by ancient standing stones glowing with molten veins."
+  },
+  "crown_village": {
+   "name": "Rimwatch Camp",
+   "look": "A high-altitude cluster of hide-draped stone lodges and brazier-lit watchtowers perched on a windswept volcanic ridge."
+  },
+  "desert_palace": {
+   "name": "Sunbone Citadel",
+   "look": "A stepped sandstone ziggurat embedded with colossal fossilized ribcages, shaded by woven palm canopies and fed by a clear oasis channel."
+  },
+  "dune_landing": {
+   "name": "Saltflat Slipway",
+   "look": "A bleached wooden jetty extending across a crystalline salt pan where shallow-draft reed skiffs dock beside red-rock cliffs."
+  },
+  "ember_ring": {
+   "name": "Magma Crucible",
+   "look": "A sunken circular arena of cooled pahoehoe lava surrounded by steaming magma channels and carved obsidian fire-bowls."
+  },
+  "farmhouse_ground": {
+   "name": "Aunt Wren's Hearthstead",
+   "look": "A warm timber-and-stone longhouse with a central clay hearth, hanging dried cycad seeds, and woven reed mats on a packed-earth floor."
+  },
+  "farmhouse_loft": {
+   "name": "Thatchbeam Loft",
+   "look": "A snug upper sleeping gallery under exposed conifer rafters, furnished with a fur-piled wooden cot, fossil keepsakes, and a shuttered window."
+  },
+  "glacier": {
+   "name": "The White Shelf",
+   "look": "A sprawling expanse of ancient blue glacial ice cracked with deep crevasses, framing frozen amber seams and windswept snowdrifts."
+  },
+  "hearthmoor": {
+   "name": "Fernhollow",
+   "look": "A peaceful starting village of timber-and-thatch cottages nestled in a lush valley of giant ferns, cycads, and gentle hot springs."
+  },
+  "lab": {
+   "name": "Fossilwright Barn",
+   "look": "A spacious timber-and-stone scholar hall filled with excavated fossil beds, amber-polishing benches, clay specimen jars, and charcoal sketchboards."
+  },
+  "lantern_hall": {
+   "name": "Amberwisp Sanctum",
+   "look": "A hushed cypress-log hall built on stilts over dark bog water, illuminated by hundreds of glowing resin lanterns and mist-draped roots."
+  },
+  "lantern_ruins": {
+   "name": "Sunken Mirestones",
+   "look": "Half-submerged mossy temple pillars and cracked stone causeways slowly sinking into a bioluminescent peat bog."
+  },
+  "lanternmire": {
+   "name": "Bogstilt",
+   "look": "A misty swamp settlement of elevated bamboo-and-cypress stilt houses linked by rope bridges above bubbling tar pools and glowing reeds."
+  },
+  "lightning_grove": {
+   "name": "Fulgerite Woods",
+   "look": "A dense forest of petrified conifers and glass-fused sand spires where static crackles between towering iron-rich stones."
+  },
+  "mire_landing": {
+   "name": "Reedmarsh Pier",
+   "look": "A low mossy plank wharf tucked among tangled mangrove roots and hanging Spanish moss, lit by hanging amber-jar beacons."
+  },
+  "relic_hall": {
+   "name": "Hall of First Bones",
+   "look": "A vaulted cliffside chamber displaying massive articulated skeletons, carved stone tablets, and preserved amber monoliths."
+  },
+  "rime_bay": {
+   "name": "Frostbite Sound",
+   "look": "A frigid crescent bay choked with drifting sea-ice floes, framed by dark pine-covered cliffs and steaming coastal fumaroles."
+  },
+  "rime_landing": {
+   "name": "Driftice Quay",
+   "look": "A frost-rimed whalebone-and-timber dock sheltered by a stone breakwater where fur-lined sleds await incoming canoes."
+  },
+  "rimeholt": {
+   "name": "Frosthearth",
+   "look": "A resilient alpine town of turf-roofed stone lodges and smoking bone chimneys huddled in a sheltered glacial valley."
+  },
+  "route1": {
+   "name": "Route 1 - Cycad Trail",
+   "look": "A sunlit packed-dirt path winding through waist-high ferns, towering cycads, and mossy volcanic boulders."
+  },
+  "route2": {
+   "name": "Route 2 - Conifer Brook",
+   "look": "A dappled woodland track following a clear shallow stream beneath ancient redwoods and fallen moss-draped logs."
+  },
+  "route3": {
+   "name": "Route 3 - Basalt Ledge",
+   "look": "A narrow stepped cliffside trail cut into dark volcanic rock, overlooking crashing surf and sea stacks below."
+  },
+  "route4": {
+   "name": "Route 4 - Tarbog Walkways",
+   "look": "Creaking cedar boardwalks elevated over steaming tar pits, giant horsetail rushes, and murky amber-tinted pools."
+  },
+  "route5": {
+   "name": "Route 5 - Highbough Spans",
+   "look": "Woven vine-and-timber suspension bridges linking massive ancient conifer canopies high above a misty fern ravine."
+  },
+  "route6": {
+   "name": "Route 6 - Thunderfen",
+   "look": "A rain-slicked wetland of flooded reedbeds, charred tree snags, and jagged fulgurite spires humming with storm static."
+  },
+  "route7": {
+   "name": "Route 7 - Redrock Saltpan",
+   "look": "A sun-baked expanse of cracked white salt flats, wind-carved red sandstone arches, and bleached fossil beds."
+  },
+  "route8": {
+   "name": "Route 8 - Fangcrest Ridge",
+   "look": "A steep alpine pass winding between jagged obsidian crags, windswept scrub pines, and ancient stone cairns."
+  },
+  "route9": {
+   "name": "Route 9 - Glacial Coast",
+   "look": "A wind-scoured pebble shoreline bordered by towering blue ice cliffs, frozen waterfalls, and frost-covered kelp."
+  },
+  "route10": {
+   "name": "Route 10 - Fossilway",
+   "look": "An ancient stone-flagged pilgrimage road flanked by giant weathered rib-arches and carved sandstone waymarkers."
+  },
+  "route11": {
+   "name": "Route 11 - Cinder Stair",
+   "look": "A steep switchback of dark volcanic steps climbing through drifting ash clouds, glowing fissures, and charred tree stumps."
+  },
+  "sandhollow": {
+   "name": "Ochrebasin",
+   "look": "A sheltered desert town of adobe cliff dwellings and canvas-shaded bazaars built around a palm-fringed fossil quarry."
+  },
+  "spiral_cave": {
+   "name": "Ammonite Cliffs",
+   "look": "A dizzying coastal cavern whose limestone walls are embedded with giant spiral shell fossils and echoing tidal pools."
+  },
+  "summit_hall": {
+   "name": "Skyridge Lodge",
+   "look": "A rugged stone-and-timber refuge built into the upper volcano slope, warmed by geothermal floor vents and stone hearths."
+  },
+  "summit_path": {
+   "name": "The Ashcrest Ascent",
+   "look": "A treacherous narrow ridge of jagged obsidian and loose scree climbing directly toward the glowing caldera rim."
+  },
+  "talon_hideout": {
+   "name": "Talon Ambervault",
+   "look": "A fortified subterranean cavern fortified with bone barricades, ironwood cages, and glowing raw amber veins mined by Team Talon."
+  },
+  "tide_hall": {
+   "name": "Kelpstone Sanctum",
+   "look": "A wave-carved sea cave reinforced with coral-encrusted pillars, shallow tide-pool channels, and drifting sea-mist."
+  },
+  "tunnel6_1": {
+   "name": "Ambervein Drift",
+   "look": "A timber-shored prehistoric mine tunnel dug through sedimentary rock, lit by glowing resin-filled seams and wooden mine carts."
+  },
+  "tunnel6_2": {
+   "name": "Deepseam Cavern",
+   "look": "The lower flooded chambers of the ancient mine where massive translucent amber pillars rise from dark underground pools."
+  },
+  "turbine_hall_in": {
+   "name": "Geyserwind Hall",
+   "look": "A cavernous stone hall where roaring geothermal steam vents spin massive carved wooden wind-wheels and copper chime-drums."
+  },
+  "turbine_roof": {
+   "name": "Steamspire Terrace",
+   "look": "A high slatted timber deck above the wind hall, surrounded by billowing steam chimneys and spinning bone-and-hide wind vanes."
+  },
+  "voltspire": {
+   "name": "Sparkcrag",
+   "look": "A dramatic hillside town built around a towering natural basalt lightning rod, featuring copper-tipped roofs and amber-lit streets."
+  },
+  "wyrm_cave": {
+   "name": "Scalebone Grotto",
+   "look": "A colossal echoing cavern littered with ancient shed scales, glowing quartz clusters, and deep subterranean waterfalls."
+  },
+  "wyrm_landing": {
+   "name": "Clawrock Cove",
+   "look": "A narrow fjord-like inlet flanked by sheer basalt walls, with a sturdy timber pier beneath overhanging conifer boughs."
+  },
+  "wyrmrest": {
+   "name": "Drakeperch",
+   "look": "A proud mountain settlement of tiered cliffside timber halls, carved bone totems, and smoking braziers overlooking a misty gorge."
+  }
+ },
+ "arenas": {
+  "barn_lab": "Top-down battle arena backdrop with an open flat packed-earth and timber floor in the center. Edges lined with fossil-excavation crates, amber specimen jars, stone tables, and bone racks. Warm lantern-lit scholarly mood, ochre and cedar palette; no creatures, people, or text.",
+  "champion_hall": "Top-down battle arena backdrop with a wide flat polished black obsidian floor in the center. Edges framed by giant curved tusk arches, glowing magma channels, and woven fern-silk banners. Dramatic ceremonial mood, obsidian, gold, and ember palette; no creatures, people, or text.",
+  "coliseum": "Top-down battle arena backdrop with a broad flat compacted volcanic-sand fighting floor in the center. Edges ringed by tiered megalith stone seating, bone-framed banners, and flaming stone braziers. Grand sunlit tournament mood, terracotta, basalt, and bronze palette; no creatures, people, or text.",
+  "council_hall": "Top-down battle arena backdrop with an open flat circular flagstone floor in the center. Edges lined with carved standing stones, timber galleries, and glowing amber bowls. Reverent twilight mood, slate blue, warm amber, and mossy stone palette; no creatures, people, or text.",
+  "crown": "Top-down battle arena backdrop with a flat, cracked obsidian caldera floor in the center. Edges bordered by jagged volcanic crags, molten lava fissures, and ancient glowing runestones. Apocalyptic stormy mood, charcoal, bright magma orange, and violet-gray sky palette; no creatures, people, or text.",
+  "desert": "Top-down battle arena backdrop with an open flat sun-baked red sand and salt-crust floor in the center. Edges lined with wind-carved sandstone boulders, dry scrub, and protruding fossilized ribs. Harsh midday mood, ochre, bleached bone, and terracotta palette; no creatures, people, or text.",
+  "ember": "Top-down battle arena backdrop with a flat cooled-basalt rock floor in the center. Edges framed by glowing lava rivulets, steaming fumaroles, and jagged obsidian shards. Intense volcanic heat mood, charcoal black, glowing crimson, and ash-gray palette; no creatures, people, or text.",
+  "farmhouse_room": "Top-down battle arena backdrop with an open flat woven-reed and timber plank floor in the center. Edges lined with a clay hearth, hanging dried cycad bundles, and carved wooden chests. Cozy sunlit domestic mood, warm cedar, straw gold, and earthy brown palette; no creatures, people, or text.",
+  "frozen": "Top-down battle arena backdrop with a wide flat frosted glacial-ice floor in the center. Edges bordered by jagged blue ice shelves, snow-laden conifer boughs, and frozen amber outcrops. Crisp arctic mood, glacial cyan, stark white, and deep slate palette; no creatures, people, or text.",
+  "lair_pyrrhosk": "Top-down battle arena backdrop with a flat scorched basalt island floor in the center. Edges surrounded by churning molten magma, towering obsidian spikes, and rising ember sparks. Mythic volcanic mood, deep black, incandescent gold, and fiery scarlet palette; no creatures, people, or text.",
+  "meadow": "Top-down battle arena backdrop with an open flat sunlit grass and clover clearing in the center. Edges bordered by lush prehistoric ferns, cycad fronds, mossy rocks, and wildflowers. Peaceful morning mood, vibrant emerald, soft moss, and warm sunlight palette; no creatures, people, or text.",
+  "rival_trail": "Top-down battle arena backdrop with a flat, narrow dark-basalt cliff ledge floor in the center. Edges bordered by sheer rocky drop-offs, windswept scrub pines, and jagged volcanic stones. Tense high-altitude mood, stormy slate, pine green, and misty gray palette; no creatures, people, or text.",
+  "route_forest": "Top-down battle arena backdrop with an open flat mossy earth and pine-needle clearing in the center. Edges framed by massive ancient conifer trunks, giant ferns, and fallen rotting logs. Dappled woodland mood, deep forest green, rich umber, and golden sunbeams; no creatures, people, or text.",
+  "route_grass": "Top-down battle arena backdrop with an open flat trodden-dirt and short-grass clearing in the center. Edges lined with tall horsetail reeds, dense cycad thickets, and smooth river stones. Bright primeval mood, lush chartreuse, earthy ochre, and warm daylight palette; no creatures, people, or text.",
+  "route_path": "Top-down battle arena backdrop with an open flat compacted volcanic-dirt trail in the center. Edges bordered by fern clusters, mossy boulders, and weathered wooden trail markers. Adventurous afternoon mood, warm sienna, leafy green, and stone gray palette; no creatures, people, or text.",
+  "sanctum_ember": "Top-down battle arena backdrop with a flat circular dark-stone floor in the center. Edges ringed by carved volcanic braziers, glowing magma troughs, and blackened basalt pillars. Sacred fiery mood, soot black, glowing orange, and warm copper palette; no creatures, people, or text.",
+  "sanctum_frost": "Top-down battle arena backdrop with a flat polished ice-and-slate floor in the center. Edges framed by sculpted glacial pillars, frost-covered bone totems, and glowing pale-blue crystals. Serene freezing mood, ice blue, silver-white, and deep indigo palette; no creatures, people, or text.",
+  "sanctum_grove": "Top-down battle arena backdrop with an open flat mossy stone-circle floor in the center. Edges surrounded by ancient twisted roots, giant glowing mushrooms, and hanging cycad vines. Mystical verdant mood, emerald green, mossy teal, and warm dappled gold palette; no creatures, people, or text.",
+  "sanctum_sky": "Top-down battle arena backdrop with a flat windswept pale-limestone terrace floor in the center. Edges lined with tall bone wind-chimes, tattered woven banners, and drifting mountain clouds. Airy exalted mood, sky blue, cloud white, and weathered sandstone palette; no creatures, people, or text.",
+  "sanctum_spirit": "Top-down battle arena backdrop with a flat dark-cypress plank floor in the center. Edges bordered by misty bog water, floating amber-resin lanterns, and gnarled pale roots. Eerie hushed mood, deep violet, ghostly teal, and warm amber glow palette; no creatures, people, or text.",
+  "sanctum_stone": "Top-down battle arena backdrop with a flat carved sandstone slab floor in the center. Edges ringed by giant spiral ammonite fossils, stacked megaliths, and ochre-painted pillars. Ancient earthen mood, warm sandstone, terracotta, and dusty amber palette; no creatures, people, or text.",
+  "sanctum_storm": "Top-down battle arena backdrop with a flat rain-slicked dark basalt floor in the center. Edges framed by jagged fulgurite glass spires, copper-bound totems, and crackling static puddles. Electric tempest mood, storm charcoal, electric cyan, and metallic copper palette; no creatures, people, or text.",
+  "sanctum_tide": "Top-down battle arena backdrop with a flat wet smooth-stone tidal floor in the center. Edges lined with glowing coral-encrusted rocks, shallow kelp pools, and sea-foam channels. Cool oceanic mood, deep turquoise, seafoam green, and wet slate palette; no creatures, people, or text.",
+  "storm": "Top-down battle arena backdrop with an open flat rain-soaked mud and flat-stone floor in the center. Edges bordered by wind-bent reeds, charred tree snags, and lightning-fused rocks. Turbulent overcast mood, dark slate gray, muddy brown, and bright lightning-blue highlights; no creatures, people, or text.",
+  "swamp": "Top-down battle arena backdrop with a flat raised mossy-plank and packed-peat floor in the center. Edges surrounded by bubbling dark tar pools, cypress roots, and glowing swamp reeds. Murky atmospheric mood, bog olive, dark tar black, and eerie amber-green palette; no creatures, people, or text.",
+  "talon_summit": "Top-down battle arena backdrop with a flat rough-hewn basalt platform floor in the center. Edges fortified with spiked bone barricades, glowing mined-amber crates, and tattered Team Talon banners. Ominous militant mood, iron gray, harsh amber, and crimson shadow palette; no creatures, people, or text.",
+  "tower_summit": "Top-down battle arena backdrop with a flat circular obsidian roof terrace floor in the center. Edges lined with ancient copper lightning-rod totems, weathered stone parapets, and swirling storm clouds. Dramatic high-altitude mood, dark basalt, tarnished copper, and stormy violet palette; no creatures, people, or text.",
+  "town_edge": "Top-down battle arena backdrop with an open flat packed-earth clearing in the center. Edges bordered by timber-and-thatch hut corners, wooden palisade posts, and lush cycad planters. Welcoming frontier mood, warm earth, cedar brown, and fresh fern green palette; no creatures, people, or text.",
+  "town_square": "Top-down battle arena backdrop with a wide flat cobble-and-clay plaza floor in the center. Edges lined with stone fire-pits, woven market canopies, and carved bone signposts. Lively prehistoric village mood, warm sandstone, terracotta, and sunlit ochre palette; no creatures, people, or text.",
+  "warden_meadow": "Top-down battle arena backdrop with an open flat sunlit grass-and-flagstone ring in the center. Edges framed by ancient standing stones, blooming cycads, and mossy timber benches. Ceremonial natural mood, vibrant meadow green, weathered stone, and golden hour light; no creatures, people, or text."
+ }
+}

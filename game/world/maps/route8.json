@@ -1,0 +1,323 @@
+{
+ "id": "route8",
+ "name": "Route 8 \u00b7 Fangcrest Ridge",
+ "w": 40,
+ "h": 40,
+ "objects": [
+  {"sprite": "campfire", "at": [15, 22], "w": 1, "h": 1, "interact": {"campfire": "Route 8 · Fangcrest Ridge"}},
+  {
+   "sprite": "sign",
+   "at": [
+    4,
+    34
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Route 8 \u00b7 Fangcrest Ridge. Nesting cliffs at the top. Keep your voice down."
+   }
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    28,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "w_nest_done"
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    29,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "w_nest_done"
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    30,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "w_nest_done"
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    0,
+    36
+   ],
+   "to": "wyrmrest",
+   "pos": [
+    32,
+    10
+   ],
+   "facing": "left"
+  },
+  {
+   "at": [
+    0,
+    37
+   ],
+   "to": "wyrmrest",
+   "pos": [
+    32,
+    11
+   ],
+   "facing": "left"
+  },
+  {
+   "at": [
+    22,
+    34
+   ],
+   "to": "wyrm_cave",
+   "pos": [
+    8,
+    12
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    23,
+    34
+   ],
+   "to": "wyrm_cave",
+   "pos": [
+    9,
+    12
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rowan_peaks",
+   "sprite": "rowan",
+   "at": [
+    21,
+    3
+   ],
+   "facing": "left",
+   "if": "w_arrived",
+   "unless": "w_nest_done",
+   "script": "idle_rowan"
+  },
+  {
+   "id": "poacher_boss",
+   "sprite": "talon_grunt",
+   "at": [
+    26,
+    2
+   ],
+   "facing": "left",
+   "unless": "w_nest_done",
+   "script": "idle_poacher"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "r8_climber",
+   "name": "Climber Ash",
+   "sprite": "npc_camper",
+   "at": [
+    13,
+    30
+   ],
+   "facing": "up",
+   "sight": 4,
+   "team": [
+    [
+     "talonyx",
+     37
+    ],
+    [
+     "pterion",
+     38
+    ]
+   ],
+   "intro": "r8_climber_intro",
+   "defeat": "r8_climber_defeat",
+   "money": 1200
+  },
+  {
+   "id": "r8_tamer",
+   "name": "Dragon Tamer Vey",
+   "sprite": "npc_blaze",
+   "at": [
+    20,
+    25
+   ],
+   "facing": "left",
+   "sight": 5,
+   "team": [
+    [
+     "drakeling",
+     37
+    ],
+    [
+     "blazejaw",
+     38
+    ],
+    [
+     "drakorix",
+     38
+    ]
+   ],
+   "intro": "r8_tamer_intro",
+   "defeat": "r8_tamer_defeat",
+   "money": 1300
+  },
+  {
+   "id": "r8_grunt_a",
+   "name": "Talon Poacher",
+   "sprite": "talon_grunt",
+   "at": [
+    27,
+    20
+   ],
+   "facing": "down",
+   "sight": 4,
+   "team": [
+    [
+     "drakeling*",
+     37
+    ],
+    [
+     "raptling",
+     37
+    ]
+   ],
+   "intro": "r8_grunt_a_intro",
+   "defeat": "r8_grunt_a_defeat",
+   "money": 1200,
+   "forced": true
+  },
+  {
+   "id": "r8_grunt_b",
+   "name": "Talon Poacher",
+   "sprite": "talon_grunt",
+   "at": [
+    14,
+    13
+   ],
+   "facing": "right",
+   "sight": 5,
+   "team": [
+    [
+     "voltwyrm*",
+     38
+    ],
+    [
+     "velocirend",
+     37
+    ]
+   ],
+   "intro": "r8_grunt_b_intro",
+   "defeat": "r8_grunt_b_defeat",
+   "money": 1250,
+   "forced": true
+  },
+  {
+   "id": "r8_birder",
+   "name": "Bird Keeper Lark",
+   "sprite": "lass",
+   "at": [
+    9,
+    6
+   ],
+   "facing": "down",
+   "sight": 4,
+   "team": [
+    [
+     "hexowl",
+     37
+    ],
+    [
+     "zephrix",
+     38
+    ],
+    [
+     "pterion",
+     37
+    ]
+   ],
+   "intro": "r8_birder_intro",
+   "defeat": "r8_birder_defeat",
+   "money": 1150
+  }
+ ],
+ "triggers": [
+  {
+   "rect": [
+    19,
+    2,
+    1,
+    2
+   ],
+   "script": "w_nest_go",
+   "unless": "w_nest_done",
+   "if": "w_arrived"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "clear",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "route_path"
+ },
+ "region": "kindle",
+ "encounters": "route8",
+ "tiles": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbR",
+  "RbRRRRRb========================bbbbbbbR",
+  "RbRRRRRb========================bbbbbbbR",
+  "RbRRRRRb==bbbbbbbbbbbbbbbbbbbbbbbbbbbbbR",
+  "RbRRRRRb==bbggggggggggggbbbbbbbRRRRRRRRR",
+  "RbRRRRRb==bbggggggggggggbbbbbbbRRRRRRRRR",
+  "RbRRRRRb==bbggggggggggggbbbbbbbRRRRRRRRR",
+  "RbRRRRRb==bbggggggggggggbbbbbbbRRRRRRRRR",
+  "RbRRRRRb==bbggggggggggggbbbbbbbRRRRRRRRR",
+  "RbRRRRRb==bbggggggggggggbbbbbbbRRRRRRRRR",
+  "Rbbbbbbb==bbbbbbbbbbbbbbbbbbbbbRRRRRRRRR",
+  "Rbbbbbbb==bbbbbbbbbbbbbbbbbbbbbbbbbbbbbR",
+  "Rbbbbbbb=====================bbbbbbbbbbR",
+  "Rbbbbbbb=====================bbbbbbbbbbR",
+  "Rbbbbbbbbbbbbbbbbbbbbbbbbbb==bbbbbbbbbbR",
+  "Rbbbbbbbbbbbbbbbbbbbbbbbbbb==bbbbbbbbbbR",
+  "Rbbbbbbbbbbbbbbbbggggggggbb==bbgggggggbR",
+  "Rbbbbbbbbbbbbbbbbggggggggbb==bbgggggggbR",
+  "Rbbbbbbbbbbbbbbbbggggggggbb==bbgggggggbR",
+  "Rbbbbbbbbbbbbbbbbggggggggbb==bbgggggggbR",
+  "Rbbbbbbbbbbbbbbbbggggggggbb==bbgggggggbR",
+  "Rbbbbbbbbbbbbbbbbggggggggbb==bbgggggggbR",
+  "Rbbbbbbbbbbbbbbbbbbbbbbbbbb==bbgggggggbR",
+  "Rbbbbbbbbbbbbbbbbbbbbbbbbbb==bbgggggggbR",
+  "Rbbggggggggbb================bbgggggggbR",
+  "Rbbggggggggbb================bbbbbbbbbbR",
+  "Rbbggggggggbb==bbbbbbbbbbbbbbbbbbbbbbbbR",
+  "Rbbggggggggbb==bbRRRRRRRRbbbbbRRRRRRRRRR",
+  "Rbbggggggggbb==bbRRRRRRRRbbbbbRRRRRRRRRR",
+  "Rbbggggggggbb==bbRRRRRRRRbbbbbRRRRRRRRRR",
+  "Rbbggggggggbb==bbRRRRRRRRbbbbbRRRRRRRRRR",
+  "Rbbggggggggbb==bbRRRRRRRRbbbbbRRRRRRRRRR",
+  "Rbbbbbbbbbbbb==bbRRRRRRRRbbbbbRRRRRRRRRR",
+  "Rbbbbbbbbbbbb===========bbbbbbRRRRRRRRRR",
+  "R=======================bbbbbbRRRRRRRRRR",
+  "b==============bbbbbbbbbbbbbbbRRRRRRRRRR",
+  "b==============bbbbbbbbbbbbbbbRRRRRRRRRR",
+  "RbbbbbbbbbbbbbbbbbbbbbbbbbbbbbRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ]
+}

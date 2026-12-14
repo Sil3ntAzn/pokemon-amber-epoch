@@ -1,0 +1,92 @@
+{
+ "id": "spiral_cave",
+ "name": "Ammonite Cliffs",
+ "w": 18,
+ "h": 12,
+ "objects": [
+  {
+   "sprite": "rock",
+   "at": [
+    13,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "script": "spiral_fossil_pickup"
+   },
+   "hide_flag": "got_spiral_fossil"
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    3,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    10,
+    5
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    8,
+    11
+   ],
+   "to": "route3",
+   "pos": [
+    18,
+    10
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    9,
+    11
+   ],
+   "to": "route3",
+   "pos": [
+    18,
+    10
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "route_path"
+ },
+ "region": "kindle",
+ "encounters": "spiral_cave",
+ "tiles": [
+  "XXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXX",
+  "XxxxxxxxxxxxxxxxxX",
+  "XxxxxxxxxxxxxxxxxX",
+  "XxxxxxxxxxxxxxxxxX",
+  "XxxxxxxxxxxxxxxxxX",
+  "XxxxxxxxxxxxxxxxxX",
+  "Xxxxxxxxxxxx~~~~~X",
+  "X~~~~~xxxxxx~~~~~X",
+  "X~~~~~xxxxxx~~~~~X",
+  "XXXXXXXXSSXXXXXXXX"
+ ]
+}

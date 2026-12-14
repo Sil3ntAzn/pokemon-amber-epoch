@@ -1,0 +1,258 @@
+{
+ "_comment": "Post-game Hoenn Region (Infinite Fusion storyline) wild encounters, unlocked after becoming Pokemon Master.",
+ "route_101": {
+  "grass": [
+   {
+    "id": "bulbasaur",
+    "lv": [
+     55,
+     58
+    ],
+    "w": 15
+   },
+   {
+    "id": "charmander",
+    "lv": [
+     55,
+     58
+    ],
+    "w": 15
+   },
+   {
+    "id": "squirtle",
+    "lv": [
+     55,
+     58
+    ],
+    "w": 15
+   },
+   {
+    "id": "pikachu",
+    "lv": [
+     56,
+     60
+    ],
+    "w": 20
+   }
+  ]
+ },
+ "petalburg_woods": {
+  "grass": [
+   {
+    "id": "tropius",
+    "lv": [
+     58,
+     62
+    ],
+    "w": 20
+   },
+   {
+    "id": "lileep",
+    "lv": [
+     58,
+     62
+    ],
+    "w": 18
+   },
+   {
+    "id": "anorith",
+    "lv": [
+     58,
+     62
+    ],
+    "w": 18
+   },
+   {
+    "id": "venusaur",
+    "lv": [
+     62,
+     65
+    ],
+    "w": 10
+   }
+  ]
+ },
+ "mt_chimney": {
+  "grass": [
+   {
+    "id": "cranidos",
+    "lv": [
+     60,
+     64
+    ],
+    "w": 18
+   },
+   {
+    "id": "rampardos",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 12
+   },
+   {
+    "id": "charizard",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 12
+   },
+   {
+    "id": "tyranitar",
+    "lv": [
+     66,
+     70
+    ],
+    "w": 10
+   }
+  ]
+ },
+ "route_111_desert": {
+  "grass": [
+   {
+    "id": "tyrunt",
+    "lv": [
+     60,
+     64
+    ],
+    "w": 18
+   },
+   {
+    "id": "tyrantrum",
+    "lv": [
+     65,
+     69
+    ],
+    "w": 12
+   },
+   {
+    "id": "gible",
+    "lv": [
+     60,
+     64
+    ],
+    "w": 18
+   },
+   {
+    "id": "garchomp",
+    "lv": [
+     66,
+     70
+    ],
+    "w": 10
+   },
+   {
+    "id": "shieldon",
+    "lv": [
+     60,
+     64
+    ],
+    "w": 15
+   },
+   {
+    "id": "bastiodon",
+    "lv": [
+     65,
+     68
+    ],
+    "w": 10
+   }
+  ]
+ },
+ "shoal_cave": {
+  "grass": [
+   {
+    "id": "amaura",
+    "lv": [
+     62,
+     66
+    ],
+    "w": 18
+   },
+   {
+    "id": "aurorus",
+    "lv": [
+     66,
+     70
+    ],
+    "w": 12
+   },
+   {
+    "id": "lapras",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 16
+   },
+   {
+    "id": "blastoise",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 12
+   }
+  ]
+ },
+ "meteor_falls": {
+  "grass": [
+   {
+    "id": "aerodactyl",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 18
+   },
+   {
+    "id": "salamence",
+    "lv": [
+     66,
+     70
+    ],
+    "w": 14
+   },
+   {
+    "id": "kabutops",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 16
+   },
+   {
+    "id": "omastar",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 16
+   },
+   {
+    "id": "armaldo",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 14
+   },
+   {
+    "id": "cradily",
+    "lv": [
+     64,
+     68
+    ],
+    "w": 14
+   }
+  ]
+ },
+ "sky_pillar": {
+  "legendaries": [
+   "rayquaza",
+   "groudon",
+   "kyogre"
+  ]
+ }
+}

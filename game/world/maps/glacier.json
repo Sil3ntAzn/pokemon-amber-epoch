@@ -1,0 +1,153 @@
+{
+ "id": "glacier",
+ "name": "The White Shelf",
+ "w": 30,
+ "h": 20,
+ "objects": [
+  {
+   "sprite": "drill_rig",
+   "at": [
+    22,
+    3
+   ],
+   "w": 3,
+   "h": 2,
+   "hide_flag": "ch6_done"
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    0,
+    11
+   ],
+   "to": "rimeholt",
+   "pos": [
+    34,
+    5
+   ],
+   "facing": "left"
+  },
+  {
+   "at": [
+    0,
+    12
+   ],
+   "to": "rimeholt",
+   "pos": [
+    34,
+    6
+   ],
+   "facing": "left"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "vesper_gl",
+   "sprite": "vesper",
+   "at": [
+    21,
+    6
+   ],
+   "facing": "down",
+   "unless": "ch6_vesper_done",
+   "script": "idle_vesper"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "gl_grunt_a",
+   "name": "Team Talon Grunt",
+   "sprite": "talon_grunt",
+   "at": [
+    10,
+    10
+   ],
+   "facing": "down",
+   "sight": 4,
+   "team": [
+    [
+     "velocirend*",
+     45
+    ],
+    [
+     "titanshell*",
+     45
+    ]
+   ],
+   "intro": "gl_grunt_a_intro",
+   "defeat": "gl_grunt_a_defeat",
+   "money": 1500,
+   "forced": true
+  },
+  {
+   "id": "gl_grunt_b",
+   "name": "Team Talon Grunt",
+   "sprite": "talon_grunt",
+   "at": [
+    15,
+    13
+   ],
+   "facing": "up",
+   "sight": 4,
+   "team": [
+    [
+     "leviawave*",
+     45
+    ],
+    [
+     "cosmind",
+     45
+    ]
+   ],
+   "intro": "gl_grunt_b_intro",
+   "defeat": "gl_grunt_b_defeat",
+   "money": 1500,
+   "forced": true
+  }
+ ],
+ "triggers": [
+  {
+   "rect": [
+    18,
+    8,
+    2,
+    1
+   ],
+   "script": "c6_vesper_go",
+   "unless": "ch6_vesper_done"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "snow",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "frozen"
+ },
+ "region": "kindle",
+ "encounters": "glacier",
+ "tiles": [
+  "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+  "InnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
+  "InnnGGGGGGGGGGnnnnnnnnnnnnnnnI",
+  "InnnGGGGGGGGGGnnnnnnnnnnnnnnnI",
+  "InnnGGGGGGGGGGnnnn==nnnnnnnnnI",
+  "InnnGGGGGGGGGGnnnn==nnnnnnnnnI",
+  "InnnGGGGGGGGGGnnnn==nnnnnnnnnI",
+  "InnnGGGGGGGGGGnnnn==nnnnnnnnnI",
+  "InnnGGGGGGGGGGnnnn==nnnnnnnnnI",
+  "Innnnnnnnnnnnnnnnn==nnnnnnnnnI",
+  "Innnnnnnnnnnnnnnnn==nnnnnnnnnI",
+  "n==========================nnI",
+  "n==========================nnI",
+  "InnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
+  "InnnnGGGGGGGGGGGGGGnnniiiiiinI",
+  "InnnnGGGGGGGGGGGGGGnnniiiiiinI",
+  "InnnnGGGGGGGGGGGGGGnnniiiiiinI",
+  "InnnnGGGGGGGGGGGGGGnnniiiiiinI",
+  "InnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
+  "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII"
+ ]
+}

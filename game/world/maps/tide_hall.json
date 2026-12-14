@@ -1,0 +1,184 @@
+{
+ "id": "tide_hall",
+ "name": "Kelpstone Sanctum",
+ "w": 16,
+ "h": 18,
+ "objects": [
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    2,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    13,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "lab_terrarium",
+   "at": [
+    2,
+    8
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "lab_terrarium",
+   "at": [
+    12,
+    8
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_palm_plant",
+   "at": [
+    2,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_palm_plant",
+   "at": [
+    13,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    7,
+    17
+   ],
+   "to": "rimeholt",
+   "pos": [
+    16,
+    7
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    17
+   ],
+   "to": "rimeholt",
+   "pos": [
+    16,
+    7
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "juno_gym",
+   "sprite": "juno",
+   "at": [
+    7,
+    2
+   ],
+   "facing": "down",
+   "script": "juno_talk"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "th_swimmer",
+   "name": "Swimmer Oda",
+   "sprite": "npc_tide",
+   "at": [
+    7,
+    11
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "maristelle",
+     44
+    ],
+    [
+     "tidecaller",
+     43
+    ]
+   ],
+   "intro": "th_swimmer_intro",
+   "defeat": "th_swimmer_defeat",
+   "money": 1500
+  },
+  {
+   "id": "th_singer",
+   "name": "Choir Singer Ren",
+   "sprite": "npc_mystic",
+   "at": [
+    9,
+    6
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "cosmind",
+     44
+    ],
+    [
+     "seermoth",
+     44
+    ],
+    [
+     "psypup",
+     43
+    ]
+   ],
+   "intro": "th_singer_intro",
+   "defeat": "th_singer_defeat",
+   "money": 1550
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "sanctum_tide"
+ },
+ "region": "kindle",
+ "tiles": [
+  "IIIIIIIIIIIIIIII",
+  "IIIIIIIIIIIIIIII",
+  "IiiiiiiiiiiiiiiI",
+  "IiiiiiiiiiiiiiiI",
+  "IiiiiiiiiiiiiiiI",
+  "I~~~~iiiiiiiiiiI",
+  "I~~~~iiiiiiiiiiI",
+  "I~~~~iiiiiiiiiiI",
+  "IiiiiiiiiiiiiiiI",
+  "Iiiiiiiiiii~~~~I",
+  "Iiiiiiiiiii~~~~I",
+  "Iiiiiiiiiii~~~~I",
+  "IiiiiiiiiiiiiiiI",
+  "Iiii~~~iiiiiiiiI",
+  "Iiii~~~iiiiiiiiI",
+  "IiiiiiiiiiiiiiiI",
+  "IiiiiiiiiiiiiiiI",
+  "IIIIIIImmIIIIIII"
+ ]
+}

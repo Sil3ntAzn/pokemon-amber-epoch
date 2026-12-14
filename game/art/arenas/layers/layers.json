@@ -1,0 +1,273 @@
+{
+ "barn_lab": {
+  "floor": [
+   0.1414,
+   0.1761,
+   0.718,
+   0.6832
+  ],
+  "floor_share": 0.373
+ },
+ "champion_hall": {
+  "floor": [
+   0.1008,
+   0.1662,
+   0.7984,
+   0.7429
+  ],
+  "floor_share": 0.335
+ },
+ "council_hall": {
+  "floor": [
+   0.1727,
+   0.1108,
+   0.6203,
+   0.804
+  ],
+  "floor_share": 0.314
+ },
+ "crown": {
+  "floor": [
+   0.1008,
+   0.1506,
+   0.7844,
+   0.7557
+  ],
+  "floor_share": 0.372
+ },
+ "desert": {
+  "floor": [
+   0.1008,
+   0.1506,
+   0.7984,
+   0.7585
+  ],
+  "floor_share": 0.365
+ },
+ "ember": {
+  "floor": [
+   0.143,
+   0.1307,
+   0.7188,
+   0.8111
+  ],
+  "floor_share": 0.35
+ },
+ "farmhouse_room": {
+  "floor": [
+   0.0781,
+   0.1023,
+   0.8336,
+   0.8395
+  ],
+  "floor_share": 0.33
+ },
+ "frozen": {
+  "floor": [
+   0.2125,
+   0.2287,
+   0.5867,
+   0.7131
+  ],
+  "floor_share": 0.252
+ },
+ "lair_pyrrhosk": {
+  "floor": [
+   0.082,
+   0.1165,
+   0.85,
+   0.7855
+  ],
+  "floor_share": 0.352
+ },
+ "meadow": {
+  "floor": [
+   0.2938,
+   0.1747,
+   0.6336,
+   0.7457
+  ],
+  "floor_share": 0.287
+ },
+ "route_forest": {
+  "floor": [
+   0.1008,
+   0.1506,
+   0.7984,
+   0.7585
+  ],
+  "floor_share": 0.478
+ },
+ "route_grass": {
+  "floor": [
+   0.218,
+   0.1463,
+   0.5828,
+   0.7955
+  ],
+  "floor_share": 0.329
+ },
+ "route_path": {
+  "floor": [
+   0.1844,
+   0.1918,
+   0.5984,
+   0.75
+  ],
+  "floor_share": 0.22
+ },
+ "sanctum_ember": {
+  "floor": [
+   0.2125,
+   0.1477,
+   0.6766,
+   0.6605
+  ],
+  "floor_share": 0.263
+ },
+ "sanctum_frost": {
+  "floor": [
+   0.1711,
+   0.071,
+   0.6648,
+   0.8196
+  ],
+  "floor_share": 0.298
+ },
+ "sanctum_grove": {
+  "floor": [
+   0.1008,
+   0.1506,
+   0.7984,
+   0.7585
+  ],
+  "floor_share": 0.473
+ },
+ "sanctum_sky": {
+  "floor": [
+   0.3016,
+   0.2685,
+   0.4781,
+   0.581
+  ],
+  "floor_share": 0.156
+ },
+ "sanctum_spirit": {
+  "floor": [
+   0.1641,
+   0.071,
+   0.6359,
+   0.804
+  ],
+  "floor_share": 0.31
+ },
+ "sanctum_stone": {
+  "floor": [
+   0.143,
+   0.1918,
+   0.6961,
+   0.75
+  ],
+  "floor_share": 0.296
+ },
+ "sanctum_storm": {
+  "floor": [
+   0.1859,
+   0.071,
+   0.6687,
+   0.8707
+  ],
+  "floor_share": 0.307
+ },
+ "sanctum_tide": {
+  "floor": [
+   0.1914,
+   0.179,
+   0.6281,
+   0.7628
+  ],
+  "floor_share": 0.225
+ },
+ "storm": {
+  "floor": [
+   0.157,
+   0.071,
+   0.7703,
+   0.8707
+  ],
+  "floor_share": 0.401
+ },
+ "swamp": {
+  "floor": [
+   0.1086,
+   0.1506,
+   0.7906,
+   0.7585
+  ],
+  "floor_share": 0.415
+ },
+ "talon_summit": {
+  "floor": [
+   0.1164,
+   0.0753,
+   0.7859,
+   0.8665
+  ],
+  "floor_share": 0.44
+ },
+ "tower_summit": {
+  "floor": [
+   0.1773,
+   0.108,
+   0.6438,
+   0.7741
+  ],
+  "floor_share": 0.279
+ },
+ "town_square": {
+  "floor": [
+   0.1008,
+   0.1506,
+   0.7984,
+   0.7585
+  ],
+  "floor_share": 0.443
+ },
+ "warden_meadow": {
+  "floor": [
+   0.2437,
+   0.0952,
+   0.5828,
+   0.7884
+  ],
+  "floor_share": 0.295
+ },
+ "_comment": "Written by tools/split-arenas.py. floor = [x, y, w, h] of the open fighting ground as fractions of the backdrop.",
+ "coliseum": {
+  "floor": [
+   0.2055,
+   0.2472,
+   0.5641,
+   0.6179
+  ],
+  "floor_share": 0.194
+ },
+ "rival_trail": {
+  "floor": [
+   0.2258,
+   0.2074,
+   0.5031,
+   0.6293
+  ],
+  "floor_share": 0.158
+ },
+ "town_edge": {
+  "floor": [
+   0.225,
+   0.1321,
+   0.5594,
+   0.8097
+  ],
+  "floor_share": 0.249
+ }
+}

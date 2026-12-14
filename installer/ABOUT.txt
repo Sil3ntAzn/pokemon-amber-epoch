@@ -1,0 +1,9 @@
+Kindlewild
+
+Kindlewild is a free, non-commercial fan project inspired by monster-battling games. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures Inc. or The Pokémon Company.
+
+The game is free. It has no price, store, ads, donations or in-game purchases.
+
+All 41 critters, their names, moves and art are original. Art was made with a local image model (MiniMax H3 Image in ComfyUI) and pixelized by hand-written tools. Sounds and music are synthesized from scratch.
+
+Build a team in the shop, then watch it fight seven rival trainers in real-time pixel battles where critters move, dodge, guard and clash.

@@ -1,0 +1,237 @@
+{
+ "id": "route2",
+ "name": "Route 2 \u00b7 Conifer Brook",
+ "w": 22,
+ "h": 40,
+ "objects": [
+  {"sprite": "campfire", "at": [12, 20], "w": 1, "h": 1, "interact": {"campfire": "Route 2"}},
+  {
+   "sprite": "sign",
+   "at": [
+    12,
+    37
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Route 2. North: Ashcradle. The ash grass hides critters that like the heat."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    10,
+    39
+   ],
+   "to": "cinder_pier",
+   "pos": [
+    9,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    11,
+    39
+   ],
+   "to": "cinder_pier",
+   "pos": [
+    10,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    10,
+    0
+   ],
+   "to": "cinderreach",
+   "pos": [
+    15,
+    24
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    11,
+    0
+   ],
+   "to": "cinderreach",
+   "pos": [
+    16,
+    24
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "r2_kid",
+   "sprite": "npc_kid",
+   "at": [
+    12,
+    30
+   ],
+   "facing": "down",
+   "script": "r2_kid_talk",
+   "wander": 2
+  }
+ ],
+ "trainers": [
+  {
+   "id": "r2_miner_hal",
+   "name": "Miner Hal",
+   "sprite": "npc_blaze",
+   "at": [
+    8,
+    25
+   ],
+   "facing": "right",
+   "sight": 4,
+   "team": [
+    [
+     "pebblit",
+     10
+    ],
+    [
+     "rockram",
+     11
+    ]
+   ],
+   "intro": "r2_miner_hal_intro",
+   "defeat": "r2_miner_hal_defeat",
+   "money": 330
+  },
+  {
+   "id": "r2_camper_ivy",
+   "name": "Camper Ivy",
+   "sprite": "lass",
+   "at": [
+    13,
+    17
+   ],
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    [
+     "cinderpup",
+     11
+    ],
+    [
+     "sproutling",
+     10
+    ]
+   ],
+   "intro": "r2_camper_ivy_intro",
+   "defeat": "r2_camper_ivy_defeat",
+   "money": 300
+  },
+  {
+   "id": "r2_hiker_brann",
+   "name": "Hiker Brann",
+   "sprite": "npc_camper",
+   "at": [
+    6,
+    9
+   ],
+   "facing": "right",
+   "sight": 4,
+   "team": [
+    [
+     "rockram",
+     12
+    ],
+    [
+     "drakeling",
+     12
+    ]
+   ],
+   "intro": "r2_hiker_brann_intro",
+   "defeat": "r2_hiker_brann_defeat",
+   "money": 380
+  },
+  {
+   "id": "r2_grunt",
+   "name": "Team Talon Grunt",
+   "sprite": "talon_grunt",
+   "at": [
+    17,
+    4
+   ],
+   "facing": "left",
+   "sight": 5,
+   "team": [
+    [
+     "raptling",
+     12
+    ],
+    [
+     "pteryl",
+     12
+    ]
+   ],
+   "intro": "r2_grunt_intro",
+   "defeat": "r2_grunt_defeat",
+   "money": 360
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "clear",
+ "outdoor": true,
+ "battle_bg": {
+  "ashgrass": "route_path",
+  "ash": "route_path",
+  "default": "route_path"
+ },
+ "region": "kindle",
+ "encounters": "route2",
+ "tiles": [
+  "RRRRRRRRRRaaRRRRRRRRRR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "Raagggggaa==aaaaaaaaaR",
+  "Raagggggaa==aaaaaaaaaR",
+  "Raagggggaa==aaaaaaAaaR",
+  "Raagggggaa==aaaaaaaaaR",
+  "RaaaaaRRRa==aaaaaaaaaR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "Raaaaaaaaa==agggggggaR",
+  "Raaaaaaaaa==agggggggaR",
+  "RaaaAaaaaa==agggggggaR",
+  "Raaaaaaaaa==agggggggaR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "Raggggggga==aaaaaaaaaR",
+  "Raggggggga==aaaaaaaaaR",
+  "Raggggggga==aaaaaaaaaR",
+  "Raggggggga==aaaRRRRRRR",
+  "Raggggggga==aaaRRRRRRR",
+  "Raaaaaaaaa==AaaaaaaaaR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "RRRRRRRaaa==aaaaaAaaaR",
+  "RRRRRRRaaa==aaaaaaaaaR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "Raaaaaaaaa==aaggggggaR",
+  "RaaaaaaaAa==aaggggggaR",
+  "Raaaaaaaaa==aaggggggaR",
+  "Raaaaaaaaa==aaggggggaR",
+  "Raggggggaa==aaggggggaR",
+  "Raggggggaa==aaggggggaR",
+  "Raggggggaa==aaaaaaaaaR",
+  "RaggggggaA==aaaaaaaaaR",
+  "Raggggggaa==aaagggggaR",
+  "Raaaaaaaaa==aaagggggaR",
+  "Raaaaaaaaa==aaagggggaR",
+  "RaaAaaaaaa==aaaaaaaaaR",
+  "Raaaaaaaaa==aaaaaaaaaR",
+  "RRRRRRRRRRaaRRRRRRRRRR"
+ ]
+}

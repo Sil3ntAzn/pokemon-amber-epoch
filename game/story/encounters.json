@@ -1,0 +1,607 @@
+{
+ "_comment": "Story battles. team: critter ids, '*' = golden. forced: the enemy's goldens are Accord forced goldens (jagged aura, may hit their own side). rule: survive | protect | hazard | duo | all_alive | aurelith. boss: Primal boss stats; phases switch on at an HP share ('at') or after seconds ('after'). Read by scripts/core/story.gd and BattleSim.apply_encounter. bonus: [atk, hp] added to every enemy critter. kind talon: Team Talon emblem intro; showdown: the full-body intro (sprite = art/showdown key, title). music: battle theme.",
+ "scouts": {
+  "name": "Ezra's Scouts",
+  "trainer": "Camper Ezra",
+  "arena": "meadow",
+  "team": [
+   "sproutling",
+   "sparkit"
+  ],
+  "must_win": false
+ },
+ "ezra": {
+  "name": "Warden Ezra",
+  "trainer": "Camper Ezra",
+  "kind": "warden",
+  "arena": "meadow",
+  "weather": "clear",
+  "team": [
+   "sproutling",
+   "sparkit",
+   "seedling"
+  ],
+  "music": "music_warden",
+  "sprite": "ezra"
+ },
+ "rowan_prologue": {
+  "name": "{rival}",
+  "trainer": "Ace {rival}",
+  "kind": "rival",
+  "arena": "meadow",
+  "forced": true,
+  "must_win": false,
+  "team": [
+   "stormhawk*",
+   "cinderkit",
+   "puddlefin",
+   "sparkit"
+  ],
+  "sprite": "rowan",
+  "music": "music_boss"
+ },
+ "bram": {
+  "name": "Warden Bram",
+  "trainer": "Hiker Bram",
+  "kind": "warden",
+  "arena": "ember",
+  "weather": "sun",
+  "lock_weather": true,
+  "team": [
+   "cinderpup",
+   "rockram",
+   "cinderkit",
+   "blazeboar",
+   "pebblit"
+  ],
+  "music": "music_warden",
+  "sprite": "bram"
+ },
+ "pyrrhosk": {
+  "name": "Pyrrhosk's Arm",
+  "trainer": "Pyrrhosk",
+  "kind": "primal",
+  "arena": "ember",
+  "weather": "sun",
+  "rule": "survive",
+  "timer": 45,
+  "time_limit": 60,
+  "team": [
+   "pyrrhosk"
+  ],
+  "boss": {
+   "id": "pyrrhosk",
+   "hp": 160,
+   "atk": 1,
+   "damage_taken": 0.45,
+   "phases": [
+    {
+     "at": 1.0,
+     "immobile": true,
+     "no_sig": true,
+     "text": "An arm of molten stone reaches out of the wall!"
+    },
+    {
+     "at": 0.5,
+     "no_sig": false,
+     "sig_every": 9,
+     "text": "The plates crack open. Magma Furrow!"
+    }
+   ],
+   "interval": 1.5
+  },
+  "music": "music_legend_pyrrhosk"
+ },
+ "lys": {
+  "name": "Warden Lys",
+  "trainer": "Mystic Lys",
+  "kind": "warden",
+  "arena": "swamp",
+  "weather": "fog",
+  "team": [
+   "wisplet",
+   "gloomoth",
+   "mindmote",
+   "phantomask",
+   "psypup",
+   "gloomoth"
+  ],
+  "music": "music_warden",
+  "sprite": "lys"
+ },
+ "morrowisp": {
+  "name": "Morrowisp",
+  "trainer": "Morrowisp",
+  "kind": "primal",
+  "arena": "swamp",
+  "weather": "fog",
+  "rule": "protect",
+  "timer": 50,
+  "time_limit": 60,
+  "protect": [
+   "wisplet",
+   "wisplet",
+   "wisplet"
+  ],
+  "team": [
+   "morrowisp"
+  ],
+  "boss": {
+   "id": "morrowisp",
+   "hp": 140,
+   "atk": 3,
+   "damage_taken": 0.7,
+   "phases": [
+    {
+     "at": 1.0,
+     "hidden": true,
+     "sig_every": 7,
+     "text": "Lanterns drift out of the fog..."
+    },
+    {
+     "after": 16,
+     "hidden": false,
+     "sig_every": 9,
+     "text": "The Lantern Mother appears!"
+    }
+   ],
+   "interval": 1.3
+  },
+  "protect_bonus": [
+   0,
+   7
+  ],
+  "music": "music_legend_morrowisp"
+ },
+ "tobi": {
+  "name": "Warden Tobi",
+  "trainer": "Ranger Tobi",
+  "kind": "warden",
+  "arena": "storm",
+  "weather": "storm",
+  "team": [
+   "stormhawk",
+   "thunderox",
+   "tidecaller",
+   "zapcoil",
+   "shellguard",
+   "voltmouse*"
+  ],
+  "music": "music_warden",
+  "sprite": "tobi"
+ },
+ "fulgaron": {
+  "name": "Accord Engineers & Fulgaron",
+  "trainer": "Accord Engineer",
+  "kind": "primal",
+  "arena": "storm",
+  "weather": "storm",
+  "rule": "hazard",
+  "hazard": true,
+  "forced": true,
+  "time_limit": 120,
+  "team": [
+   "sparkit*",
+   "thunderox",
+   "voltmouse*",
+   "stormhawk",
+   "fulgaron"
+  ],
+  "boss": {
+   "id": "fulgaron",
+   "hp": 150,
+   "atk": 6,
+   "delay": 20,
+   "damage_taken": 0.8,
+   "phases": [
+    {
+     "at": 1.0,
+     "sig_every": 6
+    }
+   ],
+   "interval": 1.4
+  },
+  "music": "music_legend_fulgaron"
+ },
+ "mika": {
+  "name": "Warden Mika",
+  "trainer": "Breeder Mika",
+  "kind": "warden",
+  "arena": "desert",
+  "weather": "sandstorm",
+  "team": [
+   "gravelgolem",
+   "drakeling*",
+   "voltwyrm",
+   "rockram*",
+   "elderoak",
+   "coralord"
+  ],
+  "music": "music_warden",
+  "sprite": "mika"
+ },
+ "sarcolith": {
+  "name": "Accord-bound Sarcolith",
+  "trainer": "Director Hale",
+  "kind": "primal",
+  "arena": "desert",
+  "weather": "sandstorm",
+  "rule": "duo",
+  "time_limit": 120,
+  "allies": [
+   "infernix",
+   "stormhawk*",
+   "blazeboar",
+   "voltwyrm"
+  ],
+  "team": [
+   "sarcolith"
+  ],
+  "boss": {
+   "id": "sarcolith",
+   "hp": 260,
+   "atk": 8,
+   "damage_taken": 0.08,
+   "stun_damage": 0.6,
+   "guard_chance": 0.85,
+   "phases": [
+    {
+     "at": 1.0,
+     "sig_every": 9,
+     "text": "Sarcolith rises, chained to the Fuse Crucible!"
+    },
+    {
+     "at": 0.4,
+     "sig_every": 6,
+     "text": "The wall is cracking!"
+    }
+   ]
+  },
+  "music": "music_legend_sarcolith"
+ },
+ "juno": {
+  "name": "Warden Juno",
+  "trainer": "Swimmer Juno",
+  "kind": "warden",
+  "arena": "frozen",
+  "weather": "rain",
+  "team": [
+   "leviawave",
+   "tidecaller*",
+   "coralord",
+   "seermoth",
+   "cosmind",
+   "shellguard*",
+   "psypup"
+  ],
+  "bonus": [
+   1,
+   1
+  ],
+  "music": "music_warden",
+  "sprite": "juno"
+ },
+ "thalassyr": {
+  "name": "Thalassyr",
+  "trainer": "Thalassyr",
+  "kind": "primal",
+  "arena": "frozen",
+  "weather": "rain",
+  "rule": "all_alive",
+  "time_limit": 120,
+  "team": [
+   "thalassyr"
+  ],
+  "boss": {
+   "id": "thalassyr",
+   "hp": 190,
+   "atk": 2,
+   "damage_taken": 1.0,
+   "phases": [
+    {
+     "at": 1.0,
+     "sig_every": 12,
+     "text": "The ice breaks. Thalassyr rises!"
+    }
+   ],
+   "interval": 1.5
+  },
+  "music": "music_legend_thalassyr"
+ },
+ "hale": {
+  "name": "Director Hale",
+  "trainer": "Director Hale",
+  "kind": "boss",
+  "arena": "crown",
+  "forced": true,
+  "time_limit": 90,
+  "weather_cycle": [
+   "sun",
+   "fog",
+   "storm",
+   "sandstorm",
+   "rain",
+   "clear"
+  ],
+  "cycle_every": 15,
+  "team": [
+   "skyserpent*",
+   "pyrophoenix*",
+   "cosmind",
+   "titanshell*",
+   "voltaros",
+   "infernix*",
+   "leviawave"
+  ],
+  "sprite": "hale",
+  "title": "Director of the Gilded Accord",
+  "showdown": true,
+  "music": "music_hale",
+  "shrink": true
+ },
+ "aurelith": {
+  "name": "Aurelith",
+  "trainer": "Aurelith",
+  "kind": "primal",
+  "arena": "crown",
+  "rule": "aurelith",
+  "final_timer": 15,
+  "time_limit": 150,
+  "weather_cycle": [
+   "sun",
+   "fog",
+   "storm",
+   "sandstorm",
+   "rain",
+   "clear"
+  ],
+  "cycle_every": 15,
+  "team": [
+   "aurelith"
+  ],
+  "boss": {
+   "id": "aurelith",
+   "hp": 260,
+   "atk": 4,
+   "damage_taken": 0.8,
+   "phases": [
+    {
+     "at": 1.0,
+     "sig_every": 10,
+     "text": "Aurelith's six rings flare."
+    },
+    {
+     "at": 0.66,
+     "copy_types": true,
+     "text": "Aurelith mirrors your team's types!"
+    },
+    {
+     "at": 0.25,
+     "chorus": true,
+     "text": "The rings crack! Sixfold Chorus!"
+    }
+   ],
+   "interval": 1.3
+  },
+  "music": "music_legend_aurelith"
+ },
+ "talon_lanterns": {
+  "name": "Team Talon Grunts",
+  "trainer": "Talon Grunt",
+  "kind": "talon",
+  "sprite": "talon_grunt",
+  "arena": "swamp",
+  "weather": "fog",
+  "forced": true,
+  "team": [
+   "gloomoth*",
+   "wisplet",
+   "phantomask",
+   "seermoth"
+  ]
+ },
+ "vesper_c3": {
+  "name": "Commander Vesper",
+  "trainer": "Commander Vesper",
+  "kind": "talon",
+  "sprite": "vesper",
+  "title": "Team Talon Commander",
+  "showdown": true,
+  "music": "music_talon_boss",
+  "arena": "storm",
+  "weather": "storm",
+  "forced": true,
+  "must_win": false,
+  "team": [
+   "voltwyrm*",
+   "phantomask",
+   "stormhawk*",
+   "zapcoil",
+   "cosmind"
+  ]
+ },
+ "flint_marla": {
+  "name": "Admins Flint & Marla",
+  "trainer": "Admin Flint",
+  "kind": "talon",
+  "sprite": "flint",
+  "arena": "desert",
+  "weather": "sandstorm",
+  "forced": true,
+  "team": [
+   "blazeboar*",
+   "seermoth",
+   "rockram*",
+   "gloomoth",
+   "thunderox"
+  ]
+ },
+ "vesper_c4": {
+  "name": "Commander Vesper",
+  "trainer": "Commander Vesper",
+  "kind": "talon",
+  "sprite": "vesper",
+  "title": "Team Talon Commander",
+  "showdown": true,
+  "music": "music_talon_boss",
+  "arena": "desert",
+  "weather": "sandstorm",
+  "forced": true,
+  "allies": [
+   "stormhawk*",
+   "infernix",
+   "tidecaller"
+  ],
+  "team": [
+   "voltwyrm*",
+   "phantomask*",
+   "titanshell",
+   "cosmind",
+   "gravelgolem*",
+   "skyserpent"
+  ],
+  "bonus": [
+   1,
+   1
+  ]
+ },
+ "vesper_c5": {
+  "name": "Commander Vesper",
+  "trainer": "Commander Vesper",
+  "kind": "talon",
+  "sprite": "vesper",
+  "title": "Team Talon Commander",
+  "showdown": true,
+  "music": "music_talon_boss",
+  "arena": "frozen",
+  "weather": "snow",
+  "forced": true,
+  "must_win": false,
+  "team": [
+   "voltwyrm*",
+   "phantomask",
+   "titanshell",
+   "cosmind",
+   "leviawave"
+  ],
+  "bonus": [
+   0,
+   1
+  ]
+ },
+ "flint_marla_final": {
+  "name": "Admins Flint & Marla",
+  "trainer": "Admin Flint",
+  "kind": "talon",
+  "sprite": "flint",
+  "arena": "crown",
+  "forced": true,
+  "team": [
+   "blazeboar*",
+   "rockram*",
+   "seermoth*",
+   "thunderox*",
+   "gloomoth*",
+   "gravelgolem"
+  ],
+  "bonus": [
+   1,
+   2
+  ]
+ },
+ "vesper_final": {
+  "name": "Commander Vesper",
+  "trainer": "Commander Vesper",
+  "kind": "talon",
+  "sprite": "vesper",
+  "title": "Team Talon Commander",
+  "showdown": true,
+  "music": "music_talon_boss",
+  "arena": "crown",
+  "forced": true,
+  "team": [
+   "voltwyrm*",
+   "phantomask*",
+   "titanshell",
+   "skyserpent*",
+   "cosmind",
+   "leviawave"
+  ],
+  "bonus": [
+   0,
+   1
+  ],
+  "shrink": true
+ },
+ "flint_marla_c1": {
+  "name": "Admins Flint & Marla",
+  "trainer": "Admin Flint",
+  "kind": "talon",
+  "sprite": "flint",
+  "arena": "ember",
+  "weather": "sun",
+  "forced": true,
+  "allies": [
+   "stormhawk*",
+   "cinderkit"
+  ],
+  "team": [
+   "blazeboar",
+   "rockram",
+   "cinderpup",
+   "pebblit"
+  ]
+ },
+ "rowan_c2": {
+  "name": "{rival}",
+  "trainer": "Ace {rival}",
+  "kind": "rival",
+  "sprite": "rowan",
+  "title": "Your rival",
+  "music": "music_boss",
+  "arena": "swamp",
+  "weather": "fog",
+  "forced": true,
+  "team": [
+   "stormhawk*",
+   "cinderpup",
+   "tidecaller",
+   "zapcoil",
+   "wisplet"
+  ]
+ },
+ "twins_c3": {
+  "name": "Twins Ada & Eli",
+  "trainer": "Twins Ada & Eli",
+  "arena": "storm",
+  "weather": "storm",
+  "team": [
+   "voltmouse",
+   "voltmouse*",
+   "zapcoil",
+   "sparkit",
+   "stormhawk"
+  ]
+ },
+ "rowan_c5": {
+  "name": "{rival}",
+  "trainer": "{rival}",
+  "kind": "rival",
+  "sprite": "rowan",
+  "title": "Your rival",
+  "music": "music_boss",
+  "arena": "frozen",
+  "team": [
+   "stormhawk*",
+   "infernix",
+   "leviawave",
+   "voltwyrm",
+   "titanshell",
+   "psypup"
+  ],
+  "bonus": [
+   0,
+   1
+  ]
+ }
+}

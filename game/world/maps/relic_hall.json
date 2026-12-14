@@ -1,0 +1,228 @@
+{
+ "id": "relic_hall",
+ "name": "Hall of First Bones",
+ "w": 16,
+ "h": 18,
+ "objects": [
+  {
+   "sprite": "rock",
+   "at": [
+    2,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    13,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    2,
+    9
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    13,
+    9
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    5,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "A skeleton of a long-necked dragon, bigger than a house. The label: 'Ancestral Wyrm. Donated by the Drakeperch flock, who were done with it.'"
+   }
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    2,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    13,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    2,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    13,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "lab_terrarium",
+   "at": [
+    2,
+    14
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_lab_shelf",
+   "at": [
+    12,
+    14
+   ],
+   "w": 2,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    7,
+    17
+   ],
+   "to": "wyrmrest",
+   "pos": [
+    16,
+    7
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    17
+   ],
+   "to": "wyrmrest",
+   "pos": [
+    16,
+    7
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "odessa_gym",
+   "sprite": "odessa",
+   "at": [
+    7,
+    2
+   ],
+   "facing": "down",
+   "script": "odessa_talk"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "rh_scholar",
+   "name": "Scholar Ilse",
+   "sprite": "npc_mystic",
+   "at": [
+    4,
+    12
+   ],
+   "facing": "right",
+   "sight": 3,
+   "team": [
+    [
+     "drakeling",
+     39
+    ],
+    [
+     "cosmind",
+     39
+    ]
+   ],
+   "intro": "rh_scholar_intro",
+   "defeat": "rh_scholar_defeat",
+   "money": 1300
+  },
+  {
+   "id": "rh_tamer",
+   "name": "Dragon Tamer Bren",
+   "sprite": "npc_blaze",
+   "at": [
+    11,
+    7
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "blazejaw",
+     39
+    ],
+    [
+     "voltwyrm",
+     40
+    ]
+   ],
+   "intro": "rh_tamer_intro",
+   "defeat": "rh_tamer_defeat",
+   "money": 1350
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "sanctum_sky"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR",
+  "RppppppppppppppR",
+  "RppppppppppppppR",
+  "RppppppppppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RRRRRRRmmRRRRRRR"
+ ]
+}

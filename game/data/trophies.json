@@ -1,0 +1,131 @@
+{
+  "_comment": "Trophies (Records screen). stat: caught (species caught), badges, kos / wins / battles / clashes / parries (all critters' careers added up), tower (best Strata Tower floor). need = the number to reach. Checked by GameState.check_trophies().",
+  "list": [
+    {
+      "id": "first_catch",
+      "title": "First Tether",
+      "desc": "Catch your first wild Pokémon.",
+      "stat": "caught",
+      "need": 1
+    },
+    {
+      "id": "first_badge",
+      "title": "Island Challenger",
+      "desc": "Earn your first Warden badge.",
+      "stat": "badges",
+      "need": 1
+    },
+    {
+      "id": "all_badges",
+      "title": "Isles Champion-to-be",
+      "desc": "Earn all eight Warden badges.",
+      "stat": "badges",
+      "need": 8
+    },
+    {
+      "id": "ko_10",
+      "title": "Scrapper",
+      "desc": "Score 10 knockouts across all battles.",
+      "stat": "kos",
+      "need": 10
+    },
+    {
+      "id": "ko_100",
+      "title": "Island Terror",
+      "desc": "Score 100 knockouts across all battles.",
+      "stat": "kos",
+      "need": 100
+    },
+    {
+      "id": "clash_5",
+      "title": "Beam Breaker",
+      "desc": "Win 5 beam clashes.",
+      "stat": "clashes",
+      "need": 5
+    },
+    {
+      "id": "parry_10",
+      "title": "Hex Shield Savant",
+      "desc": "Catch 10 hits with a perfect brace.",
+      "stat": "parries",
+      "need": 10
+    },
+    {
+      "id": "dex_10",
+      "title": "Field Notes",
+      "desc": "Catch 10 different species.",
+      "stat": "caught",
+      "need": 10
+    },
+    {
+      "id": "dex_50",
+      "title": "Isles Archivist",
+      "desc": "Catch 50 different species.",
+      "stat": "caught",
+      "need": 50
+    },
+    {
+      "id": "wins_50",
+      "title": "Seasoned Trainer",
+      "desc": "Win 50 battles.",
+      "stat": "wins",
+      "need": 50
+    },
+    {
+      "id": "tower_10",
+      "title": "Strata Climber",
+      "desc": "Clear floor 10 of the Strata Tower.",
+      "stat": "tower",
+      "need": 10
+    },
+    {
+      "id": "shiny_hunter",
+      "title": "Golden Sparkle",
+      "desc": "Catch or hatch your first Shiny Pokémon.",
+      "stat": "shinies",
+      "need": 1
+    },
+    {
+      "id": "egg_breeder",
+      "title": "Amber Hatchling",
+      "desc": "Hatch your first Pokémon from an Egg.",
+      "stat": "eggs_hatched",
+      "need": 1
+    },
+    {
+      "id": "dna_scientist",
+      "title": "DNA Splice Pioneer",
+      "desc": "Create your first fused Pokémon with DNA Splicers.",
+      "stat": "fusions",
+      "need": 1
+    },
+    {
+      "id": "fossil_reviver",
+      "title": "Prehistoric Revival",
+      "desc": "Revive a Fossil at the Voltspire Fossil Museum.",
+      "stat": "fossils",
+      "need": 1
+    },
+    {
+      "id": "wonder_trader",
+      "title": "Global Exchange",
+      "desc": "Complete a Wonder Trade in the Hoenn / IF2 Hub.",
+      "stat": "wonder_trades",
+      "need": 1
+    },
+    {
+      "id": "champion_crown",
+      "title": "Kindle Isles Champion",
+      "desc": "Defeat Champion Aurora and enter the Hall of Fame.",
+      "stat": "champion",
+      "need": 1
+    },
+    {
+      "id": "legend_seeker",
+      "title": "Mythic Collector",
+      "desc": "Catch a Legendary Pokémon of the Amber Epoch.",
+      "stat": "legends",
+      "need": 1
+    }
+  ]
+}

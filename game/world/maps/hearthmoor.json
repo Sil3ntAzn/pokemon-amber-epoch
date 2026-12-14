@@ -1,0 +1,360 @@
+{
+ "id": "hearthmoor",
+ "name": "Fernhollow",
+ "w": 30,
+ "h": 22,
+ "objects": [
+  {
+   "sprite": "farmhouse",
+   "at": [
+    3,
+    7
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    4,
+    9
+   ]
+  },
+  {
+   "sprite": "barn_lab",
+   "at": [
+    19,
+    6
+   ],
+   "w": 7,
+   "h": 3,
+   "door": [
+    23,
+    8
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    4,
+    14
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    5,
+    15
+   ]
+  },
+  {
+   "sprite": "windmill",
+   "at": [
+    24,
+    13
+   ],
+   "w": 4,
+   "h": 3
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    27,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    10,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    18
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    26,
+    19
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    11,
+    18
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    2,
+    12
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    27,
+    9
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    16,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "North: Route 1 and the Meadow Ring."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    9,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Aunt Wren's farm. Fresh eggs, warm beds, no critter left behind."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    18,
+    9
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Fernhollow Field Lab. Knock first. Mind the notebooks."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    4,
+    9
+   ],
+   "to": "farmhouse_ground",
+   "pos": [
+    5,
+    7
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    23,
+    8
+   ],
+   "to": "lab",
+   "pos": [
+    6,
+    8
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    5,
+    15
+   ],
+   "to": "cottage",
+   "pos": [
+    3,
+    5
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    14,
+    0
+   ],
+   "to": "route1",
+   "pos": [
+    9,
+    34
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    15,
+    0
+   ],
+   "to": "route1",
+   "pos": [
+    10,
+    34
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "villager",
+   "sprite": "villager",
+   "at": [
+    12,
+    15
+   ],
+   "facing": "down",
+   "wander": 3,
+   "script": "villager_talk"
+  },
+  {
+   "id": "lass_town",
+   "sprite": "lass",
+   "at": [
+    20,
+    12
+   ],
+   "facing": "left",
+   "wander": 2,
+   "script": "town_lass_talk"
+  },
+  {
+   "id": "professor_town",
+   "sprite": "professor",
+   "at": [
+    14,
+    8
+   ],
+   "facing": "up",
+   "hidden": true
+  },
+  {
+   "id": "fisher",
+   "sprite": "npc_tide",
+   "at": [
+    14,
+    18
+   ],
+   "facing": "right",
+   "script": "fisher_talk"
+  },
+  {
+   "id": "tailor",
+   "sprite": "npc_mystic",
+   "at": [
+    24,
+    14
+   ],
+   "facing": "down",
+   "script": "tailor_talk"
+  },
+  {
+   "id": "ines",
+   "name": "Dr. Ines",
+   "sprite": "npc_sprout",
+   "at": [
+    6,
+    14
+   ],
+   "facing": "down",
+   "script": "ines_talk"
+  },
+  {
+   "id": "kid",
+   "sprite": "npc_kid",
+   "at": [
+    17,
+    11
+   ],
+   "facing": "down",
+   "wander": 2,
+   "script": "kid_talk"
+  },
+  {
+   "id": "ferry_hand",
+   "sprite": "npc_sunny",
+   "at": [
+    26,
+    4
+   ],
+   "facing": "left",
+   "script": "ferry_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    14,
+    1,
+    2,
+    1
+   ],
+   "script": "professor_stop",
+   "unless": "has_starter"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": true,
+ "battle_bg": {
+  "tallgrass": "route_grass",
+  "default": "town_square"
+ },
+ "region": "kindle",
+ "tiles": [
+  "hhhhhhhhhhhhhh==hhhhhhhhhhhhhh",
+  "h.............==.............h",
+  "h.,,....,...,.==.............h",
+  "h..,......*...==...........,.h",
+  "h..........,..==...........,.h",
+  "h........,....==....*.,......h",
+  "h.............==....*......,.h",
+  "h...,.,.......==,............h",
+  "h........,,*..==,............h",
+  "h......,......==========..,..h",
+  "h*..============...,.,...*...h",
+  "h*............==......*......h",
+  "h..*.....cccc.==..........,..h",
+  "h........cccc.==*.,..........h",
+  "h.............==....,.......,h",
+  "h......,.,....==.....,.......h",
+  "h....==========::::::::*.....h",
+  "h......,,.....=:~~~~~~:......h",
+  "h......*....*..:~~~~~~:......h",
+  "h,.........*...:~~~~~~:,.....h",
+  "h.....,........::::::::.....*h",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+ ],
+ "encounters": "hearthmoor"
+}

@@ -1,0 +1,184 @@
+{
+ "id": "desert_palace",
+ "name": "Sunbone Citadel",
+ "w": 24,
+ "h": 22,
+ "objects": [
+  {
+   "sprite": "crate",
+   "at": [
+    2,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "script": "talon_fossil_pickup"
+   },
+   "hide_flag": "got_talon_fossil"
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    21,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "A carving: the first trainers stand in a ring around a golden giant. Three beasts lie at their feet, asleep."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    11,
+    21
+   ],
+   "to": "sandhollow",
+   "pos": [
+    16,
+    7
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    12,
+    21
+   ],
+   "to": "sandhollow",
+   "pos": [
+    16,
+    7
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    11,
+    2
+   ],
+   "script": "palace_stair"
+  },
+  {
+   "at": [
+    12,
+    2
+   ],
+   "script": "palace_stair"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "mika_gym",
+   "sprite": "mika",
+   "at": [
+    11,
+    3
+   ],
+   "facing": "down",
+   "script": "mika_talk"
+  },
+  {
+   "id": "rowan_palace",
+   "sprite": "rowan",
+   "at": [
+    13,
+    3
+   ],
+   "facing": "down",
+   "hidden": true,
+   "script": "idle_rowan"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "dp_breeder",
+   "name": "Breeder Tamsin",
+   "sprite": "lass",
+   "at": [
+    7,
+    10
+   ],
+   "facing": "right",
+   "sight": 3,
+   "team": [
+    [
+     "drakeling",
+     31
+    ],
+    [
+     "rockram",
+     31
+    ]
+   ],
+   "intro": "dp_breeder_intro",
+   "defeat": "dp_breeder_defeat",
+   "money": 980
+  },
+  {
+   "id": "dp_guide",
+   "name": "Tour Guide Oren",
+   "sprite": "npc_camper",
+   "at": [
+    16,
+    14
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "gravelgolem",
+     32
+    ],
+    [
+     "ambersting",
+     32
+    ],
+    [
+     "terrix",
+     32
+    ]
+   ],
+   "intro": "dp_guide_intro",
+   "defeat": "dp_guide_defeat",
+   "money": 1000
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "none",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "sanctum_stone"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRRRRRR",
+  "RssssssssssppssssssssssR",
+  "RssssssssssppssssssssssR",
+  "RssssssssssppssssssssssR",
+  "RssssssssssppssssssssssR",
+  "RsssRssssssppssssssRsssR",
+  "RsssRssssssppssssssRsssR",
+  "RsssRssssssppsRRRssRsssR",
+  "RsssRssssssppssssssRsssR",
+  "RsssRssssssppssssssRsssR",
+  "RsssRssssssppssssssRsssR",
+  "RsssRssRRRsppssssssRsssR",
+  "RsssRssssssppssssssRsssR",
+  "RsssRssssssppssssssRsssR",
+  "RsssRssssssppssssssRsssR",
+  "RxxxsssssssppssssssssssR",
+  "RxxxsssssssppssssssssssR",
+  "RxxxsssssssppssssssssssR",
+  "RxxxsssssssppssssssssssR",
+  "RssssssssssppssssssssssR",
+  "RRRRRRRRRRRppRRRRRRRRRRR"
+ ]
+}

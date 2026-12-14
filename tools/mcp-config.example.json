@@ -1,0 +1,20 @@
+{
+  "_comment": "Godot MCP servers filled in for this PC. Copy the mcpServers block into the client's config (Gemini: C:/Users/hermb/.gemini/settings.json, Claude Code: F:/CritterClash/.mcp.json). godot-project needs Python + fastmcp; godot (npx) downloads @coding-solo/godot-mcp from npm when first run.",
+  "mcpServers": {
+    "godot-project": {
+      "command": "python",
+      "args": ["F:/CritterClash/tools/godot_project_mcp.py"],
+      "env": {
+        "GODOT_PROJECT_DIR": "F:/CritterClash/game",
+        "GODOT_PATH": "C:/Users/hermb/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe"
+      }
+    },
+    "godot": {
+      "command": "npx",
+      "args": ["-y", "@coding-solo/godot-mcp"],
+      "env": {
+        "GODOT_PATH": "C:/Users/hermb/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe"
+      }
+    }
+  }
+}

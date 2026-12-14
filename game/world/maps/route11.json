@@ -1,0 +1,148 @@
+{
+ "id": "route11",
+ "name": "Route 11 \u00b7 Cinder Stair",
+ "w": 36,
+ "h": 18,
+ "objects": [],
+ "warps": [
+  {
+   "at": [
+    0,
+    8
+   ],
+   "to": "crown_village",
+   "pos": [
+    32,
+    15
+   ],
+   "facing": "left"
+  },
+  {
+   "at": [
+    0,
+    9
+   ],
+   "to": "crown_village",
+   "pos": [
+    32,
+    16
+   ],
+   "facing": "left"
+  },
+  {
+   "at": [
+    33,
+    7
+   ],
+   "to": "basalt_caverns",
+   "pos": [
+    3,
+    20
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    34,
+    7
+   ],
+   "to": "basalt_caverns",
+   "pos": [
+    4,
+    20
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [],
+ "trainers": [
+  {
+   "id": "r11_ace_a",
+   "name": "Ace Trainer Mira",
+   "sprite": "lass",
+   "at": [
+    12,
+    10
+   ],
+   "facing": "up",
+   "sight": 4,
+   "team": [
+    [
+     "triceragrove",
+     54
+    ],
+    [
+     "pyrophoenix",
+     54
+    ],
+    [
+     "maristelle",
+     55
+    ]
+   ],
+   "intro": "r11_ace_a_intro",
+   "defeat": "r11_ace_a_defeat",
+   "money": 2200
+  },
+  {
+   "id": "r11_ace_b",
+   "name": "Ace Trainer Rhys",
+   "sprite": "npc_blaze",
+   "at": [
+    26,
+    7
+   ],
+   "facing": "down",
+   "sight": 4,
+   "team": [
+    [
+     "tyrannoblaze",
+     55
+    ],
+    [
+     "megalomaw",
+     55
+    ],
+    [
+     "voltaros",
+     54
+    ]
+   ],
+   "intro": "r11_ace_b_intro",
+   "defeat": "r11_ace_b_defeat",
+   "money": 2300
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "sun",
+ "outdoor": true,
+ "battle_bg": {
+  "ashgrass": "ember",
+  "default": "route_path"
+ },
+ "region": "kindle",
+ "encounters": "route11",
+ "tiles": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaR",
+  "RaaaaaggggggggaaaaaaaaaaLLLLLLaaaaaR",
+  "RaaaaaggggggggaaaaaaaaaaLLLLLLaaaaaR",
+  "RaaaaaggggggggaaaaaaaaaaLLLLLLaaaaaR",
+  "RaaaaaggggggggaaaaaaaaaaLLLLLLaaaaaR",
+  "RaaaaaggggggggaaaaaaaaaaaaaaaaaaaaaR",
+  "RaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaOOR",
+  "a==================================R",
+  "a==================================R",
+  "RaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaR",
+  "RaaaaaaaaaaaaaaaaaggggggggggaaaaaaaR",
+  "RaaaLLLLLLaaaaaaaaggggggggggaaaaaaaR",
+  "RaaaLLLLLLaaaaaaaaggggggggggaaaaaaaR",
+  "RaaaLLLLLLaaaaaaaaggggggggggaaaaaaaR",
+  "RaaaLLLLLLaaaaaaaaggggggggggaaaaaaaR",
+  "RaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "id": "talon_hideout",
+ "name": "Talon Ambervault",
+ "w": 34,
+ "h": 22,
+ "objects": [
+  {
+   "sprite": "crate",
+   "at": [
+    3,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    4,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    12,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    13,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    14,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    22,
+    18
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    23,
+    18
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    11,
+    16
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    21,
+    10
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "machine",
+   "at": [
+    28,
+    2
+   ],
+   "w": 3,
+   "h": 1
+  },
+  {
+   "sprite": "computer",
+   "at": [
+    15,
+    7
+   ],
+   "w": 2,
+   "h": 1,
+   "interact": {
+    "text": "SHIPPING: Amber Heart (vault) -> Summit. Revival machine (museum) -> pending. Glacier Skull -> Frosthearth drill, Phase 3."
+   }
+  },
+  {
+   "sprite": "if2_lab_servers",
+   "at": [
+    3,
+    2
+   ],
+   "w": 3,
+   "h": 1
+  },
+  {
+   "sprite": "if2_chalkboard",
+   "at": [
+    15,
+    2
+   ],
+   "w": 3,
+   "h": 1
+  },
+  {
+   "sprite": "if2_lab_desk",
+   "at": [
+    15,
+    5
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    4,
+    18
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    29,
+    18
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    2,
+    19
+   ],
+   "script": "hideout_exit"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "flint_ho",
+   "sprite": "flint",
+   "at": [
+    24,
+    12
+   ],
+   "facing": "left",
+   "unless": "c4_fm_done",
+   "script": "idle_flint"
+  },
+  {
+   "id": "marla_ho",
+   "sprite": "marla",
+   "at": [
+    24,
+    13
+   ],
+   "facing": "left",
+   "unless": "c4_fm_done",
+   "script": "idle_marla"
+  },
+  {
+   "id": "vesper_ho",
+   "sprite": "vesper",
+   "at": [
+    30,
+    9
+   ],
+   "facing": "left",
+   "unless": "c4_vesper_done",
+   "script": "idle_vesper"
+  },
+  {
+   "id": "rowan_ho",
+   "sprite": "rowan",
+   "at": [
+    28,
+    10
+   ],
+   "facing": "up",
+   "if": "c4_fm_done",
+   "unless": "c4_vesper_done",
+   "script": "idle_rowan"
+  },
+  {
+   "id": "hale_ho",
+   "sprite": "hale",
+   "at": [
+    30,
+    16
+   ],
+   "facing": "up",
+   "if": "c4_vesper_done",
+   "unless": "ch4_done",
+   "script": "idle_hale"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "th_grunt_a",
+   "name": "Team Talon Grunt",
+   "sprite": "talon_grunt",
+   "at": [
+    6,
+    8
+   ],
+   "facing": "down",
+   "sight": 4,
+   "team": [
+    [
+     "raptling",
+     31
+    ],
+    [
+     "terrix*",
+     32
+    ]
+   ],
+   "intro": "th_grunt_a_intro",
+   "defeat": "th_grunt_a_defeat",
+   "money": 950,
+   "forced": true
+  },
+  {
+   "id": "th_grunt_b",
+   "name": "Team Talon Grunt",
+   "sprite": "talon_grunt",
+   "at": [
+    12,
+    12
+   ],
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    [
+     "drakeling*",
+     32
+    ],
+    [
+     "gloomoth",
+     31
+    ],
+    [
+     "zapcoil",
+     31
+    ]
+   ],
+   "intro": "th_grunt_b_intro",
+   "defeat": "th_grunt_b_defeat",
+   "money": 960,
+   "forced": true
+  },
+  {
+   "id": "th_scientist",
+   "name": "Accord Scientist Lowe",
+   "sprite": "npc_camper",
+   "at": [
+    22,
+    8
+   ],
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    [
+     "cosmind",
+     32
+    ],
+    [
+     "zapcoil*",
+     33
+    ]
+   ],
+   "intro": "th_scientist_intro",
+   "defeat": "th_scientist_defeat",
+   "money": 1100,
+   "forced": true
+  }
+ ],
+ "triggers": [
+  {
+   "rect": [
+    21,
+    11,
+    1,
+    4
+   ],
+   "script": "c4_hideout_go",
+   "unless": "c4_fm_done"
+  },
+  {
+   "rect": [
+    27,
+    7,
+    1,
+    6
+   ],
+   "script": "c4_vesper_go",
+   "unless": "c4_vesper_done",
+   "if": "c4_fm_done"
+  },
+  {
+   "rect": [
+    28,
+    14,
+    4,
+    1
+   ],
+   "script": "c4_hale_go",
+   "unless": "ch4_done",
+   "if": "c4_vesper_done"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "talon_summit"
+ },
+ "region": "kindle",
+ "tiles": [
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NMMMMMMMNMMMMMMMMMMMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMMMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMMMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMMMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMMMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMNMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMNMMMMMMMNMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMNMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMNMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMMMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMMMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMMMMMMMMN",
+  "NMMMMMMMNMMMMMMMMMNMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMNMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMNMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMNMMMMMMMMMMMMMMN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "champion_room",
+ "name": "Hall of the First Flame",
+ "w": 16,
+ "h": 14,
+ "objects": [
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    2,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    13,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    2,
+    8
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    13,
+    8
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_palm_plant",
+   "at": [
+    2,
+    12
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_palm_plant",
+   "at": [
+    13,
+    12
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [],
+ "npcs": [
+  {
+   "id": "aurora_n",
+   "sprite": "aurora",
+   "at": [
+    7,
+    3
+   ],
+   "facing": "down",
+   "script": "aurora_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "champion_hall"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR",
+  "RppppppppppppppR",
+  "RppppppppppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RRRRRRRRRRRRRRRR"
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "id": "wyrmrest",
+ "name": "Drakeperch",
+ "w": 34,
+ "h": 28,
+ "objects": [
+  {
+   "sprite": "relic_hall",
+   "at": [
+    12,
+    4
+   ],
+   "w": 8,
+   "h": 3,
+   "door": [
+    16,
+    6
+   ]
+  },
+  {
+   "sprite": "heal_lodge",
+   "at": [
+    5,
+    12
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    7,
+    14
+   ],
+   "interact": {
+    "script": "lodge_heal"
+   }
+  },
+  {
+   "sprite": "outfitter",
+   "at": [
+    22,
+    13
+   ],
+   "w": 5,
+   "h": 3,
+   "door": [
+    24,
+    15
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    6,
+    21
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    7,
+    22
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    18,
+    21
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    19,
+    22
+   ]
+  },
+  {
+   "sprite": "market_stall",
+   "at": [
+    11,
+    13
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    17,
+    25
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Drakeperch. Where the dragons come home."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    18,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "The Hall of First Bones. Warden: Curator Odessa."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    30,
+    12
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "East: Route 8, the Fangcrest Ridge."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    26,
+    19
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "The harbour. Ice-breaker 'Old Wyrm' sails north."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    15,
+    27
+   ],
+   "to": "wyrm_landing",
+   "pos": [
+    9,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    16,
+    27
+   ],
+   "to": "wyrm_landing",
+   "pos": [
+    10,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    33,
+    10
+   ],
+   "to": "route8",
+   "pos": [
+    1,
+    36
+   ],
+   "facing": "right"
+  },
+  {
+   "at": [
+    33,
+    11
+   ],
+   "to": "route8",
+   "pos": [
+    1,
+    37
+   ],
+   "facing": "right"
+  },
+  {
+   "at": [
+    16,
+    6
+   ],
+   "script": "relic_hall_door"
+  },
+  {
+   "at": [
+    7,
+    14
+   ],
+   "script": "lodge_heal_door"
+  },
+  {
+   "at": [
+    24,
+    15
+   ],
+   "script": "wyrm_mart_door"
+  },
+  {
+   "at": [
+    7,
+    22
+   ],
+   "script": "wyrm_house_a"
+  },
+  {
+   "at": [
+    19,
+    22
+   ],
+   "script": "wyrm_house_b"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "odessa_town",
+   "sprite": "odessa",
+   "at": [
+    16,
+    13
+   ],
+   "facing": "down",
+   "unless": "w_arrived",
+   "script": "idle_odessa"
+  },
+  {
+   "id": "rowan_wyrm",
+   "sprite": "rowan",
+   "at": [
+    18,
+    13
+   ],
+   "facing": "left",
+   "unless": "w_arrived",
+   "script": "idle_rowan"
+  },
+  {
+   "id": "w_captain",
+   "sprite": "npc_tide",
+   "at": [
+    26,
+    20
+   ],
+   "facing": "down",
+   "script": "w_captain_talk"
+  },
+  {
+   "id": "w_keeper",
+   "sprite": "villager",
+   "at": [
+    12,
+    19
+   ],
+   "facing": "up",
+   "script": "w_keeper_talk"
+  },
+  {
+   "id": "w_kid",
+   "sprite": "npc_kid",
+   "at": [
+    27,
+    17
+   ],
+   "facing": "left",
+   "script": "w_kid_talk",
+   "wander": 2
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    14,
+    20,
+    4,
+    1
+   ],
+   "script": "w_arrive_go",
+   "unless": "w_arrived"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "town_square"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRbbbbbbbbbbbbbbbbbbbbRRRRRRR",
+  "RRRRRRRbbbbbbbbbbbbbbbbbbbbRRRRRRR",
+  "RRRRRRRbbbbbbbbbbbbbbbbbbbbRRRRRRR",
+  "RRRRRRRbbbbbbbbbbbbbbbbbbbbRRRRRRR",
+  "RRRRRRRbbbbbbbb==bbbbbbbbbbRRRRRRR",
+  "RRRRRRRbbbbbbbb==bbbbbbbbbbRRRRRRR",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "Rbb==============bbbbbbbbbbbbbbbbR",
+  "Rbb===============================",
+  "Rbbbbbbbbbbbbbb===================",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "Rbb============================bbR",
+  "Rbb============================bbR",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "RRRRRbbbbbbbbbb==bbbbbbbkkbbbbbbbR",
+  "RRRRRbbbbbbbbbb==bbbbbbbkkbbbRRRRR",
+  "RRRRRbbbbbbbbbb==bbbbb~~~~~~bRRRRR",
+  "RRRRRbbbbbbbbbb==bbbbb~~~~~~bRRRRR",
+  "RRRRRbbbbbbbbbb==bbbbb~~~~~~bRRRRR",
+  "RRRRRbbbbbbbbbb==bbbbb~~~~~~bRRRRR",
+  "Rbbbbbbbbbbbbbb==bbbbbbbbbbbbbbbbR",
+  "RRRRRRRRRRRRRRRbbRRRRRRRRRRRRRRRRR"
+ ]
+}

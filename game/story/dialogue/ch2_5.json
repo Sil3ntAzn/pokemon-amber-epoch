@@ -1,0 +1,792 @@
+{
+ "c2_arrive": [
+  {
+   "s": "narrator",
+   "t": "Bogstilt stands on stilts above a swamp so foggy you can't see your own boots. The festival lanterns hang unlit."
+  },
+  {
+   "s": "lys",
+   "t": "The festival is cancelled. The fog won't lift, and the lost Pokémon are walking in it again."
+  },
+  {
+   "s": "lys",
+   "t": "It isn't haunting us. It's looking for someone. I hear it every night."
+  }
+ ],
+ "c2_lys_pre": [
+  {
+   "s": "lys",
+   "t": "You came through the fog on the Circuit. Let's see if you can see through it in a fight. My Pokémon are hard to hit."
+  }
+ ],
+ "c2_lys_post": [
+  {
+   "s": "lys",
+   "t": "Your team moves like a single heartbeat. The Lantern Badge is yours."
+  },
+  {
+   "s": "rowan",
+   "t": "Out of the way. Accord business. We're collecting stray ghosts before the fog swallows them."
+  },
+  {
+   "s": "narrator",
+   "t": "{rival}'s forced golden flares, then flickers. It turns, and lashes out at his own team. {rival} stares at his wristband."
+  },
+  {
+   "s": "rowan",
+   "t": "That's... not supposed to happen. Forget it. Forget you saw that."
+  }
+ ],
+ "c2_morrowisp_pre": [
+  {
+   "s": "narrator",
+   "t": "Behind the Accord's warehouse, three ghost Pokémon drift out of a cracked collection crate. The fog gathers around them like arms."
+  },
+  {
+   "s": "lys",
+   "t": "She's here. The Lantern Mother. She thinks we took her children. Keep those three safe, and she'll know we didn't."
+  }
+ ],
+ "c2_end": [
+  {
+   "s": "narrator",
+   "t": "One by one, the lanterns on the giant's wings glow warm instead of cold. The fog thins until you can see the stars."
+  },
+  {
+   "s": "lys",
+   "t": "She's calm. She's... leaving something for you."
+  },
+  {
+   "s": "narrator",
+   "t": "Morrowisp has joined you! The festival lanterns light themselves, all at once."
+  }
+ ],
+ "c3_arrive": [
+  {
+   "s": "narrator",
+   "t": "Sparkcrag: glowing amber lamps, spinning wind-wheels, and a storm that has not moved in a month. The cove is shut."
+  },
+  {
+   "s": "tobi",
+   "t": "Ranger Tobi, harbor patrol, storm watch and lighthouse keeper. Three jobs since the storm parked itself on us."
+  },
+  {
+   "s": "tobi",
+   "t": "The Accord's 'lightning harvesters' went up right before it hit. I've got questions. They've got lawyers."
+  },
+  {
+   "s": "tobi",
+   "t": "Even the fossil museum has its vault on lockdown. A woman in a grey coat keeps asking, very politely, about their revival machine."
+  }
+ ],
+ "c3_tobi_pre": [
+  {
+   "s": "tobi",
+   "t": "If you can keep up with my Electric team in this weather, I'll take you up the Accord tower myself."
+  }
+ ],
+ "c3_tobi_post": [
+  {
+   "s": "tobi",
+   "t": "Fast hands, fast Pokémon. Wind-Wheel Badge. Now, the spire. Bring your best."
+  }
+ ],
+ "c3_tower": [
+  {
+   "s": "narrator",
+   "t": "Night in Sparkcrag. {rival} leads you up the Accord tower's service stairs with an employee pass that still has his face on it."
+  },
+  {
+   "s": "rowan",
+   "t": "My sponsors own this building. I've walked these halls my whole life. I never once asked what was on the top floor."
+  },
+  {
+   "s": "narrator",
+   "t": "The top floor is an archive. One drawer is labelled with a gold crest. Inside the crest, if you tilt the folder, a claw."
+  },
+  {
+   "s": "narrator",
+   "t": "Payroll for Team Talon. Dig permits for all six islands. And a plan: three fossils, one revival machine, and a key."
+  },
+  {
+   "s": "rowan",
+   "t": "Talon IS the Accord. Every grunt, every stolen lantern... and the signature at the bottom is..."
+  },
+  {
+   "s": "rowan",
+   "t": "Solenne Hale. Director. ...My mother. I never told you. I didn't think it mattered who signed my paycheck."
+  },
+  {
+   "s": "narrator",
+   "t": "{rival} looks at the Accord wristband he's worn since he was nine. He twists it. It snaps, and a little steel claw falls out of the gold."
+  },
+  {
+   "s": "rowan",
+   "t": "I'm done being sponsored. Come on. Page four says they're digging up something tonight."
+  }
+ ],
+ "c3_end": [
+  {
+   "s": "narrator",
+   "t": "The crucible sparks and dies. Far above, two wind-wheel eyes slow, and the clouds finally part."
+  },
+  {
+   "s": "rowan",
+   "t": "You broke my mother's crucible. Good. I hope she hears it from here."
+  },
+  {
+   "s": "professor",
+   "t": "{rival}... I need to tell you both something. I designed the first Fuse Crucible. Twenty years ago. With Solenne."
+  },
+  {
+   "s": "professor",
+   "t": "I quit when I saw what it did to the Pokémon inside. She didn't. I should have stopped her then."
+  },
+  {
+   "s": "rowan",
+   "t": "Then help stop her now. That's all I'm asking."
+  },
+  {
+   "s": "narrator",
+   "t": "Fulgaron has joined you!"
+  }
+ ],
+ "c4_arrive": [
+  {
+   "s": "narrator",
+   "t": "The sandstorm over Ochrebasin has blown a whole palace out of the dunes. Carvings cover every wall."
+  },
+  {
+   "s": "mika",
+   "t": "Look: the first trainers, Pokémon at their side, standing in a ring around a golden dragon. They didn't fight the giants. They sang to them. Together."
+  }
+ ],
+ "c4_mika_pre": [
+  {
+   "s": "mika",
+   "t": "I raised these Pokémon in the palace halls. They know every sandstorm by heart. Show me your bond holds in the dust."
+  }
+ ],
+ "c4_mika_post": [
+  {
+   "s": "mika",
+   "t": "Gently fought. The Dynasty Badge is yours. The carvings say the last tier opens for trainers who listen."
+  }
+ ],
+ "c4_hale": [
+  {
+   "s": "hale",
+   "t": "So you are the trainer who keeps interfering with my commanders. Look around this buried citadel."
+  },
+  {
+   "s": "hale",
+   "t": "Every empire built by humans turns to dust. Greed, conflict, extinction — the spirit of this world is fundamentally incomplete."
+  },
+  {
+   "s": "hale",
+   "t": "My grunts think Team Talon digs for treasure. They cannot see the truth. With the Amber Heart, the Glacier Skull, and the Storm Wing, I will forge the Amber Chain."
+  },
+  {
+   "s": "hale",
+   "t": "At the Worldhearth, the Amber Chain will bind Solaryx and Aurelith. I will unravel this flawed age and forge a new, eternal Genesis without strife or decay."
+  },
+  {
+   "s": "rowan",
+   "t": "You want to erase the whole world?! Everyone on the islands — our partners — everything!"
+  },
+  {
+   "s": "hale",
+   "t": "Not erased. Perfected. Do not follow me to the summit unless you are prepared to witness the birth of a new epoch."
+  }
+ ],
+ "c4_end": [
+  {
+   "s": "narrator",
+   "t": "Sarcolith sinks to its knees and the chains of light snap. By the time the dust settles, Hale's airship is a gold speck heading north."
+  },
+  {
+   "s": "rowan",
+   "t": "Two fossils down. She only needs one more."
+  },
+  {
+   "s": "professor",
+   "t": "The White Shelf Skull. Frosthearth. And then she'll forge that key."
+  },
+  {
+   "s": "narrator",
+   "t": "Sarcolith's resonance lingers with you. Sarcolith has joined you!"
+  }
+ ],
+ "c5_arrive": [
+  {
+   "s": "narrator",
+   "t": "Frosthearth is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
+  },
+  {
+   "s": "juno",
+   "t": "Every Warden is here. Ezra, Bram, Lys, Tobi, Mika. The ice has been singing for a week, and they came to see if you're ready for whatever it's singing about. So did I."
+  }
+ ],
+ "c5_juno_pre": [
+  {
+   "s": "juno",
+   "t": "I only fight at full strength. The first trainers didn't fight the Primals. They sang to them. Let's see if you can carry a tune."
+  }
+ ],
+ "c5_juno_post": [
+  {
+   "s": "juno",
+   "t": "There it is. A real chorus. The Tide Badge, the last one. Now listen... the ice is singing back."
+  }
+ ],
+ "c5_thalassyr_pre": [
+  {
+   "s": "narrator",
+   "t": "The bay cracks open. A whale-long serpent of ice and deep blue rises, its rings pulsing out of rhythm, hurt by the broken sky."
+  },
+  {
+   "s": "juno",
+   "t": "It's not angry, it's scared. Don't fight to win. Fight to stay together. If even one of your Pokémon falls, the song breaks."
+  }
+ ],
+ "c5_end": [
+  {
+   "s": "narrator",
+   "t": "Thalassyr's rings slow to match your team's rhythm. It sinks back under the water, calm, and the ice holds."
+  },
+  {
+   "s": "narrator",
+   "t": "Thalassyr has joined you! High above, the summit glows gold, then flickers, like something in pain."
+  }
+ ],
+ "f_arrive": [
+  {
+   "s": "narrator",
+   "t": "The Worldhearth. The weather here cannot decide: sun, fog, storm, sand and sleet, over and over. At the top, the giant Fuse Crucible hums."
+  },
+  {
+   "s": "flint",
+   "t": "Halt! Nobody passes! Those are our orders and we are going to follow them!"
+  },
+  {
+   "s": "marla",
+   "t": "...Mostly."
+  },
+  {
+   "s": "flint",
+   "t": "Mostly! Pteryl, everybody, EVERYTHING we've got!"
+  }
+ ],
+ "f_hale_post": [
+  {
+   "s": "narrator",
+   "t": "The Amber Chain fractures into drifting golden motes. Solaryx roars toward the clearing heavens, sealing the rift above the caldera."
+  },
+  {
+   "s": "hale",
+   "t": "...So even at the edge of deep time, the flawed human heart refused to yield."
+  },
+  {
+   "s": "hale",
+   "t": "Perhaps I miscalculated. You did not fight to dominate these creatures — you fought alongside them, as equals."
+  },
+  {
+   "s": "hale",
+   "t": "The Amber Chain is broken. I will walk into the quiet beyond the summit and watch what kind of world you build with them."
+  }
+ ],
+ "f_ending": [
+  {
+   "s": "narrator",
+   "t": "{pip} steps forward and begins to glow. Not forced. Not bright. Just... warm."
+  },
+  {
+   "s": "narrator",
+   "t": "Your whole team takes up the hum. Then {rival}'s. Then, from the islands below, the Wardens and their Pokémon, one arena at a time."
+  },
+  {
+   "s": "narrator",
+   "t": "Aurelith turns its cracked rings toward the crucible, toward the Key, and pushes."
+  },
+  {
+   "s": "narrator",
+   "t": "The Triad Key splits. Then it shatters. Gold dust drifts down over the summit like snow."
+  },
+  {
+   "s": "narrator",
+   "t": "Three lights fall out of the gold dust: amber, ice-blue and storm-white. For one heartbeat they take shape. Aeonyx. Cryodon. Voltaptera. Alive for the first time in ninety million years."
+  },
+  {
+   "s": "narrator",
+   "t": "They look at each other, at you, at the open sky. Then each one streaks away toward a different island."
+  },
+  {
+   "s": "narrator",
+   "t": "All across the islands, every forced golden glows once and breaks apart into an ordinary, startled, free Pokémon."
+  },
+  {
+   "s": "narrator",
+   "t": "Hale's partner is one of them. It shakes itself, looks at her for a long moment, and walks to stand beside {rival} instead."
+  },
+  {
+   "s": "hale",
+   "t": "...Of course. Of course it did."
+  },
+  {
+   "s": "hale",
+   "t": "I was half right. They were waking. I was the one making them scream."
+  },
+  {
+   "s": "hale",
+   "t": "I'll stay up here. Someone has to take these crucibles apart, and I know where every wedge is."
+  },
+  {
+   "s": "narrator",
+   "t": "Before she turns away, she takes something off a chain around her neck: a black spiral shell with a rainbow core and a tiny halo."
+  },
+  {
+   "s": "hale",
+   "t": "The Sovereign Poké Ball. The professor carved it twenty years ago, as the opposite of my crucibles. She gave it to me the day she left. I never used it."
+  },
+  {
+   "s": "hale",
+   "t": "It was never meant for someone like me. Use it on something you'd like to keep forever."
+  },
+  {
+   "s": "narrator",
+   "t": "Aurelith's rings close, one by one. The weather clears, island by island."
+  }
+ ],
+ "f_epilogue": [
+  {
+   "s": "narrator",
+   "t": "Team Talon disbands within the week. The Gilded Accord's crest comes down from every wind-wheel."
+  },
+  {
+   "s": "narrator",
+   "t": "Commander Vesper is never found. Some say a woman in grey has been seen climbing the Strata Tower, floor by floor, alone."
+  },
+  {
+   "s": "flint",
+   "t": "Fossils cleaned! Fossils polished! Revival machines returned to the museum with an apology!"
+  },
+  {
+   "s": "marla",
+   "t": "Two-for-one on Tuesdays."
+  },
+  {
+   "s": "rowan",
+   "t": "The Accord's getting a new name: the Resonance Foundation. The professor and I are running it. Turns out I'm good at paperwork."
+  },
+  {
+   "s": "professor",
+   "t": "And somewhere out there, three very old, very confused fossil beasts are free. Someone kind should find them before anyone else does."
+  },
+  {
+   "s": "professor",
+   "t": "And the Circuit is open again on every island. Come back anytime. The tall grass will miss you."
+  },
+  {
+   "s": "narrator",
+   "t": "Thank you for playing Kindlewild: The Resonance Circuit. Aurelith has joined you."
+  }
+ ],
+ "c2_talon": [
+  {
+   "s": "narrator",
+   "t": "On the way out of the arena, the festival lanterns are gone from their poles. Down by the boardwalk, figures in black are stuffing them into crates."
+  },
+  {
+   "s": "talon_grunt",
+   "t": "Keep it moving! The Commander wants these crates on the boat before the fog lifts!"
+  },
+  {
+   "s": "talon_grunt",
+   "t": "Hey! A kid with a badge. Team Talon doesn't stop for kids with badges."
+  },
+  {
+   "s": "lys",
+   "t": "Those lanterns hold the names of everyone the fog took. Get them back. Please."
+  }
+ ],
+ "c2_vesper": [
+  {
+   "s": "narrator",
+   "t": "The grunts scatter. Inside the ruin behind them, someone is calmly pressing paper against the carvings and rubbing charcoal over it."
+  },
+  {
+   "s": "vesper",
+   "t": "Three fossil beasts guarding a crown. Whoever wakes all three can bind what sleeps beneath it. The old carvers were very clear."
+  },
+  {
+   "s": "vesper",
+   "t": "You beat my grunts. That was the point of sending grunts."
+  },
+  {
+   "s": "you",
+   "t": "Who are you?"
+  },
+  {
+   "s": "vesper",
+   "t": "Commander Vesper. You'll hear the name again, and you won't like it more each time."
+  },
+  {
+   "s": "vesper",
+   "t": "Keep the lanterns. I have what I came for."
+  },
+  {
+   "s": "narrator",
+   "t": "She rolls the rubbings into a tube, steps back into the fog, and is gone. Far out in the swamp, the lanterns' light starts to stir."
+  }
+ ],
+ "c3_stormwing": [
+  {
+   "s": "narrator",
+   "t": "At the edge of the canopy, an ancient tree stands split in two by lightning. Wedged in the split: a fossil wing, crackling with trapped light. The Storm Wing."
+  },
+  {
+   "s": "professor",
+   "t": "Careful! That spark has been trapped in there for ninety million years. Lift it slowly... there."
+  },
+  {
+   "s": "vesper",
+   "t": "Thank you. You saved my team three hours of digging."
+  },
+  {
+   "s": "narrator",
+   "t": "Commander Vesper steps out of the rain with a squad behind her. She doesn't raise her voice. She doesn't need to."
+  }
+ ],
+ "c3_vesper_post": [
+  {
+   "s": "vesper",
+   "t": "Good. You fight like someone who means it. That will matter later."
+  },
+  {
+   "s": "narrator",
+   "t": "A rope drops from the dark. Before anyone can move, a grunt's Pteryl snatches the Storm Wing straight out of the professor's hands."
+  },
+  {
+   "s": "vesper",
+   "t": "You won the battle. I came for the fossil. We both leave happy... well. One of us."
+  },
+  {
+   "s": "rowan",
+   "t": "That was the first one. The plan said three."
+  },
+  {
+   "s": "professor",
+   "t": "And then the key. {rival}, what does the key DO?"
+  },
+  {
+   "s": "rowan",
+   "t": "Page six. Draw the core out of each fossil, forge the three into one key, fit it into the crucible on the Worldhearth. Whatever sleeps under the summit answers to whoever holds it."
+  }
+ ],
+ "c3_engine": [
+  {
+   "s": "narrator",
+   "t": "Back in the town, the canopy wind-wheels are spinning far too fast. They're not wind-wheels. They're Fuse Crucibles, drinking the storm."
+  },
+  {
+   "s": "narrator",
+   "t": "Accord wrights block the roof. Above them, the clouds are shaped like an anvil, and something enormous is waking inside."
+  }
+ ],
+ "c4_hideout": [
+  {
+   "s": "narrator",
+   "t": "Under the Sunbone Citadel, the sand gives way to steel. Conveyor belts carry crates of fossils deeper into the dark."
+  },
+  {
+   "s": "flint",
+   "t": "Intruders! In OUR hideout! Do you know how long it took to build this hideout?"
+  },
+  {
+   "s": "marla",
+   "t": "Three weeks, Flint. And we rented the conveyors."
+  },
+  {
+   "s": "flint",
+   "t": "The point, Marla, is that they're RUINING it. Pteryl! Battle formation!"
+  }
+ ],
+ "c4_fm_post": [
+  {
+   "s": "marla",
+   "t": "We lost. In our own hideout. On rental conveyors."
+  },
+  {
+   "s": "flint",
+   "t": "Retreat! Strategic retreat! Pteryl, the button!"
+  },
+  {
+   "s": "narrator",
+   "t": "Flint slaps a red button. The conveyor reverses at full speed and carries both admins, screaming, back into the dark."
+  },
+  {
+   "s": "rowan",
+   "t": "...Do they always do that?"
+  }
+ ],
+ "c4_vesper_pre": [
+  {
+   "s": "narrator",
+   "t": "The last vault door is open. Commander Vesper waits inside, beside a pedestal that has already been emptied."
+  },
+  {
+   "s": "vesper",
+   "t": "You again. And the Director's son. She'll be disappointed in both of you, in different ways."
+  },
+  {
+   "s": "rowan",
+   "t": "She can tell me herself. Move over. We're doing this together."
+  },
+  {
+   "s": "vesper",
+   "t": "Two against one. Fine. I'd planned for three of you."
+  }
+ ],
+ "c4_vesper_post": [
+  {
+   "s": "vesper",
+   "t": "Stop. You've made your point."
+  },
+  {
+   "s": "vesper",
+   "t": "Look at the pedestal. It was empty before you came in. You've been fighting for a room."
+  }
+ ],
+ "c5_strikes": [
+  {
+   "s": "narrator",
+   "t": "That night, every storm-glass on the islands screams at once."
+  },
+  {
+   "s": "professor",
+   "t": "Three alarms! A drill on the glacier, the fossil museum in Sparkcrag, and the lightning grove where we found the Storm Wing! All at once!"
+  },
+  {
+   "s": "rowan",
+   "t": "They already have two fossils. They need the Glacier Skull, and the museum's revival machine to draw the cores out. That's Vesper's plan. Hit everything so we can't guard the two that matter."
+  },
+  {
+   "s": "professor",
+   "t": "Then why the grove? ...No time. We split up. {rival}, the museum. I'll take the grove. You take the glacier, it's right above us."
+  },
+  {
+   "s": "narrator",
+   "t": "On the glacier, a Talon borer the height of a wind-wheel is chewing into the ice. Vesper stands beside it, watching the depth cord."
+  }
+ ],
+ "c5_dawn": [
+  {
+   "s": "vesper",
+   "t": "Well fought. Truly. It changes nothing."
+  },
+  {
+   "s": "narrator",
+   "t": "The drill coughs and stops. It was already deep enough. A grunt lifts out a frozen skull, and a heart of blue light pulses inside it."
+  },
+  {
+   "s": "narrator",
+   "t": "Dawn. The calls come in one by one."
+  },
+  {
+   "s": "rowan",
+   "t": "Museum's gone. Flint and Marla wheeled the revival machine out on a forklift. They knocked over a hatchling's incubator on the way. It'll live. ...I got there four minutes late."
+  },
+  {
+   "s": "professor",
+   "t": "The grove was empty. One rusty drill and a speaker playing alarm noises. A decoy, to keep me away from you two."
+  },
+  {
+   "s": "vesper",
+   "t": "Resin, spark, and now frost. And a machine to draw them out. The Director thanks you for your time."
+  },
+  {
+   "s": "narrator",
+   "t": "Above the ring of islands, a beam of gold shoots up from the summit. Then the sky changes. Snow falls on the desert. The swamp boils. Lightning strikes in clear sun."
+  },
+  {
+   "s": "professor",
+   "t": "She's forged it. The Triad Key. Every island's weather is breaking at once."
+  },
+  {
+   "s": "narrator",
+   "t": "Under the glacier, something huge cries out in pain. The bay begins to crack."
+  }
+ ],
+ "c5_rooftop": [
+  {
+   "s": "narrator",
+   "t": "A message arrives with no sender. 'The Accord tower roof. Come alone. I'd like to talk before we have to fight. S.H.'"
+  },
+  {
+   "s": "narrator",
+   "t": "Sparkcrag's roof. The wind is wrong, warm and freezing by turns. Behind Hale, the broken weather rolls across every island at once."
+  },
+  {
+   "s": "hale",
+   "t": "Thank you for coming. {rival} would have shouted. You listen. I noticed that in the vault."
+  },
+  {
+   "s": "hale",
+   "t": "Look out there. Snow in the desert. Fire in the swamp. The Primals are waking. They were waking before I was born."
+  },
+  {
+   "s": "hale",
+   "t": "Bonds are beautiful. They're also slow, and fragile, and they break the moment someone is scared. The islands can't wait for everyone to be brave."
+  },
+  {
+   "s": "hale",
+   "t": "Control is ugly. But it holds. With the key, I can tell them all to sleep. Nobody else has to be hurt."
+  },
+  {
+   "s": "you",
+   "t": "They're waking BECAUSE of your crucibles. The forced Resonance is what's hurting them."
+  },
+  {
+   "s": "hale",
+   "t": "...Perhaps. Perhaps I'm half wrong. I'd rather be half wrong and holding the leash."
+  },
+  {
+   "s": "hale",
+   "t": "Join me. You understand Pokémon better than anyone I employ. Help me make it gentle."
+  },
+  {
+   "s": "you",
+   "t": "No."
+  },
+  {
+   "s": "hale",
+   "t": "I thought not. Then I'll see you at the summit. Bring everyone you trust."
+  },
+  {
+   "s": "narrator",
+   "t": "She turns back to the storm. For a moment, her partner, a golden forced Pokémon at her side, flinches at a thunderclap, and she doesn't notice."
+  }
+ ],
+ "f_fm_quit": [
+  {
+   "s": "marla",
+   "t": "Flint. That forklift thing at the museum. The little hatchling that got hurt."
+  },
+  {
+   "s": "flint",
+   "t": "I know. I keep thinking about it too."
+  },
+  {
+   "s": "marla",
+   "t": "We just wanted to dig up fossils. That's why we joined. We liked fossils."
+  },
+  {
+   "s": "flint",
+   "t": "...Go on. We didn't see you. Team Talon has lost two admins to a very important fossil-cleaning business."
+  },
+  {
+   "s": "narrator",
+   "t": "They step aside. Their Pteryl gives you a tiny salute."
+  }
+ ],
+ "f_vesper_pre": [
+  {
+   "s": "vesper",
+   "t": "They were never cut out for this. I told the Director. She kept them because they made her laugh."
+  },
+  {
+   "s": "vesper",
+   "t": "I won't step aside. The plan is sound. You'll have to take it from me."
+  }
+ ],
+ "f_vesper_post": [
+  {
+   "s": "vesper",
+   "t": "...There. It's done."
+  },
+  {
+   "s": "vesper",
+   "t": "The plan was sound. Whether it deserved to win is your problem now. Go on. She's waiting."
+  },
+  {
+   "s": "narrator",
+   "t": "When you look back, Vesper is gone. Only the wind is where she stood."
+  }
+ ],
+ "f_hale_pre": [
+  {
+   "s": "hale",
+   "t": "At last. The Worldhearth — where the sky first cracked in the age of giants."
+  },
+  {
+   "s": "hale",
+   "t": "Behold the Amber Chain! Forged from the Resonance of Aeonyx, Cryodon, and Voltaptera... it answers no trainer, only the laws of deep time itself."
+  },
+  {
+   "s": "narrator",
+   "t": "Crimson and molten-amber light tears open above the caldera! The obsidian sky-wyrm Solaryx descends as time itself shudders!"
+  },
+  {
+   "s": "hale",
+   "t": "Now, Solaryx! Tear away this broken era of sorrow and strife! Rewrite the world in eternal amber!"
+  },
+  {
+   "s": "narrator",
+   "t": "A soft emerald-gold chime rings across the summit — Sylveris, the Primeval Oracle, emerges from the mist, shielding your party from the distortion!"
+  },
+  {
+   "s": "hale",
+   "t": "Impossible... the Oracle of the First Age chose a human? Then I will shatter your bond myself and complete the Genesis Reset!"
+  }
+ ],
+ "c2_rowan_pre": [
+  {
+   "s": "rowan",
+   "t": "You again? The Accord sent me to collect ghosts, not babysit."
+  },
+  {
+   "s": "rowan",
+   "t": "They re-tuned my band after Fernhollow. Stormwing glows twice as bright now. Let's see what your 'bonds' do against that."
+  }
+ ],
+ "c2_rowan_post": [
+  {
+   "s": "rowan",
+   "t": "...It flinched. Every time I gave an order, it flinched."
+  },
+  {
+   "s": "rowan",
+   "t": "Forget it. Get out of my way. ...Keep up, or don't."
+  }
+ ],
+ "c3_twins": [
+  {
+   "s": "narrator",
+   "t": "Two kids in matching rain jackets block the bridge to the Accord tower."
+  },
+  {
+   "s": "twins_ae",
+   "t": "ADA: Nobody goes up! ELI: Unless they beat us! BOTH: At the same time!"
+  }
+ ],
+ "c5_rowan_pre": [
+  {
+   "s": "rowan",
+   "t": "Before the glacier goes crazy, one more. No Accord, no gold glow. Just my team, the way it should have been."
+  },
+  {
+   "s": "rowan",
+   "t": "I want to know if I can beat you fair. Don't you dare hold back."
+  }
+ ],
+ "c5_rowan_post": [
+  {
+   "s": "rowan",
+   "t": "Ha. Still no. ...That's fine. I liked that one."
+  },
+  {
+   "s": "rowan",
+   "t": "Whatever happens tonight, I'm on your side. Just so you know. ...And this time I'll keep up with YOU."
+  }
+ ]
+}

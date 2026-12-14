@@ -1,0 +1,68 @@
+{
+ "_comment": "Side quests. steps: text per step (the Quest log shows the current one; {forms} = Ambrix forms registered). Scripts move quests on with the 'quest' command and check them with 'if' + 'quest'/'step'.",
+ "ambrix": {
+  "name": "The Amber Egg",
+  "giver": "Dr. Ines, Fernhollow",
+  "steps": [
+   "Dr. Ines lost an amber egg somewhere on Route 1. Find it.",
+   "Bring the amber egg back to Dr. Ines in Fernhollow.",
+   "Register Ambrix forms in your Pokédex, then report to Dr. Ines. Forms: {forms}/17. Rewards at 3, 6, 10 and all 17.",
+   "Done! Every form registered. Dr. Ines gave you her rarest find."
+  ]
+ },
+ "legendary_fossils": {
+  "name": "The Three Legendary Fossils",
+  "giver": "Professor Von Valencius, Field Lab",
+  "steps": [
+   "Stop Team Talon from plundering the three Legendary Fossils: the Amber Heart (Aeonyx) in Sunbone Citadel, the Glacier Skull (Cryodon) on The White Shelf, and the Storm Wing (Voltaptera) in Voltspire Canopy.",
+   "Bring each recovered Legendary Fossil to Professor Von Valencius at the Field Lab to revive Aeonyx, Cryodon, and Voltaptera.",
+   "All three Legendary Fossils awakened! Their combined Resonance guards the Kindle Isles."
+  ]
+ },
+ "first_age_myths": {
+  "name": "Myths of the First Age",
+  "giver": "Ancient Slate Tablets, The Worldhearth",
+  "steps": [
+   "Seek the Primeval Mythicals of deep time: Sylveris (the Canopy Oracle), Meteorath, Origenix, and Nacrelle.",
+   "Ascend The Worldhearth where Solaryx (the Solar Amber Sky-Wyrm) and Zenithar answer the resonance of the three Legendary Fossils.",
+   "Solaryx, Sylveris, and the First Age Mythicals acknowledge you as Sovereign of the Amber Epoch."
+  ]
+ },
+ "amber_chain": {
+  "name": "The Amber Chain \u2014 Genesis Reset",
+  "giver": "Rowan & Professor Von Valencius",
+  "steps": [
+   "Investigate Team Talon and Director Solenne Hale as they harvest Resonance Shards and the Three Legendary Fossils across the Mesozoic Isles.",
+   "Confront Director Hale in Sunbone Citadel and learn her true goal: forging the Amber Chain to rewrite the world.",
+   "Climb to The Worldhearth before Hale uses the Amber Chain to bind Solaryx and trigger the Genesis Reset.",
+   "Shattered the Amber Chain and saved the Mesozoic Isles alongside Sylveris!"
+  ]
+ },
+ "amberquaza_plot": {
+  "name": "Crown of Molten Amber (Solaryx)",
+  "giver": "Professor Von Valencius, Field Lab",
+  "steps": [
+   "After shattering Director Hale's Amber Chain, molten amber rings have been sighted circling above The Worldhearth.",
+   "Bring all three revived Legendary Fossils (Aeonyx, Cryodon, Voltaptera) to resonate at the caldera rim.",
+   "Battle and earn the trust of Solaryx, the Solar Amber Sky-Wyrm."
+  ]
+ },
+ "ambervoir_plot": {
+  "name": "Whisper of the Primeval Canopy (Sylveris)",
+  "giver": "Champion Aurora, Hall of the First Flame",
+  "steps": [
+   "Sylveris, the Primeval Canopy Oracle who shielded you from the Amber Chain, waits deep within the ancient fern sanctuary.",
+   "Prove your bond with both Pokemon and original Mesozoic partners (or a DNA Fusion) to awaken the living amber heart.",
+   "Sylveris joins your journey as guardian of the First Age's memory."
+  ]
+ },
+ "hoenn_voyage": {
+  "name": "Post-Game: Voyage to Hoenn (Infinite Fusion)",
+  "giver": "Professor Von Valencius, Field Lab",
+  "steps": [
+   "Defeat Sovereign Director Hale, complete the Kindle Isles storyline, and defeat Champion Aurora to become Pokemon Master.",
+   "Board the ferry to the Hoenn Region to unlock the Pokemon Infinite Fusion Hoenn campaign, classic Pokemon habitats, Mega Stones, and the clash of Groudon, Kyogre, and Rayquaza!",
+   "Conquer the Hoenn League and master DNA Fusion across both regions."
+  ]
+ }
+}

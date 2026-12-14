@@ -1,0 +1,107 @@
+{
+ "id": "cottage",
+ "name": "Fernthatch Hut",
+ "w": 8,
+ "h": 7,
+ "objects": [
+  {
+   "sprite": "if2_bookshelf",
+   "at": [
+    1,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_painting",
+   "at": [
+    3,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "stove",
+   "at": [
+    5,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_wood_table",
+   "at": [
+    3,
+    3
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    1,
+    5
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    6,
+    5
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    3,
+    6
+   ],
+   "to": "hearthmoor",
+   "pos": [
+    5,
+    16
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "granny",
+   "sprite": "villager",
+   "at": [
+    5,
+    3
+   ],
+   "facing": "down",
+   "script": "granny_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "farmhouse_room"
+ },
+ "region": "kindle",
+ "tiles": [
+  " UUUUUU ",
+  " ###### ",
+  " wwwwww ",
+  " wrrrrw ",
+  " wrrrrw ",
+  " wwwwww ",
+  "   m    "
+ ]
+}

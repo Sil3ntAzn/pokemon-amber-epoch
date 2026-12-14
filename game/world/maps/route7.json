@@ -1,0 +1,276 @@
+{
+ "id": "route7",
+ "name": "Route 7 \u00b7 Redrock Saltpan",
+ "w": 24,
+ "h": 44,
+ "objects": [
+  {"sprite": "campfire", "at": [16, 23], "w": 1, "h": 1, "interact": {"campfire": "Route 7 · Redrock Saltpan"}},
+  {
+   "sprite": "rock",
+   "at": [
+    14,
+    20
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    6,
+    26
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    20,
+    30
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    15,
+    6
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    11,
+    40
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Route 7 \u00b7 Redrock Saltpan. North: Ochrebasin. Carry water. Carry two."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    9,
+    43
+   ],
+   "to": "dune_landing",
+   "pos": [
+    9,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    10,
+    43
+   ],
+   "to": "dune_landing",
+   "pos": [
+    10,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    11,
+    0
+   ],
+   "to": "sandhollow",
+   "pos": [
+    15,
+    30
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    12,
+    0
+   ],
+   "to": "sandhollow",
+   "pos": [
+    16,
+    30
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "r7_trader",
+   "sprite": "merchant",
+   "at": [
+    5,
+    29
+   ],
+   "facing": "right",
+   "script": "r7_trader_talk"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "r7_hiker",
+   "name": "Hiker Dov",
+   "sprite": "npc_camper",
+   "at": [
+    12,
+    29
+   ],
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    [
+     "pebblit",
+     29
+    ],
+    [
+     "gravelgolem",
+     30
+    ]
+   ],
+   "intro": "r7_hiker_intro",
+   "defeat": "r7_hiker_defeat",
+   "money": 900
+  },
+  {
+   "id": "r7_ruin",
+   "name": "Ruin Maniac Pell",
+   "sprite": "npc_mystic",
+   "at": [
+    18,
+    20
+   ],
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    [
+     "talonyx",
+     30
+    ],
+    [
+     "spirolith",
+     29
+    ]
+   ],
+   "intro": "r7_ruin_intro",
+   "defeat": "r7_ruin_defeat",
+   "money": 960
+  },
+  {
+   "id": "r7_grunt_a",
+   "name": "Team Talon Grunt",
+   "sprite": "talon_grunt",
+   "at": [
+    8,
+    12
+   ],
+   "facing": "down",
+   "sight": 4,
+   "team": [
+    [
+     "raptling",
+     29
+    ],
+    [
+     "gravelgolem*",
+     30
+    ]
+   ],
+   "intro": "r7_grunt_a_intro",
+   "defeat": "r7_grunt_a_defeat",
+   "money": 900,
+   "forced": true
+  },
+  {
+   "id": "r7_kid",
+   "name": "Sand Kid Ami",
+   "sprite": "npc_kid",
+   "at": [
+    12,
+    4
+   ],
+   "facing": "down",
+   "sight": 3,
+   "team": [
+    [
+     "pebblit",
+     29
+    ],
+    [
+     "drakeling",
+     30
+    ]
+   ],
+   "intro": "r7_kid_intro",
+   "defeat": "r7_kid_defeat",
+   "money": 850
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "sandstorm",
+ "outdoor": true,
+ "battle_bg": {
+  "dunegrass": "route_path",
+  "default": "route_path"
+ },
+ "region": "kindle",
+ "encounters": "route7",
+ "tiles": [
+  "ZZZZZZZZZZZddZZZZZZZZZZZ",
+  "ZddddddddddssddddddddddZ",
+  "ZdDDDDDDDddssddddddddddZ",
+  "ZdDDDDDDDddssddddddddddZ",
+  "ZdDDDDDDDddssddddddDDDDZ",
+  "ZdDDDDDDDddssddddddDDDDZ",
+  "ZdDDDDDDDddssddddddDDDDZ",
+  "ZdDDDDDDDddssddddddDDDDZ",
+  "ZdDDDDDDDddssddddddDDDDZ",
+  "ZddddddddddssddddddDDDDZ",
+  "ZddddddddddssddddddDDDDZ",
+  "ZddddddddddssddddddDDDDZ",
+  "ZdddddsssssssssssssddddZ",
+  "ZdddddsssssssssssssddddZ",
+  "ZddddddddddddddddssddddZ",
+  "ZddddddddddddddddssddddZ",
+  "ZddddddddddddddddssddddZ",
+  "ZddDDDDDDDDDDddddssddddZ",
+  "ZddDDDDDDDDDDddddssddddZ",
+  "ZddDDDDDDDDDDddddssddddZ",
+  "ZddDDDDDDDDDDddddssddddZ",
+  "ZddDDDDDDDDDDddddssddddZ",
+  "ZddDDDDDDDDDDxxddssddddZ",
+  "ZddDDDDDDDDDDxxddssddddZ",
+  "ZddDDDDDDDDDDxxddssddddZ",
+  "ZddddddddddddddddssddddZ",
+  "ZddddddddddddddddssddddZ",
+  "ZddddddddddddddddssddddZ",
+  "ZdddssssssssssssssssdddZ",
+  "ZdddssssssssssssssssdddZ",
+  "ZddddddddssddddddddddddZ",
+  "ZddddddddssddddddddddddZ",
+  "ZdDDDDDDdssddddddddddddZ",
+  "ZdDDDDDDdssddDDDDDDDDddZ",
+  "ZdDDDDDDdssddDDDDDDDDddZ",
+  "ZdDDDDDDdssddDDDDDDDDddZ",
+  "ZdDDDDDDdssddDDDDDDDDddZ",
+  "ZdDDDDDDdssddDDDDDDDDddZ",
+  "ZdDDDDDDdssddDDDDDDDDddZ",
+  "ZddddddddssddddddddddddZ",
+  "ZddddddddssddddddddddddZ",
+  "ZddddddddssddddddddddddZ",
+  "ZddddddddssddddddddddddZ",
+  "ZZZZZZZZZddZZZZZZZZZZZZZ"
+ ]
+}

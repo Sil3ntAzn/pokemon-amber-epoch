@@ -1,0 +1,317 @@
+{
+ "id": "sandhollow",
+ "name": "Ochrebasin",
+ "w": 34,
+ "h": 32,
+ "objects": [
+  {
+   "sprite": "tree",
+   "at": [
+    2,
+    21
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    11,
+    21
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    2,
+    28
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "desert_palace",
+   "at": [
+    12,
+    3
+   ],
+   "w": 8,
+   "h": 4,
+   "door": [
+    16,
+    6
+   ]
+  },
+  {
+   "sprite": "heal_lodge",
+   "at": [
+    22,
+    21
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    24,
+    23
+   ],
+   "interact": {
+    "script": "lodge_heal"
+   }
+  },
+  {
+   "sprite": "outfitter",
+   "at": [
+    26,
+    10
+   ],
+   "w": 5,
+   "h": 3,
+   "door": [
+    28,
+    12
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    4,
+    10
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    5,
+    11
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    21,
+    26
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    22,
+    27
+   ]
+  },
+  {
+   "sprite": "market_stall",
+   "at": [
+    9,
+    14
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "market_stall",
+   "at": [
+    20,
+    14
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    17,
+    29
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Ochrebasin. The palace came back. Mind the tourists."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    21,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "The Sunbone Citadel. Warden: Breeder Mika."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    15,
+    31
+   ],
+   "to": "route7",
+   "pos": [
+    11,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    16,
+    31
+   ],
+   "to": "route7",
+   "pos": [
+    12,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    16,
+    6
+   ],
+   "script": "palace_door"
+  },
+  {
+   "at": [
+    24,
+    23
+   ],
+   "script": "lodge_heal_door"
+  },
+  {
+   "at": [
+    28,
+    12
+   ],
+   "script": "sand_mart_door"
+  },
+  {
+   "at": [
+    5,
+    11
+   ],
+   "script": "sand_house_a"
+  },
+  {
+   "at": [
+    22,
+    27
+   ],
+   "script": "sand_house_b"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "mika_town",
+   "sprite": "mika",
+   "at": [
+    16,
+    9
+   ],
+   "facing": "down",
+   "unless": "c4_arrived",
+   "script": "idle_mika"
+  },
+  {
+   "id": "rowan_sand",
+   "sprite": "rowan",
+   "at": [
+    18,
+    9
+   ],
+   "facing": "down",
+   "unless": "c4_arrived",
+   "script": "idle_rowan"
+  },
+  {
+   "id": "s_tourist",
+   "sprite": "lass",
+   "at": [
+    8,
+    19
+   ],
+   "facing": "right",
+   "script": "s_tourist_talk",
+   "wander": 3
+  },
+  {
+   "id": "s_digger",
+   "sprite": "npc_camper",
+   "at": [
+    25,
+    17
+   ],
+   "facing": "down",
+   "script": "s_digger_talk"
+  },
+  {
+   "id": "s_elder",
+   "sprite": "villager",
+   "at": [
+    13,
+    25
+   ],
+   "facing": "left",
+   "script": "s_elder_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    14,
+    12,
+    4,
+    1
+   ],
+   "script": "c4_arrive_go",
+   "unless": "c4_arrived"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "sandstorm",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "town_square"
+ },
+ "region": "kindle",
+ "tiles": [
+  "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+  "ZssssssssssssssssssssssssssssssssZ",
+  "ZssssssssssssssssssssssssssssssssZ",
+  "ZssssssssssssssssssssssssssssssssZ",
+  "ZssssssssssssssssssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zsssssssss==============sssssssssZ",
+  "Zsssssssss==============sssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zsss==========================sssZ",
+  "Zsss==========================sssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "ZsssDDDDDDsssss==ssssssssssssssssZ",
+  "Zs~~~~~~~~~~sss==ssssssssssssssssZ",
+  "Zs~~~~~~~~~~sss==ssssssssssssssssZ",
+  "Zs~~~~~~~~~~sss==ssssssssssssssssZ",
+  "Zs~~~~~~~~~~sss==ssssssssssssssssZ",
+  "Zs~~~~~~~~~~sss==ssssssssssssssssZ",
+  "Zs~~~~~~~~~~sss==ssssssssssssssssZ",
+  "Zs~~~~~~~~~~sss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "Zssssssssssssss==ssssssssssssssssZ",
+  "ZZZZZZZZZZZZZZZssZZZZZZZZZZZZZZZZZ"
+ ]
+}

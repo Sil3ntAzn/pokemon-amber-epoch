@@ -1,0 +1,334 @@
+{
+ "id": "rimeholt",
+ "name": "Frosthearth",
+ "w": 36,
+ "h": 30,
+ "objects": [
+  {
+   "sprite": "tide_hall",
+   "at": [
+    12,
+    4
+   ],
+   "w": 8,
+   "h": 3,
+   "door": [
+    16,
+    6
+   ]
+  },
+  {
+   "sprite": "heal_lodge",
+   "at": [
+    6,
+    13
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    8,
+    15
+   ],
+   "interact": {
+    "script": "lodge_heal"
+   }
+  },
+  {
+   "sprite": "outfitter",
+   "at": [
+    22,
+    12
+   ],
+   "w": 5,
+   "h": 3,
+   "door": [
+    24,
+    14
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    23,
+    8
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    24,
+    9
+   ]
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    18,
+    27
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Frosthearth. The first Circuit was fought here."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    22,
+    4
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Kelpstone Sanctum. Warden: Swimmer Juno."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    33,
+    4
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "East: the glacier. Talon drill site. KEEP OUT."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    15,
+    29
+   ],
+   "to": "route9",
+   "pos": [
+    10,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    16,
+    29
+   ],
+   "to": "route9",
+   "pos": [
+    11,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    35,
+    5
+   ],
+   "script": "glacier_gate"
+  },
+  {
+   "at": [
+    35,
+    6
+   ],
+   "script": "glacier_gate"
+  },
+  {
+   "at": [
+    16,
+    6
+   ],
+   "script": "tide_hall_door"
+  },
+  {
+   "at": [
+    8,
+    15
+   ],
+   "script": "lodge_heal_door"
+  },
+  {
+   "at": [
+    24,
+    14
+   ],
+   "script": "rime_mart_door"
+  },
+  {
+   "at": [
+    24,
+    9
+   ],
+   "script": "rime_house"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "w_ezra",
+   "sprite": "ezra",
+   "at": [
+    5,
+    17
+   ],
+   "facing": "right",
+   "script": "w_ezra_talk",
+   "unless": "ch6_done"
+  },
+  {
+   "id": "w_bram",
+   "sprite": "bram",
+   "at": [
+    10,
+    17
+   ],
+   "facing": "down",
+   "script": "w_bram_talk",
+   "unless": "ch6_done"
+  },
+  {
+   "id": "w_lys",
+   "sprite": "lys",
+   "at": [
+    20,
+    17
+   ],
+   "facing": "down",
+   "script": "w_lys_talk",
+   "unless": "ch6_done"
+  },
+  {
+   "id": "w_tobi",
+   "sprite": "tobi",
+   "at": [
+    25,
+    17
+   ],
+   "facing": "down",
+   "script": "w_tobi_talk",
+   "unless": "ch6_done"
+  },
+  {
+   "id": "w_mika",
+   "sprite": "mika",
+   "at": [
+    29,
+    17
+   ],
+   "facing": "left",
+   "script": "w_mika_talk",
+   "unless": "ch6_done"
+  },
+  {
+   "id": "w_odessa",
+   "sprite": "odessa",
+   "at": [
+    30,
+    20
+   ],
+   "facing": "up",
+   "script": "w_odessa_talk",
+   "unless": "ch6_done"
+  },
+  {
+   "id": "juno_town",
+   "sprite": "juno",
+   "at": [
+    16,
+    15
+   ],
+   "facing": "down",
+   "unless": "c6_arrived",
+   "script": "idle_juno"
+  },
+  {
+   "id": "rowan_rime",
+   "sprite": "rowan",
+   "at": [
+    16,
+    21
+   ],
+   "facing": "up",
+   "if": "c6_arrived",
+   "unless": "c6_rowan_done",
+   "script": "idle_rowan"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    14,
+    24,
+    4,
+    1
+   ],
+   "script": "c6_arrive_go",
+   "unless": "c6_arrived"
+  },
+  {
+   "rect": [
+    14,
+    23,
+    4,
+    1
+   ],
+   "script": "c6_rowan_go",
+   "unless": "c6_rowan_done",
+   "if": "c6_arrived"
+  },
+  {
+   "rect": [
+    14,
+    20,
+    4,
+    1
+   ],
+   "script": "c6_bay_gate",
+   "unless": "ch6_done",
+   "if": "ch6_vesper_done"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "snow",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "frozen"
+ },
+ "region": "kindle",
+ "tiles": [
+  "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+  "InnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
+  "InnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
+  "InnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
+  "InnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnnnn===================",
+  "Innnnnnnnnnnnnn=====================",
+  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "InZZZZnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "InZZZZnnnnnnnnn==nnnnnnnnnnnZZZZnnnI",
+  "InZZZZnnnnnnnnn==nnnnnnnnnnnZZZZnnnI",
+  "InZZZZnnnnnnnnn==nnnnnnnnnnnZZZZnnnI",
+  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Inn==============================nnI",
+  "Inn==============================nnI",
+  "Innnnnnnnnnnnn====nnnnnnnnnnnnnnnnnI",
+  "Iiiiiiiiiiiiin====nnnniiiiiiiiiiiinI",
+  "Iiiiiiiiiiiiin====nnnniiiiiiiiiiiinI",
+  "Iiiiiiiiiiiiin====nnnniiiiiiiiiiiinI",
+  "IiiiiiZZZiiiin====nnnniiiiiZZZiiiinI",
+  "IiiiiiZZZiiiin====nnnniiiiiZZZiiiinI",
+  "Iiiiiiiiiiiiin====nnnniiiiiiiiiiiinI",
+  "Iiiiiiiiiiiiin====nnnniiiiiiiiiiiinI",
+  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "IIIIIIIIIIIIIIInnIIIIIIIIIIIIIIIIIII"
+ ]
+}

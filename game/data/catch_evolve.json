@@ -1,0 +1,15 @@
+{
+ "_comment": "Catch & Evolve Cup (Extras): draft one unevolved critter, then a single-elimination bracket. Round r is an r-vs-r match (team grows by one catch per win). After each win: catch one critter from the beaten team, evolve one of yours (a fully evolved one turns golden instead, or gains levels if already golden), then one Move Workshop lesson. The other bracket matches are real headless battles, and AI winners follow the same catch-and-evolve rule. Timed like the tower (combat.json match_timer). Read by adventure.gd catch_evolve().",
+ "name": "Catch & Evolve Cup",
+ "level": 25,
+ "sizes": [4, 8, 16],
+ "default_size": 8,
+ "draft_choices": 3,
+ "rerolls": 2,
+ "surge_levels": 3,
+ "workshop_min_power": 1.0,
+ "workshop_offers": 4,
+ "ai_sim_seconds": 150,
+ "trainers": ["Ace Trainer Juniper", "Fossil Hunter Rook", "Ranger Pell", "Veteran Ines", "Scholar Oren", "Cooltrainer Vash", "Hiker Bo", "Diver Nell", "Kite Flyer Ada", "Smith Garo", "Lantern Keeper Ivo", "Tamer Yuna", "Drifter Kora", "Sailor Tam", "Botanist Fen"],
+ "places": {"won": "Cup Champion!", "final": "Runner-up", "semi": "Top 4", "quarter": "Top 8", "early": "Out in round %d"}
+}

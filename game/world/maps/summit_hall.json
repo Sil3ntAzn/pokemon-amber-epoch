@@ -1,0 +1,180 @@
+{
+ "id": "summit_hall",
+ "name": "Skyridge Lodge",
+ "w": 16,
+ "h": 18,
+ "objects": [
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    2,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    13,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    2,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    13,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "storm_obelisk",
+   "at": [
+    2,
+    9
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "storm_obelisk",
+   "at": [
+    13,
+    9
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    7,
+    17
+   ],
+   "to": "crown_village",
+   "pos": [
+    25,
+    7
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    17
+   ],
+   "to": "crown_village",
+   "pos": [
+    25,
+    7
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rook_gym",
+   "sprite": "npc_blaze",
+   "at": [
+    7,
+    2
+   ],
+   "facing": "down",
+   "script": "rook_talk"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "sh_black",
+   "name": "Black Belt Kenji",
+   "sprite": "npc_camper",
+   "at": [
+    4,
+    8
+   ],
+   "facing": "right",
+   "sight": 3,
+   "team": [
+    [
+     "thornhorn",
+     51
+    ],
+    [
+     "magmaroo",
+     52
+    ]
+   ],
+   "intro": "sh_black_intro",
+   "defeat": "sh_black_defeat",
+   "money": 1800
+  },
+  {
+   "id": "sh_smith",
+   "name": "Smith Hilde",
+   "sprite": "lass",
+   "at": [
+    11,
+    13
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "ferrix",
+     52
+    ],
+    [
+     "titanshell",
+     52
+    ]
+   ],
+   "intro": "sh_smith_intro",
+   "defeat": "sh_smith_defeat",
+   "money": 1850
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "sanctum_stone"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRR",
+  "RppppppppppppppR",
+  "RppppppppppppppR",
+  "RppppppppppppppR",
+  "RppRRRprrpRRRppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RppRRRprrpRRRppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RRRRRRRmmRRRRRRR"
+ ]
+}

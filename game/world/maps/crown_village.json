@@ -1,0 +1,348 @@
+{
+ "id": "crown_village",
+ "name": "Rimwatch Camp",
+ "w": 34,
+ "h": 32,
+ "objects": [
+  {
+   "sprite": "pine",
+   "at": [
+    2,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    30,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    2,
+    28
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    30,
+    28
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "summit_hall",
+   "at": [
+    21,
+    4
+   ],
+   "w": 8,
+   "h": 3,
+   "door": [
+    25,
+    6
+   ]
+  },
+  {
+   "sprite": "heal_lodge",
+   "at": [
+    4,
+    9
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    6,
+    11
+   ],
+   "interact": {
+    "script": "lodge_heal"
+   }
+  },
+  {
+   "sprite": "outfitter",
+   "at": [
+    20,
+    9
+   ],
+   "w": 5,
+   "h": 3,
+   "door": [
+    22,
+    11
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    4,
+    18
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    5,
+    19
+   ]
+  },
+  {
+   "sprite": "house",
+   "at": [
+    23,
+    18
+   ],
+   "w": 5,
+   "h": 2,
+   "door": [
+    24,
+    19
+   ]
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    17,
+    29
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Rimwatch Camp. The last stop before the summit."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    26,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Skyridge Lodge. Warden: Rook."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    17,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "North: the Summit Path. Pilgrims only."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    31,
+    13
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "East: Route 11 and the Hexstone Hollows, the road to the Circuit Council."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    15,
+    31
+   ],
+   "to": "route10",
+   "pos": [
+    12,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    16,
+    31
+   ],
+   "to": "route10",
+   "pos": [
+    13,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    15,
+    0
+   ],
+   "to": "summit_path",
+   "pos": [
+    11,
+    28
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    16,
+    0
+   ],
+   "to": "summit_path",
+   "pos": [
+    12,
+    28
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    33,
+    15
+   ],
+   "script": "route11_gate"
+  },
+  {
+   "at": [
+    33,
+    16
+   ],
+   "script": "route11_gate"
+  },
+  {
+   "at": [
+    25,
+    6
+   ],
+   "script": "summit_hall_door"
+  },
+  {
+   "at": [
+    6,
+    11
+   ],
+   "script": "lodge_heal_door"
+  },
+  {
+   "at": [
+    22,
+    11
+   ],
+   "script": "crown_mart_door"
+  },
+  {
+   "at": [
+    5,
+    19
+   ],
+   "script": "crown_house_a"
+  },
+  {
+   "at": [
+    24,
+    19
+   ],
+   "script": "crown_house_b"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rook_gate",
+   "sprite": "npc_blaze",
+   "at": [
+    16,
+    3
+   ],
+   "facing": "down",
+   "script": "rook_gate_talk",
+   "unless": "ch7_done"
+  },
+  {
+   "id": "cv_elder",
+   "sprite": "villager",
+   "at": [
+    12,
+    17
+   ],
+   "facing": "right",
+   "script": "cv_elder_talk"
+  },
+  {
+   "id": "cv_kid",
+   "sprite": "npc_kid",
+   "at": [
+    20,
+    22
+   ],
+   "facing": "left",
+   "script": "cv_kid_talk",
+   "wander": 2
+  },
+  {
+   "id": "cv_hiker",
+   "sprite": "npc_camper",
+   "at": [
+    9,
+    14
+   ],
+   "facing": "down",
+   "script": "cv_hiker_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "storm",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "town_square"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRRR",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..==============................R",
+  "R..==============................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..===============================",
+  "R..===============================",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R.\"\"\"\"\"\"\"\".....==................R",
+  "R.\"\"\"\"\"\"\"\".....==......\"\"\"\"\"\"\"\"..R",
+  "R.\"\"\"\"\"\"\"\".....==......\"\"\"\"\"\"\"\"..R",
+  "R.\"\"\"\"\"\"\"\".....==......\"\"\"\"\"\"\"\"..R",
+  "R.\"\"\"\"\"\"\"\".....==......\"\"\"\"\"\"\"\"..R",
+  "R.\"\"\"\"\"\"\"\".....==......\"\"\"\"\"\"\"\"..R",
+  "R..............==......\"\"\"\"\"\"\"\"..R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "R..............==................R",
+  "RRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRRR"
+ ]
+}

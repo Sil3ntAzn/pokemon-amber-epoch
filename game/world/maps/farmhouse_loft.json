@@ -1,0 +1,102 @@
+{
+ "id": "farmhouse_loft",
+ "name": "Thatchbeam Loft",
+ "w": 10,
+ "h": 8,
+ "objects": [
+  {
+   "sprite": "if2_bookshelf",
+   "at": [
+    1,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tv",
+   "at": [
+    3,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_lab_desk",
+   "at": [
+    5,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "bed",
+   "at": [
+    1,
+    3
+   ],
+   "w": 1,
+   "h": 2
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    8,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_dresser",
+   "at": [
+    1,
+    6
+   ],
+   "w": 2,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    8,
+    5
+   ],
+   "to": "farmhouse_ground",
+   "pos": [
+    9,
+    2
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [
+  {
+   "script": "wake_up",
+   "unless": "woke"
+  }
+ ],
+ "music": "music_town",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "farmhouse_room"
+ },
+ "region": "kindle",
+ "tiles": [
+  " UUUUUUUU ",
+  " ######## ",
+  " wwwwwwww ",
+  " wwwwwwww ",
+  " wwrrrrww ",
+  " wwrrrrwS ",
+  " wwwwwwww ",
+  "          "
+ ]
+}

@@ -1,0 +1,543 @@
+{
+ "_comment": "Prologue of the Adventure (docs/STORY.md 5, 14-step classic opening). s = speaker (story/characters.json), t = text. Tokens: {player}, {rival}, {pip}, {rival_pip}.",
+ "intro_welcome": [
+  {
+   "s": "professor",
+   "t": "Ah, there you are! The boat came in an hour ago. I'm Professor Von Valencius, and these are the Kindle Isles."
+  },
+  {
+   "s": "professor",
+   "t": "People call me the Pokémon Professor. Well. Some people. Mostly my notebooks."
+  },
+  {
+   "s": "professor",
+   "t": "Fern forests, fire canyons, fog swamps, frozen bays... and Pokémon in every one of them. Here, meet one of mine."
+  },
+  {
+   "s": "professor",
+   "t": "<A Sproutling pops out of a Poké Ball with a happy little squeak.>"
+  },
+  {
+   "s": "professor",
+   "t": "People and Pokémon live together on these islands. Some farm together, some explore together, and some battle together in the Clash Circuit."
+  },
+  {
+   "s": "professor",
+   "t": "When a Pokémon fights in sync with its trainer, a bond forms. We call it Resonance. Studying it is my life's work."
+  },
+  {
+   "s": "professor",
+   "t": "But first, tell me a little about yourself."
+  }
+ ],
+ "intro_confirm": [
+  {
+   "s": "professor",
+   "t": "So you're {player}! Right? A fine name."
+  }
+ ],
+ "intro_rival": [
+  {
+   "s": "professor",
+   "t": "This is... well, he's been visiting my lab lately. Sharp kid. Always one step ahead, or so he says."
+  },
+  {
+   "s": "professor",
+   "t": "What was his name again?"
+  }
+ ],
+ "intro_rival_confirm": [
+  {
+   "s": "professor",
+   "t": "That's right! I remember now. His name is {rival}."
+  }
+ ],
+ "intro_sendoff": [
+  {
+   "s": "professor",
+   "t": "{player}, the islands are waiting. Your aunt has the kettle on, the tall grass is rustling, and somewhere out there a Pokémon is hoping to meet you."
+  },
+  {
+   "s": "professor",
+   "t": "Off you go! And mind the notebooks on your way out."
+  }
+ ],
+ "wake": [
+  {
+   "s": "narrator",
+   "t": "Your first morning in Fernhollow. Sunlight slants across the loft. Somewhere outside, a Pokémon is snoring."
+  },
+  {
+   "s": "narrator",
+   "t": "Aunt Wren is downstairs. You can hear her humming over the kettle."
+  }
+ ],
+ "tv": [
+  {
+   "s": "narrator",
+   "t": "The storm-glass is showing a Clash Circuit match. Two Pokémon dodge, guard and clash in real time while the crowd roars."
+  }
+ ],
+ "wren_morning": [
+  {
+   "s": "wren",
+   "t": "Morning, sleepyhead! First day on the islands, and you slept right through the rooster Pokémon."
+  },
+  {
+   "s": "wren",
+   "t": "Professor Von Valencius has been asking for you over at the Research Lab. Big Research Lab, east of here. Can't miss it, there's usually smoke."
+  },
+  {
+   "s": "wren",
+   "t": "Don't worry, the smoke is normal. Mostly."
+  }
+ ],
+ "wren_errand": [
+  {
+   "s": "wren",
+   "t": "Oh, look at your new friend! Rest here any time. My house fixes up tired Pokémon for free."
+  }
+ ],
+ "wren_gift": [
+  {
+   "s": "wren",
+   "t": "The Professor gave you a Pokédex? Then you're a real trainer now!"
+  },
+  {
+   "s": "wren",
+   "t": "Here, take this bag. And these Running Boots: hold Shift to run. Your mother wore them when she was your age."
+  },
+  {
+   "s": "wren",
+   "t": "Route 1 is past the north gate. Camper Ezra runs the Meadow Ring at the end of it. Beat him and you'll earn your first badge!"
+  },
+  {
+   "s": "wren",
+   "t": "And come home whenever your team is tired. Supper's at six."
+  }
+ ],
+ "wren_heal": [
+  {
+   "s": "wren",
+   "t": "Sit down, sit down. A bowl of stew and a nap, and your Pokémon will be good as new!"
+  },
+  {
+   "s": "narrator",
+   "t": "Your team is fully healed."
+  }
+ ],
+ "professor_stop": [
+  {
+   "s": "professor",
+   "t": "Wait! Don't go out there! Wild Pokémon live in the tall grass!"
+  },
+  {
+   "s": "narrator",
+   "t": "The grass rustles. A wild Pokémon leaps out, sparks flying!"
+  }
+ ],
+ "professor_scare": [
+  {
+   "s": "narrator",
+   "t": "The Professor's Sproutling bounces forward and puffs up its leaf. The wild Pokémon squeaks and darts back into the grass."
+  },
+  {
+   "s": "professor",
+   "t": "Phew. That was close. You need a Pokémon of your own before you go anywhere near the grass."
+  },
+  {
+   "s": "professor",
+   "t": "Come with me to the lab. I've been saving something for you."
+  }
+ ],
+ "lab_welcome": [
+  {
+   "s": "professor",
+   "t": "Welcome to my lab! Mind the notebooks, some of them are load-bearing."
+  },
+  {
+   "s": "professor",
+   "t": "Three Pokémon hatched here this spring. They've been arguing ever since. On the table, three Poké Balls."
+  },
+  {
+   "s": "professor",
+   "t": "Go on, take a look. One of them has already decided it likes you."
+  }
+ ],
+ "starter_chosen": [
+  {
+   "s": "professor",
+   "t": "{pip}! A wonderful choice. Look, it's already humming. That's Resonance, starting already."
+  },
+  {
+   "s": "professor",
+   "t": "Pokémon battle on their own here. They move, dodge, guard and clash by themselves. You lead them with Trainer Calls."
+  }
+ ],
+ "rival_enter": [
+  {
+   "s": "rowan",
+   "t": "So this is the famous Fernhollow lab. Smaller than the brochure."
+  },
+  {
+   "s": "professor",
+   "t": "{rival}! You're early. The Gilded Accord sent you again?"
+  },
+  {
+   "s": "rowan",
+   "t": "Inspection. Corporate likes to know what its 'retired' researchers are up to. Oh, starters? Fair's fair."
+  }
+ ],
+ "rival_pick": [
+  {
+   "s": "rowan",
+   "t": "I'll take this one. {rival_pip}. It beats yours, by the way. Type matchups. Look it up."
+  },
+  {
+   "s": "rowan",
+   "t": "Let's see what your little friend can do. Right here, right now!"
+  },
+  {
+   "s": "professor",
+   "t": "In the lab?! Oh, fine. {player}, watch how {pip} moves. Try the Trainer Calls at the bottom of the screen!"
+  }
+ ],
+ "rival_lost": [
+  {
+   "s": "rowan",
+   "t": "What? I had the type advantage! ...Beginner's luck. Next time, I won't hold back."
+  }
+ ],
+ "rival_won": [
+  {
+   "s": "rowan",
+   "t": "Told you. Type matchups. Don't feel bad, nobody beats me on day one. Keep up, {player}."
+  }
+ ],
+ "errand": [
+  {
+   "s": "rowan",
+   "t": "Try not to blow up the lab, Professor. And you, {player}? Keep up."
+  },
+  {
+   "s": "professor",
+   "t": "Hmph. {player}, could you do me a favor? A parcel came for me at the market stall on Route 1."
+  },
+  {
+   "s": "professor",
+   "t": "The grass is safe enough now that you have {pip}. Bring it back and I'll have something for you."
+  }
+ ],
+ "errand_reminder": [
+  {
+   "s": "professor",
+   "t": "The parcel is at the market stall on Route 1, just past the north gate of town."
+  }
+ ],
+ "merchant_idle": [
+  {
+   "s": "merchant",
+   "t": "Fresh fern-greens! Seeds! Poké Balls next week, once the Professor stops borrowing them all!"
+  }
+ ],
+ "merchant_parcel": [
+  {
+   "s": "merchant",
+   "t": "You work for the Professor? Then this is yours. Heavy thing. Hums a little."
+  },
+  {
+   "s": "narrator",
+   "t": "You got the Professor's Parcel!"
+  }
+ ],
+ "merchant_after": [
+  {
+   "s": "merchant",
+   "t": "That parcel hummed the whole way here from the dock. Tell the Professor I want to know what's in it."
+  }
+ ],
+ "parcel_return": [
+  {
+   "s": "professor",
+   "t": "My parcel! Thank you, {player}. Let's see... yes! The Pokédexes are ready!"
+  },
+  {
+   "s": "professor",
+   "t": "A Pokédex records every Pokémon you see and catch. One for you, and one for {rival}, if he ever comes back."
+  },
+  {
+   "s": "narrator",
+   "t": "You received the Pokédex!"
+  },
+  {
+   "s": "professor",
+   "t": "And these: five Poké Balls. You'll need them to catch wild Pokémon."
+  },
+  {
+   "s": "narrator",
+   "t": "You received 5 Poké Balls!"
+  }
+ ],
+ "catch_tutorial_pre": [
+  {
+   "s": "professor",
+   "t": "Let me show you how catching works. A wild Sparkit wandered in through the door again. Perfect timing!"
+  },
+  {
+   "s": "professor",
+   "t": "First, weaken it. Turn on HOLD BACK so your team doesn't knock it out by accident."
+  },
+  {
+   "s": "professor",
+   "t": "When its HP is low, press THROW POKÉ BALL (T). While the Poké Ball shakes, press SPACE when the shrinking ring lines up for a bonus!"
+  }
+ ],
+ "catch_tutorial_post": [
+  {
+   "s": "professor",
+   "t": "That's the idea! Sleeping, rooted or shocked Pokémon are easier to catch, and so are tired ones."
+  },
+  {
+   "s": "professor",
+   "t": "Now go see your aunt before you head out. She'll want to fuss over you."
+  }
+ ],
+ "professor_hint": [
+  {
+   "s": "professor",
+   "t": "Camper Ezra runs the Meadow Ring at the north end of Route 1. Catch a few friends for {pip} first!"
+  },
+  {
+   "s": "narrator",
+   "t": "The Professor patches up your team."
+  }
+ ],
+ "scout_block": [
+  {
+   "s": "scout",
+   "t": "Hold up! The Meadow Ring is for trainers with proper gear. Has your aunt given you your boots yet?"
+  }
+ ],
+ "villager": [
+  {
+   "s": "villager",
+   "t": "Wind-wheel's turning slow this week. My old knees say a storm's coming from the south."
+  }
+ ],
+ "town_lass": [
+  {
+   "s": "lass",
+   "t": "I saw a little ghost Pokémon by the pond last night! It only comes out after dark."
+  }
+ ],
+ "granny": [
+  {
+   "s": "granny",
+   "t": "Oh, a new trainer! Sit, sit. Your Pokémon look worn out. There... a cup of fern tea and they're right as rain."
+  }
+ ],
+ "tam_intro": [
+  {
+   "s": "youngster",
+   "t": "Hey, new kid! I've been waiting all morning for someone to walk past. Battle me!"
+  }
+ ],
+ "tam_defeat": [
+  {
+   "s": "youngster",
+   "t": "Aww. My Sparkit dodged so well, too..."
+  }
+ ],
+ "bea_intro": [
+  {
+   "s": "lass",
+   "t": "You're new here, right? Let me show you how a Fernhollow girl battles!"
+  }
+ ],
+ "bea_defeat": [
+  {
+   "s": "lass",
+   "t": "Wow, your team really moves together. Is that Resonance?"
+  }
+ ],
+ "ezra_pre": [
+  {
+   "s": "ezra",
+   "t": "Welcome to the Meadow Ring! I'm Camper Ezra, the Warden here."
+  },
+  {
+   "s": "ezra",
+   "t": "Tip from a scout leader: put your sturdiest Pokémon in front, and let the ranged ones keep their distance. Ready?"
+  }
+ ],
+ "ezra_lost": [
+  {
+   "s": "ezra",
+   "t": "Good try! Rest up at your aunt's, catch a few more friends, and come back anytime."
+  }
+ ],
+ "ezra_post": [
+  {
+   "s": "ezra",
+   "t": "Ha! You and {pip} are really in sync. That's the Sprout Badge, it's yours!"
+  },
+  {
+   "s": "narrator",
+   "t": "You received the Sprout Badge! Your Pokémon will now obey you up to a higher level."
+  }
+ ],
+ "ezra_after": [
+  {
+   "s": "ezra",
+   "t": "When the ferry to Ashcradle runs again, the Ember Canyon Warden will be waiting. Tough one! Bring Fire-proof friends."
+  }
+ ],
+ "rowan_reveal": [
+  {
+   "s": "narrator",
+   "t": "A low hum rolls across the meadow. An airship with a golden emblem lowers over the fields."
+  },
+  {
+   "s": "rowan",
+   "t": "A badge already? Cute. You don't even have a real bond yet. Watch what a real golden looks like."
+  },
+  {
+   "s": "narrator",
+   "t": "The band on {rival}'s wrist flares. His Stormwing shudders, and its feathers flash gold all at once, too fast and too bright."
+  }
+ ],
+ "rowan_reveal_after": [
+  {
+   "s": "rowan",
+   "t": "That's the difference between a hobby and the Accord. See you around. Maybe."
+  },
+  {
+   "s": "narrator",
+   "t": "The airship lifts away. Professor Von Valencius has come running up the path. Her face is pale."
+  },
+  {
+   "s": "professor",
+   "t": "That golden wasn't bonded. It was forced. I... thought nobody made those anymore."
+  },
+  {
+   "s": "professor",
+   "t": "Never mind. Rest tonight. Tomorrow, the boat to Ashcradle. Their Warden says the mountain is breathing."
+  }
+ ],
+ "slice_end": [
+  {
+   "s": "narrator",
+   "t": "End of the Prologue. Chapter 1, The Burning Canyon, is coming next. Your progress is saved; keep exploring and catching!"
+  }
+ ],
+ "twins_intro": [
+  {
+   "s": "twins",
+   "t": "PIP: We're twins! POD: So we battle as a team! BOTH: Two against... well, two!"
+  }
+ ],
+ "twins_defeat": [
+  {
+   "s": "twins",
+   "t": "POD: You beat both of us at once? PIP: Next time we're bringing our cousin."
+  }
+ ],
+ "granny_whistle": [
+  {
+   "s": "granny",
+   "t": "Oh, and take this old reed whistle. When I was your age, a glider Pokémon answered it and flew me home every night."
+  },
+  {
+   "s": "granny",
+   "t": "Blow it anywhere outdoors. It'll take you to any place you've rested before."
+  }
+ ],
+ "tailor": [
+  {
+   "s": "tailor",
+   "t": "Welcome to Stitch & Fossil! Every dye is brewed from island plants. Pick a colour and I'll redo your whole outfit."
+  }
+ ],
+ "villager_starter": [
+  {
+   "s": "villager",
+   "t": "That's one of the Professor's hatchlings, isn't it? Lucky you. Pokémon roost on the wind-wheel sails at dusk. Go and look sometime."
+  }
+ ],
+ "villager_badge": [
+  {
+   "s": "villager",
+   "t": "Beat Ezra already? He'll sulk in his tent for an hour, then bake the whole village a pie. Happens every time."
+  }
+ ],
+ "town_lass_starter": [
+  {
+   "s": "lass",
+   "t": "Ghost Pokémon only come out at night. If you want one, wait for dark and check the tall grass on Route 1."
+  }
+ ],
+ "town_lass_badge": [
+  {
+   "s": "lass",
+   "t": "You've got a badge! I'm saving up for Running Boots so I can take the Circuit too."
+  }
+ ],
+ "kid_talk": [
+  {
+   "s": "kid",
+   "t": "Did you know Pokémon fight all by themselves? Trainers just shout Trainer Calls!"
+  },
+  {
+   "s": "kid",
+   "t": "G makes your team Guard. B makes them Fall back from a big attack. I uses a Berry Tonic. My big sister says Fall back saves lives."
+  }
+ ],
+ "kid_badge": [
+  {
+   "s": "kid",
+   "t": "A Sprout Badge! Can I touch it? ...It's warm! Ezra says that's Resonance. I think he made that up."
+  }
+ ],
+ "ferry_talk": [
+  {
+   "s": "ferry",
+   "t": "The Ashcradle ferry? Docked till further notice. Captain says the mountain over there is 'breathing'. Mountains don't breathe."
+  },
+  {
+   "s": "ferry",
+   "t": "Ezra's the Warden here. Earn his badge first. Nobody sails off this island without one."
+  }
+ ],
+ "ferry_badge": [
+  {
+   "s": "ferry",
+   "t": "Sprout Badge, eh? Then you'll be on the first boat out when the Captain's nerves settle. Hang on to your hat over there, it's hot."
+  }
+ ],
+ "hiker_talk": [
+  {
+   "s": "hiker",
+   "t": "Hoo! These fern hills are good for the legs. Here's a hiker's tip: types matter more than levels."
+  },
+  {
+   "s": "hiker",
+   "t": "Water douses Fire, Fire burns Grass, Grass drinks up Water. Bring a mix, and your team covers each other."
+  }
+ ],
+ "hiker_shiny": [
+  {
+   "s": "hiker",
+   "t": "Once, in this very grass, I saw a Pokémon that sparkled when it jumped out. Wrong colours and everything. Never saw one again. Keep your eyes open!"
+  }
+ ],
+ "ranger_talk": [
+  {
+   "s": "ranger",
+   "t": "Pokémon you see wandering out in the open won't jump you. Walk into one to battle, or walk around it."
+  },
+  {
+   "s": "ranger",
+   "t": "The ones hiding in the tall grass are another story. Keep a Berry Tonic handy."
+  }
+ ]
+}

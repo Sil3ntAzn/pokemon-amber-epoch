@@ -1,0 +1,1905 @@
+{
+ "ferry_ready": [
+  {
+   "s": "ferry",
+   "t": "Sprout Badge, and the professor's say-so. The Ashcradle boat's fired up and waiting."
+  },
+  {
+   "s": "ferry",
+   "t": "Hang on to your hat over there. It's hot, and it's getting hotter."
+  }
+ ],
+ "ferry_sail_cinder": [
+  {
+   "s": "narrator",
+   "t": "The raft ferry pushes off. Fernhollow's wind-wheels shrink behind you, and a red island rises out of the haze ahead."
+  }
+ ],
+ "ferry_back_home": [
+  {
+   "s": "narrator",
+   "t": "The ferry chugs back across the strait to Fernhollow."
+  }
+ ],
+ "prologue_next": [
+  {
+   "s": "narrator",
+   "t": "That night, at Aunt Wren's farm, nobody says much about the gold airship."
+  },
+  {
+   "s": "wren",
+   "t": "The professor came by. She said to tell you the ferry runs at first light, and that you should take it."
+  },
+  {
+   "s": "wren",
+   "t": "She looked worried. She never looks worried. Go on, then. Bring me back a fire rock for the stove."
+  }
+ ],
+ "pier_ferry_wait": [
+  {
+   "s": "ferry",
+   "t": "Back to Fernhollow? Not today, kid. The professor paid for a one-way trip till you've seen Bram."
+  }
+ ],
+ "pier_ferry_onward": [
+  {
+   "s": "ferry",
+   "t": "Bogstilt's next. The fog over there's so thick the boat goes by bell. Hold on tight."
+  }
+ ],
+ "ferry_sail_mire": [
+  {
+   "s": "narrator",
+   "t": "The ferry slides into a wall of white. Somewhere ahead, a bell rings, and rings again, guiding it in."
+  }
+ ],
+ "pier_fisher": [
+  {
+   "s": "fisher",
+   "t": "Fish won't bite. Water's warm as a bath since the mountain started breathing."
+  },
+  {
+   "s": "fisher",
+   "t": "The old miners say there's a sea cave under the Basalt Ledge where the stones curl up like shells. Fossils, they reckon."
+  }
+ ],
+ "r2_miner_hal_intro": [
+  {
+   "s": "r2_miner_hal",
+   "t": "Mines are shut, so I'm digging up battles instead! Rock and roll!"
+  }
+ ],
+ "r2_miner_hal_defeat": [
+  {
+   "s": "r2_miner_hal",
+   "t": "Out-mined. Bram's lot would laugh at me."
+  }
+ ],
+ "r2_camper_ivy_intro": [
+  {
+   "s": "r2_camper_ivy",
+   "t": "I came to see the breathing mountain! You came to battle? Fine by me!"
+  }
+ ],
+ "r2_camper_ivy_defeat": [
+  {
+   "s": "r2_camper_ivy",
+   "t": "Wow. You're in sync with your team, aren't you?"
+  }
+ ],
+ "r2_hiker_brann_intro": [
+  {
+   "s": "r2_hiker_brann",
+   "t": "Hoo! This ash gets in your boots and your teeth. Battle me while I shake it out!"
+  }
+ ],
+ "r2_hiker_brann_defeat": [
+  {
+   "s": "r2_hiker_brann",
+   "t": "Hoo! Tough little crew. Bram will want to meet you."
+  }
+ ],
+ "r2_grunt_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "Team Talon wants your Pokémon! ...Wait, wrong speech. Team Talon wants you to turn around!"
+  }
+ ],
+ "r2_grunt_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "Ugh. The admins are up on the Basalt Ledge. They'll deal with you."
+  }
+ ],
+ "r2_kid": [
+  {
+   "s": "kid",
+   "t": "Put your hand on the ground. Feel that? Thump... thump... The whole island has a heartbeat now."
+  }
+ ],
+ "lodge_heal": [
+  {
+   "s": "narrator",
+   "t": "The lodge keeper takes your team for a moment. A warm hum, a soft light... all of them come back rested."
+  }
+ ],
+ "cinder_house": [
+  {
+   "s": "villager",
+   "t": "My husband works Ambervein Drift. Since the heat came, he sits on the porch and listens to the mountain all night."
+  },
+  {
+   "s": "villager",
+   "t": "He says it isn't angry. He says it sounds like it's having a bad dream."
+  }
+ ],
+ "c_miner": [
+  {
+   "s": "miner",
+   "t": "No work, no pay, and my pickaxe has gone soft from the heat. If you're battling, win one for the miners."
+  }
+ ],
+ "c_miner_after": [
+  {
+   "s": "miner",
+   "t": "The mines open next week! Whatever you did down there, the whole town owes you a cold drink."
+  }
+ ],
+ "c_lass": [
+  {
+   "s": "lass",
+   "t": "That rig on the ridge showed up the same week the mountain started breathing. Bram says it's no coincidence."
+  }
+ ],
+ "c_elder": [
+  {
+   "s": "villager",
+   "t": "When I was a boy, my grandmother told me the island sleeps on a great beast of stone and fire."
+  },
+  {
+   "s": "villager",
+   "t": "She said it wakes when people forget how to sing to their Pokémon. I thought it was a bedtime story."
+  }
+ ],
+ "c_elder_after": [
+  {
+   "s": "villager",
+   "t": "It's sleeping again. I can hear it. Grandmother was right, you know. About all of it."
+  }
+ ],
+ "tunnel6_guard": [
+  {
+   "s": "miner",
+   "t": "Ambervein Drift is closed. The walls are moving. Nobody goes down there without Bram's say-so."
+  }
+ ],
+ "bram_note": [
+  {
+   "s": "narrator",
+   "t": "A note is nailed to the door: 'Gone up the Basalt Ledge to look at that rig. Want a match? Beat the trainers on the road first. — Bram'"
+  }
+ ],
+ "eg_ash_intro": [
+  {
+   "s": "eg_ash",
+   "t": "Bram's trainers fight in the heat every day. Can your team stand it?"
+  }
+ ],
+ "eg_ash_defeat": [
+  {
+   "s": "eg_ash",
+   "t": "Sweat and soot. You've earned your shot at Bram."
+  }
+ ],
+ "eg_cole_intro": [
+  {
+   "s": "eg_cole",
+   "t": "Feel that? It's a hundred degrees in here, and I'm just getting warmed up!"
+  }
+ ],
+ "eg_cole_defeat": [
+  {
+   "s": "eg_cole",
+   "t": "Burned out. Go on, the boss is waiting."
+  }
+ ],
+ "bram_tm_gift": [
+  {
+   "s": "bram",
+   "t": "And take this Ember Core. Fire Pokémon change when they hold one. Now get down to Ambervein Drift. I'll meet you at the bottom."
+  }
+ ],
+ "bram_lost": [
+  {
+   "s": "bram",
+   "t": "Hah. The heat gets everyone the first time. Rest up and come back."
+  }
+ ],
+ "bram_after": [
+  {
+   "s": "bram",
+   "t": "Ambervein Drift. The bottom. Go on, I'll be right behind you."
+  }
+ ],
+ "c1_talon_after": [
+  {
+   "s": "narrator",
+   "t": "Down on the Basalt Ledge, a familiar voice shouts up from the ridge."
+  },
+  {
+   "s": "bram",
+   "t": "Oi! You two! Was that YOU who knocked that rig into the sea? ...Good. Come find me at the Magma Crucible. I want to see that team up close."
+  }
+ ],
+ "c1_talon_retry": [
+  {
+   "s": "rowan",
+   "t": "Tch. They got lucky. Patch up your team and come back. I'm not leaving this rig to those two clowns."
+  }
+ ],
+ "r3_grunt_a_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "This is a totally legal dig site! ...Says so on the sign we made!"
+  }
+ ],
+ "r3_grunt_a_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "The admins aren't going to like this."
+  }
+ ],
+ "r3_grunt_b_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "Nobody gets near the rig! Flint said so! Well, Marla said Flint said so!"
+  }
+ ],
+ "r3_grunt_b_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "Fine! Go up there! See if I care!"
+  }
+ ],
+ "r3_sailor_intro": [
+  {
+   "s": "r3_sailor",
+   "t": "The sea's too warm to fish, so I battle! Water beats fire, kid. Remember that here."
+  }
+ ],
+ "r3_sailor_defeat": [
+  {
+   "s": "r3_sailor",
+   "t": "Ha! You'll do fine on this island."
+  }
+ ],
+ "spiral_fossil_found": [
+  {
+   "s": "narrator",
+   "t": "A stone curled like a seashell sticks out of the cave wall. You work it loose. It's a fossil! Someone in Sparkcrag's museum could bring it back to life."
+  }
+ ],
+ "t6_miner_a_intro": [
+  {
+   "s": "t6_miner_a",
+   "t": "You came down HERE? On purpose? Then you can battle on purpose too!"
+  }
+ ],
+ "t6_miner_a_defeat": [
+  {
+   "s": "t6_miner_a",
+   "t": "Ha! Brave AND strong. Mind the hot spots."
+  }
+ ],
+ "t6_miner_b_intro": [
+  {
+   "s": "t6_miner_b",
+   "t": "Bram's Pokémon are stuck down there. I'm not letting just anyone through!"
+  }
+ ],
+ "t6_miner_b_defeat": [
+  {
+   "s": "t6_miner_b",
+   "t": "All right, all right. Go help them."
+  }
+ ],
+ "t6_hiker_intro": [
+  {
+   "s": "t6_hiker",
+   "t": "The walls breathe down here. In... out... It's spooky. Battle me so I stop thinking about it."
+  }
+ ],
+ "t6_hiker_defeat": [
+  {
+   "s": "t6_hiker",
+   "t": "Thanks. I feel better now. Kind of."
+  }
+ ],
+ "c1_tunnel_retry": [
+  {
+   "s": "bram",
+   "t": "Back! Get back! ...It's settling again. Patch up your team, kid. We'll try once more when you're ready."
+  }
+ ],
+ "c1_next": [
+  {
+   "s": "bram",
+   "t": "My Pokémon are out. Every one of them. I owe you, kid. Ashcradle owes you."
+  },
+  {
+   "s": "professor",
+   "t": "(over the storm-glass) Pyrrhosk... I never thought I'd hear one breathe. Are you all right? Good. Then listen."
+  },
+  {
+   "s": "professor",
+   "t": "Lys, the Warden on Bogstilt, wrote to me this morning. The fog there won't lift, and she hears something calling in it every night."
+  },
+  {
+   "s": "professor",
+   "t": "Two Primals stirring in one week. That's not chance. Take the ferry from Scorchrock Jetty. I'll meet you there when I can."
+  }
+ ],
+ "mire_ferry": [
+  {
+   "s": "ferry",
+   "t": "I'll wait here for the bell. Bogstilt's up the boardwalks. Don't step off them. The bog keeps what it takes."
+  }
+ ],
+ "mire_bell": [
+  {
+   "s": "villager",
+   "t": "I ring the bell so boats can find the landing. Lately something in the fog rings back."
+  },
+  {
+   "s": "villager",
+   "t": "Not a bell. A hum. Like a lullaby somebody forgot the words to."
+  }
+ ],
+ "r4_mystic_intro": [
+  {
+   "s": "r4_mystic",
+   "t": "The fog speaks to those who listen. Today it says: battle the stranger."
+  }
+ ],
+ "r4_mystic_defeat": [
+  {
+   "s": "r4_mystic",
+   "t": "The fog... is laughing at me now."
+  }
+ ],
+ "r4_bug_intro": [
+  {
+   "s": "r4_bug",
+   "t": "The moths here glow in the fog! Want to see one up close? REALLY close?"
+  }
+ ],
+ "r4_bug_defeat": [
+  {
+   "s": "r4_bug",
+   "t": "Aww. My moths need a rest."
+  }
+ ],
+ "r4_fisher_intro": [
+  {
+   "s": "r4_fisher",
+   "t": "Nothing bites in this fog. Except me. I bite back at battles!"
+  }
+ ],
+ "r4_fisher_defeat": [
+  {
+   "s": "r4_fisher",
+   "t": "Hah. Bested. Tell Nell her cousin says hi."
+  }
+ ],
+ "r4_grunt_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "Bogstilt's off-limits tonight! Talon business! ...I mean, swamp gas. Very dangerous swamp gas."
+  }
+ ],
+ "r4_grunt_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "Fine! But the Commander's in town. You'll see."
+  }
+ ],
+ "r4_ranger": [
+  {
+   "s": "ranger",
+   "t": "Ghost Pokémon come out after dark here. If you want a Wisplet, the reed beds at night are your best bet."
+  }
+ ],
+ "mire_house_a": [
+  {
+   "s": "villager",
+   "t": "Every lantern at the festival carries the name of someone the fog took. My father's is the blue one."
+  },
+  {
+   "s": "villager",
+   "t": "If the fog lifts this year, I'll light it myself."
+  }
+ ],
+ "mire_house_b": [
+  {
+   "s": "villager",
+   "t": "A Gilded Accord man came round collecting 'stray ghost Pokémon' in crates. Said it was for their safety. Crates don't look safe to me."
+  }
+ ],
+ "mire_house_b_after": [
+  {
+   "s": "villager",
+   "t": "The ghosts came home on their own last night. Every crate was empty by morning. Strange, and lovely."
+  }
+ ],
+ "m_lantern_girl": [
+  {
+   "s": "lass",
+   "t": "I made a lantern this year! It's shaped like a Wisplet. If the festival ever happens, I'll show you."
+  }
+ ],
+ "m_lantern_girl_after": [
+  {
+   "s": "lass",
+   "t": "The festival's tonight! Look, my Wisplet lantern is lit! Thank you, thank you!"
+  }
+ ],
+ "m_elder": [
+  {
+   "s": "villager",
+   "t": "The Lantern Mother guards the lost, they say. She carries their lights on her wings."
+  },
+  {
+   "s": "villager",
+   "t": "If she's restless, something has taken what she loves. That's what the old songs say."
+  }
+ ],
+ "m_kid": [
+  {
+   "s": "kid",
+   "t": "Lys can see in the fog! Well, she says she can HEAR in the fog. Her Pokémon are impossible to hit!"
+  }
+ ],
+ "lg_medium_intro": [
+  {
+   "s": "lg_medium",
+   "t": "Lys taught us to fight by listening. Can you hear my Pokémon coming?"
+  }
+ ],
+ "lg_medium_defeat": [
+  {
+   "s": "lg_medium",
+   "t": "I heard you coming. I just couldn't stop you."
+  }
+ ],
+ "lg_lamplighter_intro": [
+  {
+   "s": "lg_lamplighter",
+   "t": "Every lamp in this hall is lit by hand. My Pokémon are just as patient. Mostly."
+  }
+ ],
+ "lg_lamplighter_defeat": [
+  {
+   "s": "lg_lamplighter",
+   "t": "Out like a candle. Go on. She's expecting you."
+  }
+ ],
+ "lys_gift": [
+  {
+   "s": "lys",
+   "t": "Take this Dusk Lantern too. Ghost Pokémon change when they hold one up to the dark."
+  }
+ ],
+ "lys_lost": [
+  {
+   "s": "lys",
+   "t": "The fog hid them from you. Listen for them next time, not just look."
+  }
+ ],
+ "lys_after_rowan": [
+  {
+   "s": "lys",
+   "t": "That boy's Pokémon was frightened of him. ...Something is very wrong out there. Listen. Do you hear shouting by the boardwalk?"
+  }
+ ],
+ "lys_after": [
+  {
+   "s": "lys",
+   "t": "The Lantern Mother is calmer now. I still hear her at night, but now she's humming."
+  }
+ ],
+ "c2_talon_retry": [
+  {
+   "s": "lys",
+   "t": "They're loading the crates! Patch up your team, quickly. I'll hold them here as long as I can."
+  }
+ ],
+ "c2_after_vesper": [
+  {
+   "s": "lys",
+   "t": "(running up) She's gone? ...The crates. Some of them were stamped with the Accord crest. They came from the warehouse east of town."
+  }
+ ],
+ "c2_morrowisp_retry": [
+  {
+   "s": "lys",
+   "t": "She took them back into the fog! Quickly, heal your team. She'll come again, and the little ones need you."
+  }
+ ],
+ "c2_next": [
+  {
+   "s": "lys",
+   "t": "The festival will happen after all. Thanks to you. And her."
+  },
+  {
+   "s": "professor",
+   "t": "(over the storm-glass) I heard. Two Primals calmed in two weeks. You're making an old researcher very proud, and very nervous."
+  },
+  {
+   "s": "professor",
+   "t": "That 'Accord business' your rival mentioned... I need to see it with my own eyes. Meet me in Sparkcrag."
+  },
+  {
+   "s": "lys",
+   "t": "The Highbough Spans starts at the north end of town. It's a long walk over the treetops. Ranger Tobi keeps the far end."
+  }
+ ],
+ "r5_birdkeeper_intro": [
+  {
+   "s": "r5_birdkeeper",
+   "t": "Up here, the birds see you long before you see them. So did I!"
+  }
+ ],
+ "r5_birdkeeper_defeat": [
+  {
+   "s": "r5_birdkeeper",
+   "t": "My birds will have something to sing about now."
+  }
+ ],
+ "r5_ranger_intro": [
+  {
+   "s": "r5_ranger",
+   "t": "Ranger Tobi has us patrolling the bridge. Patrolling means battling. That's the rule."
+  }
+ ],
+ "r5_ranger_defeat": [
+  {
+   "s": "r5_ranger",
+   "t": "Patrol's over. You can pass."
+  }
+ ],
+ "r5_kid_intro": [
+  {
+   "s": "r5_kid",
+   "t": "I'm walking home from school in a thunderstorm. Battling makes it less scary!"
+  }
+ ],
+ "r5_kid_defeat": [
+  {
+   "s": "r5_kid",
+   "t": "Okay, still scary. But you're nice."
+  }
+ ],
+ "r5_painter": [
+  {
+   "s": "lass",
+   "t": "I paint the storm over Sparkcrag every day. It hasn't changed shape in a month. Storms are supposed to move."
+  }
+ ],
+ "r6_engineer_intro": [
+  {
+   "s": "r6_engineer",
+   "t": "Lightning harvesting is perfectly safe! Our forced... I mean, FOCUSED Pokémon say so!"
+  }
+ ],
+ "r6_engineer_defeat": [
+  {
+   "s": "r6_engineer",
+   "t": "Ow. You won't tell my manager, right?"
+  }
+ ],
+ "r6_swimmer_intro": [
+  {
+   "s": "r6_swimmer",
+   "t": "The marsh flooded so much I can swim to work now! Battle?"
+  }
+ ],
+ "r6_swimmer_defeat": [
+  {
+   "s": "r6_swimmer",
+   "t": "Splash! Back to the water for me."
+  }
+ ],
+ "r6_grunt_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "Sparkcrag's busy tonight. Turn back! ...Please? The Commander scares me more than you."
+  }
+ ],
+ "r6_grunt_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "She's going to make me count crates for a week."
+  }
+ ],
+ "volt_twins_defeat": [
+  {
+   "s": "twins_ae",
+   "t": "ADA: We lost! ELI: At the same time! BOTH: ...Go on, then. The tower's that way."
+  }
+ ],
+ "volt_house_a": [
+  {
+   "s": "villager",
+   "t": "Our amber lamps flicker every time the wind-wheels spin up. The Accord says it's normal. Nothing about this storm is normal."
+  }
+ ],
+ "volt_house_b": [
+  {
+   "s": "villager",
+   "t": "My son works at the tower. He came home last week and wouldn't talk about the top floor. Just kept washing his hands."
+  }
+ ],
+ "volt_house_b_after": [
+  {
+   "s": "villager",
+   "t": "My son quit the Accord this morning. He's sleeping properly for the first time in months."
+  }
+ ],
+ "volt_house_c": [
+  {
+   "s": "kid",
+   "t": "Have you been up the Strata Tower? Every floor is a different layer of rock, and every floor the trainers get tougher!"
+  }
+ ],
+ "v_worker": [
+  {
+   "s": "miner",
+   "t": "I fix wind-wheels. Or I did. The new Accord ones won't let anyone near them. They hum at night like something's trapped inside."
+  }
+ ],
+ "v_lass": [
+  {
+   "s": "lass",
+   "t": "The Twins on the tower bridge won't let anyone past. They battle at the same time. It's so unfair. And so cool."
+  }
+ ],
+ "v_old": [
+  {
+   "s": "villager",
+   "t": "The museum lady can bring fossils back to life with a big humming machine. In my day we just put them on shelves."
+  }
+ ],
+ "volt_ferry_wait": [
+  {
+   "s": "ferry",
+   "t": "Harbour's shut. Nobody sails into that storm. When it moves, I move."
+  }
+ ],
+ "volt_ferry_go": [
+  {
+   "s": "ferry",
+   "t": "Clear skies! First in a month! Ochrebasin, is it? Hold on, the sandstorm over there is worse than this ever was."
+  },
+  {
+   "s": "narrator",
+   "t": "The ferry heads south-west. By evening the sea turns the colour of sand."
+  }
+ ],
+ "museum_stolen": [
+  {
+   "s": "local",
+   "t": "They took our new revival machine! On a forklift! ...Luckily the old one is still in the basement. It's slow and it smells of toast, but it works."
+  }
+ ],
+ "museum_hello": [
+  {
+   "s": "local",
+   "t": "Welcome to the Sparkcrag Fossil Museum! Bring me a fossil and our revival machine will wake what's inside. Gently, of course."
+  }
+ ],
+ "tg_guitar_intro": [
+  {
+   "s": "tg_guitar",
+   "t": "The wind-wheels are my war-horns and the storm is my drummer! Let's ROAR!"
+  }
+ ],
+ "tg_guitar_defeat": [
+  {
+   "s": "tg_guitar",
+   "t": "Feedback! Too much feedback!"
+  }
+ ],
+ "tg_ranger_intro": [
+  {
+   "s": "tg_ranger",
+   "t": "Tobi's team chases storms for fun. You'll need to be quick to keep up."
+  }
+ ],
+ "tg_ranger_defeat": [
+  {
+   "s": "tg_ranger",
+   "t": "Quick hands, quick Pokémon. Go on."
+  }
+ ],
+ "tobi_gift": [
+  {
+   "s": "tobi",
+   "t": "And a Storm Shard. Some Electric Pokémon change when they touch one."
+  },
+  {
+   "s": "tobi",
+   "t": "Meet me at the Pact Spire doors when it's dark. Your rival's already there. He says he has a key card."
+  }
+ ],
+ "tobi_lost": [
+  {
+   "s": "tobi",
+   "t": "Too slow, too slow! Rest up. The storm isn't going anywhere, sadly."
+  }
+ ],
+ "tobi_after": [
+  {
+   "s": "tobi",
+   "t": "The harbour, the lighthouse and my hall. Three jobs, and finally a clear sky over all of them."
+  }
+ ],
+ "c3_tower_after": [
+  {
+   "s": "rowan",
+   "t": "Page four. 'Fulgerite Woods, tonight.' The north gate. I've got the code. Move."
+  }
+ ],
+ "c3_grove_after": [
+  {
+   "s": "narrator",
+   "t": "Thunder cracks over the town behind you. Every wind-wheel in Sparkcrag is spinning at once, faster and faster."
+  },
+  {
+   "s": "professor",
+   "t": "The roof of Geyserwind Hall! That's where the crucibles all connect. Hurry!"
+  }
+ ],
+ "c3_roof_retry": [
+  {
+   "s": "professor",
+   "t": "The crucible's still running! Heal up and try again. Fulgaron can't hold on much longer."
+  }
+ ],
+ "c3_next": [
+  {
+   "s": "rowan",
+   "t": "The plan named three fossils. They've got the Storm Wing. The files said the next dig is in Ochrebasin."
+  },
+  {
+   "s": "professor",
+   "t": "The Sunbone Citadel. The sandstorm there started the same week as everything else."
+  },
+  {
+   "s": "professor",
+   "t": "The harbour will open now the storm's gone. Take the first ferry south-west. I'll go back to Fernhollow and read every note I ever made about Solenne."
+  }
+ ],
+ "dune_ferry_wait": [
+  {
+   "s": "ferry",
+   "t": "I'll wait. Nobody's sailing anywhere till that sandstorm makes up its mind."
+  }
+ ],
+ "dune_ferry_go": [
+  {
+   "s": "ferry",
+   "t": "Drakeperch? The dragon island? ...Fine. Keep your Pokémon inside the boat. Dragons like shiny things."
+  },
+  {
+   "s": "narrator",
+   "t": "The ferry heads east. Peaks of black stone rise out of the sea, and something huge circles above them."
+  }
+ ],
+ "r7_hiker_intro": [
+  {
+   "s": "r7_hiker",
+   "t": "The sand's hot enough to cook on. My rocks love it. Let's go!"
+  }
+ ],
+ "r7_hiker_defeat": [
+  {
+   "s": "r7_hiker",
+   "t": "Sunstroke. That's my excuse."
+  }
+ ],
+ "r7_ruin_intro": [
+  {
+   "s": "r7_ruin",
+   "t": "The palace rose out of the sand last month! I've been digging ever since! Fossil battle!"
+  }
+ ],
+ "r7_ruin_defeat": [
+  {
+   "s": "r7_ruin",
+   "t": "My fossils need more dusting."
+  }
+ ],
+ "r7_grunt_a_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "This dune is CLOSED. By order of... the dune. Battle me!"
+  }
+ ],
+ "r7_grunt_a_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "The palace is full of us anyway. Good luck!"
+  }
+ ],
+ "r7_kid_intro": [
+  {
+   "s": "r7_kid",
+   "t": "I built a sand castle and a sandstorm ate it. I'm VERY angry. Battle!"
+  }
+ ],
+ "r7_kid_defeat": [
+  {
+   "s": "r7_kid",
+   "t": "...I'll build another one."
+  }
+ ],
+ "c4_arrive_after": [
+  {
+   "s": "rowan",
+   "t": "I'll scout the lower halls. Win your badge. If Mika lets you into the vault level, I'll be there."
+  }
+ ],
+ "sand_house_a": [
+  {
+   "s": "villager",
+   "t": "When the palace rose, the old stories came back with it. Three beasts, the first trainers, a golden crown. My grandmother used to sing them."
+  }
+ ],
+ "sand_house_b": [
+  {
+   "s": "villager",
+   "t": "Trucks with gold crests drive into the palace every night. The tour guides say it's 'restoration work'."
+  }
+ ],
+ "sand_house_b_after": [
+  {
+   "s": "villager",
+   "t": "The trucks stopped coming. The sandstorm's thinning. You can see the stars again."
+  }
+ ],
+ "s_tourist": [
+  {
+   "s": "lass",
+   "t": "I came for the palace and got a sandstorm. Still worth it. The carvings move when the light changes!"
+  }
+ ],
+ "s_digger": [
+  {
+   "s": "miner",
+   "t": "The rocky ground on Route 7 hides fossils. Search the dark patches. The Sparkcrag museum will wake anything you dig up."
+  }
+ ],
+ "s_elder": [
+  {
+   "s": "villager",
+   "t": "Mika raised half the Pokémon in this town. If a hatchling's sick, she carries it all night. She fights the same way: gently, and forever."
+  }
+ ],
+ "dp_breeder_intro": [
+  {
+   "s": "dp_breeder",
+   "t": "Mika taught me: raise them right and they'll fight right!"
+  }
+ ],
+ "dp_breeder_defeat": [
+  {
+   "s": "dp_breeder",
+   "t": "I'll raise them righter."
+  }
+ ],
+ "dp_guide_intro": [
+  {
+   "s": "dp_guide",
+   "t": "On your left, a very old wall. On your right, a battle!"
+  }
+ ],
+ "dp_guide_defeat": [
+  {
+   "s": "dp_guide",
+   "t": "And that concludes the tour."
+  }
+ ],
+ "talon_fossil_found": [
+  {
+   "s": "narrator",
+   "t": "Under a cracked jar, half buried in sand: a stone claw, curled like it's still holding on to something."
+  },
+  {
+   "s": "narrator",
+   "t": "You got the Talon Fossil! The Sparkcrag museum can wake it."
+  }
+ ],
+ "mika_gift": [
+  {
+   "s": "mika",
+   "t": "Take a Verdant Seed too. Some Pokémon bloom when they hold one."
+  },
+  {
+   "s": "mika",
+   "t": "The stair behind my seat goes down to the old vault level. Your friend went down an hour ago. He hasn't come back."
+  }
+ ],
+ "mika_lost": [
+  {
+   "s": "mika",
+   "t": "Rest them. Feed them. Then come back. I'll be here, I always am."
+  }
+ ],
+ "mika_after": [
+  {
+   "s": "mika",
+   "t": "The hatchlings in the palace are sleeping through the night again. Thank you."
+  }
+ ],
+ "th_grunt_a_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "How did you get past the conveyor? It's supposed to be a TRAP!"
+  }
+ ],
+ "th_grunt_a_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "The trap was rented. Like everything else."
+  }
+ ],
+ "th_grunt_b_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "This hall is mine! The boss said so! ...The boss's boss's assistant said so!"
+  }
+ ],
+ "th_grunt_b_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "I'll tell the assistant you were very rude."
+  }
+ ],
+ "th_scientist_intro": [
+  {
+   "s": "th_scientist",
+   "t": "Forced Resonance is the future! A little pain now, perfect obedience forever!"
+  }
+ ],
+ "th_scientist_defeat": [
+  {
+   "s": "th_scientist",
+   "t": "...My Pokémon flinched when I raised my hand. It never used to do that."
+  }
+ ],
+ "c4_fm_retry": [
+  {
+   "s": "flint",
+   "t": "HA! Victory! In our own hideout! Marla, write that down!"
+  },
+  {
+   "s": "marla",
+   "t": "Writing. In pencil. They'll be back."
+  }
+ ],
+ "c4_vesper_retry": [
+  {
+   "s": "rowan",
+   "t": "Get up. We're not done. Heal, and we go again. Together."
+  }
+ ],
+ "c4_sarco_retry": [
+  {
+   "s": "rowan",
+   "t": "The chains are still holding it! Heal, quick. I'm not leaving it down here like that."
+  }
+ ],
+ "c4_next": [
+  {
+   "s": "professor",
+   "t": "(over the storm-glass) Frosthearth's bay froze solid overnight. No raft ferry can get in. Not from Ochrebasin, not from anywhere."
+  },
+  {
+   "s": "professor",
+   "t": "Except one way: the old dragon routes. Drakeperch's ice-breakers sail north every spring. If Odessa lends you a boat, you can reach the glacier."
+  },
+  {
+   "s": "rowan",
+   "t": "Drakeperch. Mum used to say the dragons there won't let anyone with a forced Pokémon land."
+  },
+  {
+   "s": "rowan",
+   "t": "...My wristband's gone, but Stormwing still wears the Accord's gold band. It comes off before we land. If I can't win without it, I'll learn."
+  },
+  {
+   "s": "narrator",
+   "t": "The ferry at Saltflat Slipway can take you east to Drakeperch."
+  }
+ ],
+ "w_arrive": [
+  {
+   "s": "narrator",
+   "t": "Drakeperch is a village of black stone built into the side of a mountain. Dragons circle the peaks above it, far too many, and far too low."
+  },
+  {
+   "s": "narrator",
+   "t": "In the square, an old woman in a teal coat kneels beside a Drakeling. Its scales are gold. It's shaking."
+  },
+  {
+   "s": "odessa",
+   "t": "Don't crowd it. ...This one fell out of the sky an hour ago. Gold-banded. Forced. It tried to fly home and its own heart wouldn't let it."
+  },
+  {
+   "s": "odessa",
+   "t": "Odessa. Warden of Drakeperch, curator of the Hall of First Bones, and this morning, apparently, a nurse."
+  },
+  {
+   "s": "odessa",
+   "t": "Poachers have been on the peaks for a week, catching wild dragons and banding them for the Accord. The whole flock is panicking."
+  },
+  {
+   "s": "rowan",
+   "t": "(running up the path) They're Talon. I saw their camp from the boat. Up by the old nesting cliffs."
+  },
+  {
+   "s": "odessa",
+   "t": "You're Solenne's boy. ...The dragons won't trust anyone whose Pokémon wears an Accord band. Does yours?"
+  },
+  {
+   "s": "rowan",
+   "t": "(he unclips the last gold band from Stormwing's neck and drops it in the dust) Not any more."
+  },
+  {
+   "s": "odessa",
+   "t": "Good. My hall is closed until the flock is safe. If you want a badge, earn it on the peaks first. Route 8 starts at the east gate."
+  }
+ ],
+ "w_nest": [
+  {
+   "s": "narrator",
+   "t": "The nesting cliffs. Nets are strung between the rocks. Dragons are caged in gold-wired crates, and two Talon poachers are fitting bands to a screaming Skyserpent."
+  },
+  {
+   "s": "talon_grunt",
+   "t": "More kids? The boss said kids would come. The boss said to make them go away."
+  },
+  {
+   "s": "rowan",
+   "t": "Stormwing. ...Hey. It's just us now. No band. You don't have to listen to me. But I'd like it if you did."
+  },
+  {
+   "s": "narrator",
+   "t": "Stormwing looks at him for a long moment. Then it rises, crackling, and lands at his side."
+  },
+  {
+   "s": "rowan",
+   "t": "...Okay. Okay! {player}, with me. Two on two."
+  }
+ ],
+ "w_nest_post": [
+  {
+   "s": "talon_grunt",
+   "t": "Forget the crates! Forget the bonus! RUN!"
+  },
+  {
+   "s": "narrator",
+   "t": "You open the crates one by one. The dragons pour into the sky. The Skyserpent stays a moment and touches its nose to Rowan's hand, then follows them."
+  },
+  {
+   "s": "rowan",
+   "t": "It didn't flinch. It didn't flinch at me."
+  },
+  {
+   "s": "odessa",
+   "t": "(climbing up behind you, cane first) No. It didn't. Well done, both of you."
+  },
+  {
+   "s": "odessa",
+   "t": "Come down to the Hall of First Bones when you're ready. I owe you a battle, and I always pay my debts."
+  }
+ ],
+ "w_odessa_pre": [
+  {
+   "s": "odessa",
+   "t": "My hall holds the bones of every dragon that ever ruled these skies. I've studied them for forty years."
+  },
+  {
+   "s": "odessa",
+   "t": "And still the living ones teach me more in an afternoon. Show me what yours have taught you."
+  }
+ ],
+ "w_odessa_post": [
+  {
+   "s": "odessa",
+   "t": "Hah! Splendid. A real dragon-tamer's patience. The Wyrm Badge is yours."
+  },
+  {
+   "s": "odessa",
+   "t": "Old Drakeperch wisdom: the three fossil beasts weren't monsters. They were keepers. They held the Crown's weather steady, until the first trainers sang them to sleep."
+  },
+  {
+   "s": "odessa",
+   "t": "If the Accord wakes them with machines instead of songs... I don't want to see what they'll keep then."
+  }
+ ],
+ "w_next": [
+  {
+   "s": "odessa",
+   "t": "Frosthearth's bay is frozen shut. My ice-breaker, the Old Wyrm, sails from the harbour at the foot of the village. Tell the captain I sent you."
+  },
+  {
+   "s": "rowan",
+   "t": "(at the door) The White Shelf Skull's under that ice. It's the last one. I'm going ahead."
+  },
+  {
+   "s": "rowan",
+   "t": "...{player}. Thanks. For the peaks. Keep up."
+  }
+ ],
+ "wyrm_house_a": [
+  {
+   "s": "villager",
+   "t": "Every child in Drakeperch gets a dragon egg to watch over. Not to keep. Just to watch. Mine hatched when I was nine. It still visits."
+  }
+ ],
+ "wyrm_house_b": [
+  {
+   "s": "villager",
+   "t": "The flock flies so low the roof tiles rattle. They're looking for the missing ones. They'll keep looking."
+  }
+ ],
+ "wyrm_house_b_after": [
+  {
+   "s": "villager",
+   "t": "The flock's back up high where it belongs. Listen. That's them singing."
+  }
+ ],
+ "w_keeper": [
+  {
+   "s": "villager",
+   "t": "Odessa catalogued every bone in the Hall of First Bones herself. She says the fossil beasts' skeletons were never found. Not stolen. Never found. As if they're still sleeping somewhere."
+  }
+ ],
+ "w_kid": [
+  {
+   "s": "kid",
+   "t": "Drakelings evolve if you're patient! Grandpa says patient. I say BORING. But they're cool when they do."
+  }
+ ],
+ "w_captain_wait": [
+  {
+   "s": "sailor",
+   "t": "The Old Wyrm only sails for people Odessa vouches for. And Odessa only vouches for people she's battled."
+  }
+ ],
+ "w_captain_go": [
+  {
+   "s": "sailor",
+   "t": "Odessa's word is good enough for me. North to Frosthearth! Hold on, the ice bites."
+  },
+  {
+   "s": "narrator",
+   "t": "The Old Wyrm grinds north through the pack ice. The air turns bitter. Ahead, ruined arenas ring a frozen bay."
+  }
+ ],
+ "r8_climber_intro": [
+  {
+   "s": "r8_climber",
+   "t": "I climb for the view. I battle for the snacks."
+  }
+ ],
+ "r8_climber_defeat": [
+  {
+   "s": "r8_climber",
+   "t": "No snacks for me today."
+  }
+ ],
+ "r8_tamer_intro": [
+  {
+   "s": "r8_tamer",
+   "t": "A dragon doesn't obey. It agrees. Let's see if yours agree with you."
+  }
+ ],
+ "r8_tamer_defeat": [
+  {
+   "s": "r8_tamer",
+   "t": "Mine agreed to lose. Generous of them."
+  }
+ ],
+ "r8_grunt_a_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "Poaching? No. Relocating. Forcibly. For money."
+  }
+ ],
+ "r8_grunt_a_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "The boss is up at the cliffs. He'll stop you. Probably."
+  }
+ ],
+ "r8_grunt_b_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "These dragons are worth a fortune banded! Unbanded, they just bite!"
+  }
+ ],
+ "r8_grunt_b_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "...Ow. That one bit me too."
+  }
+ ],
+ "r8_birder_intro": [
+  {
+   "s": "r8_birder",
+   "t": "The dragons scared all my birds into the clouds. Battle me while I wait for them!"
+  }
+ ],
+ "r8_birder_defeat": [
+  {
+   "s": "r8_birder",
+   "t": "There's one coming back! ...No, that's a dragon. Never mind."
+  }
+ ],
+ "w_nest_retry": [
+  {
+   "s": "rowan",
+   "t": "Stormwing's still with me. That's what counts. Heal up, we go again."
+  }
+ ],
+ "rh_scholar_intro": [
+  {
+   "s": "rh_scholar",
+   "t": "Bones, books and battles. In that order. Usually."
+  }
+ ],
+ "rh_scholar_defeat": [
+  {
+   "s": "rh_scholar",
+   "t": "I'll be in the archive. Sulking."
+  }
+ ],
+ "rh_tamer_intro": [
+  {
+   "s": "rh_tamer",
+   "t": "Odessa says I'm her most stubborn student. Let's see who's more stubborn!"
+  }
+ ],
+ "rh_tamer_defeat": [
+  {
+   "s": "rh_tamer",
+   "t": "You. It's you."
+  }
+ ],
+ "odessa_lost": [
+  {
+   "s": "odessa",
+   "t": "Patience. Rest them, and come back when the wind is kinder."
+  }
+ ],
+ "odessa_after": [
+  {
+   "s": "odessa",
+   "t": "The flock sings at night again. I keep notes, of course. Forty years of notes, and I've never heard them this happy."
+  }
+ ],
+ "c5_arrive_adv": [
+  {
+   "s": "narrator",
+   "t": "Frosthearth is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
+  },
+  {
+   "s": "juno",
+   "t": "Every Warden is here. Ezra, Bram, Lys, Tobi, Mika, even Odessa came down from her mountain. The ice has been singing for a week, and they came to see if you're ready for whatever it's singing about. So did I."
+  }
+ ],
+ "r9_skier_intro": [
+  {
+   "s": "r9_skier",
+   "t": "Skiing is just falling with style! So is battling!"
+  }
+ ],
+ "r9_skier_defeat": [
+  {
+   "s": "r9_skier",
+   "t": "I fell. Without style."
+  }
+ ],
+ "r9_diver_intro": [
+  {
+   "s": "r9_diver",
+   "t": "The water under the ice is warm! Ish. Warm-ish. Battle?"
+  }
+ ],
+ "r9_diver_defeat": [
+  {
+   "s": "r9_diver",
+   "t": "Brr. Back in I go."
+  }
+ ],
+ "r9_hiker_intro": [
+  {
+   "s": "r9_hiker",
+   "t": "The ice has been singing all week. Makes my teeth ache. Battle me so I stop hearing it!"
+  }
+ ],
+ "r9_hiker_defeat": [
+  {
+   "s": "r9_hiker",
+   "t": "Still singing. Oh well."
+  }
+ ],
+ "r9_grunt_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "The drill crew needs peace and quiet! Go away!"
+  }
+ ],
+ "r9_grunt_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "Fine. You'll hear the drill soon enough."
+  }
+ ],
+ "th_swimmer_intro": [
+  {
+   "s": "th_swimmer",
+   "t": "Juno makes us swim the bay every morning. Even now. ESPECIALLY now."
+  }
+ ],
+ "th_swimmer_defeat": [
+  {
+   "s": "th_swimmer",
+   "t": "Brr. Worth it."
+  }
+ ],
+ "th_singer_intro": [
+  {
+   "s": "th_singer",
+   "t": "Juno says a battle is a song. Let's harmonise!"
+  }
+ ],
+ "th_singer_defeat": [
+  {
+   "s": "th_singer",
+   "t": "Off-key. Mine, not yours."
+  }
+ ],
+ "c5_juno_post_adv": [
+  {
+   "s": "juno",
+   "t": "There it is. A real chorus. The Tide Badge is yours. That's seven. Only Rook's Skyridge Lodge is left."
+  },
+  {
+   "s": "juno",
+   "t": "Now listen... the ice is singing back."
+  }
+ ],
+ "juno_lost": [
+  {
+   "s": "juno",
+   "t": "You fought apart. Rest, and come back as a chorus."
+  }
+ ],
+ "gl_grunt_a_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "Drill site! Authorised personnel only! Are you authorised? No? BATTLE!"
+  }
+ ],
+ "gl_grunt_a_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "Unauthorised and undefeated. Great."
+  }
+ ],
+ "gl_grunt_b_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "The Commander said nobody gets near the drill. I'm nobody. I mean, I'm the guard!"
+  }
+ ],
+ "gl_grunt_b_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "...I'm nobody again."
+  }
+ ],
+ "c6_bay_retry": [
+  {
+   "s": "juno",
+   "t": "Someone fell. It needs all of you, all the way through. Heal, breathe, and again."
+  }
+ ],
+ "c6_message": [
+  {
+   "s": "narrator",
+   "t": "Your storm-glass hums. A message with no sender, and a pass for the morning sky-raft to Sparkcrag."
+  },
+  {
+   "s": "rowan",
+   "t": "...That's her handwriting. Don't go alone. ...You're going alone, aren't you. Fine. Call me after."
+  }
+ ],
+ "c6_next": [
+  {
+   "s": "professor",
+   "t": "(over the storm-glass) You're alive. Good. Every Warden is heading for the Worldhearth. So is half of Team Talon."
+  },
+  {
+   "s": "professor",
+   "t": "There's one way up: the old pilgrims' road from Caldera Mooring. The Sparkcrag ferry will take you. Rowan's already aboard."
+  }
+ ],
+ "volt_ferry_crown": [
+  {
+   "s": "ferry",
+   "t": "The Worldhearth? Nobody's sailed there since I was a boy. ...Get in. If the whole world's ending, I'd like to be useful."
+  },
+  {
+   "s": "rowan",
+   "t": "(already sitting in the bow) Took you long enough. What did she say?"
+  },
+  {
+   "s": "rowan",
+   "t": "...Yeah. That sounds like her. Let's go and say no to her together."
+  },
+  {
+   "s": "narrator",
+   "t": "The ferry heads for the centre of the ring of islands, where a single peak climbs into a sky that can't decide what it is."
+  }
+ ],
+ "crown_arrive": [
+  {
+   "s": "narrator",
+   "t": "Caldera Mooring. Sun, then sleet, then sun again, every few breaths. Wild Pokémon huddle under every rock."
+  },
+  {
+   "s": "rowan",
+   "t": "The pilgrims' road goes up through the village. Mum's at the top. ...I'll be right behind you. I promise."
+  }
+ ],
+ "r10_veteran_intro": [
+  {
+   "s": "r10_veteran",
+   "t": "I walked this road forty years ago and lost at the top. Let's see how far you get."
+  }
+ ],
+ "r10_veteran_defeat": [
+  {
+   "s": "r10_veteran",
+   "t": "Further than me. Go on."
+  }
+ ],
+ "r10_pilgrim_intro": [
+  {
+   "s": "r10_pilgrim",
+   "t": "Every pilgrim battles on the way up. It's tradition. Also, I'm bored."
+  }
+ ],
+ "r10_pilgrim_defeat": [
+  {
+   "s": "r10_pilgrim",
+   "t": "Tradition upheld. Boredom cured."
+  }
+ ],
+ "r10_grunt_a_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "The Director's orders: nobody goes up! ...Please go home. I want to go home too."
+  }
+ ],
+ "r10_grunt_a_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "My golden's shaking. Is that... normal?"
+  }
+ ],
+ "r10_ace_intro": [
+  {
+   "s": "r10_ace",
+   "t": "Ace Trainers don't wait out storms. We battle through them!"
+  }
+ ],
+ "r10_ace_defeat": [
+  {
+   "s": "r10_ace",
+   "t": "...Fine. I'll wait out the storm."
+  }
+ ],
+ "r10_grunt_b_intro": [
+  {
+   "s": "talon_grunt",
+   "t": "Last line of defence before the village! Well, second to last. Third? Battle!"
+  }
+ ],
+ "r10_grunt_b_defeat": [
+  {
+   "s": "talon_grunt",
+   "t": "I'm going to go and sit in the village. Quietly."
+  }
+ ],
+ "rook_gate": [
+  {
+   "s": "rook",
+   "t": "Rook. Warden of the Skyridge Lodge. Normally I'd make you earn the right to climb."
+  },
+  {
+   "s": "rook",
+   "t": "Today the summit's on fire, freezing and flooding all at once, and you're the one the other Wardens keep talking about. Go. I'll hold the village."
+  },
+  {
+   "s": "rook",
+   "t": "Come back down alive, and then we'll battle properly."
+  }
+ ],
+ "f_fm_retry": [
+  {
+   "s": "marla",
+   "t": "Flint, they're down. ...Let them heal. It's only fair. We're villains, not monsters."
+  }
+ ],
+ "f_vesper_retry": [
+  {
+   "s": "vesper",
+   "t": "Sound plan. Poor execution. Yours, not mine. Try again if you like."
+  }
+ ],
+ "f_hale_retry": [
+  {
+   "s": "rowan",
+   "t": "Get up. Please. She's not going to stop, so we can't either."
+  }
+ ],
+ "f_aurelith_retry": [
+  {
+   "s": "professor",
+   "t": "It's in pain, not angry! Heal them and try again. Calm it, don't break it."
+  }
+ ],
+ "f_after_summit": [
+  {
+   "s": "rowan",
+   "t": "...It's over. She's taking her own crucible apart up there. With a bone-wedge. She looks almost happy."
+  },
+  {
+   "s": "professor",
+   "t": "Go down and rest. Rook will want his battle, and after that... the Circuit Council will want to meet the trainer who calmed the Crown."
+  },
+  {
+   "s": "rowan",
+   "t": "And I'll be waiting in the Hexstone Hollows. One more battle. The last one, before the League. Keep up."
+  }
+ ],
+ "sh_black_intro": [
+  {
+   "s": "sh_black",
+   "t": "Rook's training: a thousand punches before breakfast. Want to see one?"
+  }
+ ],
+ "sh_black_defeat": [
+  {
+   "s": "sh_black",
+   "t": "...I'll do a thousand more."
+  }
+ ],
+ "sh_smith_intro": [
+  {
+   "s": "sh_smith",
+   "t": "Steel's forged in the fire of battle! And also in actual fire."
+  }
+ ],
+ "sh_smith_defeat": [
+  {
+   "s": "sh_smith",
+   "t": "Back to the forge with me."
+  }
+ ],
+ "rook_pre": [
+  {
+   "s": "rook",
+   "t": "You came back down. Good. The summit's quiet for the first time in a month, and I can finally do my job."
+  },
+  {
+   "s": "rook",
+   "t": "Steel bends. Iron breaks. Fists don't. Show me which one you are!"
+  }
+ ],
+ "rook_post": [
+  {
+   "s": "rook",
+   "t": "Ha! Fists, then. The Summit Badge is yours. That's eight."
+  },
+  {
+   "s": "rook",
+   "t": "The road east goes through Route 11 and the Hexstone Hollows to the Circuit Council. Nobody's walked it in years. Make it worth the wait."
+  }
+ ],
+ "rook_lost": [
+  {
+   "s": "rook",
+   "t": "Bent, not broken. Come back."
+  }
+ ],
+ "r11_ace_a_intro": [
+  {
+   "s": "r11_ace_a",
+   "t": "Eight badges? Me too! Only one of us goes on."
+  }
+ ],
+ "r11_ace_a_defeat": [
+  {
+   "s": "r11_ace_a",
+   "t": "You go on. I'll go again."
+  }
+ ],
+ "r11_ace_b_intro": [
+  {
+   "s": "r11_ace_b",
+   "t": "The Council is the real test. I'm just the warm-up. A very hot warm-up."
+  }
+ ],
+ "r11_ace_b_defeat": [
+  {
+   "s": "r11_ace_b",
+   "t": "Warm enough for you?"
+  }
+ ],
+ "bc_veteran_intro": [
+  {
+   "s": "bc_veteran",
+   "t": "Most trainers turn back here. Are you most trainers?"
+  }
+ ],
+ "bc_veteran_defeat": [
+  {
+   "s": "bc_veteran",
+   "t": "No. No, you're not."
+  }
+ ],
+ "bc_ace_intro": [
+  {
+   "s": "bc_ace",
+   "t": "I've been training in the dark for a year. Let's see if it shows!"
+  }
+ ],
+ "bc_ace_defeat": [
+  {
+   "s": "bc_ace",
+   "t": "It showed. On me."
+  }
+ ],
+ "bc_mystic_intro": [
+  {
+   "s": "bc_mystic",
+   "t": "The caverns whisper the names of every trainer who turned back. Shall I add yours?"
+  }
+ ],
+ "bc_mystic_defeat": [
+  {
+   "s": "bc_mystic",
+   "t": "...No. Not yours."
+  }
+ ],
+ "rowan_final_pre": [
+  {
+   "s": "rowan",
+   "t": "There you are. I've been sitting on this rock for an hour practising what to say."
+  },
+  {
+   "s": "rowan",
+   "t": "Fernhollow. The lab. 'Keep up.' I said it like I was the one in front. I wasn't, not once."
+  },
+  {
+   "s": "rowan",
+   "t": "But I'm right behind you now. Close enough to touch. So this one's for real. My whole team, no band, no Mum, no excuses."
+  }
+ ],
+ "rowan_final_post": [
+  {
+   "s": "rowan",
+   "t": "...Yeah. Yeah, that's about right."
+  },
+  {
+   "s": "rowan",
+   "t": "Go on. The Council's through that door. I'll be in the stands, shouting louder than anyone. Kept up, didn't you?"
+  }
+ ],
+ "council_welcome": [
+  {
+   "s": "narrator",
+   "t": "Great stone doors swing open. Beyond them, a long hall, four arenas, and at the very end, a gold door."
+  },
+  {
+   "s": "narrator",
+   "t": "Your team is healed. From here there's no going back until it's over."
+  }
+ ],
+ "council_lost": [
+  {
+   "s": "narrator",
+   "t": "You black out... and wake at Rimwatch Camp. The Council doors are closed again, but the Councillors you beat will remember."
+  }
+ ],
+ "c_ash_pre": [
+  {
+   "s": "council_ash",
+   "t": "I'm Ash. I don't give speeches. I give heat. Let's see if your team can stand in it."
+  }
+ ],
+ "c_ash_post": [
+  {
+   "s": "council_ash",
+   "t": "...You didn't flinch. Good. Go on."
+  }
+ ],
+ "c_ash_after": [
+  {
+   "s": "council_ash",
+   "t": "The others won't go easy because I didn't."
+  }
+ ],
+ "c_nerei_pre": [
+  {
+   "s": "council_nerei",
+   "t": "Welcome, little wave. I've watched every Champion walk this hall. Most of them drowned right here."
+  },
+  {
+   "s": "council_nerei",
+   "t": "Show me you can swim."
+  }
+ ],
+ "c_nerei_post": [
+  {
+   "s": "council_nerei",
+   "t": "Like a fish. How lovely. Keep going, the current's with you."
+  }
+ ],
+ "c_nerei_after": [
+  {
+   "s": "council_nerei",
+   "t": "The tide turned the moment you walked in. I felt it."
+  }
+ ],
+ "c_sylvan_pre": [
+  {
+   "s": "council_sylvan",
+   "t": "HA! Sylvan! Big beard, bigger trees. The forest takes its time, and so do I. Battle!"
+  }
+ ],
+ "c_sylvan_post": [
+  {
+   "s": "council_sylvan",
+   "t": "Felled! Like a mighty oak! Off you go, sapling. Well. Not a sapling. Not any more."
+  }
+ ],
+ "c_sylvan_after": [
+  {
+   "s": "council_sylvan",
+   "t": "Vex is the scary one. Don't tell her I said so."
+  }
+ ],
+ "c_vex_pre": [
+  {
+   "s": "council_vex",
+   "t": "Vex. I know what you did on the summit. Very brave. Very loud."
+  },
+  {
+   "s": "council_vex",
+   "t": "In here it's quiet. Let's see what's left of you when nobody's cheering."
+  }
+ ],
+ "c_vex_post": [
+  {
+   "s": "council_vex",
+   "t": "...Still standing. Still quiet. Fine. The gold door is open."
+  }
+ ],
+ "c_vex_after": [
+  {
+   "s": "council_vex",
+   "t": "She's been waiting for you a very long time."
+  }
+ ],
+ "aurora_pre": [
+  {
+   "s": "aurora",
+   "t": "So you're the one. My old student has written me nine letters about you. Nine. She used to write me one a year."
+  },
+  {
+   "s": "aurora",
+   "t": "Aurora. Champion of the Kindle Isles. I walked the pilgrims' road when the professor was still learning to tie her boots."
+  },
+  {
+   "s": "aurora",
+   "t": "You calmed the Crown. You stood up to the Accord. Today none of that matters. Today it's just you, your team, and the best I've got."
+  },
+  {
+   "s": "aurora",
+   "t": "Let's make it a battle they sing about."
+  }
+ ],
+ "aurora_post": [
+  {
+   "s": "aurora",
+   "t": "...Oh, that was wonderful. I haven't lost in nineteen years, and I don't think I've ever enjoyed it more."
+  },
+  {
+   "s": "aurora",
+   "t": "Come. The Hall of Fame. Your team's names belong on the wall."
+  },
+  {
+   "s": "rowan",
+   "t": "(bursting through the door with the professor right behind him) I KNEW it! I knew it, I knew it, I KNEW it!"
+  },
+  {
+   "s": "professor",
+   "t": "Champion. Oh, my dear. Look at you."
+  }
+ ],
+ "aurora_after": [
+  {
+   "s": "aurora",
+   "t": "Back for another? I'd like that. Come back after you've seen the rest of the islands. I'll be stronger too."
+  }
+ ],
+ "f_epilogue_adv": [
+  {
+   "s": "narrator",
+   "t": "Team Talon disbands within the week. The Gilded Accord's crest comes down from every wind-wheel."
+  },
+  {
+   "s": "narrator",
+   "t": "Commander Vesper is never found. Some say a woman in grey has been seen climbing the Strata Tower, floor by floor, alone."
+  },
+  {
+   "s": "flint",
+   "t": "Fossils cleaned! Fossils polished! Revival machines returned to the museum with an apology!"
+  },
+  {
+   "s": "marla",
+   "t": "Two-for-one on Tuesdays."
+  },
+  {
+   "s": "rowan",
+   "t": "The Accord's getting a new name: the Resonance Foundation. The professor and I are running it. Turns out I'm good at paperwork."
+  },
+  {
+   "s": "professor",
+   "t": "And somewhere out there, three very old, very confused fossil beasts are free. Aeonyx, Cryodon, Voltaptera. Someone kind should find them before anyone else does."
+  },
+  {
+   "s": "professor",
+   "t": "Hale says she saw them scatter toward the old fire mountain, the frozen bay, and the lightning grove. Where they were found, perhaps. Where they slept."
+  },
+  {
+   "s": "professor",
+   "t": "The Circuit is open again on every island. The Wardens want rematches. Come back anytime. The tall grass will miss you."
+  }
+ ],
+ "legend_aeonyx_meet": [
+  {
+   "s": "narrator",
+   "t": "Deep in Ambervein Drift, a shape of amber and stone uncurls from the warm rock. Aeonyx! It remembers the summit. It remembers you."
+  }
+ ],
+ "legend_cryodon_meet": [
+  {
+   "s": "narrator",
+   "t": "The bay cracks open in a perfect circle. Cryodon rises through it, frost pouring off its skull-crest. It roars, and the whole bay answers."
+  }
+ ],
+ "legend_voltaptera_meet": [
+  {
+   "s": "narrator",
+   "t": "Lightning strikes the split tree three times. On the third, Voltaptera is standing in it, wings spread, sparking like a struck wire."
+  }
+ ],
+ "_comment": "Written by tools/data/make_islands.py (overworld dialogue for the islands). Edit there, not here."
+}

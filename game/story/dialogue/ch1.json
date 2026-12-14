@@ -1,0 +1,112 @@
+{
+ "c1_arrive": [
+  {
+   "s": "narrator",
+   "t": "Ashcradle. Red cliffs, mine carts and heat you can feel through your boots. Half the town is sitting in the shade with nothing to do."
+  },
+  {
+   "s": "bram",
+   "t": "You're Von Valencius's helper? Mines are closed. Too hot to dig. Mountain's been breathing for a week. Rocks don't breathe, kid."
+  },
+  {
+   "s": "bram",
+   "t": "The Accord parked a drilling rig on the ridge the same week. Coincidence, they say. If you want a Warden match, earn it on the Circuit first."
+  }
+ ],
+ "c1_bram_pre": [
+  {
+   "s": "bram",
+   "t": "Word is you've been winning. Good. Let's see how your team handles the canyon sun. It doesn't set down here anymore."
+  }
+ ],
+ "c1_bram_post": [
+  {
+   "s": "bram",
+   "t": "Hah. Tough little crew. Take the Ember Badge."
+  },
+  {
+   "s": "bram",
+   "t": "Now I need a favor. Ambervein Drift caved in yesterday with two of my Pokémon inside. Something down there is pushing the walls."
+  }
+ ],
+ "c1_tunnel": [
+  {
+   "s": "narrator",
+   "t": "At the bottom of Ambervein Drift, the air shimmers. Bram's Pokémon are safe, huddled behind a wall of black stone shot through with glowing cracks."
+  },
+  {
+   "s": "narrator",
+   "t": "The wall breathes in. The wall breathes out. Then an eye the size of a cart wheel opens in the rock."
+  },
+  {
+   "s": "bram",
+   "t": "That's not a wall. Get the Pokémon out! Hold it off while I pull them clear!"
+  },
+  {
+   "s": "professor",
+   "t": "(over the storm-glass) Don't try to beat it! Just hold on until it settles. Forty-five seconds!"
+  }
+ ],
+ "c1_end": [
+  {
+   "s": "narrator",
+   "t": "The great eye closes. The heat drains out of the tunnel like a held breath let go. Then the stone shifts, and something small and warm rolls toward {pip}."
+  },
+  {
+   "s": "professor",
+   "t": "Pyrrhosk. A Primal. The old books call them the islands' sleepers. Its mood is the weather."
+  },
+  {
+   "s": "professor",
+   "t": "Golden Pokémon sing at the same pitch as the Primals. A true golden is a lullaby. A forced one is a scream."
+  },
+  {
+   "s": "professor",
+   "t": "And somebody has been making a lot of forced goldens lately."
+  },
+  {
+   "s": "narrator",
+   "t": "A fragment of Pyrrhosk's resonance stays with your team. Pyrrhosk has joined you!"
+  }
+ ],
+ "c1_talon": [
+  {
+   "s": "narrator",
+   "t": "On the cliff path, a drilling rig shudders. Two people in black are arguing over a map that's upside down."
+  },
+  {
+   "s": "flint",
+   "t": "We are Team Talon! Admin Flint!"
+  },
+  {
+   "s": "marla",
+   "t": "And Admin Marla! And this is a totally legal dig!"
+  },
+  {
+   "s": "rowan",
+   "t": "Legal digs don't wear masks. You, Fernhollow. You're with me. Two on two."
+  },
+  {
+   "s": "flint",
+   "t": "Two on two? Marla, we have two! Pteryl, count us!"
+  }
+ ],
+ "c1_talon_post": [
+  {
+   "s": "marla",
+   "t": "The rig! Flint, the rig is tipping!"
+  },
+  {
+   "s": "flint",
+   "t": "Pteryl, the parachute! WHERE is the parachute?"
+  },
+  {
+   "s": "narrator",
+   "t": "The rig topples off the cliff edge with both admins clinging to it. Far below: a splash, and a small voice shouting 'We'll be back!'"
+  },
+  {
+   "s": "rowan",
+   "t": "...Who IS that? Whatever. I had that covered. You were fine too, I guess."
+  }
+ ]
+}

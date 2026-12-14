@@ -1,0 +1,1124 @@
+{
+ "_comment": "The user's campaign plan for a later region (pasted 2026-12-12). NOT in the game yet: the Kindle Isles story must be finished and polished first (CLAUDE.md). Setting: three prehistoric 'acts' (Triassic, Jurassic, Cretaceous). Everything here must stay original; species ids below are the user's own names. When built, keep numbers in JSON under game/ and reuse the existing systems: Wardens = badge trainers, Primal Awakening = the Ascend/Primal system, primalWeather = an ability weather (18 s).",
+ "starters": [
+  {
+   "line": [
+    "kindlony",
+    "pyroraptor",
+    "calderaptor"
+   ],
+   "evoLevels": [
+    16,
+    36
+   ],
+   "primalWeather": "sun",
+   "archetype": "rushdown_striker"
+  },
+  {
+   "line": [
+    "finnyx",
+    "barysurge",
+    "tidalospine"
+   ],
+   "evoLevels": [
+    16,
+    36
+   ],
+   "primalWeather": "rain",
+   "archetype": "beam_zoner"
+  },
+  {
+   "line": [
+    "cycylo",
+    "thornkylo",
+    "seismokylo"
+   ],
+   "evoLevels": [
+    16,
+    36
+   ],
+   "primalWeather": "none",
+   "archetype": "quake_bruiser"
+  }
+ ],
+ "apexTrials": [
+  {
+   "order": 1,
+   "act": "Triassic",
+   "trainer_id": "warden_taro",
+   "grants_badge": "Flint Fang",
+   "biome_id": "triassic_canyon",
+   "aceLevel": 13,
+   "teamSize": 2,
+   "battle_mode": "TRAINER"
+  },
+  {
+   "order": 2,
+   "act": "Triassic",
+   "trainer_id": "warden_lyra",
+   "grants_badge": "Cycad Crest",
+   "biome_id": "triassic_canyon",
+   "aceLevel": 18,
+   "teamSize": 3,
+   "battle_mode": "TRAINER"
+  },
+  {
+   "order": 3,
+   "act": "Jurassic",
+   "trainer_id": "warden_neris",
+   "grants_badge": "Tide Fin",
+   "biome_id": "jurassic_fern",
+   "aceLevel": 24,
+   "teamSize": 3,
+   "battle_mode": "TRAINER"
+  },
+  {
+   "order": 4,
+   "act": "Jurassic",
+   "trainer_id": "warden_zephyr",
+   "grants_badge": "Gale Wing",
+   "biome_id": "jurassic_fern",
+   "aceLevel": 29,
+   "teamSize": 4,
+   "battle_mode": "TRAINER"
+  },
+  {
+   "order": 5,
+   "act": "Jurassic",
+   "trainer_id": "warden_ignis",
+   "grants_badge": "Magma Core",
+   "biome_id": "cretaceous_caldera",
+   "aceLevel": 35,
+   "teamSize": 4,
+   "battle_mode": "APEX_BOSS"
+  },
+  {
+   "order": 6,
+   "act": "Cretaceous",
+   "trainer_id": "warden_vespera",
+   "grants_badge": "Tar Crown",
+   "biome_id": "jurassic_fern",
+   "aceLevel": 42,
+   "teamSize": 5,
+   "battle_mode": "TRAINER"
+  },
+  {
+   "order": 7,
+   "act": "Cretaceous",
+   "trainer_id": "warden_boreas",
+   "grants_badge": "Glacier Horn",
+   "biome_id": "triassic_canyon",
+   "aceLevel": 47,
+   "teamSize": 5,
+   "battle_mode": "TRAINER"
+  },
+  {
+   "order": 8,
+   "act": "Cretaceous",
+   "trainer_id": "warden_rexa",
+   "grants_badge": "Apex Seal",
+   "biome_id": "cretaceous_caldera",
+   "aceLevel": 53,
+   "teamSize": 6,
+   "battle_mode": "APEX_BOSS"
+  }
+ ],
+ "storyMilestones": {
+  "primalUnlockFlag": "defeated_warden_ignis",
+  "meteorOmenFlag": "jurassic_faultline_shattered",
+  "finalBossId": "archon_kretas_skyfall",
+  "legendaries": [
+   "chicxular",
+   "pangaeon"
+  ]
+ },
+ "_battle_tower": "The real-time spec's match timer (4 min 3v3, 7 min 6v6) and Sudden Death (damage ramps to 4x in the last 25%) are reserved for a Battle Tower mode.",
+ "_placeholder_sprites": "The user also pasted ProceduralDinoSprites.gd: 32x32 8-direction procedural pixel SpriteFrames for the three starter lines (raptor / spino / ankylo archetypes, palettes per species, primal recolour). Useful only as placeholder art while a new region's real sprites are drawn; not added to the game.",
+ "encounterZones": {
+  "triassic_trail": {
+   "biome_id": "triassic_canyon",
+   "note": "Fern scrub outside Base Camp, Lv 3-6",
+   "table": [
+    [
+     "eosprint",
+     45,
+     3,
+     5
+    ],
+    [
+     "lystrobur",
+     30,
+     3,
+     6
+    ],
+    [
+     "cynopuff",
+     25,
+     4,
+     6
+    ]
+   ]
+  },
+  "redrock_canyon": {
+   "biome_id": "triassic_canyon",
+   "note": "Path to Trial 1 (Warden Taro), Lv 6-10",
+   "table": [
+    [
+     "plateocrag",
+     32,
+     7,
+     10
+    ],
+    [
+     "lystrobur",
+     28,
+     6,
+     9
+    ],
+    [
+     "cinderfang",
+     25,
+     7,
+     10
+    ],
+    [
+     "eosprint",
+     15,
+     6,
+     8
+    ]
+   ]
+  },
+  "cycad_oasis": {
+   "biome_id": "jurassic_fern",
+   "note": "Path to Trial 2 (Warden Lyra), Lv 9-13",
+   "table": [
+    [
+     "nothofin",
+     35,
+     9,
+     12
+    ],
+    [
+     "aetobark",
+     30,
+     10,
+     13
+    ],
+    [
+     "tanyspark",
+     20,
+     10,
+     13
+    ],
+    [
+     "cynopuff",
+     15,
+     9,
+     11
+    ]
+   ]
+  },
+  "faultline_ridge": {
+   "biome_id": "cretaceous_caldera",
+   "note": "Act I climax approach, Lv 12-16; postoclaw is the rare Act I apex",
+   "table": [
+    [
+     "cinderfang",
+     30,
+     12,
+     15
+    ],
+    [
+     "plateocrag",
+     25,
+     12,
+     15
+    ],
+    [
+     "pterogale",
+     25,
+     13,
+     16
+    ],
+    [
+     "tanyspark",
+     12,
+     12,
+     14
+    ],
+    [
+     "postoclaw",
+     8,
+     14,
+     16
+    ]
+   ]
+  },
+  "_format": "[species_id, weight, min_lvl, max_lvl]"
+ },
+ "openingScene": "Triassic Basin: Professor Ginkgo meets the player at the Base Camp entrance (auto trigger), the partner follower stays hidden until the starter is chosen.",
+ "starterCutscene": {
+  "professor": "Prof. Ginkgo",
+  "starter_level": 5,
+  "gifts": {
+   "amber_orb": 10,
+   "fern_salve": 5
+  },
+  "starters": [
+   {
+    "id": "kindlony",
+    "types": [
+     "Fire"
+    ],
+    "archetype": "Rushdown & clash striker",
+    "stats": [
+     50,
+     62,
+     45,
+     56,
+     44,
+     58
+    ],
+    "evo": [
+     16,
+     "pyroraptor"
+    ],
+    "moves": [
+     "dino_claw",
+     "flame_lunge",
+     "ember_beam",
+     "amber_guard"
+    ],
+    "rival_takes": "finnyx",
+    "learnset": [
+     [
+      1,
+      "flame_lunge"
+     ],
+     [
+      7,
+      "cinder_rush"
+     ],
+     [
+      12,
+      "magma_stream"
+     ],
+     [
+      20,
+      "pyroclast_drop"
+     ]
+    ],
+    "xp_yield": 64,
+    "catch_rate": 0.25,
+    "primal": false,
+    "_stats_order": "hp, atk, def, spa, spd, spe"
+   },
+   {
+    "id": "finnyx",
+    "types": [
+     "Water"
+    ],
+    "archetype": "Mid-range zoner & beam duelist",
+    "stats": [
+     56,
+     50,
+     52,
+     62,
+     54,
+     41
+    ],
+    "evo": [
+     16,
+     "barysurge"
+    ],
+    "moves": [
+     "dino_claw",
+     "hydro_torrent",
+     "amber_guard"
+    ],
+    "rival_takes": "cycylo",
+    "learnset": [
+     [
+      1,
+      "iron_tail_sweep"
+     ],
+     [
+      7,
+      "tethys_ward"
+     ],
+     [
+      12,
+      "hydro_torrent"
+     ],
+     [
+      20,
+      "geyser_rupture"
+     ]
+    ],
+    "xp_yield": 64,
+    "catch_rate": 0.25,
+    "primal": false,
+    "_stats_order": "hp, atk, def, spa, spd, spe"
+   },
+   {
+    "id": "cycylo",
+    "types": [
+     "Grass"
+    ],
+    "archetype": "Area-control tank & quake brawler",
+    "stats": [
+     60,
+     56,
+     64,
+     44,
+     52,
+     39
+    ],
+    "evo": [
+     16,
+     "thornkylo"
+    ],
+    "moves": [
+     "dino_claw",
+     "meteor_drop",
+     "amber_guard"
+    ],
+    "rival_takes": "kindlony",
+    "learnset": [
+     [
+      1,
+      "vine_cleave"
+     ],
+     [
+      7,
+      "amber_sap"
+     ],
+     [
+      12,
+      "spore_barrage"
+     ],
+     [
+      20,
+      "tectonic_slam"
+     ]
+    ],
+    "xp_yield": 64,
+    "catch_rate": 0.25,
+    "primal": false,
+    "_stats_order": "hp, atk, def, spa, spd, spe"
+   }
+  ],
+  "flow": [
+   "Auto-trigger at the camp entrance if no starter yet (or talk to him)",
+   "4 intro lines: faultlines glowing, wild surge, three hatchlings, pick one",
+   "Picker: three cards (animated preview, types, archetype, stats, pitch); selecting plays the cry; confirm button",
+   "Give starter (primal unlocks after Trial 5), set flags starter_chosen / rival_starter_id, give orbs and salves",
+   "Follower appears behind the player, checkpoint save to the active slot",
+   "Closing lines: partner follows you, Tab = Auto/Manual, time Guard to parry beams; rival Vex took the counter starter and went to Redrock Canyon (Warden Taro, Flint Fang Badge)",
+   "Talking again later: P = party, campfire = heal + box, then a badge-count hint"
+  ]
+ },
+ "species": {
+  "pyroraptor": {
+   "name": "Pyroraptor",
+   "era": "Cretaceous",
+   "types": [
+    "Fire"
+   ],
+   "stats": [
+    66,
+    84,
+    56,
+    74,
+    54,
+    76
+   ],
+   "_stats_order": "hp, atk, def, spa, spd, spe",
+   "xp_yield": 142,
+   "catch_rate": 0.15,
+   "evo": [
+    36,
+    "calderaptor"
+   ],
+   "learnset": [
+    [
+     1,
+     "flame_lunge"
+    ],
+    [
+     7,
+     "cinder_rush"
+    ],
+    [
+     12,
+     "magma_stream"
+    ],
+    [
+     22,
+     "pyroclast_drop"
+    ]
+   ]
+  },
+  "barysurge": {
+   "name": "Barysurge",
+   "era": "Jurassic",
+   "types": [
+    "Water"
+   ],
+   "stats": [
+    74,
+    64,
+    68,
+    84,
+    70,
+    50
+   ],
+   "_stats_order": "hp, atk, def, spa, spd, spe",
+   "xp_yield": 142,
+   "catch_rate": 0.15,
+   "evo": [
+    36,
+    "tidalospine"
+   ],
+   "learnset": [
+    [
+     1,
+     "iron_tail_sweep"
+    ],
+    [
+     7,
+     "tethys_ward"
+    ],
+    [
+     12,
+     "hydro_torrent"
+    ],
+    [
+     22,
+     "geyser_rupture"
+    ]
+   ]
+  },
+  "thornkylo": {
+   "name": "Thornkylo",
+   "era": "Jurassic",
+   "types": [
+    "Grass",
+    "Ground"
+   ],
+   "stats": [
+    80,
+    78,
+    86,
+    54,
+    66,
+    46
+   ],
+   "_stats_order": "hp, atk, def, spa, spd, spe",
+   "xp_yield": 142,
+   "catch_rate": 0.15,
+   "evo": [
+    36,
+    "seismokylo"
+   ],
+   "learnset": [
+    [
+     1,
+     "vine_cleave"
+    ],
+    [
+     7,
+     "amber_sap"
+    ],
+    [
+     12,
+     "spore_barrage"
+    ],
+    [
+     22,
+     "tectonic_slam"
+    ]
+   ],
+   "primal": false
+  },
+  "calderaptor": {
+   "name": "Calderaptor",
+   "era": "Cretaceous",
+   "types": [
+    "Fire",
+    "Dragon"
+   ],
+   "stats": [
+    82,
+    112,
+    72,
+    100,
+    68,
+    101
+   ],
+   "_stats_order": "hp, atk, def, spa, spd, spe",
+   "xp_yield": 240,
+   "catch_rate": 0.08,
+   "evo": null,
+   "learnset": [
+    [
+     1,
+     "flame_lunge"
+    ],
+    [
+     7,
+     "cinder_rush"
+    ],
+    [
+     12,
+     "magma_stream"
+    ],
+    [
+     22,
+     "pyroclast_drop"
+    ]
+   ],
+   "primal": true
+  },
+  "tidalospine": {
+   "name": "Tidalospine",
+   "era": "Cretaceous",
+   "types": [
+    "Water",
+    "Steel"
+   ],
+   "stats": [
+    102,
+    78,
+    92,
+    112,
+    94,
+    57
+   ],
+   "_stats_order": "hp, atk, def, spa, spd, spe",
+   "xp_yield": 240,
+   "catch_rate": 0.08,
+   "evo": null,
+   "learnset": [
+    [
+     1,
+     "iron_tail_sweep"
+    ],
+    [
+     7,
+     "tethys_ward"
+    ],
+    [
+     12,
+     "hydro_torrent"
+    ],
+    [
+     22,
+     "geyser_rupture"
+    ]
+   ],
+   "primal": true
+  },
+  "seismokylo": {
+   "name": "Seismokylo",
+   "era": "Cretaceous",
+   "types": [
+    "Grass",
+    "Ground"
+   ],
+   "stats": [
+    112,
+    108,
+    116,
+    68,
+    84,
+    47
+   ],
+   "_stats_order": "hp, atk, def, spa, spd, spe",
+   "xp_yield": 240,
+   "catch_rate": 0.08,
+   "evo": null,
+   "learnset": [
+    [
+     1,
+     "vine_cleave"
+    ],
+    [
+     7,
+     "amber_sap"
+    ],
+    [
+     12,
+     "spore_barrage"
+    ],
+    [
+     22,
+     "tectonic_slam"
+    ]
+   ],
+   "primal": true
+  },
+  "eosprint": {
+   "name": "Eosprint",
+   "era": "Triassic",
+   "types": [
+    "Normal",
+    "Ground"
+   ],
+   "stats": [
+    48,
+    58,
+    42,
+    36,
+    40,
+    76
+   ],
+   "_stats_order": "hp, atk, def, spa, spd, spe",
+   "ability": "swift_predator"
+  }
+ },
+ "moves": {
+  "_format": "type, category, power, cooldown s, range px, hitbox, windup/active/recovery s, knockback, status [id, chance], extras",
+  "flame_lunge": {
+   "type": "Fire",
+   "cat": "Physical",
+   "power": 85,
+   "cd": 2.8,
+   "range": 180,
+   "hitbox": "melee_lunge",
+   "timing": [
+    0.14,
+    0.24,
+    0.16
+   ],
+   "knockback": 240,
+   "status": [
+    "burn",
+    0.15
+   ],
+   "lunge_speed": 560
+  },
+  "magma_stream": {
+   "type": "Fire",
+   "cat": "Special",
+   "power": 95,
+   "cd": 4.4,
+   "range": 540,
+   "hitbox": "beam",
+   "timing": [
+    0.22,
+    1.45,
+    0.22
+   ],
+   "knockback": 190,
+   "status": [
+    "burn",
+    0.15
+   ],
+   "beam_width": 28,
+   "tick": 0.24
+  },
+  "pyroclast_drop": {
+   "type": "Fire",
+   "cat": "Special",
+   "power": 105,
+   "cd": 5.8,
+   "range": 380,
+   "hitbox": "aoe_telegraph",
+   "timing": [
+    0.2,
+    0.18,
+    0.2
+   ],
+   "knockback": 310,
+   "status": [
+    "burn",
+    0.2
+   ],
+   "aoe_radius": 72,
+   "aoe_delay": 0.85,
+   "aoe_kind": "meteor"
+  },
+  "cinder_rush": {
+   "type": "Fire",
+   "cat": "Status",
+   "power": 0,
+   "cd": 5.0,
+   "range": 120,
+   "hitbox": "stat_boost",
+   "timing": [
+    0.14,
+    0.18,
+    0.12
+   ],
+   "boost": [
+    "spe",
+    1
+   ],
+   "undodgeable": true
+  },
+  "hydro_torrent": {
+   "type": "Water",
+   "cat": "Special",
+   "power": 100,
+   "cd": 4.5,
+   "range": 560,
+   "hitbox": "beam",
+   "timing": [
+    0.24,
+    1.55,
+    0.22
+   ],
+   "knockback": 220,
+   "beam_width": 30,
+   "tick": 0.24
+  },
+  "geyser_rupture": {
+   "type": "Water",
+   "cat": "Special",
+   "power": 90,
+   "cd": 4.8,
+   "range": 420,
+   "hitbox": "aoe_telegraph",
+   "timing": [
+    0.18,
+    0.18,
+    0.2
+   ],
+   "knockback": 290,
+   "aoe_radius": 66,
+   "aoe_delay": 0.78,
+   "aoe_kind": "geyser"
+  },
+  "iron_tail_sweep": {
+   "type": "Steel",
+   "cat": "Physical",
+   "power": 80,
+   "cd": 3.0,
+   "range": 150,
+   "hitbox": "melee_lunge",
+   "timing": [
+    0.18,
+    0.24,
+    0.18
+   ],
+   "knockback": 390,
+   "lunge_speed": 420
+  },
+  "tethys_ward": {
+   "type": "Water",
+   "cat": "Status",
+   "power": 0,
+   "cd": 7.0,
+   "range": 120,
+   "hitbox": "protect",
+   "timing": [
+    0.05,
+    0.85,
+    0.12
+   ],
+   "undodgeable": true
+  },
+  "tectonic_slam": {
+   "type": "Ground",
+   "cat": "Physical",
+   "power": 105,
+   "cd": 5.2,
+   "range": 320,
+   "hitbox": "aoe_telegraph",
+   "timing": [
+    0.24,
+    0.2,
+    0.22
+   ],
+   "knockback": 340,
+   "aoe_radius": 86,
+   "aoe_delay": 0.88,
+   "aoe_kind": "quake"
+  },
+  "vine_cleave": {
+   "type": "Grass",
+   "cat": "Physical",
+   "power": 85,
+   "cd": 2.8,
+   "range": 170,
+   "hitbox": "melee_lunge",
+   "timing": [
+    0.16,
+    0.25,
+    0.17
+   ],
+   "knockback": 270,
+   "status": [
+    "flinch",
+    0.2
+   ],
+   "lunge_speed": 460
+  },
+  "spore_barrage": {
+   "type": "Grass",
+   "cat": "Special",
+   "power": 75,
+   "cd": 4.0,
+   "range": 460,
+   "hitbox": "beam",
+   "timing": [
+    0.2,
+    1.3,
+    0.2
+   ],
+   "knockback": 140,
+   "status": [
+    "sleep",
+    0.25
+   ],
+   "beam_width": 24,
+   "tick": 0.24
+  },
+  "amber_sap": {
+   "type": "Grass",
+   "cat": "Status",
+   "power": 0,
+   "cd": 8.0,
+   "range": 120,
+   "hitbox": "heal",
+   "timing": [
+    0.16,
+    0.2,
+    0.14
+   ],
+   "undodgeable": true
+  }
+ },
+ "rivalVex": {
+  "stages": {
+   "1": {
+    "where": "Redrock Trail",
+    "ace_lv": 9,
+    "support": [
+     "eosprint",
+     7
+    ]
+   },
+   "2": {
+    "where": "Continental Drift Bridge",
+    "ace_lv": 34,
+    "primal": true
+   },
+   "3": {
+    "where": "Apex League",
+    "ace_lv": 58
+   }
+  },
+  "ace": "the counter to the player's starter, evolving one stage per act (chains kindlony>pyroraptor>calderaptor, finnyx>barysurge>tidalospine, cycylo>thornkylo>seismokylo)",
+  "ace_holds": "quick_feather",
+  "phase": {
+   "at_hp": 0.55,
+   "callout": "ENOUGH WARM-UP! FULL SPEED!",
+   "boost": [
+    "spe",
+    1
+   ]
+  },
+  "lines": {
+   "1_pre": [
+    "Taunts the player for leaning on Auto mode",
+    "Says the professor handed them the type counter; tests the player's Guard timing"
+   ],
+   "1_post": "Admits the player can time a clash; meet again on the bridge",
+   "2_pre": "Has unlocked Primal Resonance",
+   "2_post": "The faultline sky is turning red; meet at the Caldera with all eight seals"
+  }
+ },
+ "habitatsAndProceduralArt": {
+  "_note": "From the user's 2026-12-12 pastes (ProceduralMesozoicTileSet, ProceduralArenaBackdrops, OverworldWildSpawner, habitat palettes). Kindle Isles keeps its painted tiles and arenas; these are for the Primal Eras region.",
+  "habitats": [
+   "canyon",
+   "fern",
+   "shore",
+   "water",
+   "caldera"
+  ],
+  "habitatTint": {
+   "canyon": "#6e442c",
+   "fern": "#2d4f34",
+   "shore": "#4c6b58",
+   "water": "#1e4d6b",
+   "caldera": "#3d2222"
+  },
+  "habitatWeather": {
+   "caldera": "sun",
+   "water": "rain"
+  },
+  "biomeToHabitat": {
+   "triassic_canyon": "canyon",
+   "jurassic_fern": "fern",
+   "cretaceous_caldera": "caldera"
+  },
+  "spawners": "one spawner per habitat area; critters wander only on tiles of their own habitat (tile custom data 'habitat' + 'walkable'); 4 active max, respawn every 4 s, 160-680 px from the player, 72 px apart",
+  "tileAtlas": "32x32 tiles, rows = habitats, columns = ground A, ground B, path, wall, prop, accent",
+  "arenaBackdrop": "320x180 at 4x: banded sky, two ridge silhouettes per habitat, perspective floor, ring, corner props",
+  "gridCatalog": "MesozoicGrid species catalog (era, stage, archetype, popularity) for kindlony..pangaeon; Kindle Isles uses data/grid.json clues instead"
+ },
+ "arenaPresets": {
+  "_note": "From the user's ArenaEnvironment design (2026-12-12). Kindle Isles already uses the engine side: world/arenas.json layers/ground/hazards/bounds/omen + scripts/view/arena_env.gd + tools/split-arenas.py. For this region: paint one backdrop per preset with tools/make-scenery.py, split it, and add these entries.",
+  "wild": {
+   "canyon": {
+    "bounds": [
+     140,
+     240,
+     1000,
+     340
+    ],
+    "ground": "dust",
+    "look": "Redrock dust floor, flat-top mesas, warm amber haze"
+   },
+   "fern": {
+    "bounds": [
+     150,
+     245,
+     980,
+     335
+    ],
+    "ground": "leaf",
+    "look": "Mossy clearing ringed by cycad fronds, drifting green spores"
+   },
+   "shore": {
+    "bounds": [
+     140,
+     245,
+     1000,
+     335
+    ],
+    "ground": "dust",
+    "look": "Warm sand floor, animated turquoise waterline along the back rim"
+   },
+   "water": {
+    "bounds": [
+     135,
+     240,
+     1010,
+     345
+    ],
+    "ground": "splash",
+    "look": "Wide shallow reef, rippling sunlight caustics"
+   },
+   "caldera": {
+    "bounds": [
+     175,
+     255,
+     930,
+     315
+    ],
+    "ground": "ash",
+    "look": "Tighter basalt floor rimmed with glowing lava fissures",
+    "hazard": "vent Fire, 2 per wave (3 in Sudden Death)"
+   },
+   "tar_pit": {
+    "bounds": [
+     155,
+     250,
+     970,
+     325
+    ],
+    "ground": "splash",
+    "look": "Twilight mire, bubbling outer pitch pools",
+    "hazard": "slow 0.78"
+   },
+   "glacier": {
+    "bounds": [
+     145,
+     245,
+     990,
+     335
+    ],
+    "ground": "snow",
+    "look": "Cracked pale ice shelf, snowy peaks, drifting snow"
+   },
+   "amber_cave": {
+    "bounds": [
+     170,
+     255,
+     940,
+     315
+    ],
+    "ground": "stone",
+    "look": "Crystal cavern lit by pulsing amber veins"
+   }
+  },
+  "situational": {
+   "apex_sanctum": {
+    "trigger": "mode APEX_BOSS",
+    "bounds": [
+     160,
+     245,
+     960,
+     330
+    ],
+    "look": "Carved amphitheatre ring with fossil totems, biome accent"
+   },
+   "rival_trail": {
+    "trigger": "is_rival_battle",
+    "bounds": [
+     145,
+     268,
+     990,
+     285
+    ],
+    "look": "Narrow sunset canyon/bridge lane"
+   },
+   "battle_tower": {
+    "trigger": "mode BATTLE_TOWER",
+    "bounds": [
+     160,
+     250,
+     960,
+     325
+    ],
+    "look": "Stone-and-amber platform; sky climbs every 3 floors; crimson storm on every 5th-floor boss"
+   },
+   "coliseum": {
+    "trigger": "mode CATCH_EVOLVE",
+    "bounds": [
+     150,
+     245,
+     980,
+     335
+    ],
+    "look": "Tournament floor, chalk lanes, pennants, Grand Final spotlights"
+   },
+   "dojo": {
+    "trigger": "mode DOJO",
+    "look": "Courtyard with range rings (180 close / 350 mid / 540 long in that game's units)"
+   },
+   "meteor_omen": {
+    "trigger": "story_flags.jurassic_faultline_shattered",
+    "look": "Crimson sky rift, red horizon tint, diagonal meteor streaks over outdoor arenas"
+   }
+  },
+  "weatherTints": {
+   "sun": [
+    1.12,
+    0.96,
+    0.84
+   ],
+   "rain": [
+    0.8,
+    0.9,
+    1.06
+   ],
+   "hail": [
+    0.86,
+    0.96,
+    1.12
+   ],
+   "ash": [
+    0.94,
+    0.86,
+    0.78
+   ]
+  },
+  "suddenDeath": "Battle Tower only: deepen the horizon, speed up embers and wind, pulse the boundary with the music (not with Calm Camera)."
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.12.2",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "width": 10,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "nextlayerid": 8,
+ "nextobjectid": 6,
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "source": "tiles.tsj"
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 10,
+   "height": 8,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    12,
+    12,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    12,
+    12,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    12,
+    12,
+    10,
+    10,
+    13,
+    13,
+    13,
+    10,
+    10,
+    10,
+    12,
+    12,
+    10,
+    10,
+    13,
+    13,
+    13,
+    10,
+    10,
+    20,
+    12,
+    12,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "id": 2,
+   "name": "objects",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#a0a0a0",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "id": 1,
+     "name": "bed",
+     "type": "object",
+     "x": 16,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "bed"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "tv",
+     "type": "object",
+     "x": 96,
+     "y": 32,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "tv"
+      },
+      {
+       "name": "interact",
+       "type": "string",
+       "value": "{\"scene\": \"tv\"}"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "name": "bookshelf",
+     "type": "object",
+     "x": 64,
+     "y": 16,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "bookshelf"
+      },
+      {
+       "name": "interact",
+       "type": "string",
+       "value": "{\"text\": \"Books about critters, weather and farming. One is called 'Resonance for Beginners'.\"}"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "name": "plant",
+     "type": "object",
+     "x": 128,
+     "y": 32,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "plant"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "warps",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#ff4040",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "id": 5,
+     "name": "farmhouse_ground",
+     "type": "warp",
+     "x": 128,
+     "y": 80,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "farmhouse_ground"
+      },
+      {
+       "name": "pos",
+       "type": "string",
+       "value": "[9, 2]"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "at"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "npcs",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#40c0ff",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": []
+  },
+  {
+   "id": 5,
+   "name": "trainers",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#ffa020",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": []
+  },
+  {
+   "id": 6,
+   "name": "triggers",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#c040ff",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": []
+  },
+  {
+   "id": 7,
+   "name": "signs",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#40ff80",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": []
+  }
+ ],
+ "properties": [
+  {
+   "name": "name",
+   "type": "string",
+   "value": "Loft bedroom"
+  },
+  {
+   "name": "auto",
+   "type": "string",
+   "value": "[{\"script\": \"wake_up\", \"unless\": \"woke\"}]"
+  },
+  {
+   "name": "music",
+   "type": "string",
+   "value": "music_town"
+  },
+  {
+   "name": "outdoor",
+   "type": "bool",
+   "value": false
+  },
+  {
+   "name": "battle_bg",
+   "type": "string",
+   "value": "{\"default\": \"farmhouse_room\"}"
+  },
+  {
+   "name": "region",
+   "type": "string",
+   "value": "kindle"
+  },
+  {
+   "name": "_keys",
+   "type": "string",
+   "value": "[\"id\", \"name\", \"w\", \"h\", \"objects\", \"warps\", \"npcs\", \"trainers\", \"triggers\", \"signs\", \"auto\", \"music\", \"outdoor\", \"battle_bg\", \"region\", \"tiles\"]"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "sanctum_sylveris",
+ "name": "Primeval Astral Canopy",
+ "w": 16,
+ "h": 20,
+ "outdoor": true,
+ "music": "music_legend",
+ "battle_bg": {
+  "default": "amber_pillar"
+ },
+ "region": "kindle",
+ "objects": [
+  {
+   "sprite": "sylveris_statue",
+   "at": [
+    7,
+    3
+   ],
+   "w": 2,
+   "h": 1,
+   "interact": {
+    "script": "legend_sylveris"
+   },
+   "hide_flag": "caught_sylveris"
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    3,
+    4
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    11,
+    4
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    4,
+    9
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    10,
+    9
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    4,
+    14
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    10,
+    14
+   ],
+   "w": 2,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    7,
+    19
+   ],
+   "to": "hearthmoor",
+   "pos": [
+    14,
+    12
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    19
+   ],
+   "to": "hearthmoor",
+   "pos": [
+    14,
+    12
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "tiles": [
+  "~~~~~~~~~~~~~~~~",
+  "~~..********..~~",
+  "~~.*ssssssss*.~~",
+  "~~.*s......s*.~~",
+  "~~.*s.*..*.s*.~~",
+  "~~.*s......s*.~~",
+  "~~.*ssssssss*.~~",
+  "~~~~.*s==s*.~~~~",
+  "~~~~.*s==s*.~~~~",
+  "~~~..*s==s*..~~~",
+  "~~~..*s==s*..~~~",
+  "~~~~.*s==s*.~~~~",
+  "~~~~.*s==s*.~~~~",
+  "~~~..*s==s*..~~~",
+  "~~~..*s==s*..~~~",
+  "~~~~.*s==s*.~~~~",
+  "~~~~.*s==s*.~~~~",
+  "~~~~.*s==s*.~~~~",
+  "~~~~.*ssss*.~~~~",
+  "~~~~~~.mm.~~~~~~"
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "id": "route4",
+ "name": "Route 4 · Tarbog Walkways",
+ "w": 22,
+ "h": 48,
+ "objects": [
+  {
+   "sprite": "tree",
+   "at": [
+    17,
+    30
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    30
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    18,
+    5
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    3
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    18,
+    44
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    13,
+    26
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    11,
+    45
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Route 4. Tarbog Walkways. North: Bogstilt. Critters hide in the reed beds."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    9,
+    47
+   ],
+   "to": "mire_landing",
+   "pos": [
+    9,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    10,
+    47
+   ],
+   "to": "mire_landing",
+   "pos": [
+    10,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    0
+   ],
+   "to": "lanternmire",
+   "pos": [
+    15,
+    26
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    9,
+    0
+   ],
+   "to": "lanternmire",
+   "pos": [
+    16,
+    26
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "r4_ranger",
+   "sprite": "npc_blaze",
+   "at": [
+    8,
+    35
+   ],
+   "facing": "up",
+   "script": "r4_ranger_talk"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "r4_mystic",
+   "name": "Mystic Faye",
+   "sprite": "npc_mystic",
+   "at": [
+    5,
+    30
+   ],
+   "facing": "down",
+   "sight": 4,
+   "team": [
+    [
+     "wisplet",
+     16
+    ],
+    [
+     "gloomoth",
+     17
+    ]
+   ],
+   "intro": "r4_mystic_intro",
+   "defeat": "r4_mystic_defeat",
+   "money": 510
+  },
+  {
+   "id": "r4_bug",
+   "name": "Bug Catcher Lin",
+   "sprite": "npc_kid",
+   "at": [
+    14,
+    18
+   ],
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    [
+     "gloomoth",
+     16
+    ],
+    [
+     "ambersting",
+     17
+    ]
+   ],
+   "intro": "r4_bug_intro",
+   "defeat": "r4_bug_defeat",
+   "money": 480
+  },
+  {
+   "id": "r4_fisher",
+   "name": "Fisher Nell's Cousin Bo",
+   "sprite": "npc_tide",
+   "at": [
+    9,
+    8
+   ],
+   "facing": "down",
+   "sight": 3,
+   "team": [
+    [
+     "finnip",
+     17
+    ],
+    [
+     "shellguard",
+     17
+    ],
+    [
+     "tidecaller",
+     18
+    ]
+   ],
+   "intro": "r4_fisher_intro",
+   "defeat": "r4_fisher_defeat",
+   "money": 540
+  },
+  {
+   "id": "r4_grunt",
+   "name": "Team Talon Grunt",
+   "sprite": "talon_grunt",
+   "at": [
+    5,
+    22
+   ],
+   "facing": "right",
+   "sight": 5,
+   "team": [
+    [
+     "raptling",
+     17
+    ],
+    [
+     "gloomoth*",
+     17
+    ]
+   ],
+   "intro": "r4_grunt_intro",
+   "defeat": "r4_grunt_defeat",
+   "money": 520,
+   "forced": true
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "fog",
+ "outdoor": true,
+ "battle_bg": {
+  "reeds": "route_forest",
+  "default": "route_forest"
+ },
+ "region": "kindle",
+ "encounters": "route4",
+ "tiles": [
+  "ooooooooBBoooooooooooo",
+  "ooooooooBBoooooooooooo",
+  "ooooooooBBouuuuuuooooo",
+  "ooooooooBBoueeeeuooooo",
+  "ooooooooBBoueeeeuooooo",
+  "ooooooooBBoueeeeuooooo",
+  "ooooooooBBouuuuuuooooo",
+  "ooooooooBBooBooooooooo",
+  "ooooooooBBBBBBBBoooooo",
+  "ooooooooBBBBBBBBoooooo",
+  "ooooooooooooooBBoooooo",
+  "ooooooooooooooBBoooooo",
+  "ouuuuuuuooooooBBoooooo",
+  "ouBBBBBuooooooBBoooooo",
+  "oueeeeeuooooooBBuuuuuo",
+  "oueeeeBBBBBBBBBBueeeuo",
+  "oueeeeeuooooooBBueeeuo",
+  "ouuuuuuuooooooBBueeeuo",
+  "ooooooooooooooBBueeeuo",
+  "ooooooooooooooBBueeeuo",
+  "ooooooooooooooBBuuuuuo",
+  "ooooooooooooooBBoooooo",
+  "ooooBBBBBBBBBBBBoooooo",
+  "ooooBBBBBBBBBBBBoooooo",
+  "ooooBBoooooooooooooooo",
+  "ooooBBoooooooooooooooo",
+  "ooooBBuuuuuuoooooooooo",
+  "ooooBBueeeeuoooooooooo",
+  "ooooBBueeeeuoooooooooo",
+  "ooooBBueeeeuoooooooooo",
+  "ooooBBuuuuuuoooooooooo",
+  "ooooBBoooooooooooooooo",
+  "ooooBBoooooooooooooooo",
+  "ooooBBoooooooooooooooo",
+  "ooooBBBBBBBooooooooooo",
+  "ooooBBBBBBBBBooooooooo",
+  "oooooooooouuuuuuuooooo",
+  "oooooooooooueeeeuooooo",
+  "oooooooooooueeeeuooooo",
+  "oooooooooooueeeeuooooo",
+  "ouuuuuuooBBuuuuuuooooo",
+  "oueeeeuBBBBooooooooooo",
+  "oueeeeuooBBooooooooooo",
+  "ouuuuuuooBBooooooooooo",
+  "oooooooooBBooooooooooo",
+  "oooooooooBBooooooooooo",
+  "oooooooooBBooooooooooo",
+  "oooooooooBBooooooooooo"
+ ]
+}

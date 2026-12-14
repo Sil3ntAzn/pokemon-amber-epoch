@@ -1,0 +1,116 @@
+{
+ "id": "lantern_ruins",
+ "name": "Sunken Mirestones",
+ "w": 18,
+ "h": 14,
+ "objects": [
+  {
+   "sprite": "rock",
+   "at": [
+    8,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    10,
+    7
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    9,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Carvings cover the wall: three huge beasts with long tails stand around a crowned peak. The charcoal is still fresh where someone took a rubbing."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    17,
+    7
+   ],
+   "to": "lanternmire",
+   "pos": [
+    1,
+    9
+   ],
+   "facing": "right"
+  },
+  {
+   "at": [
+    17,
+    8
+   ],
+   "to": "lanternmire",
+   "pos": [
+    1,
+    10
+   ],
+   "facing": "right"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "vesper_ruins",
+   "sprite": "vesper",
+   "at": [
+    7,
+    5
+   ],
+   "facing": "right",
+   "unless": "c2_vesper_seen",
+   "script": "idle_vesper"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    12,
+    6,
+    1,
+    4
+   ],
+   "script": "c2_vesper_go",
+   "unless": "c2_vesper_seen"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "fog",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "sanctum_spirit"
+ },
+ "region": "kindle",
+ "encounters": "lantern_ruins",
+ "tiles": [
+  "ZZZZZZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZZZZZZ",
+  "ZssssssssssssssssZ",
+  "ZssssssssssssZZssZ",
+  "ZssZZssssssssZZssZ",
+  "ZssZZssssssssssssZ",
+  "Zsssssssssssssssss",
+  "Zsssssssssssssssss",
+  "ZssssssssssssssssZ",
+  "ZsesssZZZZZZsseeeZ",
+  "ZsessssssssssseeeZ",
+  "ZsessssssssssseeeZ",
+  "ZZZZZZZZZZZZZZZZZZ"
+ ]
+}

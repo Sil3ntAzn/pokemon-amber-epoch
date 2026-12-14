@@ -1,0 +1,243 @@
+{
+ "id": "accord_warehouse",
+ "name": "Pact Timber Store",
+ "w": 20,
+ "h": 16,
+ "objects": [
+  {
+   "sprite": "crate",
+   "at": [
+    3,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    4,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    8,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    12,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    13,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    16,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    3,
+    12
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    4,
+    12
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    15,
+    11
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    16,
+    12
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_lab_servers",
+   "at": [
+    2,
+    1
+   ],
+   "w": 3,
+   "h": 1
+  },
+  {
+   "sprite": "if2_lab_desk",
+   "at": [
+    6,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_lab_shelf",
+   "at": [
+    15,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_lab_shelf",
+   "at": [
+    17,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    2,
+    13
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    17,
+    13
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    0,
+    7
+   ],
+   "to": "lanternmire",
+   "pos": [
+    32,
+    9
+   ],
+   "facing": "left"
+  },
+  {
+   "at": [
+    0,
+    8
+   ],
+   "to": "lanternmire",
+   "pos": [
+    32,
+    10
+   ],
+   "facing": "left"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lys_wh",
+   "sprite": "lys",
+   "at": [
+    6,
+    8
+   ],
+   "facing": "right",
+   "if": "c2_vesper_seen",
+   "unless": "ch2_done",
+   "script": "idle_lys"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    9,
+    5,
+    1,
+    7
+   ],
+   "script": "c2_morrowisp_go",
+   "unless": "ch2_done",
+   "if": "c2_vesper_seen"
+  },
+  {
+   "rect": [
+    3,
+    6,
+    1,
+    4
+   ],
+   "script": "warehouse_locked",
+   "unless": "c2_vesper_seen"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "fog",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "sanctum_spirit"
+ },
+ "region": "kindle",
+ "tiles": [
+  "NNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "MMMMMMMMMMMMMMMMMMMN",
+  "MMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NMMMMMMMMMMMMMMMMMMN",
+  "NNNNNNNNNNNNNNNNNNNN"
+ ]
+}

@@ -1,0 +1,449 @@
+{
+ "_comment": "Battle backdrops by place x battle kind. img = art/arenas/<img>.png. intro: wild | trainer | warden | primal. ring: draw a worn ring and area markers (trainer battles). tint per time of day is applied by the view.",
+ "route_grass": {
+  "img": "route_grass",
+  "ambient": "petals",
+  "weather": "clear",
+  "music": "music_battle",
+  "ground": "dust"
+ },
+ "route_forest": {
+  "img": "route_forest",
+  "ambient": "petals",
+  "weather": "clear",
+  "music": "music_battle",
+  "ground": "leaf"
+ },
+ "town_edge": {
+  "img": "town_edge",
+  "ambient": "petals",
+  "weather": "clear",
+  "music": "music_battle",
+  "ground": "dust"
+ },
+ "route_path": {
+  "img": "route_path",
+  "ambient": "petals",
+  "weather": "clear",
+  "music": "music_battle",
+  "ground": "dust"
+ },
+ "town_square": {
+  "img": "town_square",
+  "ambient": "petals",
+  "weather": "clear",
+  "music": "music_battle",
+  "ground": "dust"
+ },
+ "barn_lab": {
+  "img": "barn_lab",
+  "ambient": "",
+  "weather": "clear",
+  "music": "music_battle",
+  "indoor": true,
+  "ground": "wood"
+ },
+ "farmhouse_room": {
+  "img": "farmhouse_room",
+  "ambient": "",
+  "weather": "clear",
+  "music": "music_battle",
+  "indoor": true,
+  "ground": "wood"
+ },
+ "warden_meadow": {
+  "img": "warden_meadow",
+  "ambient": "petals",
+  "weather": "clear",
+  "music": "music_warden",
+  "banner": "#5fb83c",
+  "crowd": true,
+  "ground": "leaf"
+ },
+ "lair_pyrrhosk": {
+  "img": "lair_pyrrhosk",
+  "ambient": "ash",
+  "weather": "sun",
+  "music": "music_boss",
+  "epic": {
+   "color": "#ff7a2a"
+  },
+  "name": "Magma Chamber",
+  "ground": "ash"
+ },
+ "kinds": {
+  "wild": {
+   "intro": "wild"
+  },
+  "trainer": {
+   "intro": "trainer",
+   "ring": true
+  },
+  "rival": {
+   "intro": "trainer",
+   "ring": true
+  },
+  "warden": {
+   "intro": "warden"
+  },
+  "primal": {
+   "intro": "primal"
+  }
+ },
+ "time_tint": {
+  "day": "#ffffff",
+  "evening": "#ffd8bf",
+  "night": "#8c96d9"
+ },
+ "sanctum_ember": {
+  "img": "sanctum_ember",
+  "name": "Molten Sanctum",
+  "ambient": "ember",
+  "weather": "sun",
+  "music": "music_boss",
+  "epic": {
+   "color": "#ff7a2a"
+  },
+  "ground": "ash",
+  "hazards": [
+   {
+    "kind": "vent",
+    "type": "Fire",
+    "r": 62,
+    "period": 7.5,
+    "warn": 1.3,
+    "frac": 0.07,
+    "count": 2,
+    "offset": 1.5,
+    "color": "#ff6a2a"
+   }
+  ],
+  "bounds": [
+   0.07,
+   0.12,
+   0.86,
+   0.8
+  ]
+ },
+ "sanctum_tide": {
+  "img": "sanctum_tide",
+  "name": "Pearl Grotto",
+  "ambient": "bubbles",
+  "weather": "rain",
+  "music": "music_boss",
+  "epic": {
+   "color": "#7ae0ff"
+  },
+  "ground": "splash",
+  "hazards": [
+   {
+    "kind": "slow",
+    "x": 0.2,
+    "y": 0.28,
+    "r": 110,
+    "mult": 0.72,
+    "color": "#2a7fb8"
+   },
+   {
+    "kind": "slow",
+    "x": 0.8,
+    "y": 0.74,
+    "r": 110,
+    "mult": 0.72,
+    "color": "#2a7fb8"
+   }
+  ]
+ },
+ "sanctum_storm": {
+  "img": "sanctum_storm",
+  "name": "Thunder Spire",
+  "ambient": "sparks",
+  "weather": "storm",
+  "music": "music_boss",
+  "epic": {
+   "color": "#ffe14a"
+  },
+  "ground": "stone",
+  "hazards": [
+   {
+    "kind": "vent",
+    "type": "Electric",
+    "r": 58,
+    "period": 8.5,
+    "warn": 1.2,
+    "frac": 0.06,
+    "count": 2,
+    "offset": 2.0,
+    "color": "#ffe14a"
+   }
+  ],
+  "bounds": [
+   0.07,
+   0.12,
+   0.86,
+   0.8
+  ]
+ },
+ "sanctum_frost": {
+  "img": "sanctum_frost",
+  "name": "Rime Cathedral",
+  "ambient": "snow",
+  "weather": "hail",
+  "music": "music_boss",
+  "epic": {
+   "color": "#bfe8ff"
+  },
+  "ground": "snow",
+  "hazards": [
+   {
+    "kind": "vent",
+    "type": "Ice",
+    "r": 60,
+    "period": 9,
+    "warn": 1.4,
+    "frac": 0.06,
+    "count": 2,
+    "offset": 3.0,
+    "color": "#bfe8ff"
+   }
+  ],
+  "bounds": [
+   0.07,
+   0.12,
+   0.86,
+   0.8
+  ]
+ },
+ "sanctum_stone": {
+  "img": "sanctum_stone",
+  "name": "Amber Temple",
+  "ambient": "dust",
+  "weather": "clear",
+  "music": "music_boss",
+  "epic": {
+   "color": "#e8b860"
+  },
+  "ground": "stone",
+  "hazards": [
+   {
+    "kind": "vent",
+    "type": "Rock",
+    "r": 60,
+    "period": 9,
+    "warn": 1.4,
+    "frac": 0.07,
+    "count": 2,
+    "offset": 2.5,
+    "color": "#c9a86a"
+   }
+  ]
+ },
+ "sanctum_grove": {
+  "img": "sanctum_grove",
+  "name": "Elder Grove",
+  "ambient": "petals",
+  "weather": "clear",
+  "music": "music_boss",
+  "epic": {
+   "color": "#9cff8a"
+  },
+  "ground": "leaf",
+  "hazards": [
+   {
+    "kind": "slow",
+    "x": 0.5,
+    "y": 0.84,
+    "r": 130,
+    "mult": 0.78,
+    "color": "#4f7a2a"
+   }
+  ]
+ },
+ "sanctum_spirit": {
+  "img": "sanctum_spirit",
+  "name": "Veil Shrine",
+  "ambient": "wisps",
+  "weather": "clear",
+  "music": "music_boss",
+  "epic": {
+   "color": "#c89cff"
+  },
+  "ground": "stone"
+ },
+ "sanctum_sky": {
+  "img": "sanctum_sky",
+  "name": "Starfall Crater",
+  "ambient": "stars",
+  "weather": "clear",
+  "music": "music_boss",
+  "epic": {
+   "color": "#ffd7f0"
+  },
+  "ground": "stone"
+ },
+ "talon_summit": {
+  "img": "talon_summit",
+  "name": "Talon Summit",
+  "ambient": "ash",
+  "weather": "storm",
+  "music": "music_talon_boss",
+  "epic": {
+   "color": "#ff3a4a"
+  },
+  "ground": "ash"
+ },
+ "council_hall": {
+  "img": "council_hall",
+  "name": "Council Hall",
+  "ambient": "motes",
+  "weather": "clear",
+  "music": "music_council",
+  "epic": {
+   "color": "#9a8cff"
+  },
+  "ground": "stone"
+ },
+ "champion_hall": {
+  "img": "champion_hall",
+  "name": "Hall of the First Flame",
+  "ambient": "motes",
+  "weather": "clear",
+  "music": "music_champion",
+  "epic": {
+   "color": "#ffd84a"
+  },
+  "ground": "stone"
+ },
+ "tower_summit": {
+  "img": "tower_summit",
+  "name": "Strata Summit",
+  "ambient": "motes",
+  "weather": "clear",
+  "music": "music_tower_boss",
+  "epic": {
+   "color": "#7ad8c8"
+  },
+  "ground": "stone"
+ },
+ "_epic": "epic: grand arena (legendaries, boss trainers): animated light shafts, rising motes, a glowing seal under the foe, vignette pulse (arena_view.gd). epic_by_type picks a legend's sanctum by its first type; epic_kinds picks one by battle kind.",
+ "epic_by_type": {
+  "Fire": "sanctum_ember",
+  "Ground": "sanctum_stone",
+  "Rock": "sanctum_stone",
+  "Water": "sanctum_tide",
+  "Ice": "sanctum_frost",
+  "Electric": "sanctum_storm",
+  "Steel": "sanctum_storm",
+  "Grass": "sanctum_grove",
+  "Bug": "sanctum_grove",
+  "Ghost": "sanctum_spirit",
+  "Dark": "sanctum_spirit",
+  "Psychic": "sanctum_tide",
+  "Fairy": "sanctum_sky",
+  "Dragon": "sanctum_sky",
+  "Flying": "sanctum_sky",
+  "default": "sanctum_sky"
+ },
+ "epic_by_id": {
+  "pyrrhosk": "lair_pyrrhosk",
+  "nacrelle": "sanctum_tide",
+  "echo": "sanctum_spirit"
+ },
+ "epic_kinds": {
+  "champion": "champion_hall",
+  "elite": "council_hall",
+  "talon_boss": "talon_summit",
+  "tower_boss": "tower_summit"
+ },
+ "boss_music": {
+  "Hale": "music_hale"
+ },
+ "_music": "Legends play music_legend_<id> if it exists (tools/make-sounds.py THEMES: each mood-matched). boss_music: a trainer whose name contains the key gets that theme.",
+ "coliseum": {
+  "img": "coliseum",
+  "name": "Cup Coliseum",
+  "ambient": "motes",
+  "weather": "clear",
+  "music": "music_battle",
+  "ground": "stone",
+  "markings": "coliseum"
+ },
+ "rival_trail": {
+  "img": "rival_trail",
+  "name": "Cliffside Trail",
+  "ambient": "dust",
+  "weather": "clear",
+  "music": "music_battle",
+  "ground": "dust",
+  "bounds": [
+   0.04,
+   0.24,
+   0.92,
+   0.56
+  ],
+  "wind": true
+ },
+ "_layers": "Depth stack (art/arenas/layers, made by tools/split-arenas.py): far = scenery ring drawn behind with a slow drift, floor = the open ground, front = props nearest the camera drawn over the critters. ground = footstep particles (dust, leaf, splash, ash, snow, stone, wood). hazards: slow {x,y,r,mult} pools; vent {type,r,period,warn,frac,count} eruptions (under one critter, the rest spread; guard blocks; type chart applies). bounds = [x,y,w,h] of the field to fight on. markings: coliseum chalk lanes. omen: sky tint between two story flags.",
+ "layers": {
+  "far_drift": 0.05,
+  "front_drift": 0.09,
+  "max_shift": 12.0,
+  "far_scale": 1.03,
+  "floor_dim": 0.94,
+  "weather_fade": 0.6,
+  "weather_tint": {
+   "clear": "#ffffff",
+   "sun": "#fff0dc",
+   "rain": "#d6e2f2",
+   "storm": "#c2c8dc",
+   "sandstorm": "#f2e0c2",
+   "snow": "#e6f0ff",
+   "fog": "#dcdce4"
+  },
+  "ground_by_img": {
+   "meadow": "leaf",
+   "ember": "ash",
+   "swamp": "splash",
+   "frozen": "snow",
+   "storm": "splash",
+   "desert": "dust",
+   "crown": "stone"
+  },
+  "ground_colors": {
+   "dust": "#c9a27a",
+   "leaf": "#7fb34a",
+   "splash": "#bfefff",
+   "ash": "#ff8a3a",
+   "snow": "#f2f8ff",
+   "stone": "#bdb4a6",
+   "wood": "#a07850"
+  },
+  "footstep_stride": 34.0,
+  "dash_burst": 8,
+  "dojo_ranges": [
+   {
+    "r": 56,
+    "label": "CLOSE (melee)",
+    "color": "#ff8a65"
+   },
+   {
+    "r": 120,
+    "label": "MID (bursts)",
+    "color": "#ffd54f"
+   },
+   {
+    "r": 230,
+    "label": "LONG (beams, sprays)",
+    "color": "#38e8ff"
+   }
+  ]
+ },
+ "omen": {
+  "from": "ch6_done",
+  "until": "ch7_done",
+  "sky": "#c0283a",
+  "strength": 0.38,
+  "streaks": 16,
+  "floor_strength": 0.14
+ }
+}

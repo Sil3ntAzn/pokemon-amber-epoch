@@ -1,0 +1,546 @@
+{
+ "_comment": "Story mode: The Resonance Circuit (docs/STORY.md). Each chapter is a list of steps run in order by scripts/core/story.gd: scene (dialogue), starter (choose Pip), rounds (shop + Circuit battles), battle (an encounter; the shop opens first), reward (badge -> shop tier, Primal joins). Progress is saved after every step.",
+ "title": "The Resonance Circuit",
+ "circuit_names": [
+  "Circuit Hopeful Ada",
+  "Circuit Rookie Pell",
+  "Circuit Ace Mora",
+  "Circuit Veteran Quill",
+  "Circuit Duelist Sef",
+  "Circuit Ranger Vin",
+  "Circuit Scholar Ilo",
+  "Circuit Diver Kaz"
+ ],
+ "starters": [
+  "rexlet",
+  "finnip",
+  "trikelet"
+ ],
+ "arenas": [
+  {
+   "key": "crown",
+   "name": "The Worldhearth",
+   "weather": "clear",
+   "line": "#ffe680",
+   "tint": "#3a3060",
+   "ambient": "snow"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "prologue",
+   "title": "Prologue — The Prof. Valencius's Research Lab",
+   "island": "Fernhollow",
+   "arena": "meadow",
+   "tier": 1,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "pro_arrive"
+    },
+    {
+     "do": "starter"
+    },
+    {
+     "do": "scene",
+     "id": "pro_starter"
+    },
+    {
+     "do": "battle",
+     "encounter": "scouts",
+     "shop": false
+    },
+    {
+     "do": "scene",
+     "id": "pro_circuit"
+    },
+    {
+     "do": "rounds",
+     "count": 2,
+     "size": [
+      2,
+      3
+     ],
+     "tier": 1
+    },
+    {
+     "do": "scene",
+     "id": "pro_ezra_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "ezra"
+    },
+    {
+     "do": "scene",
+     "id": "pro_ezra_post"
+    },
+    {
+     "do": "reward",
+     "badge": "Sprout Badge",
+     "tier": 2
+    },
+    {
+     "do": "scene",
+     "id": "pro_rowan"
+    },
+    {
+     "do": "battle",
+     "encounter": "rowan_prologue",
+     "shop": false
+    },
+    {
+     "do": "scene",
+     "id": "pro_end"
+    }
+   ]
+  },
+  {
+   "id": "ch1",
+   "title": "Chapter 1 — The Burning Canyon",
+   "island": "Ashcradle",
+   "arena": "ember",
+   "tier": 2,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "c1_arrive"
+    },
+    {
+     "do": "rounds",
+     "count": 3,
+     "size": [
+      3,
+      5
+     ],
+     "tier": 2
+    },
+    {
+     "do": "scene",
+     "id": "c1_talon"
+    },
+    {
+     "do": "battle",
+     "encounter": "flint_marla_c1"
+    },
+    {
+     "do": "scene",
+     "id": "c1_talon_post"
+    },
+    {
+     "do": "scene",
+     "id": "c1_bram_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "bram"
+    },
+    {
+     "do": "scene",
+     "id": "c1_bram_post"
+    },
+    {
+     "do": "reward",
+     "badge": "Ember Badge",
+     "tier": 3
+    },
+    {
+     "do": "scene",
+     "id": "c1_tunnel"
+    },
+    {
+     "do": "battle",
+     "encounter": "pyrrhosk"
+    },
+    {
+     "do": "scene",
+     "id": "c1_end"
+    },
+    {
+     "do": "reward",
+     "primal": "pyrrhosk"
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "title": "Chapter 2 — Lanterns in the Fog",
+   "island": "Bogstilt",
+   "arena": "swamp",
+   "tier": 3,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "c2_arrive"
+    },
+    {
+     "do": "rounds",
+     "count": 3,
+     "size": [
+      4,
+      6
+     ],
+     "tier": 3
+    },
+    {
+     "do": "scene",
+     "id": "c2_lys_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "lys"
+    },
+    {
+     "do": "scene",
+     "id": "c2_lys_post"
+    },
+    {
+     "do": "reward",
+     "badge": "Lantern Badge",
+     "tier": 4
+    },
+    {
+     "do": "scene",
+     "id": "c2_rowan_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "rowan_c2"
+    },
+    {
+     "do": "scene",
+     "id": "c2_rowan_post"
+    },
+    {
+     "do": "scene",
+     "id": "c2_talon"
+    },
+    {
+     "do": "battle",
+     "encounter": "talon_lanterns"
+    },
+    {
+     "do": "scene",
+     "id": "c2_vesper"
+    },
+    {
+     "do": "scene",
+     "id": "c2_morrowisp_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "morrowisp"
+    },
+    {
+     "do": "scene",
+     "id": "c2_end"
+    },
+    {
+     "do": "reward",
+     "primal": "morrowisp"
+    }
+   ]
+  },
+  {
+   "id": "ch3",
+   "title": "Chapter 3 — Wind-Wheels and Thunder",
+   "island": "Sparkcrag",
+   "arena": "storm",
+   "tier": 4,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "c3_arrive"
+    },
+    {
+     "do": "rounds",
+     "count": 3,
+     "size": [
+      5,
+      6
+     ],
+     "tier": 4
+    },
+    {
+     "do": "scene",
+     "id": "c3_twins"
+    },
+    {
+     "do": "battle",
+     "encounter": "twins_c3"
+    },
+    {
+     "do": "scene",
+     "id": "c3_tobi_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "tobi"
+    },
+    {
+     "do": "scene",
+     "id": "c3_tobi_post"
+    },
+    {
+     "do": "reward",
+     "badge": "Turbine Badge",
+     "tier": 5
+    },
+    {
+     "do": "scene",
+     "id": "c3_tower"
+    },
+    {
+     "do": "scene",
+     "id": "c3_stormwing"
+    },
+    {
+     "do": "battle",
+     "encounter": "vesper_c3"
+    },
+    {
+     "do": "scene",
+     "id": "c3_vesper_post"
+    },
+    {
+     "do": "scene",
+     "id": "c3_engine"
+    },
+    {
+     "do": "battle",
+     "encounter": "fulgaron"
+    },
+    {
+     "do": "scene",
+     "id": "c3_end"
+    },
+    {
+     "do": "reward",
+     "primal": "fulgaron"
+    }
+   ]
+  },
+  {
+   "id": "ch4",
+   "title": "Chapter 4 — The Buried Dynasty",
+   "island": "Ochrebasin",
+   "arena": "desert",
+   "tier": 5,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "c4_arrive"
+    },
+    {
+     "do": "rounds",
+     "count": 3,
+     "size": [
+      5,
+      7
+     ],
+     "tier": 5
+    },
+    {
+     "do": "scene",
+     "id": "c4_mika_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "mika"
+    },
+    {
+     "do": "scene",
+     "id": "c4_mika_post"
+    },
+    {
+     "do": "reward",
+     "badge": "Dynasty Badge",
+     "tier": 6
+    },
+    {
+     "do": "scene",
+     "id": "c4_hideout"
+    },
+    {
+     "do": "battle",
+     "encounter": "flint_marla"
+    },
+    {
+     "do": "scene",
+     "id": "c4_fm_post"
+    },
+    {
+     "do": "scene",
+     "id": "c4_vesper_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "vesper_c4"
+    },
+    {
+     "do": "scene",
+     "id": "c4_vesper_post"
+    },
+    {
+     "do": "scene",
+     "id": "c4_hale"
+    },
+    {
+     "do": "battle",
+     "encounter": "sarcolith"
+    },
+    {
+     "do": "scene",
+     "id": "c4_end"
+    },
+    {
+     "do": "reward",
+     "primal": "sarcolith"
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "title": "Chapter 5 — The First Circuit",
+   "island": "Frosthearth",
+   "arena": "frozen",
+   "tier": 6,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "c5_arrive"
+    },
+    {
+     "do": "rounds",
+     "count": 3,
+     "size": [
+      6,
+      7
+     ],
+     "tier": 6
+    },
+    {
+     "do": "scene",
+     "id": "c5_rowan_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "rowan_c5"
+    },
+    {
+     "do": "scene",
+     "id": "c5_rowan_post"
+    },
+    {
+     "do": "scene",
+     "id": "c5_juno_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "juno"
+    },
+    {
+     "do": "scene",
+     "id": "c5_juno_post"
+    },
+    {
+     "do": "reward",
+     "badge": "Tide Badge"
+    },
+    {
+     "do": "scene",
+     "id": "c5_strikes"
+    },
+    {
+     "do": "battle",
+     "encounter": "vesper_c5"
+    },
+    {
+     "do": "scene",
+     "id": "c5_dawn"
+    },
+    {
+     "do": "scene",
+     "id": "c5_thalassyr_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "thalassyr"
+    },
+    {
+     "do": "scene",
+     "id": "c5_end"
+    },
+    {
+     "do": "reward",
+     "primal": "thalassyr"
+    },
+    {
+     "do": "scene",
+     "id": "c5_rooftop"
+    }
+   ]
+  },
+  {
+   "id": "finale",
+   "title": "Finale — Aurelith",
+   "island": "The Worldhearth",
+   "arena": "crown",
+   "tier": 6,
+   "steps": [
+    {
+     "do": "scene",
+     "id": "f_arrive"
+    },
+    {
+     "do": "battle",
+     "encounter": "flint_marla_final"
+    },
+    {
+     "do": "scene",
+     "id": "f_fm_quit"
+    },
+    {
+     "do": "scene",
+     "id": "f_vesper_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "vesper_final"
+    },
+    {
+     "do": "scene",
+     "id": "f_vesper_post"
+    },
+    {
+     "do": "scene",
+     "id": "f_hale_pre"
+    },
+    {
+     "do": "battle",
+     "encounter": "hale"
+    },
+    {
+     "do": "scene",
+     "id": "f_hale_post"
+    },
+    {
+     "do": "battle",
+     "encounter": "aurelith"
+    },
+    {
+     "do": "scene",
+     "id": "f_ending"
+    },
+    {
+     "do": "reward",
+     "primal": "aurelith"
+    },
+    {
+     "do": "scene",
+     "id": "f_epilogue"
+    }
+   ]
+  }
+ ]
+}

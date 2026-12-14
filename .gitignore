@@ -1,0 +1,21 @@
+# Godot cache & build outputs (distributed via GitHub Releases & Pages)
+game/.godot/
+build/
+web/
+PokemonAmberEpoch.exe
+*.exe
+*.pck
+*.wasm
+*.zip
+
+# Temp / debug / backup art / Python cache
+docs/art_tests/
+tools/raw/
+tools/_*
+game/tests/_*
+**/__pycache__/
+*.pyc
+*.bak
+*.log
+.DS_Store
+Thumbs.db

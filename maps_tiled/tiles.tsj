@@ -1,0 +1,417 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.12.2",
+ "name": "tiles",
+ "tilewidth": 16,
+ "tileheight": 16,
+ "tilecount": 20,
+ "columns": 20,
+ "image": "../game/art/world/tiles.png",
+ "imagewidth": 320,
+ "imageheight": 16,
+ "margin": 0,
+ "spacing": 0,
+ "tiles": [
+  {
+   "id": 0,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "grass"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "."
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "grass2"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": ","
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "flowers"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "*"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "tallgrass0"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "\""
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 3,
+     "duration": 500
+    },
+    {
+     "tileid": 4,
+     "duration": 500
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "tallgrass1"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "path"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "="
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "sand"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": ":"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "water0"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "~"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 7,
+     "duration": 500
+    },
+    {
+     "tileid": 8,
+     "duration": 500
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "water1"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "floor"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "w"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "wall"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "#"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "walltop"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "T"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "rug"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "r"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "fence"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "f"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "hedge"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "h"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "stone"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "s"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "crops"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "c"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "void"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": " "
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "mat"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "m"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "properties": [
+    {
+     "name": "name",
+     "type": "string",
+     "value": "stairs"
+    },
+    {
+     "name": "char",
+     "type": "string",
+     "value": "S"
+    },
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": false
+    }
+   ]
+  }
+ ]
+}

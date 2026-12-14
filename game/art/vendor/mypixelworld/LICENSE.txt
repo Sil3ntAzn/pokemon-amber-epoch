@@ -1,0 +1,6 @@
+"Monster Taming Game Essentials - MyPixelWorld Special Packs #01" by scarloxy
+https://scarloxy.itch.io/mpwsp01
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) - https://creativecommons.org/licenses/by/4.0/
+The author states the pack is fully original and made without generative AI.
+Changes may be made in this project (cropping, recolouring, cutting into separate sprites).
+Full download kept in tools/raw/assets/mypixelworld.

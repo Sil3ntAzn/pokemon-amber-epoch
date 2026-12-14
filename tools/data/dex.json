@@ -1,0 +1,323 @@
+{
+ "_comment": "Critterdex entries (original). category = the dex's short title. Copied into game/data/critters.json as 'dex' and 'category' by tools/data/apply_dex.py.",
+ "sparkit": [
+  "Coil Mouse",
+  "Hides in Hearthmoor's windmills and nibbles the copper wiring. The spring in its tail stores a day of static and snaps it all out at once when startled."
+ ],
+ "cinderkit": [
+  "Ember Kit",
+  "Its tail tip never cools, even in the rain. Ranch hands keep one by the hearth so the fire never goes out overnight."
+ ],
+ "puddlefin": [
+  "Puddle Newt",
+  "Lives in tide pools and ranch water troughs, smiling constantly. Its frilly gills taste the water for trouble long before a storm."
+ ],
+ "sproutling": [
+  "Seed Bud",
+  "Sleeps buried in warm soil with only its leaf showing. Children are told not to water it unless they want it to follow them home."
+ ],
+ "wisplet": [
+  "Mist Puff",
+  "A puff of morning mist that learned to keep its shape. The pale-green light in its chest dims when it is lonely and glows when someone hums to it."
+ ],
+ "pebblit": [
+  "Pebble",
+  "Rolls downhill on purpose and then naps wherever it stops. The moss on its back is older than it is, and some say it carries its grandparent's garden."
+ ],
+ "voltmouse": [
+  "Static Hamster",
+  "Stores charge in its puffy cheeks and its fur ruff. When it sneezes, every lamp in the house flickers."
+ ],
+ "cinderpup": [
+  "Hearth Pup",
+  "A loyal farm dog of the islands. Its ear tips flare whenever it is happy, so a good day leaves small scorch marks on the porch."
+ ],
+ "shellguard": [
+  "Reef Tortoise",
+  "Coral grows on its shell a little more every year. Fishers read the rings of coral to guess its age, and some are older than Hearthmoor."
+ ],
+ "mossback": [
+  "Moss Armour",
+  "Lies so still in the ferns that grazers nibble the flowers off its back. It doesn't mind; they grow back by morning."
+ ],
+ "mindmote": [
+  "Thought Marble",
+  "The galaxy inside it swirls faster when it reads a nearby mind. It is drawn to daydreamers and will orbit one for hours."
+ ],
+ "gloomoth": [
+  "Dusk Moth",
+  "Flutters around lamps at dusk. The eye-spots on its wings are said to remember every face they have seen."
+ ],
+ "rockram": [
+  "Dome Head",
+  "Butts heads with cliff walls to keep its dome hard. Herds of them reshape the canyon trails a little every spring."
+ ],
+ "stormhawk": [
+  "Squall Pterosaur",
+  "Rides the first gust of a thunderstorm and dives with the lightning. Sailors take its shriek as a warning to reef the sails."
+ ],
+ "blazeboar": [
+  "Bonfire Boar",
+  "Charges through brush with its spine ablaze, leaving a trail of cleared ground. Ember Canyon's rangers use them to cut firebreaks."
+ ],
+ "tidecaller": [
+  "Tide Dolphin",
+  "Its calls carry for miles under the sea. Old island songs claim it can call the tide in early if it misses the shore."
+ ],
+ "thornbeast": [
+  "Thorn Hedgehog",
+  "Curls into a ball of poisoned vines when cornered. Gardeners plant its shed buds around their crops to keep pests away."
+ ],
+ "phantomask": [
+  "Mask Spirit",
+  "Wears a mask that was left behind in an old island theatre. Nobody has ever seen what is under it, and it does not like being asked."
+ ],
+ "psypup": [
+  "Gem Pup",
+  "The gem on its forehead glows when it senses its trainer is sad. It will bring them anything it can carry until the glow fades."
+ ],
+ "drakeling": [
+  "Mud Drake",
+  "Its wings are too small to fly, so it digs instead. It basks in riverbanks and grows sleepy and stubborn when the ground is cold."
+ ],
+ "thunderox": [
+  "Storm Horn",
+  "Plows a ranch field in a single afternoon and powers a village through the night. Lightning prefers its horns to the barn roofs."
+ ],
+ "magmaroo": [
+  "Magma Boxer",
+  "Trains by punching cooled lava until it cracks. The glow in its veins brightens with every win."
+ ],
+ "coralord": [
+  "Reef Crab",
+  "Carries an entire reef on its back, home to dozens of tiny fish. It is gentle unless someone threatens its tenants."
+ ],
+ "bloomstag": [
+  "Blossom Stag",
+  "Its antlers bloom in spring and drop their petals in autumn. Wherever it sleeps, wildflowers come up the next year."
+ ],
+ "gravelgolem": [
+  "Boulder Golem",
+  "Gathers stones from riverbeds and adds them to its body. Its amber eyes are the only part that never changes."
+ ],
+ "hexowl": [
+  "Rune Owl",
+  "The runes on its feathers glow in patterns no scholar has decoded. It stares at the same star every night without blinking."
+ ],
+ "spectrail": [
+  "Web Phantom",
+  "Spins webs out of cold light between ruined walls. Anyone who walks through one feels a shiver and forgets why they came in."
+ ],
+ "voltwyrm": [
+  "Bolt Wyrm",
+  "A dragon that left the riverbanks for the storm clouds. It coils around lightning rods during storms and drinks the strikes."
+ ],
+ "infernix": [
+  "Inferno Lion",
+  "Its mane burns hotter when it roars. In Ember Canyon it is respected as the canyon's guardian, and fires bow to its passing."
+ ],
+ "leviawave": [
+  "Wave Reptile",
+  "Hunts in the open sea in pods of three. When it breaches and slams down, the swell can flood a harbour."
+ ],
+ "elderoak": [
+  "Ancient Oak",
+  "Has watched over the same hill for centuries. Travellers who rest in its shade say they hear stories in the rustling of its leaves."
+ ],
+ "shadewraith": [
+  "Shade Bat",
+  "Hunts in the hour after sunset, when shadows are longest. Its smoke trail hides it from anything that isn't looking straight at it."
+ ],
+ "zapcoil": [
+  "Volt Cobra",
+  "Its hood crackles before it strikes. The pattern of its bands is a warning every island child learns by heart."
+ ],
+ "seermoth": [
+  "Seer Moth",
+  "The eyes on its wings are said to show glimpses of tomorrow. Fortune tellers keep one, and charge double when it is in the room."
+ ],
+ "skyserpent": [
+  "Sky Dragon",
+  "Flies above the clouds where storms cannot reach it. It descends only to visit a trainer it trusts completely."
+ ],
+ "titanshell": [
+  "Mountain Shell",
+  "Sleeps for years at a time, and small forests grow on its shell. Some islands on old maps were Titanshells that later wandered off."
+ ],
+ "cosmind": [
+  "Star Mind",
+  "Its dome holds a sky that is not our own. It can drift between thoughts the way other critters drift on wind."
+ ],
+ "pyrophoenix": [
+  "Flame Phoenix",
+  "When its fire burns low it curls into a ball of ash and wakes reborn. Island legends say its feathers can light a hearth for a hundred years."
+ ],
+ "voltaros": [
+  "Storm Tiger",
+  "Silent until it pounces, then loud as thunder. Its stripes flash the moment before it strikes."
+ ],
+ "pyrrhosk": [
+  "Primal of Ember Canyon",
+  "The Primal that sleeps under Ember Canyon. The cracks in its back are the canyon's lava vents; when it stirs, the whole island rumbles."
+ ],
+ "morrowisp": [
+  "Primal of the Fog Isle",
+  "Its lanterns are lit by the memories of those lost in the fog. It guides them home, or keeps them, depending on how they are remembered."
+ ],
+ "fulgaron": [
+  "Primal of Storm City",
+  "A thundercloud with a stone head. Its turbines spin up the island's endless storm, and Voltspire's harbour lives or dies by its mood."
+ ],
+ "sarcolith": [
+  "Primal of the Desert Palace",
+  "Its shell is the wall of a palace older than the islands' oldest town. Sand pours from it like an hourglass that never empties."
+ ],
+ "thalassyr": [
+  "Primal of the Frozen Ruins",
+  "Swims beneath the ice of Rimeholt. When its rings glow, the sea freezes in a perfect circle around it."
+ ],
+ "aurelith": [
+  "The First Gold",
+  "Born from the bond between the first trainers and their critters. Every golden form on the islands is a faint echo of its light."
+ ],
+ "elderbough": [
+  "The Sleeping Primal",
+  "The one Primal that never woke. Birds nest in its antlers, and moss has grown over it so long that it looks like a hill."
+ ],
+ "echo": [
+  "Reflection",
+  "Appears in still water and in mirrors, never in the same place twice. It copies the last thing that looked at it."
+ ],
+ "pyrevix": [
+  "Ember Fox",
+  "Faster and prouder than when it was a kit. It leaves smouldering pawprints through the ferns and dares anyone to follow them."
+ ],
+ "vulpheron": [
+  "Sunstorm Fox",
+  "Fire and lightning swirl behind its head like the sun inside a storm. It answers to only one trainer, for life."
+ ],
+ "tidalisk": [
+  "Surf Newt",
+  "Rides waves for fun and cuts through the water like a blade. It grins the same grin it had as a Puddlefin, just with more teeth."
+ ],
+ "maristelle": [
+  "Frost Siren",
+  "Its fins trail frost like a gown across the sea. Sailors who hear its song during a storm find calm water by morning."
+ ],
+ "thornpup": [
+  "Leaf Wolf",
+  "A scrappy pup that picks fights with things far bigger than it. Its leaf fur stands on end and turns sharp when it is angry."
+ ],
+ "verdalune": [
+  "Moonbloom Wolf",
+  "Under moonlight its blossoms glow, and the whole forest seems to lean towards it. It howls once a year, at the first bloom."
+ ],
+ "lumiwisp": [
+  "Lantern Fairy",
+  "A paper lantern that a festival left behind, given life by a lost Wisplet. It floats ahead of travellers to light the safe path."
+ ],
+ "nyxaurel": [
+  "The Eclipse Wyrm",
+  "Aurelith's shadow, split off by the first Fuse Engine. It circles above the clouds and descends only during an eclipse."
+ ],
+ "seedling": [
+  "Tiny Seed",
+  "A seed that wandered off before it was planted. It grows a little each time it hears its name."
+ ],
+ "sapling": [
+  "Young Tree",
+  "Walks to a new sunny spot every morning. If it stays in one place too long, it puts down roots and gets very grumpy about leaving."
+ ],
+ "spirolith": [
+  "Spiral Fossil",
+  "Revived from a Spiral Fossil found in Ember Canyon's sea cliffs. It swam the island seas long before the islands rose, and still tries to hide in its shell from things that are long extinct."
+ ],
+ "abyssmaw": [
+  "Abyss Fossil",
+  "Once ruled the deep trenches around the Kindle Isles. Its lure glowed in total darkness to draw prey into its jaws, and fishers still find its shells in their nets."
+ ],
+ "talonyx": [
+  "Talon Fossil",
+  "Revived from a Talon Fossil dug out of the Desert Palace sands. It runs in circles flapping its arms, sure it will fly one day."
+ ],
+ "raptoryx": [
+  "Raptor Fossil",
+  "An ancient sky hunter. The first trainers carved it on the palace walls, diving at prey with its sickle claws, long before any critter could be tethered."
+ ],
+ "aeonyx": [
+  "The Amber Ancient",
+  "Sealed in a single block of amber under the Desert Palace before the first Resonance. One of the three legendary fossils Team Talon wants."
+ ],
+ "fernling": [
+  "Fern Hatchling",
+  "Follows ranch herds around and copies whatever the grown-ups eat. The fern on its head droops when it is hungry."
+ ],
+ "fernodon": [
+  "Fern Grazer",
+  "A gentle giant that keeps the jungle trails clear by eating everything in its way. Its thumb spikes are for defence, and it is very good at defence."
+ ],
+ "pteryl": [
+  "Kite Pterosaur",
+  "Its wings are far too big for it, so it mostly glides from one branch to the next. Team Talon's admins keep one that never stops talking."
+ ],
+ "pterion": [
+  "Sail Pterosaur",
+  "Patrols the coast on rising warm air without flapping once all day. Fishers follow it to find the best catch."
+ ],
+ "raptling": [
+  "Sly Raptor",
+  "Hunts in pairs: one makes noise, the other sneaks round the back. It steals shiny things from campsites."
+ ],
+ "velocirend": [
+  "Rend Raptor",
+  "Moves so fast that the ferns are still swaying after it has gone. Team Talon grunts favour it, but it is loyal only to trainers who earn it."
+ ],
+ "ambersting": [
+  "Amber Dragonfly",
+  "A giant dragonfly that sips tree resin. Its body slowly hardens into amber over its life, and old ones glow like lamps."
+ ],
+ "cryodon": [
+  "The Frozen Tyrant",
+  "A tyrant-lizard sealed in a glacier when the islands' last ice age came. Revived, its breath freezes rivers solid in a heartbeat."
+ ],
+ "voltaptera": [
+  "The Thunder Sail",
+  "Its fossil was found inside a tree split by lightning. Revived, its wings fill with storm light, and the sky darkens wherever it flies."
+ ],
+ "rexlet": [
+  "Hatchling Tyrant",
+  "Hatches in warm volcanic sand with its eggshell still on its head and refuses to take it off. It bites everything once, just to check."
+ ],
+ "blazejaw": [
+  "Furnace Jaw",
+  "Its bite is hot enough to melt rock. It patrols the ranch fences at night, and nothing gets past its glowing grin."
+ ],
+ "tyrannoblaze": [
+  "Tyrant King",
+  "The most feared hunter of the islands' ancient past, reborn as a trainer's partner. Its roar makes volcanoes rumble in answer."
+ ],
+ "finnip": [
+  "Shark Pup",
+  "Chases its own reflection in tide pools. Its little teeth fall out and grow back every week; beachcombers collect them for luck."
+ ],
+ "razorjaw": [
+  "Blade Shark",
+  "Walks out of the surf on its fins to sunbathe. Its dorsal fin is sharp enough to cut through a boat's hull."
+ ],
+ "megalomaw": [
+  "Sea Tyrant",
+  "The greatest predator the oceans have ever known. Ships change course when its fin breaks the surface, and whales go quiet."
+ ],
+ "trikelet": [
+  "Frill Hatchling",
+  "Headbutts flowers to make them bloom. The bud on its frill opens on the day it trusts its trainer completely."
+ ],
+ "thornhorn": [
+  "Thorn Frill",
+  "Lowers its horns and charges anything that threatens the herd. Its leafy frill rattles like a warning before it does."
+ ],
+ "triceragrove": [
+  "Grove Titan",
+  "Carries a whole grove on its frill and back, home to birds and insects. Where it rests, the jungle grows back twice as fast."
+ ]
+}

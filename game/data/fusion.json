@@ -1,0 +1,64 @@
+{
+ "_comment": "Pokemon Infinite Fusion mechanics (Head + Body). All weights and rules live here so core/fusion.gd stays data-driven.",
+ "head_hp_weight": 0.6667,
+ "body_hp_weight": 0.3333,
+ "head_atk_weight": 0.3333,
+ "body_atk_weight": 0.6667,
+ "head_spec_weight": 0.6667,
+ "body_phys_weight": 0.6667,
+ "normal_splicer_level_mode": "weighted_high",
+ "super_splicer_max_level": true,
+ "allow_double_fusion": false,
+ "normal_flying_override": true,
+ "max_moves": 6,
+ "double_shiny_atk_bonus": 1,
+ "sprite_head_ratio": 0.46,
+ "palette_blend": 0.38,
+ "triple_recipes": [
+  {
+   "id": "primal_triolith",
+   "name": "Primal Triolith",
+   "need": [
+    "aeonyx",
+    "cryodon",
+    "voltaptera"
+   ]
+  },
+  {
+   "id": "apex_triumvirate",
+   "name": "Apex Triumvirate",
+   "need": [
+    "tyrannoblaze",
+    "megalomaw",
+    "triceragrove"
+   ]
+  },
+  {
+   "id": "fossilitan",
+   "name": "Fossilitan",
+   "need": [
+    "omastar",
+    "kabutops",
+    "aerodactyl"
+   ]
+  },
+  {
+   "id": "kantotitan",
+   "name": "Venustoise-Zard",
+   "need": [
+    "venusaur",
+    "charizard",
+    "blastoise"
+   ]
+  },
+  {
+   "id": "primordial_triad",
+   "name": "Primordial Triad",
+   "need": [
+    "groudon",
+    "kyogre",
+    "rayquaza"
+   ]
+  }
+ ]
+}

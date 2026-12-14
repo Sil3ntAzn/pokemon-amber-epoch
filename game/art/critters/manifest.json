@@ -1,0 +1,5549 @@
+{
+ "_comment": "Strips are <id>_<anim>.png, frames left to right in square cells, feet on the bottom row, facing right. Single frames: frames/<id>_<anim>_<n>.png. Animations without frames fall back to procedural motion in the game.",
+ "critters": {
+  "sparkit": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "cinderkit": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "puddlefin": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "sproutling": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "wisplet": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pebblit": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "voltmouse": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "cinderpup": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "shellguard": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mosslet": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mossback": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mindmote": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "gloomoth": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "rockram": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "zaplet": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "stormhawk": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "kindlehog": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "blazeboar": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "tidecaller": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "thornlet": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "thornbeast": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "phantomask": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "psypup": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "seerhound": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "drakeling": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "thunderox": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pummeroo": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "magmaroo": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "coralit": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "coralord": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "fawnbloom": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "bloomstag": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "gravelgolem": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "hexlet": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "hexowl": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "glimmite": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "spectrail": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "voltwyrm": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "infernix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "leviawave": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "elderoak": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "shadewraith": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "zapcoil": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "seermoth": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "skyserpent": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "titanshell": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "cosmind": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pyrophoenix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "voltaros": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pyrrhosk": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "morrowisp": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "fulgaron": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "sarcolith": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "thalassyr": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "aurelith": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "elderbough": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "echo": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pyrevix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "vulpheron": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "tidalisk": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "maristelle": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "thornpup": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "verdalune": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "lumiwisp": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "nyxaurel": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "seedling": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "sapling": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "spirolith": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "abyssmaw": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "talonyx": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "raptoryx": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "aeonyx": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "fernling": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "fernodon": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pteryl": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pterion": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "raptling": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "velocirend": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "ambersting": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "cryodon": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "voltaptera": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "rexlet": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "blazejaw": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "tyrannoblaze": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "finnip": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "razorjaw": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "megalomaw": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "trikelet": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "thornhorn": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "triceragrove": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "zenithar": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "zenithar_ascended": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "meteorath": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "origenix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "nacrelle": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "ambrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "cindrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "marinix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "verdrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "voltrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "rimerix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "drakorix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "glimrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "wraithrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "zephrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "brawlrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "ferrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mystrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "noctrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "toxrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "chitrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "petrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "terrix": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "tyrunt": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "tyrantrum": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "amaura": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "aurorus": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "cranidos": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "rampardos": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "shieldon": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "bastiodon": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "omanyte": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "omastar": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "kabuto": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "kabutops": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "aerodactyl": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mega_aerodactyl": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "anorith": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "armaldo": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "lileep": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "cradily": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "tropius": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "lapras": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "larvitar": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pupitar": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "tyranitar": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mega_tyranitar": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "gible": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "gabite": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "garchomp": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mega_garchomp": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "salamence": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "groudon": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "primal_groudon": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "kyogre": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "primal_kyogre": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "rayquaza": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mega_rayquaza": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "pikachu": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "bulbasaur": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "ivysaur": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "venusaur": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mega_venusaur": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "charmander": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "charmeleon": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "charizard": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mega_charizard_x": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "squirtle": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "wartortle": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "blastoise": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "mega_blastoise": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "amberquaza": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "ambervoir": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "fossilitan": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "kantotitan": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "primordial_triad": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "primal_triolith": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  },
+  "apex_triumvirate": {
+   "cell": 80,
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 9
+    },
+    "walk": {
+     "frames": 6,
+     "fps": 12
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 16
+    },
+    "hit": {
+     "frames": 3,
+     "fps": 12
+    },
+    "dodge": {
+     "frames": 3,
+     "fps": 14
+    },
+    "guard": {
+     "frames": 2,
+     "fps": 8
+    },
+    "faint": {
+     "frames": 4,
+     "fps": 8
+    }
+   }
+  }
+ }
+}

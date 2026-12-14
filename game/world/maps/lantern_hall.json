@@ -1,0 +1,182 @@
+{
+ "id": "lantern_hall",
+ "name": "Amberwisp Sanctum",
+ "w": 16,
+ "h": 18,
+ "objects": [
+  {
+   "sprite": "fossil_shrine_amber",
+   "at": [
+    2,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "fossil_shrine_amber",
+   "at": [
+    13,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_bookshelf",
+   "at": [
+    2,
+    8
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    2,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    13,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    7,
+    17
+   ],
+   "to": "lanternmire",
+   "pos": [
+    15,
+    7
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    17
+   ],
+   "to": "lanternmire",
+   "pos": [
+    16,
+    7
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lys_gym",
+   "sprite": "lys",
+   "at": [
+    7,
+    2
+   ],
+   "facing": "down",
+   "script": "lys_talk"
+  },
+  {
+   "id": "rowan_hall",
+   "sprite": "rowan",
+   "at": [
+    8,
+    4
+   ],
+   "facing": "down",
+   "hidden": true,
+   "script": "idle_rowan"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "lg_medium",
+   "name": "Medium Rhea",
+   "sprite": "npc_mystic",
+   "at": [
+    4,
+    12
+   ],
+   "facing": "right",
+   "sight": 3,
+   "team": [
+    [
+     "wisplet",
+     18
+    ],
+    [
+     "mindmote",
+     18
+    ]
+   ],
+   "intro": "lg_medium_intro",
+   "defeat": "lg_medium_defeat",
+   "money": 560
+  },
+  {
+   "id": "lg_lamplighter",
+   "name": "Lamplighter Sev",
+   "sprite": "npc_camper",
+   "at": [
+    11,
+    8
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "gloomoth",
+     18
+    ],
+    [
+     "psypup",
+     19
+    ]
+   ],
+   "intro": "lg_lamplighter_intro",
+   "defeat": "lg_lamplighter_defeat",
+   "money": 580
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "fog",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "sanctum_spirit"
+ },
+ "region": "kindle",
+ "tiles": [
+  "XXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBoooBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBoooBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBBBBBBBBBooX",
+  "XBBBBBBBBBBBBBBX",
+  "XBBBBBBBBBBBBBBX",
+  "XXXXXXXmmXXXXXXX"
+ ]
+}

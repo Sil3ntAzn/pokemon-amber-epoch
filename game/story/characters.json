@@ -1,0 +1,631 @@
+{
+ "_comment": "Story cast. 'portrait' is the file in art/portraits/ (made by tools/make-scenery.py portraits). 'trainer' links to the bot of the same name in critters.json.",
+ "rowan": {
+  "name": "{rival}",
+  "portrait": "rowan",
+  "color": "#ff9a9a",
+  "trainer": "Ace Rowan",
+  "look": "a sharp good-looking teenage rival with spiky jet-black hair and a white headband, a tailored white and scarlet track jacket worn open with a gold sponsor crest, a black athletic shirt, slim black joggers with a red side stripe, a glowing gold tech wristband, white and gold sneakers, a cocky smirk"
+ },
+ "hale": {
+  "name": "Director Hale",
+  "portrait": "hale",
+  "color": "#ffd36b",
+  "look": "a calm composed beautiful woman in her forties with a sleek platinum-blonde bob, a tailored long white coat with gold trim and a high structured collar, a gold brooch shaped like a halo, a fitted ivory suit underneath, white leather gloves, white heeled boots, a cool unreadable gaze"
+ },
+ "ezra": {
+  "name": "Camper Ezra",
+  "portrait": "ezra",
+  "color": "#b7e36b",
+  "trainer": "Camper Ezra",
+  "look": "a cheerful freckled young scout leader with curly chestnut hair under a mustard bucket hat, a tidy cream short-sleeved field shirt with rolled sleeves and a bright green neckerchief, an olive utility vest with many pockets, tan shorts over dark leggings, brown hiking boots, a canteen on a leather strap"
+ },
+ "bram": {
+  "name": "Hiker Bram",
+  "portrait": "bram",
+  "color": "#ffb06b",
+  "trainer": "Hiker Bram",
+  "look": "a broad handsome bearded miner in his thirties with a neatly trimmed dark beard and a rust-red beanie with a headlamp, a waxed charcoal work jacket with brass buttons over a red flannel shirt, a leather tool apron, dark work trousers tucked into heavy boots, soot smudges on one cheek"
+ },
+ "lys": {
+  "name": "Mystic Lys",
+  "portrait": "lys",
+  "color": "#c9a6ff",
+  "trainer": "Mystic Lys",
+  "look": "an ethereal beautiful young mystic with very long straight silver hair, a sleek violet hooded cape with gold embroidery over a fitted midnight-blue dress with a high slit, sheer layered sleeves, a glowing amethyst crystal pendant, slim silver ankle boots, calm half-closed eyes"
+ },
+ "tobi": {
+  "name": "Ranger Tobi",
+  "portrait": "tobi",
+  "color": "#8fd8ff",
+  "trainer": "Ranger Tobi",
+  "look": "a friendly athletic young harbor ranger with short messy brown hair under a woven reed brim, a bright ochre oilskin cloak worn open over a hide vest with carved badges, a signal horn clipped to the shoulder, rough-spun breeches, tied leather boots, a warm grin"
+ },
+ "mika": {
+  "name": "Breeder Mika",
+  "portrait": "mika",
+  "color": "#ffc2e0",
+  "trainer": "Breeder Mika",
+  "look": "a gentle pretty young desert caretaker with a long dark braid, a wide straw sun hat with a coral ribbon, a flowing cream linen tunic belted with a woven sash, a soft pink apron with small pockets, loose sand-coloured trousers, a light rose sand scarf, embroidered leather sandals"
+ },
+ "juno": {
+  "name": "Swimmer Juno",
+  "portrait": "juno",
+  "color": "#9ff0ff",
+  "trainer": "Swimmer Juno",
+  "look": "a striking older cold-water diver with short swept teal-grey hair, swim goggles pushed onto her forehead, a sleek navy diving parka with orange zip details over a fitted wetsuit, a whistle on a cord, chunky dive boots, calm wise eyes"
+ },
+ "narrator": {
+  "name": "",
+  "portrait": "",
+  "color": "#cfd3ff"
+ },
+ "you": {
+  "name": "You",
+  "portrait": "you",
+  "color": "#9fd0ff",
+  "trainer": "You"
+ },
+ "professor": {
+  "name": "Professor Von Valencius",
+  "portrait": "professor",
+  "color": "#9fe0a8",
+  "look": "a warm stylish professor in her late fifties with curly grey-streaked auburn hair pinned up with a pencil, round tortoiseshell glasses, a tailored olive field coat with patched elbows over a cream cable-knit sweater, a plaid scarf, slim brown trousers and leather boots, a field notebook in hand",
+  "short": "Von Valencius"
+ },
+ "wren": {
+  "name": "Aunt Wren",
+  "portrait": "wren",
+  "color": "#ffb38a",
+  "look": "a cheerful sturdy farm woman in her forties with curly brown hair in a bun under a red bandana, a denim apron over a red and white checked shirt with rolled sleeves, high-waisted work trousers, rubber boots, kind crinkly eyes"
+ },
+ "merchant": {
+  "name": "Market Keeper",
+  "portrait": "",
+  "sprite": "merchant",
+  "color": "#ffd08a"
+ },
+ "scout": {
+  "name": "Scout",
+  "portrait": "",
+  "sprite": "youngster",
+  "color": "#b7e36b"
+ },
+ "villager": {
+  "name": "Villager",
+  "portrait": "",
+  "sprite": "villager",
+  "color": "#d8c8a8"
+ },
+ "lass": {
+  "name": "Lass",
+  "portrait": "",
+  "sprite": "lass",
+  "color": "#ffb6d9"
+ },
+ "youngster": {
+  "name": "Youngster",
+  "portrait": "",
+  "sprite": "youngster",
+  "color": "#a8d0ff"
+ },
+ "flint": {
+  "name": "Admin Flint",
+  "look": "a lanky smug villain admin with a dramatic swept-up crimson quiff, a sharply tailored black high-collar uniform coat with crimson lining and a silver claw emblem, long black gloves, slim trousers and pointed black boots with silver toe caps, a sly grin",
+  "portrait": "flint"
+ },
+ "marla": {
+  "name": "Admin Marla",
+  "look": "a glamorous scheming villain admin with long voluminous violet waves, a fitted black and crimson uniform jacket with a short asymmetric cape and a silver claw emblem, a tech visor pushed up into her hair, a black pencil skirt over sheer tights, thigh-high heeled boots, a confident smirk",
+  "portrait": "marla"
+ },
+ "talon_grunt": {
+  "name": "Talon Grunt",
+  "look": "a sleek villain team grunt in a fitted black jumpsuit with crimson panel lines, a silver claw emblem on the chest, a black beanie with a tinted visor, a short crimson neck scarf, fingerless gloves, a compact dig shovel strapped across the back",
+  "portrait": "talon_grunt"
+ },
+ "odessa": {
+  "name": "Warden Odessa",
+  "look": "an elegant stately museum curator in her sixties with a silver braided crown of hair, a tailored long teal coat embroidered with gold dragon-scale patterns over a high-necked ivory blouse, a monocle on a fine gold chain, slim dark trousers, polished heeled boots, a fossil-topped cane",
+  "portrait": "odessa"
+ },
+ "council_ash": {
+  "name": "Councillor Ash",
+  "look": "a stern tall handsome man of the Circuit Council with short ash-grey hair, a long charcoal coat with ember-orange lining and black volcanic-glass shoulder plates, a fitted black shirt, dark trousers and armoured boots, a smouldering gaze",
+  "portrait": "council_ash"
+ },
+ "council_nerei": {
+  "name": "Councillor Nerei",
+  "look": "a calm graceful beautiful woman of the Circuit Council with very long flowing sea-blue hair, an elegant white and deep-blue gown with wave embroidery and a long sheer hem, coral jewellery and a pearl circlet, slender silver sandals",
+  "portrait": "council_nerei"
+ },
+ "council_sylvan": {
+  "name": "Councillor Sylvan",
+  "look": "a jolly broad man of the Circuit Council with a big auburn beard braided with small leaves and warm tan skin, a moss-green ranger cloak with a gold leaf clasp over fitted bark-brown leather armour, a carved wooden staff, sturdy boots",
+  "portrait": "council_sylvan"
+ },
+ "council_vex": {
+  "name": "Councillor Vex",
+  "look": "a mysterious slender woman of the Circuit Council with a sharp black bob with one white streak, a long dark purple coat with storm-cloud embroidery and a dramatic high collar, a fitted black dress, lightning-shaped silver earrings, sleek black heeled boots",
+  "portrait": "council_vex"
+ },
+ "aurora": {
+  "name": "Champion Aurora",
+  "look": "a radiant elegant champion in her fifties with very long wavy white-gold hair, a tailored white long coat with gold trim and a flowing golden cape, a fitted black top and slim black trousers, a sun-shaped gold crest at the collar, an amber gem pendant, black heeled boots, a serene confident smile",
+  "portrait": "aurora"
+ },
+ "player_a": {
+  "name": "You",
+  "look": "a handsome cool teenage boy trainer with tousled dark navy hair with a swept fringe, a cropped cobalt bomber jacket with white sleeves and a small gold lightning patch over a fitted black turtleneck, a long crimson scarf trailing in the wind, slim tapered black trousers with a utility belt and charm pouches, fingerless gloves, white and red high-top sneakers, a confident half smile",
+  "no_portrait_line": true,
+  "portrait": "player_a"
+ },
+ "player_b": {
+  "name": "You",
+  "look": "a cute stylish teenage girl trainer with long glossy auburn hair in a high ponytail tied with a big white ribbon, a white cap with a mint brim, a cropped mint and white sailor-collar jacket over a black fitted top, a pleated rose-pink skirt over black tights, white knee-high boots with gold laces, a heart-shaped charm pouch on her hip, a bright playful smile",
+  "no_portrait_line": true,
+  "portrait": "player_b"
+ },
+ "vesper": {
+  "name": "Commander Vesper",
+  "color": "#c04050",
+  "portrait": "vesper",
+  "look": "a cold elegant villain commander in her thirties with a sharp sleek silver-white asymmetric bob covering one eye, a tailored black long military coat with crimson lining, silver claw-shaped epaulettes and a high collar, a fitted black bodysuit, long black gloves, slim knee-high heeled boots, a calm piercing stare"
+ },
+ "ines": {
+  "name": "Dr. Ines",
+  "portrait": "",
+  "sprite": "npc_sprout",
+  "color": "#ffc46b"
+ },
+ "tailor": {
+  "name": "Tailor",
+  "portrait": "",
+  "sprite": "npc_mystic",
+  "color": "#e6a8ff"
+ },
+ "granny": {
+  "name": "Granny Tilde",
+  "portrait": "",
+  "sprite": "villager",
+  "color": "#e8d2b0"
+ },
+ "fisher": {
+  "name": "Fisher Nell",
+  "portrait": "",
+  "sprite": "npc_tide",
+  "color": "#8fd3ff"
+ },
+ "twins": {
+  "name": "Twins Pip & Pod",
+  "portrait": "",
+  "sprite": "npc_kid",
+  "color": "#ffd36b"
+ },
+ "twins_ae": {
+  "name": "Twins Ada & Eli",
+  "portrait": "",
+  "sprite": "npc_kid",
+  "color": "#ffe16b"
+ },
+ "kid": {
+  "name": "Schoolkid",
+  "portrait": "",
+  "sprite": "npc_kid",
+  "color": "#b7e36b"
+ },
+ "ferry": {
+  "name": "Ferry Hand",
+  "portrait": "",
+  "sprite": "npc_sunny",
+  "color": "#ffcf7a"
+ },
+ "hiker": {
+  "name": "Hiker",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#c9a26b"
+ },
+ "ranger": {
+  "name": "Ranger",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#ff9d6b"
+ },
+ "miner": {
+  "name": "Miner",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#d88a4a"
+ },
+ "local": {
+  "name": "Local",
+  "portrait": "",
+  "sprite": "villager",
+  "color": "#d8c8a8"
+ },
+ "sailor": {
+  "name": "Sailor",
+  "portrait": "",
+  "sprite": "npc_tide",
+  "color": "#7ab8e8"
+ },
+ "r2_miner_hal": {
+  "name": "Miner Hal",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "r2_camper_ivy": {
+  "name": "Camper Ivy",
+  "portrait": "",
+  "sprite": "lass",
+  "color": "#e8d8a8"
+ },
+ "r2_hiker_brann": {
+  "name": "Hiker Brann",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r2_grunt": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "eg_ash": {
+  "name": "Miner Asha",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "eg_cole": {
+  "name": "Firebreather Cole",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r3_grunt_a": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "r3_grunt_b": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "r3_sailor": {
+  "name": "Sailor Wynn",
+  "portrait": "",
+  "sprite": "npc_tide",
+  "color": "#e8d8a8"
+ },
+ "t6_miner_a": {
+  "name": "Miner Rusk",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "t6_miner_b": {
+  "name": "Miner Della",
+  "portrait": "",
+  "sprite": "lass",
+  "color": "#e8d8a8"
+ },
+ "t6_hiker": {
+  "name": "Hiker Tor",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r4_mystic": {
+  "name": "Mystic Faye",
+  "portrait": "",
+  "sprite": "npc_mystic",
+  "color": "#e8d8a8"
+ },
+ "r4_bug": {
+  "name": "Bug Catcher Lin",
+  "portrait": "",
+  "sprite": "npc_kid",
+  "color": "#e8d8a8"
+ },
+ "r4_fisher": {
+  "name": "Fisher Nell's Cousin Bo",
+  "portrait": "",
+  "sprite": "npc_tide",
+  "color": "#e8d8a8"
+ },
+ "r4_grunt": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "lg_medium": {
+  "name": "Medium Rhea",
+  "portrait": "",
+  "sprite": "npc_mystic",
+  "color": "#e8d8a8"
+ },
+ "lg_lamplighter": {
+  "name": "Lamplighter Sev",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r5_birdkeeper": {
+  "name": "Bird Keeper Sol",
+  "portrait": "",
+  "sprite": "npc_sunny",
+  "color": "#e8d8a8"
+ },
+ "r5_ranger": {
+  "name": "Ranger Quinn",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "r5_kid": {
+  "name": "Schoolkid Bex",
+  "portrait": "",
+  "sprite": "npc_kid",
+  "color": "#e8d8a8"
+ },
+ "r6_engineer": {
+  "name": "Accord Engineer Pike",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r6_swimmer": {
+  "name": "Swimmer Dara",
+  "portrait": "",
+  "sprite": "npc_tide",
+  "color": "#e8d8a8"
+ },
+ "r6_grunt": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "tg_guitar": {
+  "name": "Rocker Jett",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "tg_ranger": {
+  "name": "Storm Ranger Ivo",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r7_hiker": {
+  "name": "Hiker Dov",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r7_ruin": {
+  "name": "Ruin Maniac Pell",
+  "portrait": "",
+  "sprite": "npc_mystic",
+  "color": "#e8d8a8"
+ },
+ "r7_grunt_a": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "r7_kid": {
+  "name": "Sand Kid Ami",
+  "portrait": "",
+  "sprite": "npc_kid",
+  "color": "#e8d8a8"
+ },
+ "dp_breeder": {
+  "name": "Breeder Tamsin",
+  "portrait": "",
+  "sprite": "lass",
+  "color": "#e8d8a8"
+ },
+ "dp_guide": {
+  "name": "Tour Guide Oren",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "th_grunt_a": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "th_grunt_b": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "th_scientist": {
+  "name": "Accord Scientist Lowe",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r8_climber": {
+  "name": "Climber Ash",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r8_tamer": {
+  "name": "Dragon Tamer Vey",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "r8_grunt_a": {
+  "name": "Talon Poacher",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "r8_grunt_b": {
+  "name": "Talon Poacher",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "r8_birder": {
+  "name": "Bird Keeper Lark",
+  "portrait": "",
+  "sprite": "lass",
+  "color": "#e8d8a8"
+ },
+ "rh_scholar": {
+  "name": "Scholar Ilse",
+  "portrait": "",
+  "sprite": "npc_mystic",
+  "color": "#e8d8a8"
+ },
+ "rh_tamer": {
+  "name": "Dragon Tamer Bren",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "r9_skier": {
+  "name": "Skier Nils",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "r9_diver": {
+  "name": "Ice Diver Kaia",
+  "portrait": "",
+  "sprite": "npc_tide",
+  "color": "#e8d8a8"
+ },
+ "r9_hiker": {
+  "name": "Hiker Tor",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r9_grunt": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "th_swimmer": {
+  "name": "Swimmer Oda",
+  "portrait": "",
+  "sprite": "npc_tide",
+  "color": "#e8d8a8"
+ },
+ "th_singer": {
+  "name": "Choir Singer Ren",
+  "portrait": "",
+  "sprite": "npc_mystic",
+  "color": "#e8d8a8"
+ },
+ "gl_grunt_a": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "gl_grunt_b": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "rook": {
+  "name": "Warden Rook",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#c8c8d8"
+ },
+ "r10_veteran": {
+  "name": "Veteran Hask",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "r10_pilgrim": {
+  "name": "Pilgrim Sela",
+  "portrait": "",
+  "sprite": "npc_mystic",
+  "color": "#e8d8a8"
+ },
+ "r10_grunt_a": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "r10_ace": {
+  "name": "Ace Trainer Corin",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "r10_grunt_b": {
+  "name": "Team Talon Grunt",
+  "portrait": "",
+  "sprite": "talon_grunt",
+  "color": "#e8d8a8"
+ },
+ "sh_black": {
+  "name": "Black Belt Kenji",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "sh_smith": {
+  "name": "Smith Hilde",
+  "portrait": "",
+  "sprite": "lass",
+  "color": "#e8d8a8"
+ },
+ "r11_ace_a": {
+  "name": "Ace Trainer Mira",
+  "portrait": "",
+  "sprite": "lass",
+  "color": "#e8d8a8"
+ },
+ "r11_ace_b": {
+  "name": "Ace Trainer Rhys",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "bc_veteran": {
+  "name": "Veteran Orla",
+  "portrait": "",
+  "sprite": "npc_camper",
+  "color": "#e8d8a8"
+ },
+ "bc_ace": {
+  "name": "Ace Trainer Bastian",
+  "portrait": "",
+  "sprite": "npc_blaze",
+  "color": "#e8d8a8"
+ },
+ "bc_mystic": {
+  "name": "Mystic Edda",
+  "portrait": "",
+  "sprite": "npc_mystic",
+  "color": "#e8d8a8"
+ }
+}

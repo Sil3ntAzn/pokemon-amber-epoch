@@ -1,0 +1,149 @@
+{
+ "id": "rime_bay",
+ "name": "Frostbite Sound",
+ "w": 22,
+ "h": 18,
+ "objects": [
+  {
+   "sprite": "fossil_shrine_ice",
+   "at": [
+    10,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "script": "legend_cryodon"
+   },
+   "hide_flag": "caught_cryodon"
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    7,
+    9
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    12,
+    9
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    7,
+    13
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    12,
+    13
+   ],
+   "w": 2,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    10,
+    17
+   ],
+   "to": "rimeholt",
+   "pos": [
+    16,
+    19
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    11,
+    17
+   ],
+   "to": "rimeholt",
+   "pos": [
+    16,
+    19
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "juno_bay",
+   "sprite": "juno",
+   "at": [
+    8,
+    12
+   ],
+   "facing": "up",
+   "unless": "ch6_done",
+   "script": "idle_juno"
+  },
+  {
+   "id": "rowan_bay",
+   "sprite": "rowan",
+   "at": [
+    13,
+    12
+   ],
+   "facing": "up",
+   "unless": "ch6_done",
+   "script": "idle_rowan"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    9,
+    13,
+    4,
+    1
+   ],
+   "script": "c6_bay_go",
+   "unless": "ch6_done"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "snow",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "frozen"
+ },
+ "region": "kindle",
+ "tiles": [
+  "IIIIIIIIIIIIIIIIIIIIII",
+  "IiiiiiiiiiiiiiiiiiiiiI",
+  "Ii~~~~~~~~~~~~~~~~~~iI",
+  "Ii~~~~~~~~~~~~~~~~~~iI",
+  "Ii~~~~~~~~~~~~~~~~~~iI",
+  "Ii~~~~~~~~~~~~~~~~~~iI",
+  "Ii~~~~~~~~~~~~~~~~~~iI",
+  "Ii~~~~~~~~~~~~~~~~~~iI",
+  "Ii~~~~~~~~~~~~~~~~~~iI",
+  "Ii~~~~~~~~~~~~~~~~~~iI",
+  "IiiiiiiiiiiiiiiiiiiiiI",
+  "IiiiiiiinnnnnniiiiiiiI",
+  "IiiiiiiinnnnnniiiiiiiI",
+  "IiiiiiiinnnnnniiiiiiiI",
+  "IiiiiiiinnnnnniiiiiiiI",
+  "IiiiiiiinnnnnniiiiiiiI",
+  "IiiiiiiinnnnnniiiiiiiI",
+  "IIIIIIIInnnnnnIIIIIIII"
+ ]
+}

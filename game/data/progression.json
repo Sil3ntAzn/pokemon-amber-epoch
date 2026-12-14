@@ -1,0 +1,69 @@
+{
+ "_comment": "Adventure progression. XP: for each defeated enemy, the critter that knocked it out gets the full share and every other healthy party critter gets half. Levels use the classic growth rates (cubic formulas) and stat formula with perfect IVs.",
+ "xp_share": {
+  "knockout": 1.0,
+  "fought": 0.5,
+  "party": 0.5,
+  "box": 0.0
+ },
+ "party_max": 6,
+ "format": {
+  "wild": "single",
+  "trainer": "single",
+  "rival": "single",
+  "warden": "single",
+  "primal": "single"
+ },
+ "active": {
+  "single": 1,
+  "double": 2
+ },
+ "send_in_time": 0.7,
+ "pick_timeout": {
+  "_comment": "Seconds before the party picker auto-picks the first healthy critter. 0 = no timeout (default).",
+  "default": 0
+ },
+ "leveling": {
+  "_comment": "Total XP to reach level n = a*n^3 + b*n^2 + c*n + d (the classic four growth rates). XP per defeat uses the scaled formula: (yield*L/5) * ((2L+10)/(L+Lp+10))^2.5 + 1, x1.5 from trainers (L = defeated level, Lp = receiver level). Stats: HP = (2*B*k+IV)*L/100 + L + 10; Atk = ((2*B*k+IV)*L/100 + 5) / atk_div, with B the critter's base (critters.json) times base_mult, IV = 31 (perfect, no grinding), no EVs.",
+  "growth_rates": {
+   "fast": [
+    0.8,
+    0,
+    0,
+    0
+   ],
+   "medium_fast": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "medium_slow": [
+    1.2,
+    -15,
+    100,
+    -140
+   ],
+   "slow": [
+    1.25,
+    0,
+    0,
+    0
+   ]
+  },
+  "growth_by": {
+   "legendary": "slow",
+   "mythical": "slow",
+   "starter": "medium_slow",
+   "tier_max_fast": 1,
+   "tier_min_slow": 6,
+   "default": "medium_fast"
+  },
+  "scaled_power": 2.5,
+  "trainer_mult": 1.5,
+  "iv": 31,
+  "base_mult": 10,
+  "atk_div": 2.5,
+  "hp_scale": 1.0
+ }
+}

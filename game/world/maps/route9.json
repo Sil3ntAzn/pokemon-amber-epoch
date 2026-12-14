@@ -1,0 +1,270 @@
+{
+ "id": "route9",
+ "name": "Route 9 \u00b7 Glacial Coast",
+ "w": 22,
+ "h": 38,
+ "objects": [
+  {
+   "sprite": "pine",
+   "at": [
+    14,
+    4
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    2,
+    22
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    25
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    11,
+    9
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    7,
+    34
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    11,
+    35
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Route 9 \u00b7 Glacial Coast. North: Frosthearth. The ice is thin. Stay on the trail."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    9,
+    37
+   ],
+   "to": "rime_landing",
+   "pos": [
+    9,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    10,
+    37
+   ],
+   "to": "rime_landing",
+   "pos": [
+    10,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    10,
+    0
+   ],
+   "to": "rimeholt",
+   "pos": [
+    15,
+    28
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    11,
+    0
+   ],
+   "to": "rimeholt",
+   "pos": [
+    16,
+    28
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [],
+ "trainers": [
+  {
+   "id": "r9_skier",
+   "name": "Skier Nils",
+   "sprite": "npc_blaze",
+   "at": [
+    6,
+    26
+   ],
+   "facing": "right",
+   "sight": 4,
+   "team": [
+    [
+     "rimerix",
+     42
+    ],
+    [
+     "shellguard",
+     41
+    ]
+   ],
+   "intro": "r9_skier_intro",
+   "defeat": "r9_skier_defeat",
+   "money": 1400
+  },
+  {
+   "id": "r9_diver",
+   "name": "Ice Diver Kaia",
+   "sprite": "npc_tide",
+   "at": [
+    5,
+    18
+   ],
+   "facing": "right",
+   "sight": 4,
+   "team": [
+    [
+     "maristelle",
+     43
+    ],
+    [
+     "leviawave",
+     42
+    ]
+   ],
+   "intro": "r9_diver_intro",
+   "defeat": "r9_diver_defeat",
+   "money": 1450
+  },
+  {
+   "id": "r9_hiker",
+   "name": "Hiker Tor",
+   "sprite": "npc_camper",
+   "at": [
+    13,
+    12
+   ],
+   "facing": "down",
+   "sight": 4,
+   "team": [
+    [
+     "titanshell",
+     43
+    ],
+    [
+     "gravelgolem",
+     42
+    ],
+    [
+     "coralord",
+     42
+    ]
+   ],
+   "intro": "r9_hiker_intro",
+   "defeat": "r9_hiker_defeat",
+   "money": 1500
+  },
+  {
+   "id": "r9_grunt",
+   "name": "Team Talon Grunt",
+   "sprite": "talon_grunt",
+   "at": [
+    16,
+    4
+   ],
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    [
+     "velocirend*",
+     43
+    ],
+    [
+     "rimerix*",
+     42
+    ]
+   ],
+   "intro": "r9_grunt_intro",
+   "defeat": "r9_grunt_defeat",
+   "money": 1400,
+   "forced": true
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "snow",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "frozen"
+ },
+ "region": "kindle",
+ "encounters": "route9",
+ "tiles": [
+  "IIIIIIIIIInnIIIIIIIIII",
+  "Innnnnnnnn========nnnI",
+  "IGGGGGGGGn========nnnI",
+  "IGGGGGGGGnnnnnnn==nnnI",
+  "IGGGGGGGGnnnnnnn==nnnI",
+  "IGGGGGGGGnnnnnnn==nnnI",
+  "IGGGGGGGGnnnnnnn==nnnI",
+  "IGGGGGGGGnnnnnnn==nnnI",
+  "IGGGGGGGGnnnnnnn==nnnI",
+  "IGGGGGGGGnnnnnnn==nnnI",
+  "Innnnnnnnnnnnnnn==nnnI",
+  "Innnnnnnnnnnnnnn==nnnI",
+  "Innn==============nnnI",
+  "Innn==============nnnI",
+  "Innn==nnnnnnnnnnnnnnnI",
+  "Innn==nGGGGGGGGnnnnnnI",
+  "Innn==nGGGGGGGGnniiiiI",
+  "Innn==nGGGGGGGGnniiiiI",
+  "Innn==nGGGGGGGGnniiiiI",
+  "Innn==nGGGGGGGGnniiiiI",
+  "Innn==nGGGGGGGGnniiiiI",
+  "Innn==nGGGGGGGGnniiiiI",
+  "Innn==nGGGGGGGGnniiiiI",
+  "Innn==nGGGGGGGGnniiiiI",
+  "Innn==nnnnnnnnnnnnnnnI",
+  "Innn==nnnnnnnnnnnnnnnI",
+  "Innn============nnnnnI",
+  "Innn============nnnnnI",
+  "Innnnnnnn==nnnnnnnnnnI",
+  "IGGGGGGGn==nGGGGGGGGnI",
+  "IGGGGGGGn==nGGGGGGGGnI",
+  "IGGGGGGGn==nGGGGGGGGnI",
+  "IGGGGGGGn==nGGGGGGGGnI",
+  "IGGGGGGGn==nGGGGGGGGnI",
+  "Innnnnnnn==nGGGGGGGGnI",
+  "Innnnnnnn==nnnnnnnnnnI",
+  "Innnnnnnn==nnnnnnnnnnI",
+  "IIIIIIIIInnIIIIIIIIIII"
+ ]
+}

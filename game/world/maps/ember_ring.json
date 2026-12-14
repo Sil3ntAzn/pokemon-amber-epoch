@@ -1,0 +1,180 @@
+{
+ "id": "ember_ring",
+ "name": "Magma Crucible",
+ "w": 16,
+ "h": 18,
+ "objects": [
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    2,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    13,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    2,
+    10
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    13,
+    10
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    2,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    13,
+    15
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    7,
+    17
+   ],
+   "to": "cinderreach",
+   "pos": [
+    15,
+    7
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    17
+   ],
+   "to": "cinderreach",
+   "pos": [
+    16,
+    7
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "bram_gym",
+   "sprite": "bram",
+   "at": [
+    7,
+    2
+   ],
+   "facing": "down",
+   "script": "bram_talk"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "eg_ash",
+   "name": "Miner Asha",
+   "sprite": "npc_blaze",
+   "at": [
+    4,
+    11
+   ],
+   "facing": "right",
+   "sight": 3,
+   "team": [
+    [
+     "cinderpup",
+     13
+    ],
+    [
+     "pebblit",
+     13
+    ]
+   ],
+   "intro": "eg_ash_intro",
+   "defeat": "eg_ash_defeat",
+   "money": 390
+  },
+  {
+   "id": "eg_cole",
+   "name": "Firebreather Cole",
+   "sprite": "npc_camper",
+   "at": [
+    11,
+    6
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "magmaroo",
+     14
+    ],
+    [
+     "rockram",
+     13
+    ]
+   ],
+   "intro": "eg_cole_intro",
+   "defeat": "eg_cole_defeat",
+   "money": 420
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "warden_meadow"
+ },
+ "region": "kindle",
+ "tiles": [
+  "XXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLLLLbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbLLLLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XLLbbbbbbbbbbLLX",
+  "XbbbbbbbbbbbbbbX",
+  "XbbbbbbbbbbbbbbX",
+  "XXXXXXXmmXXXXXXX"
+ ]
+}

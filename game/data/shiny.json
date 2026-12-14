@@ -1,0 +1,213 @@
+{
+ "_comment": "Shiny colour schemes. A shiny is repainted, not hue-shifted: pixels near the critter's main hue follow the scheme's dark-mid-light ramp by brightness, other strongly coloured pixels (crests, flames, markings) take the accent ramp, and greys/whites/blacks (eyes, outlines) keep their brightness with a light tint. Each critter's scheme is shiny_palette.scheme in critters.json, else picked from by_type by id.",
+ "schemes": {
+  "moonlit": {
+   "name": "Moonlit",
+   "dark": "#232a52",
+   "mid": "#8c9bd6",
+   "light": "#eef1ff",
+   "accent": "#5ff2ff"
+  },
+  "obsidian": {
+   "name": "Obsidian",
+   "dark": "#120f1c",
+   "mid": "#3c3352",
+   "light": "#8f84b0",
+   "accent": "#ffcb3d"
+  },
+  "sunset": {
+   "name": "Sunset",
+   "dark": "#5a1830",
+   "mid": "#f0705a",
+   "light": "#ffd9a8",
+   "accent": "#2fd3c6"
+  },
+  "aurora": {
+   "name": "Aurora",
+   "dark": "#0e3b43",
+   "mid": "#3fc8a8",
+   "light": "#d4fff0",
+   "accent": "#ff5fd2"
+  },
+  "ivory": {
+   "name": "Ivory",
+   "dark": "#6b5a4e",
+   "mid": "#e8dcc8",
+   "light": "#fffaf0",
+   "accent": "#e8a16b"
+  },
+  "sakura": {
+   "name": "Sakura",
+   "dark": "#6a2f4f",
+   "mid": "#f4a6c6",
+   "light": "#fff0f6",
+   "accent": "#7be08f"
+  },
+  "abyss": {
+   "name": "Abyss",
+   "dark": "#06122b",
+   "mid": "#1f3f7a",
+   "light": "#7fa6e6",
+   "accent": "#7dff6a"
+  },
+  "gilded": {
+   "name": "Gilded",
+   "dark": "#5a3a06",
+   "mid": "#e0a92a",
+   "light": "#fff3c4",
+   "accent": "#c43b5b"
+  },
+  "frostfire": {
+   "name": "Frostfire",
+   "dark": "#1d3557",
+   "mid": "#a8dadc",
+   "light": "#f1faee",
+   "accent": "#ff6b35"
+  },
+  "jade": {
+   "name": "Jade",
+   "dark": "#0f3d2e",
+   "mid": "#3fa36b",
+   "light": "#c9f2d6",
+   "accent": "#f2c14e"
+  },
+  "royal": {
+   "name": "Royal",
+   "dark": "#2a0f4a",
+   "mid": "#7b3fc4",
+   "light": "#e3cfff",
+   "accent": "#ffd34d"
+  },
+  "neon": {
+   "name": "Neon",
+   "dark": "#1a0b2e",
+   "mid": "#3b1f6e",
+   "light": "#b28cff",
+   "accent": "#c6ff3d"
+  },
+  "ash": {
+   "name": "Ashen",
+   "dark": "#2b2b2b",
+   "mid": "#8a8a8a",
+   "light": "#f2f2f2",
+   "accent": "#ff3b3b"
+  },
+  "copper": {
+   "name": "Copper",
+   "dark": "#3d1f12",
+   "mid": "#b8693a",
+   "light": "#ffd1a8",
+   "accent": "#3fd0e0"
+  },
+  "candy": {
+   "name": "Candy",
+   "dark": "#4a2a6a",
+   "mid": "#9fd8ff",
+   "light": "#ffffff",
+   "accent": "#ff7eb6"
+  },
+  "verdigris": {
+   "name": "Verdigris",
+   "dark": "#1e3b38",
+   "mid": "#5fa89a",
+   "light": "#d8f5ee",
+   "accent": "#d98c3a"
+  }
+ },
+ "by_type": {
+  "Normal": [
+   "ivory",
+   "candy",
+   "gilded"
+  ],
+  "Fire": [
+   "frostfire",
+   "moonlit",
+   "abyss"
+  ],
+  "Water": [
+   "sunset",
+   "gilded",
+   "copper"
+  ],
+  "Electric": [
+   "neon",
+   "royal",
+   "obsidian"
+  ],
+  "Grass": [
+   "sakura",
+   "sunset",
+   "ivory"
+  ],
+  "Ice": [
+   "sunset",
+   "copper",
+   "royal"
+  ],
+  "Fighting": [
+   "moonlit",
+   "jade",
+   "ash"
+  ],
+  "Poison": [
+   "jade",
+   "gilded",
+   "candy"
+  ],
+  "Ground": [
+   "verdigris",
+   "moonlit",
+   "royal"
+  ],
+  "Flying": [
+   "sunset",
+   "obsidian",
+   "jade"
+  ],
+  "Psychic": [
+   "gilded",
+   "aurora",
+   "verdigris"
+  ],
+  "Bug": [
+   "royal",
+   "copper",
+   "moonlit"
+  ],
+  "Rock": [
+   "verdigris",
+   "moonlit",
+   "royal"
+  ],
+  "Ghost": [
+   "aurora",
+   "ivory",
+   "gilded"
+  ],
+  "Dragon": [
+   "gilded",
+   "frostfire",
+   "ash"
+  ],
+  "Dark": [
+   "candy",
+   "ivory",
+   "moonlit"
+  ],
+  "Steel": [
+   "copper",
+   "gilded",
+   "royal"
+  ],
+  "Fairy": [
+   "obsidian",
+   "abyss",
+   "jade"
+  ]
+ },
+ "legend_scheme": "by_type with an extra glow: light ramp brightened",
+ "main_hue_window": 0.09,
+ "grey_sat": 0.16,
+ "grey_tint": 0.18
+}

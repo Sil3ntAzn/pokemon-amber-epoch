@@ -1,0 +1,68 @@
+{
+ "_comment": "Strata Tower: the Battle Tower in Sparkcrag (solo runs, like a roguelike climb). Draft 3 rentals, HP carries over between floors (hp_persists), every battle is timed with Sudden Death (combat.json match_timer), pick one of three rewards after each win, a boss every 5th floor whose ace is golden, one loss ends the run. Read by adventure.gd strata_tower().",
+ "name": "Strata Tower",
+ "draft_rounds": 3,
+ "draft_choices": 3,
+ "level_start": 30,
+ "level_per_floor": 1,
+ "level_max": 70,
+ "foe_count": 3,
+ "boss_every": 5,
+ "boss_foes": 4,
+ "boss_level_bonus": 4,
+ "reward_levels": 3,
+ "strata": [
+  "Holocene Gallery",
+  "Pleistocene Ice Hall",
+  "Neogene Grassland",
+  "Paleogene Canopy",
+  "Cretaceous Floor",
+  "Jurassic Fern Hall",
+  "Triassic Red Beds",
+  "Permian Desert",
+  "Carboniferous Coal Swamp",
+  "Devonian Reef",
+  "Silurian Shallows",
+  "Ordovician Sea",
+  "Cambrian Bloom"
+ ],
+ "trainers": [
+  "Ace Trainer Juniper",
+  "Fossil Hunter Rook",
+  "Ranger Pell",
+  "Veteran Ines",
+  "Scholar Oren",
+  "Cooltrainer Vash",
+  "Diver Coralie",
+  "Hiker Bastian",
+  "Dragon Tamer Ysolde",
+  "Psychic Mirela",
+  "Ruin Maniac Dobbs",
+  "Black Belt Tano",
+  "Bird Keeper Lio",
+  "Sky Racer Fen",
+  "Paleontologist Hu"
+ ],
+ "bosses": [
+  {
+   "name": "Strata Keeper Mara",
+   "title": "Tower Boss"
+  },
+  {
+   "name": "Deep-Time Sage Elric",
+   "title": "Tower Boss"
+  },
+  {
+   "name": "Tower Tycoon Calyx",
+   "title": "Tower Master"
+  }
+ ],
+ "hp_persists": true,
+ "rewards": {
+  "heal_frac": 0.45,
+  "revive_frac": 0.5,
+  "revive_team_frac": 0.25,
+  "tutor_min_power": 1.3,
+  "keystone_heal": 0.2
+ }
+}

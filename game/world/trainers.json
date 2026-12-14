@@ -1,0 +1,1296 @@
+{
+ "_comment": "Story trainers that are not standing on a map. team: [id, level]; 'rival_starter' is replaced by the rival's starter, 'rival_starter_evo' by its current stage.",
+ "rival_lab": {
+  "name": "{rival}",
+  "sprite": "rowan",
+  "portrait": "rowan",
+  "team": [
+   [
+    "rival_starter",
+    5
+   ]
+  ],
+  "arena_kind": "rival",
+  "money": 0
+ },
+ "ezra": {
+  "name": "Warden Ezra",
+  "sprite": "ezra",
+  "portrait": "ezra",
+  "team": [
+   [
+    "sparkit",
+    6
+   ],
+   [
+    "mossback",
+    7
+   ],
+   [
+    "voltmouse",
+    8
+   ]
+  ],
+  "arena": "warden_meadow",
+  "arena_kind": "warden",
+  "money": 600,
+  "styles": [
+   [
+    0.6,
+    "guard"
+   ],
+   [
+    0.3,
+    "fight"
+   ]
+  ],
+  "ace_phase": {
+   "at": 0.5,
+   "text": "Ezra: \"Don't let up now, Voltmouse!\"",
+   "stage": {
+    "stat": "spd",
+    "amount": 1
+   }
+  }
+ },
+ "rival_reveal": {
+  "name": "{rival}",
+  "sprite": "rowan",
+  "portrait": "rowan",
+  "team": [
+   [
+    "rival_starter",
+    10
+   ],
+   [
+    "stormhawk*",
+    12
+   ]
+  ],
+  "forced": true,
+  "arena_kind": "rival",
+  "money": 0
+ },
+ "bram": {
+  "name": "Warden Bram",
+  "sprite": "bram",
+  "portrait": "bram",
+  "team": [
+   [
+    "rockram",
+    14
+   ],
+   [
+    "cinderpup",
+    15
+   ],
+   [
+    "magmaroo",
+    16
+   ]
+  ],
+  "arena": "sanctum_ember",
+  "arena_kind": "warden",
+  "money": 1600,
+  "styles": [
+   [
+    0.6,
+    "fight"
+   ],
+   [
+    0.3,
+    "guard"
+   ]
+  ],
+  "ace_phase": {
+   "at": 0.3,
+   "text": "Bram: \"Feel the heat of the forge!\""
+  }
+ },
+ "flint_marla_c1": {
+  "name": "Admins Flint & Marla",
+  "sprite": "flint",
+  "portrait": "flint",
+  "team": [
+   [
+    "pteryl",
+    13
+   ],
+   [
+    "raptling",
+    13
+   ],
+   [
+    "talonyx",
+    14
+   ],
+   [
+    "cinderpup",
+    13
+   ]
+  ],
+  "arena_kind": "talon",
+  "money": 900,
+  "doubles": true,
+  "partner": {
+   "name": "{rival}",
+   "team": [
+    [
+     "rival_starter",
+     15
+    ],
+    [
+     "stormhawk",
+     14
+    ]
+   ]
+  }
+ },
+ "pyrrhosk_t6": {
+  "name": "Pyrrhosk",
+  "sprite": "",
+  "team": [
+   [
+    "pyrrhosk",
+    20
+   ]
+  ],
+  "encounter": "pyrrhosk",
+  "boss_hp": 2.0,
+  "boss_atk": 0.6,
+  "arena": "lair_pyrrhosk",
+  "arena_kind": "primal",
+  "money": 0,
+  "intro": "The wall opens its eye! Hold on until Pyrrhosk settles!",
+  "tips": [
+   "Don't try to win: survive until the timer runs out.",
+   "Guard (G) and Fall back (B) keep your team standing."
+  ]
+ },
+ "lys": {
+  "name": "Warden Lys",
+  "sprite": "lys",
+  "portrait": "lys",
+  "team": [
+   [
+    "wisplet",
+    19
+   ],
+   [
+    "gloomoth",
+    20
+   ],
+   [
+    "mindmote",
+    20
+   ],
+   [
+    "phantomask",
+    22
+   ]
+  ],
+  "arena": "sanctum_spirit",
+  "arena_kind": "warden",
+  "money": 2200,
+  "styles": [
+   [
+    0.5,
+    "guard"
+   ],
+   [
+    0.3,
+    "balanced"
+   ]
+  ],
+  "ace_phase": {
+   "at": 0.55,
+   "text": "Lys: \"The mask slips... and something else looks out.\"",
+   "stage": {
+    "stat": "spd",
+    "amount": 1
+   },
+   "weather": "fog"
+  },
+  "ace_held": "parry_fossil"
+ },
+ "rowan_c2_adv": {
+  "name": "{rival}",
+  "sprite": "rowan",
+  "portrait": "rowan",
+  "title": "Your rival",
+  "team": [
+   [
+    "stormhawk*",
+    21
+   ],
+   [
+    "rival_starter",
+    22
+   ],
+   [
+    "zapcoil",
+    20
+   ],
+   [
+    "tidecaller",
+    20
+   ]
+  ],
+  "forced": true,
+  "arena_kind": "rival",
+  "money": 1800,
+  "arena": "sanctum_spirit"
+ },
+ "talon_lanterns_adv": {
+  "name": "Team Talon Grunts",
+  "sprite": "talon_grunt",
+  "doubles": true,
+  "forced": true,
+  "team": [
+   [
+    "gloomoth*",
+    20
+   ],
+   [
+    "wisplet",
+    19
+   ],
+   [
+    "phantomask",
+    20
+   ],
+   [
+    "seermoth",
+    21
+   ]
+  ],
+  "arena_kind": "talon",
+  "money": 1200
+ },
+ "morrowisp_adv": {
+  "name": "Morrowisp",
+  "sprite": "",
+  "team": [
+   [
+    "morrowisp",
+    26
+   ]
+  ],
+  "encounter": "morrowisp",
+  "boss_hp": 2.0,
+  "boss_atk": 0.35,
+  "protect": [
+   [
+    "wisplet",
+    22
+   ],
+   [
+    "wisplet",
+    22
+   ],
+   [
+    "wisplet",
+    22
+   ]
+  ],
+  "arena": "sanctum_spirit",
+  "arena_kind": "primal",
+  "money": 0,
+  "intro": "Lanterns drift out of the fog... Keep the three Wisplets safe!",
+  "tips": [
+   "Protect the three Wisplets until the timer runs out.",
+   "The Lantern Mother hides in the fog at first: watch for her lanterns."
+  ]
+ },
+ "tobi": {
+  "name": "Warden Tobi",
+  "sprite": "tobi",
+  "portrait": "tobi",
+  "team": [
+   [
+    "stormhawk",
+    26
+   ],
+   [
+    "zapcoil",
+    26
+   ],
+   [
+    "tidecaller",
+    26
+   ],
+   [
+    "thunderox",
+    28
+   ]
+  ],
+  "arena": "sanctum_storm",
+  "arena_kind": "warden",
+  "money": 2800,
+  "styles": [
+   [
+    0.6,
+    "fight"
+   ],
+   [
+    0.3,
+    "balanced"
+   ]
+  ],
+  "ace_phase": {
+   "at": 0.55,
+   "text": "Tobi: \"Hear that? The storm's on MY side!\"",
+   "stage": {
+    "stat": "atk",
+    "amount": 1
+   },
+   "weather": "storm"
+  },
+  "ace_held": "quick_feather"
+ },
+ "vesper_c3_adv": {
+  "name": "Commander Vesper",
+  "sprite": "vesper",
+  "portrait": "vesper",
+  "title": "Team Talon Commander",
+  "boss": true,
+  "team": [
+   [
+    "voltwyrm*",
+    28
+   ],
+   [
+    "phantomask",
+    27
+   ],
+   [
+    "stormhawk*",
+    27
+   ],
+   [
+    "zapcoil",
+    27
+   ],
+   [
+    "cosmind",
+    29
+   ]
+  ],
+  "forced": true,
+  "arena_kind": "talon",
+  "money": 3000
+ },
+ "fulgaron_adv": {
+  "name": "Accord Engineers & Fulgaron",
+  "sprite": "",
+  "team": [
+   [
+    "sparkit*",
+    27
+   ],
+   [
+    "thunderox",
+    28
+   ],
+   [
+    "voltmouse*",
+    27
+   ],
+   [
+    "fulgaron",
+    32
+   ]
+  ],
+  "encounter": "fulgaron",
+  "boss_hp": 2.0,
+  "boss_atk": 0.8,
+  "arena": "sanctum_storm",
+  "arena_kind": "primal",
+  "money": 0,
+  "intro": "The engineers' forced goldens guard the engine... and Fulgaron is coming!",
+  "tips": [
+   "Beat the engineers' Pokémon before Fulgaron arrives.",
+   "Lightning strikes the field: keep moving."
+  ]
+ },
+ "mika": {
+  "name": "Warden Mika",
+  "sprite": "mika",
+  "portrait": "mika",
+  "team": [
+   [
+    "gravelgolem",
+    32
+   ],
+   [
+    "drakeling",
+    31
+   ],
+   [
+    "rockram",
+    32
+   ],
+   [
+    "voltwyrm",
+    33
+   ],
+   [
+    "elderoak",
+    34
+   ]
+  ],
+  "arena": "sanctum_stone",
+  "arena_kind": "warden",
+  "money": 3400,
+  "styles": [
+   [
+    0.5,
+    "guard"
+   ],
+   [
+    0.4,
+    "balanced"
+   ]
+  ],
+  "ace_phase": {
+   "at": 0.55,
+   "text": "Mika: \"The mountain answers me. Look up!\"",
+   "stage": {
+    "stat": "def",
+    "amount": 1
+   },
+   "rockfall": true
+  },
+  "ace_held": "heavy_carapace"
+ },
+ "flint_marla_c4": {
+  "name": "Admins Flint & Marla",
+  "sprite": "flint",
+  "portrait": "flint",
+  "doubles": true,
+  "forced": true,
+  "team": [
+   [
+    "blazeboar*",
+    33
+   ],
+   [
+    "seermoth",
+    32
+   ],
+   [
+    "rockram*",
+    33
+   ],
+   [
+    "tyrunt",
+    33
+   ]
+  ],
+  "arena_kind": "talon",
+  "money": 2400
+ },
+ "vesper_c4_adv": {
+  "name": "Commander Vesper",
+  "sprite": "vesper",
+  "portrait": "vesper",
+  "title": "Team Talon Commander",
+  "boss": true,
+  "doubles": true,
+  "forced": true,
+  "partner": {
+   "name": "{rival}",
+   "team": [
+    [
+     "stormhawk",
+     33
+    ],
+    [
+     "rival_starter",
+     34
+    ]
+   ]
+  },
+  "team": [
+   [
+    "voltwyrm*",
+    34
+   ],
+   [
+    "phantomask*",
+    33
+   ],
+   [
+    "titanshell",
+    34
+   ],
+   [
+    "gravelgolem*",
+    35
+   ]
+  ],
+  "arena_kind": "talon",
+  "money": 3600
+ },
+ "sarcolith_adv": {
+  "name": "Accord-bound Sarcolith",
+  "sprite": "",
+  "team": [
+   [
+    "sarcolith",
+    38
+   ]
+  ],
+  "encounter": "sarcolith",
+  "boss_hp": 1.8,
+  "boss_atk": 0.7,
+  "allies": [
+   [
+    "blazeboar",
+    34
+   ],
+   [
+    "stormhawk",
+    34
+   ]
+  ],
+  "arena": "sanctum_stone",
+  "arena_kind": "primal",
+  "money": 0,
+  "intro": "Sarcolith rises, chained to the Fuse Engine! Rowan fights at your side.",
+  "tips": [
+   "Sarcolith guards most hits. Stun it, then strike.",
+   "Rowan's Pokémon fight with you: keep them standing."
+  ]
+ },
+ "poachers_w": {
+  "name": "Talon Poachers",
+  "sprite": "talon_grunt",
+  "doubles": true,
+  "forced": true,
+  "partner": {
+   "name": "{rival}",
+   "team": [
+    [
+     "stormhawk",
+     38
+    ],
+    [
+     "rival_starter",
+     39
+    ]
+   ]
+  },
+  "team": [
+   [
+    "skyserpent*",
+    39
+   ],
+   [
+    "drakeling*",
+    38
+   ],
+   [
+    "voltwyrm*",
+    39
+   ],
+   [
+    "blazejaw*",
+    38
+   ]
+  ],
+  "arena_kind": "talon",
+  "money": 3000
+ },
+ "odessa": {
+  "name": "Warden Odessa",
+  "sprite": "odessa",
+  "portrait": "odessa",
+  "team": [
+   [
+    "drakeling",
+    38
+   ],
+   [
+    "blazejaw",
+    38
+   ],
+   [
+    "voltwyrm",
+    39
+   ],
+   [
+    "skyserpent",
+    39
+   ],
+   [
+    "drakorix",
+    40
+   ]
+  ],
+  "arena": "sanctum_sky",
+  "arena_kind": "warden",
+  "money": 4000,
+  "styles": [
+   [
+    0.6,
+    "fight"
+   ],
+   [
+    0.3,
+    "balanced"
+   ]
+  ],
+  "ace_phase": {
+   "at": 0.55,
+   "text": "Odessa: \"Now you'll see a dragon's real fire!\"",
+   "stage": {
+    "stat": "atk",
+    "amount": 1
+   },
+   "weather": "sun"
+  },
+  "ace_held": "ember_fang"
+ },
+ "rowan_c6_adv": {
+  "name": "{rival}",
+  "sprite": "rowan",
+  "portrait": "rowan",
+  "title": "Your rival",
+  "team": [
+   [
+    "stormhawk",
+    43
+   ],
+   [
+    "leviawave",
+    43
+   ],
+   [
+    "voltwyrm",
+    44
+   ],
+   [
+    "titanshell",
+    43
+   ],
+   [
+    "rival_starter",
+    45
+   ]
+  ],
+  "arena_kind": "rival",
+  "money": 4200,
+  "arena": "frozen"
+ },
+ "juno": {
+  "name": "Warden Juno",
+  "sprite": "juno",
+  "portrait": "juno",
+  "team": [
+   [
+    "tidecaller",
+    42
+   ],
+   [
+    "coralord",
+    42
+   ],
+   [
+    "seermoth",
+    43
+   ],
+   [
+    "shellguard",
+    42
+   ],
+   [
+    "maristelle",
+    43
+   ],
+   [
+    "leviawave",
+    44
+   ]
+  ],
+  "arena": "sanctum_tide",
+  "arena_kind": "warden",
+  "money": 4500,
+  "styles": [
+   [
+    0.4,
+    "guard"
+   ],
+   [
+    0.4,
+    "balanced"
+   ]
+  ],
+  "ace_phase": {
+   "at": 0.55,
+   "text": "Juno: \"The tide turns, challenger. It always does.\"",
+   "stage": {
+    "stat": "spd",
+    "amount": 1
+   },
+   "weather": "rain"
+  },
+  "ace_held": "storm_prism"
+ },
+ "vesper_c5_adv": {
+  "name": "Commander Vesper",
+  "sprite": "vesper",
+  "portrait": "vesper",
+  "title": "Team Talon Commander",
+  "boss": true,
+  "team": [
+   [
+    "voltwyrm*",
+    47
+   ],
+   [
+    "phantomask",
+    46
+   ],
+   [
+    "titanshell",
+    46
+   ],
+   [
+    "cosmind",
+    47
+   ],
+   [
+    "leviawave",
+    48
+   ]
+  ],
+  "forced": true,
+  "arena_kind": "talon",
+  "money": 5000,
+  "arena": "frozen",
+  "intro": "Vesper doesn't even look up from the depth gauge. 'You're early. It doesn't matter.'"
+ },
+ "thalassyr_adv": {
+  "name": "Thalassyr",
+  "sprite": "",
+  "team": [
+   [
+    "thalassyr",
+    50
+   ]
+  ],
+  "encounter": "thalassyr",
+  "boss_hp": 2.6,
+  "boss_atk": 0.4,
+  "arena": "frozen",
+  "arena_kind": "primal",
+  "money": 0,
+  "intro": "The ice breaks. Thalassyr rises! Keep every Pokémon standing.",
+  "tips": [
+   "If any of your Pokémon faints, the battle is lost.",
+   "Swap hurt Pokémon out early."
+  ]
+ },
+ "flint_marla_f": {
+  "name": "Admins Flint & Marla",
+  "sprite": "flint",
+  "portrait": "flint",
+  "doubles": true,
+  "forced": true,
+  "team": [
+   [
+    "blazeboar*",
+    50
+   ],
+   [
+    "rockram*",
+    49
+   ],
+   [
+    "seermoth*",
+    50
+   ],
+   [
+    "thunderox*",
+    50
+   ],
+   [
+    "velocirend",
+    51
+   ]
+  ],
+  "partner": {
+   "name": "{rival}",
+   "team": [
+    [
+     "stormhawk",
+     50
+    ],
+    [
+     "rival_starter",
+     51
+    ]
+   ]
+  },
+  "arena": "crown",
+  "arena_kind": "talon",
+  "money": 4000
+ },
+ "vesper_f": {
+  "name": "Commander Vesper",
+  "sprite": "vesper",
+  "portrait": "vesper",
+  "title": "Team Talon Commander",
+  "boss": true,
+  "team": [
+   [
+    "voltwyrm*",
+    49
+   ],
+   [
+    "phantomask",
+    48
+   ],
+   [
+    "titanshell",
+    48
+   ],
+   [
+    "skyserpent",
+    49
+   ],
+   [
+    "cosmind",
+    49
+   ],
+   [
+    "leviawave",
+    50
+   ]
+  ],
+  "forced": true,
+  "shrink": true,
+  "arena": "crown",
+  "arena_kind": "talon",
+  "money": 6000
+ },
+ "hale_f": {
+  "name": "Sovereign Director Hale",
+  "sprite": "hale",
+  "portrait": "hale",
+  "title": "Director of the Gilded Accord",
+  "boss": true,
+  "team": [
+   [
+    "velocirend",
+    49
+   ],
+   [
+    "pyrophoenix",
+    49
+   ],
+   [
+    "shadewraith",
+    49
+   ],
+   [
+    "titanshell",
+    50
+   ],
+   [
+    "zapcoil",
+    50
+   ],
+   [
+    "amberquaza",
+    52
+   ]
+  ],
+  "forced": true,
+  "arena": "crown",
+  "arena_kind": "talon",
+  "money": 8000,
+  "weather_cycle": [
+   "sun",
+   "fog",
+   "storm",
+   "sandstorm",
+   "rain",
+   "clear"
+  ],
+  "cycle_every": 15,
+  "intro": "With the Amber Chain, I will erase this flawed age and forge a silent, eternal Genesis!"
+ },
+ "aurelith_f": {
+  "name": "Aurelith",
+  "sprite": "",
+  "team": [
+   [
+    "aurelith",
+    56
+   ]
+  ],
+  "encounter": "aurelith",
+  "boss_hp": 2.0,
+  "boss_atk": 0.6,
+  "arena": "crown",
+  "arena_kind": "primal",
+  "money": 0,
+  "intro": "Aurelith rises, its six rings cracked and screaming!",
+  "tips": [
+   "Aurelith mirrors your team's types at two-thirds health.",
+   "Below a quarter it starts the Sixfold Chorus: finish it fast."
+  ]
+ },
+ "rook": {
+  "name": "Warden Rook",
+  "sprite": "npc_blaze",
+  "portrait": "",
+  "team": [
+   [
+    "ferrix",
+    48
+   ],
+   [
+    "triceragrove",
+    48
+   ],
+   [
+    "titanshell",
+    49
+   ],
+   [
+    "magmaroo",
+    49
+   ],
+   [
+    "brawlrix",
+    50
+   ]
+  ],
+  "arena": "sanctum_stone",
+  "arena_kind": "warden",
+  "money": 5400,
+  "styles": [
+   [
+    0.7,
+    "fight"
+   ],
+   [
+    0.2,
+    "balanced"
+   ]
+  ],
+  "ace_phase": {
+   "at": 0.55,
+   "text": "Rook: \"Iron doesn't bend. Brace yourself!\"",
+   "stage": {
+    "stat": "def",
+    "amount": 1
+   },
+   "rockfall": true
+  },
+  "ace_held": "heavy_carapace"
+ },
+ "rowan_final": {
+  "name": "{rival}",
+  "sprite": "rowan",
+  "portrait": "rowan",
+  "title": "Your rival",
+  "team": [
+   [
+    "stormhawk",
+    56
+   ],
+   [
+    "leviawave",
+    56
+   ],
+   [
+    "voltwyrm",
+    57
+   ],
+   [
+    "titanshell",
+    56
+   ],
+   [
+    "skyserpent",
+    57
+   ],
+   [
+    "rival_starter",
+    59
+   ]
+  ],
+  "arena_kind": "rival",
+  "money": 6000,
+  "arena": "lair_pyrrhosk",
+  "switch_iq": 0.6
+ },
+ "council_ash": {
+  "name": "Councillor Ash",
+  "sprite": "council_ash",
+  "portrait": "council_ash",
+  "title": "Circuit Council",
+  "team": [
+   [
+    "magmaroo",
+    56
+   ],
+   [
+    "blazeboar",
+    56
+   ],
+   [
+    "infernix",
+    57
+   ],
+   [
+    "cindrix",
+    56
+   ],
+   [
+    "pyrophoenix",
+    57
+   ],
+   [
+    "tyrannoblaze",
+    58
+   ]
+  ],
+  "arena": "council_hall",
+  "arena_kind": "warden",
+  "money": 7000,
+  "switch_iq": 0.7,
+  "vs_legend": {
+   "levels": 3,
+   "gold": [
+    4,
+    5
+   ],
+   "intro": "Councillor Ash: A legend on your team? Then I'm done holding back."
+  }
+ },
+ "council_nerei": {
+  "name": "Councillor Nerei",
+  "sprite": "council_nerei",
+  "portrait": "council_nerei",
+  "title": "Circuit Council",
+  "team": [
+   [
+    "coralord",
+    57
+   ],
+   [
+    "maristelle",
+    57
+   ],
+   [
+    "marinix",
+    57
+   ],
+   [
+    "abyssmaw",
+    58
+   ],
+   [
+    "leviawave",
+    58
+   ],
+   [
+    "megalomaw",
+    59
+   ]
+  ],
+  "arena": "council_hall",
+  "arena_kind": "warden",
+  "money": 7200,
+  "switch_iq": 0.7,
+  "vs_legend": {
+   "levels": 3,
+   "gold": [
+    4,
+    5
+   ],
+   "intro": "Councillor Nerei: A legend on your team? Then I'm done holding back."
+  }
+ },
+ "council_sylvan": {
+  "name": "Councillor Sylvan",
+  "sprite": "council_sylvan",
+  "portrait": "council_sylvan",
+  "title": "Circuit Council",
+  "team": [
+   [
+    "bloomstag",
+    58
+   ],
+   [
+    "elderoak",
+    58
+   ],
+   [
+    "verdrix",
+    58
+   ],
+   [
+    "fernodon",
+    58
+   ],
+   [
+    "verdalune",
+    59
+   ],
+   [
+    "triceragrove",
+    59
+   ]
+  ],
+  "arena": "council_hall",
+  "arena_kind": "warden",
+  "money": 7400,
+  "switch_iq": 0.7,
+  "vs_legend": {
+   "levels": 3,
+   "gold": [
+    4,
+    5
+   ],
+   "intro": "Councillor Sylvan: A legend on your team? Then I'm done holding back."
+  }
+ },
+ "council_vex": {
+  "name": "Councillor Vex",
+  "sprite": "council_vex",
+  "portrait": "council_vex",
+  "title": "Circuit Council",
+  "team": [
+   [
+    "phantomask",
+    59
+   ],
+   [
+    "spectrail",
+    59
+   ],
+   [
+    "noctrix",
+    59
+   ],
+   [
+    "shadewraith",
+    60
+   ],
+   [
+    "velocirend",
+    60
+   ],
+   [
+    "wraithrix",
+    60
+   ]
+  ],
+  "arena": "council_hall",
+  "arena_kind": "warden",
+  "money": 7600,
+  "switch_iq": 0.8,
+  "vs_legend": {
+   "levels": 3,
+   "gold": [
+    4,
+    5
+   ],
+   "intro": "Councillor Vex: A legend on your team? Then I'm done holding back."
+  }
+ },
+ "aurora": {
+  "name": "Champion Aurora",
+  "sprite": "aurora",
+  "portrait": "aurora",
+  "title": "Champion",
+  "team": [
+   [
+    "raptoryx",
+    57
+   ],
+   [
+    "infernix",
+    57
+   ],
+   [
+    "leviawave",
+    58
+   ],
+   [
+    "elderoak",
+    58
+   ],
+   [
+    "voltwyrm",
+    59
+   ],
+   [
+    "ambervoir",
+    61
+   ]
+  ],
+  "arena": "champion_hall",
+  "arena_kind": "champion",
+  "money": 12000,
+  "switch_iq": 0.85,
+  "shrink": true,
+  "styles": [
+   [
+    0.5,
+    "balanced"
+   ],
+   [
+    0.3,
+    "fight"
+   ]
+  ],
+  "vs_legend": {
+   "levels": 4,
+   "gold": [
+    0,
+    5
+   ],
+   "team": [
+    [
+     0,
+     "zenithar",
+     63
+    ],
+    [
+     1,
+     "titanshell",
+     62
+    ],
+    [
+     2,
+     "megalomaw",
+     62
+    ],
+    [
+     3,
+     "zapcoil",
+     61
+    ],
+    [
+     4,
+     "voltaros",
+     62
+    ],
+    [
+     5,
+     "tyrannoblaze",
+     63
+    ]
+   ],
+   "intro": "Champion Aurora: {legend} chose you. Then meet the one that chose me. Zenithar!"
+  }
+ },
+ "_ace_comment": "ace_phase: the trainer's last critter changes once at hp share 'at' (BattleSim.ace_phases): banner text, stage boost, optional weather, optional rockfall (telegraphed rocks on your side, combat.json rockfall). ace_held: a held relic for that ace (items.json)."
+}

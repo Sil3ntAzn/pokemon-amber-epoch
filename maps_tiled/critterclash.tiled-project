@@ -1,0 +1,211 @@
+{
+ "automappingRulesFile": "",
+ "commands": [],
+ "extensionsPath": "extensions",
+ "folders": [
+  "."
+ ],
+ "propertyTypes": [
+  {
+   "id": 1,
+   "name": "object",
+   "type": "class",
+   "useAs": [
+    "object"
+   ],
+   "color": "#a0a0a0",
+   "members": [
+    {
+     "name": "sprite",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "door",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "interact",
+     "type": "string",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "warp",
+   "type": "class",
+   "useAs": [
+    "object"
+   ],
+   "color": "#ff4040",
+   "members": [
+    {
+     "name": "to",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "pos",
+     "type": "string",
+     "value": "[0, 0]"
+    },
+    {
+     "name": "facing",
+     "type": "string",
+     "value": "down"
+    },
+    {
+     "name": "script",
+     "type": "string",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "npc",
+   "type": "class",
+   "useAs": [
+    "object"
+   ],
+   "color": "#40c0ff",
+   "members": [
+    {
+     "name": "id",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "sprite",
+     "type": "string",
+     "value": "villager"
+    },
+    {
+     "name": "facing",
+     "type": "string",
+     "value": "down"
+    },
+    {
+     "name": "script",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "unless",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "wander",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "hidden",
+     "type": "bool",
+     "value": false
+    },
+    {
+     "name": "battle_name",
+     "type": "string",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "trainer",
+   "type": "class",
+   "useAs": [
+    "object"
+   ],
+   "color": "#ffa020",
+   "members": [
+    {
+     "name": "id",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "sprite",
+     "type": "string",
+     "value": "youngster"
+    },
+    {
+     "name": "facing",
+     "type": "string",
+     "value": "down"
+    },
+    {
+     "name": "sight",
+     "type": "int",
+     "value": 4
+    },
+    {
+     "name": "team",
+     "type": "string",
+     "value": "[[\"sparkit\", 5]]"
+    },
+    {
+     "name": "intro",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "defeat",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "money",
+     "type": "int",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "trigger",
+   "type": "class",
+   "useAs": [
+    "object"
+   ],
+   "color": "#c040ff",
+   "members": [
+    {
+     "name": "script",
+     "type": "string",
+     "value": ""
+    },
+    {
+     "name": "unless",
+     "type": "string",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "sign",
+   "type": "class",
+   "useAs": [
+    "object"
+   ],
+   "color": "#40ff80",
+   "members": [
+    {
+     "name": "text",
+     "type": "string",
+     "value": ""
+    }
+   ]
+  }
+ ]
+}

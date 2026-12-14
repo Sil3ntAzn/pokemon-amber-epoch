@@ -1,0 +1,1040 @@
+extends Node2D
+## Overworld for one map (world/maps/<id>.json): tiles, objects, NPCs, trainers, wild critters, player.
+## Grid movement on 16 px tiles, drawn at SCALE. Emits signals; the Adventure controller runs scripts and battles.
+
+signal step_done(tile: Vector2i)
+signal interact(kind: String, data)            # "npc", "object", "sign"
+signal warp(w: Dictionary)
+signal trigger(script_id: String)
+signal wild_bump(wild: Dictionary)
+signal grass_encounter(entry: Dictionary)       # a hidden encounter in tall grass (classic random battle)
+signal fish(at: Vector2i)                        # action facing water: try to fish
+signal shiny_seen(wild: Dictionary)              # a shiny roamer appeared near the player
+signal trainer_spotted(tr: Dictionary)
+signal menu_requested
+
+const TS := 16
+const SCALE := 3.0
+const SCALE_INDOOR := 3.0
+
+func _cur_scale() -> float:
+	if not M.is_empty() and not M.get("outdoor", true) and int(M.get("w", 99)) <= 16:
+		return SCALE_INDOOR
+	return SCALE
+var M: Dictionary
+var legend: Dictionary
+var tile_order: Dictionary = {}
+var tiles_tex: Texture2D
+var animated: Dictionary
+var anim: Dictionary = {}       # tile name -> frames (tiles.json "anim")
+var variants: Dictionary = {}   # tile name -> look-alike tiles picked per cell, so lawns and roads don't repeat
+var edges_tex: Texture2D        # art/world/edges.png: shorelines, terrain fringes, cliff shading
+var edge_order: Dictionary = {}
+var overlay: Array = []         # per cell: Array of edge piece names ("shore#_n" picks the foam frame when drawn)
+var cell_tile: Array = []       # per cell: the base tile name after variants
+var solid: Array = []          # bool grid
+var terrain: Array = []        # terrain string grid
+var gs: GameState
+var player := Vector2i.ZERO
+var p_from := Vector2.ZERO
+var p_to := Vector2.ZERO
+var p_t := 1.0
+var facing := "down"
+var walking := false
+# classic walk feel (see docs/REFERENCE_FANGAMES.md "Walking"): feet alternate each tile, a tap turns in place,
+# walking into a wall marches on the spot with a soft bump
+var step_parity := 0
+var turn_t := 0.0
+var bump_t := -1.0
+var bump_sfx_t := 0.0
+const TURN_DELAY := 0.09
+var npcs: Array = []            # {id, sprite, pos: Vector2i, facing, script, wander, hidden, draw_pos}
+var wilds: Array = []           # {id, level, pos, from, to, t, shiny, critter}
+var locked := false
+var t := 0.0
+var spawn_t := 0.0
+var grace_until := 0          # msec: wild critters can't start a battle before this (set after each battle)
+var enc: Dictionary = {}
+var tint := Color.WHITE
+# partner critter walking one tile behind the player (Options: Partner follows you)
+var follow_id := ""             # species shown ("" = none); set by adventure.gd every frame
+var follow_shiny := false
+var f_from := Vector2.ZERO       # follower tile it is leaving
+var f_to := Vector2.ZERO         # follower tile it is walking to (the tile the player just left)
+var f_face := 1.0                # 1 = facing right, -1 = left (sprites face right)
+var f_out := false               # false until the player's first step after a warp
+var f_emote := {}                # {sym, col, t}: mood bubble and hop after talking to it
+var walk_anim_k := 1.0           # walk-cycle speed (1.45 while running)
+var rustle := {}                # tall grass shaking under the player {pos, t}
+var bubble := {}                # "!" over a trainer
+var battle_mode := false        # drawn as the battle ground: no player, NPCs or wild critters
+
+
+func load_map(mid: String, game: GameState) -> void:
+	gs = game
+	M = DB._read("res://world/maps/%s.json" % mid)
+	var td := DB._read("res://world/tiles.json")
+	legend = td.legend
+	animated = td.animated
+	for i in td.order.size():
+		tile_order[td.order[i]] = i
+	tiles_tex = load("res://art/world/tiles.png")
+	anim = td.get("anim", {})
+	if anim.is_empty():
+		for k in animated:
+			anim[k] = [k, animated[k]]
+	variants = td.get("variants", {})
+	edge_order = {}
+	for i in td.get("edge_order", []).size():
+		edge_order[td.edge_order[i]] = i
+	edges_tex = load("res://art/world/edges.png") if ResourceLoader.exists("res://art/world/edges.png") else null
+	_build_overlay(td.get("edges", {}))
+	solid = []
+	terrain = []
+	for y in int(M.h):
+		var srow := []
+		var trow := []
+		for x in int(M.w):
+			var ch: String = M.tiles[y][x]
+			var lg: Array = legend.get(ch, ["grass", false])
+			srow.append(lg[1])
+			trow.append(lg[2] if lg.size() > 2 else "")
+		solid.append(srow)
+		terrain.append(trow)
+	for o in M.objects:
+		if gs.flags.get(String(o.get("hide_flag", "-")), false):
+			continue   # picked-up items and other objects gone for good
+		for yy in range(int(o.at[1]), int(o.at[1]) + int(o.h)):
+			for xx in range(int(o.at[0]), int(o.at[0]) + int(o.w)):
+				if _in(Vector2i(xx, yy)):
+					solid[yy][xx] = true
+		if o.has("door"):
+			solid[int(o.door[1])][int(o.door[0])] = false
+	npcs = []
+	for n in M.npcs:
+		var e: Dictionary = n.duplicate()
+		e.pos = Vector2i(int(n.at[0]), int(n.at[1]))
+		e.home = e.pos
+		e.hidden = n.get("hidden", false) or (n.has("unless") and gs.flags.get(n.unless, false)) or (n.has("if") and not gs.flags.get(n["if"], false))
+		e.draw_pos = Vector2(e.pos)
+		e.wt = randf() * 3.0
+		npcs.append(e)
+	for tr in M.trainers:
+		var e: Dictionary = tr.duplicate()
+		e.pos = Vector2i(int(tr.at[0]), int(tr.at[1]))
+		e.draw_pos = Vector2(e.pos)
+		e.trainer = true
+		e.hidden = (tr.has("if") and not gs.flags.get(tr["if"], false)) or (tr.has("unless") and gs.flags.get(tr.unless, false))
+		e.defeated = gs.defeated_trainers.get(tr.id, false)
+		npcs.append(e)
+	enc = {}
+	if M.has("encounters"):
+		enc = DB._read("res://world/encounters.json").get(M.encounters, {})
+	wilds = []
+	if not battle_mode:
+		for i in int(enc.get("max_wild", 0)):
+			_spawn_wild()
+	var sc_now := _cur_scale()
+	scale = Vector2(sc_now, sc_now)
+
+
+func place_player(p: Vector2i, f: String) -> void:
+	player = p
+	p_from = Vector2(p)
+	p_to = Vector2(p)
+	p_t = 1.0
+	f_from = Vector2(p)
+	f_to = Vector2(p)
+	f_out = false   # tucked away until the player takes a step
+	facing = f
+	_update_camera()
+
+
+func _in(p: Vector2i) -> bool:
+	return p.x >= 0 and p.y >= 0 and p.x < int(M.w) and p.y < int(M.h)
+
+
+func blocked(p: Vector2i, ignore_npc = null) -> bool:
+	if not _in(p) or solid[p.y][p.x]:
+		return true
+	for n in npcs:
+		if n != ignore_npc and not n.hidden and n.pos == p:
+			return true
+	return false
+
+
+func npc(id: String) -> Dictionary:
+	for n in npcs:
+		if n.id == id:
+			return n
+	return {}
+
+
+# ------------------------------------------------------------------ wild critters
+
+func _grass_tiles() -> Array:
+	var out := []
+	for y in int(M.h):
+		for x in int(M.w):
+			if terrain[y][x] == "grass":
+				out.append(Vector2i(x, y))
+	return out
+
+
+## Picks an entry {id, lv, w, time} from an encounter table by weight, time of day, and postgame unlock ({} if none fits).
+func pick_entry(table: Array) -> Dictionary:
+	var tod := gs.time_of_day()
+	var is_postgame := bool(gs.flags.get("champion_beaten", false) or gs.flags.get("champion_done", false) or gs.flags.get("champion", false) or gs.flags.get("postgame", false))
+	var pool := table.filter(func(e):
+		if e.get("postgame", false) and not is_postgame:
+			return false
+		return e.get("time", "any") == "any" or e.time == tod)
+	if pool.is_empty():
+		return {}
+	var tot := 0.0
+	for e in pool:
+		tot += float(e.w)
+	var r := randf() * tot
+	for e in pool:
+		r -= float(e.w)
+		if r <= 0:
+			return e
+	return pool[0]
+
+
+## Open ground where visible wild critters roam (encounters.json roam_tiles; tall grass keeps its hidden encounters).
+func roam_ok(p: Vector2i) -> bool:
+	if not _in(p) or solid[p.y][p.x] or terrain[p.y][p.x] in ["grass", "cave"]:
+		return false
+	var lg: Array = legend.get(M.tiles[p.y][p.x], ["void"])
+	if not (String(lg[0]) in enc.get("roam_tiles", ["grass", "grass2", "flowers"])):
+		return false
+	for w in M.warps:
+		if Vector2i(int(w.at[0]), int(w.at[1])) == p:
+			return false
+	return true
+
+
+func _spawn_wild() -> void:
+	var pick := pick_entry(enc.get("roam", enc.get("grass", [])))
+	if pick.is_empty():
+		return
+	var tiles := []
+	for y in int(M.h):
+		for x in int(M.w):
+			var q := Vector2i(x, y)
+			if roam_ok(q) and q.distance_to(player) > 4 and not wilds.any(func(w): return w.pos == q) and not npcs.any(func(n): return n.pos == q):
+				tiles.append(q)
+	if tiles.is_empty():
+		return
+	var p: Vector2i = tiles[randi() % tiles.size()]
+	var lv: int = int(pick.lv[0]) + randi() % (int(pick.lv[1]) - int(pick.lv[0]) + 1)
+	var c := Rpg.make(pick.id, lv)
+	var RM: Dictionary = DB.COMBAT.roam
+	var temper := String(pick.get("behavior", ""))
+	if temper == "":
+		var roll := randf()
+		for k in RM.weights:
+			roll -= float(RM.weights[k])
+			if roll <= 0.0:
+				temper = k
+				break
+	var w := {"id": pick.id, "level": lv, "pos": p, "from": Vector2(p), "to": Vector2(p), "t": 1.0, "critter": c, "wt": randf() * 2.0, "face": 1, "pop": 0.0,
+		"home": p, "temper": temper if temper != "" else "passive", "alert": false, "emote": {}}
+	wilds.append(w)
+	if c.shiny:
+		shiny_seen.emit(w)
+
+
+func remove_wild(w: Dictionary) -> void:
+	wilds.erase(w)
+
+
+## After a battle: wild critters calm down for a moment, so the next one can't pounce at once.
+func grace() -> void:
+	grace_until = Time.get_ticks_msec() + int(float(DB.COMBAT.roam.grace_s) * 1000.0)
+	for w in wilds:
+		w.alert = false
+
+
+## One step for an alerted critter: toward the player (aggressive) or away (skittish), staying near home.
+func _react_step(w: Dictionary, toward: bool, calm: bool) -> void:
+	var diff: Vector2i = player - w.pos
+	var dirs: Array = []
+	var sx := signi(diff.x)
+	var sy := signi(diff.y)
+	if absi(diff.x) >= absi(diff.y):
+		dirs = [Vector2i(sx, 0), Vector2i(0, sy if sy != 0 else 1), Vector2i(0, -sy if sy != 0 else -1)]
+	else:
+		dirs = [Vector2i(0, sy), Vector2i(sx if sx != 0 else 1, 0), Vector2i(-sx if sx != 0 else -1, 0)]
+	if not toward:
+		dirs = dirs.map(func(d): return -d)
+	var leash := float(DB.COMBAT.roam.leash_tiles) * (1.0 if toward else 1.5)
+	for d in dirs:
+		if d == Vector2i.ZERO:
+			continue
+		var np: Vector2i = w.pos + d
+		if np == player:
+			if toward and not calm:
+				wild_bump.emit(w)
+			return
+		if roam_ok(np) and not wilds.any(func(o): return o.pos == np) and not npcs.any(func(o): return o.pos == np) \
+				and Vector2(np).distance_to(Vector2(w.home)) <= leash:
+			w.from = Vector2(w.pos)
+			w.pos = np
+			w.to = Vector2(np)
+			w.t = 0.0
+			w.face = 1 if d.x > 0 else (-1 if d.x < 0 else w.face)
+			return
+
+
+# ------------------------------------------------------------------ update
+
+func _process(delta: float) -> void:
+	t += delta
+	if M.is_empty():
+		return
+	if battle_mode:
+		queue_redraw()
+		return
+	# player movement
+	if p_t < 1.0:
+		var running: bool = Input.is_key_pressed(KEY_SHIFT) != bool(gs.options.get("auto_run", false))
+		var spd := 4.0 * (2.2 if gs.bike_on else (2.0 if running and gs.bag.has("running_boots") else 1.0))
+		walk_anim_k = 1.65 if gs.bike_on else (1.45 if spd > 4.0 else 1.0)
+		p_t = minf(1.0, p_t + delta * spd)
+		if p_t >= 1.0:
+			_arrived()
+	elif not locked:
+		var d := _input_dir()
+		bump_sfx_t -= delta
+		if d != Vector2i.ZERO:
+			var nd := _dir_name(d)
+			if nd != facing and not walking:
+				facing = nd            # a tap turns you on the spot; keep holding to start walking
+				turn_t = TURN_DELAY
+			turn_t -= delta
+			if turn_t > 0.0:
+				pass
+			else:
+				facing = nd
+				var np := player + d
+				var wild_here := _wild_at(np)
+				if not wild_here.is_empty():
+					wild_bump.emit(wild_here)
+				elif not blocked(np):
+					p_from = Vector2(player)
+					f_from = f_to                    # the partner steps onto the tile the player leaves
+					f_to = p_from
+					if absf(f_to.x - f_from.x) > 0.1:
+						f_face = signf(f_to.x - f_from.x)
+					f_out = f_out or f_from != f_to
+					player = np
+					p_to = Vector2(np)
+					p_t = 0.0
+					walking = true
+					bump_t = -1.0
+					step_parity = 1 - step_parity
+				else:
+					if bump_t < 0.0:
+						bump_t = 0.0
+					bump_t += delta
+					if bump_sfx_t <= 0.0:
+						Sfx.play("block", -14.0)
+						bump_sfx_t = 0.42
+		else:
+			walking = false
+			bump_t = -1.0
+			turn_t = 0.0
+	# NPC wandering
+	for n in npcs:
+		if n.hidden:
+			continue
+		if not n.get("script_walk", false):
+			n.draw_pos = n.draw_pos.lerp(Vector2(n.pos), minf(1.0, delta * 8.0))
+		if int(n.get("wander", 0)) > 0 and not locked:
+			n.wt -= delta
+			if n.wt <= 0:
+				n.wt = 1.5 + randf() * 2.5
+				var dirs := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+				var d: Vector2i = dirs[randi() % 4]
+				var np: Vector2i = n.pos + d
+				n.facing = _dir_name(d)
+				if np.distance_to(n.home) <= int(n.wander) and not blocked(np, n) and np != player:
+					n.pos = np
+	if not rustle.is_empty():
+		rustle.t -= delta
+		if rustle.t <= 0:
+			rustle = {}
+	# wild critters roam the open ground
+	var RM: Dictionary = DB.COMBAT.roam
+	var calm := Time.get_ticks_msec() < grace_until
+	for w in wilds:
+		w.pop = minf(1.0, float(w.get("pop", 1.0)) + delta * 3.0)
+		if not w.get("emote", {}).is_empty():
+			w.emote.t -= delta
+			if w.emote.t <= 0:
+				w.emote = {}
+		var temper := String(w.get("temper", "passive"))
+		var dist: float = Vector2(w.pos).distance_to(Vector2(player))
+		if temper != "passive" and not locked and not calm:
+			if not w.alert and dist <= float(RM.notice_tiles):   # it notices you: "!" or "?" and a short pause
+				w.alert = true
+				w.emote = {"ch": "!" if temper == "aggressive" else "?", "t": 0.7}
+				w.wt = float(RM.alert_s)
+			elif w.alert and dist > float(RM.forget_tiles):
+				w.alert = false
+		if w.t < 1.0:
+			w.t = minf(1.0, w.t + delta * (4.0 if w.get("alert", false) else 2.5))
+		elif w.get("alert", false) and not locked:
+			w.wt -= delta
+			if w.wt <= 0:
+				w.wt = float(RM.react_step_s)
+				_react_step(w, temper == "aggressive", calm)
+		else:
+			w.wt -= delta
+			if w.wt <= 0 and not locked:
+				w.wt = 0.8 + randf() * 2.0
+				var dirs := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+				var d: Vector2i = dirs[randi() % 4]
+				var np: Vector2i = w.pos + d
+				if roam_ok(np) and not wilds.any(func(o): return o.pos == np) and not npcs.any(func(o): return o.pos == np) \
+						and Vector2(np).distance_to(Vector2(w.get("home", np))) <= float(RM.leash_tiles):
+					if np == player:
+						if not calm:
+							wild_bump.emit(w)
+					else:
+						w.from = Vector2(w.pos)
+						w.pos = np
+						w.to = Vector2(np)
+						w.t = 0.0
+						w.face = 1 if d.x > 0 else (-1 if d.x < 0 else w.face)
+	if not enc.is_empty() and wilds.size() < int(enc.get("max_wild", 0)):
+		spawn_t += delta
+		if spawn_t > 6.0:
+			spawn_t = 0.0
+			_spawn_wild()
+	if not bubble.is_empty():
+		bubble.t -= delta
+		if bubble.t <= 0:
+			bubble = {}
+	_update_camera()
+	queue_redraw()
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if locked or M.is_empty():
+		return
+	if (e.is_action_pressed("ui_accept") or (e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_E)) and p_t >= 1.0:
+		_try_interact()
+		get_viewport().set_input_as_handled()
+	elif e.is_action_pressed("ui_cancel") or (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_ESCAPE, KEY_X, KEY_M]):
+		menu_requested.emit()
+		get_viewport().set_input_as_handled()
+
+
+func _input_dir() -> Vector2i:
+	if Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W):
+		return Vector2i(0, -1)
+	if Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S):
+		return Vector2i(0, 1)
+	if Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A):
+		return Vector2i(-1, 0)
+	if Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D):
+		return Vector2i(1, 0)
+	return Vector2i.ZERO
+
+
+func _dir_name(d: Vector2i) -> String:
+	if d.y < 0:
+		return "up"
+	if d.y > 0:
+		return "down"
+	return "left" if d.x < 0 else "right"
+
+
+func _dir_vec(f: String) -> Vector2i:
+	return {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}[f]
+
+
+func _wild_at(p: Vector2i) -> Dictionary:
+	for w in wilds:
+		if w.pos == p:
+			return w
+	return {}
+
+
+func _arrived() -> void:
+	gs.pos = player
+	gs.facing = facing
+	step_done.emit(player)
+	for w in M.warps:
+		if Vector2i(int(w.at[0]), int(w.at[1])) == player:
+			warp.emit(w)
+			return
+	for tr in M.triggers:
+		var r := Rect2i(int(tr.rect[0]), int(tr.rect[1]), int(tr.rect[2]), int(tr.rect[3]))
+		if r.has_point(player) and not (tr.has("unless") and gs.flags.get(tr.unless, false)) and (not tr.has("if") or gs.flags.get(tr["if"], false)):
+			trigger.emit(tr.script)
+			return
+	# trainers' line of sight
+	for n in npcs:
+		if n.get("trainer", false) and not n.defeated and not n.hidden:
+			var dv := _dir_vec(n.facing)
+			for k in range(1, int(n.sight) + 1):
+				var p: Vector2i = n.pos + dv * k
+				if blocked(p) and p != player:
+					break
+				if p == player:
+					trainer_spotted.emit(n)
+					return
+	# tall grass: it rustles, and sometimes something jumps out (encounters.json grass_chance)
+	# caves: any step on cave floor can meet something (terrain "cave"; no grass drawn over the player)
+	if _in(player) and terrain[player.y][player.x] == "cave":
+		if not enc.is_empty() and randf() < float(enc.get("cave_chance", 0.06)):
+			var ce := pick_entry(enc.get("cave", enc.get("grass", [])))
+			if not ce.is_empty():
+				grass_encounter.emit(ce)
+	if _in(player) and terrain[player.y][player.x] == "grass":
+		rustle = {"pos": player, "t": 0.35}
+		if not enc.is_empty() and randf() < float(enc.get("grass_chance", 0.1)):
+			var e := pick_entry(enc.get("grass", []))
+			if not e.is_empty():
+				grass_encounter.emit(e)
+
+
+func _try_interact() -> void:
+	var front := player + _dir_vec(facing)
+	if follower_visible() and Vector2i(follower_pos().round()) == front:
+		if absf(float(player.x - front.x)) > 0:
+			f_face = signf(float(player.x - front.x))
+		interact.emit("follower", {})
+		return
+	for n in npcs:
+		if not n.hidden and n.pos == front:
+			n.facing = {"up": "down", "down": "up", "left": "right", "right": "left"}[facing]
+			interact.emit("npc", n)
+			return
+	for o in M.objects:
+		if gs.flags.get(String(o.get("hide_flag", "-")), false):
+			continue
+		var r := Rect2i(int(o.at[0]), int(o.at[1]), int(o.w), int(o.h))
+		if r.has_point(front):
+			if o.has("interact"):
+				interact.emit("object", o.interact)
+				return
+			var flavor := _object_flavor(o)
+			if flavor != "":
+				interact.emit("object", {"text": flavor})
+				return
+	var w := _wild_at(front)
+	if not w.is_empty():
+		wild_bump.emit(w)
+		return
+	if _in(front) and String(legend.get(M.tiles[front.y][front.x], [""])[0]).begins_with("water"):
+		fish.emit(front)
+
+
+## True if the tile is water (for fishing).
+## Clears an object's solid tiles (after its hide_flag is set, e.g. an item picked up).
+func unblock(o: Dictionary) -> void:
+	for yy in range(int(o.at[1]), int(o.at[1]) + int(o.h)):
+		for xx in range(int(o.at[0]), int(o.at[0]) + int(o.w)):
+			if _in(Vector2i(xx, yy)):
+				solid[yy][xx] = false
+
+
+func is_water(p: Vector2i) -> bool:
+	return _in(p) and String(legend.get(M.tiles[p.y][p.x], [""])[0]).begins_with("water")
+
+
+## Walks an NPC to a tile next to the player (trainer approach). Awaitable.
+func walk_npc_to_player(n: Dictionary) -> void:
+	var dv := _dir_vec(n.facing)
+	var steps := 0
+	while n.pos + dv != player and steps < 12:
+		var np: Vector2i = n.pos + dv
+		if blocked(np, n):
+			break
+		n.pos = np
+		steps += 1
+		await get_tree().create_timer(0.18).timeout
+
+
+func _update_camera() -> void:
+	if not is_inside_tree():
+		return
+	var sc_now := _cur_scale()
+	scale = Vector2(sc_now, sc_now)
+	var vp := get_viewport_rect().size
+	var pp := _player_px() * sc_now
+	var mw := float(M.get("w", 1)) * TS * sc_now
+	var mh := float(M.get("h", 1)) * TS * sc_now
+	var x := vp.x / 2.0 - pp.x
+	var y := vp.y / 2.0 - pp.y
+	x = clampf(x, vp.x - mw, 0.0) if mw > vp.x else (vp.x - mw) / 2.0
+	y = clampf(y, vp.y - mh, 0.0) if mh > vp.y else (vp.y - mh) / 2.0
+	position = Vector2(round(x), round(y))
+
+
+func _player_px() -> Vector2:
+	var k := clampf(p_t, 0.0, 1.0)
+	return (p_from.lerp(p_to, k) + Vector2(0.5, 0.5)) * TS
+
+
+# ------------------------------------------------------------------ drawing
+
+func _tile(name: String) -> Rect2:
+	if anim.has(name):
+		var fr: Array = anim[name]
+		name = String(fr[int(t * 2.0 * fr.size() / 2.0) % fr.size()])   # 2-frame tiles at 2 fps, water's 4 frames at 4 fps
+	return Rect2(int(tile_order.get(name, 0)) * TS, 0, TS, TS)
+
+
+static func _cell_hash(x: int, y: int) -> int:
+	return absi((x * 73856093) ^ (y * 19349663) ^ 0x5bd1e995) % 9973
+
+
+## Works out, once per map, which overlay pieces each cell needs: foam where water meets land, grass / snow / ash / sand
+## spilling softly over lower ground, and cliffs with a lit lip, a dark face and a shadow below. Rules: tiles.json "edges".
+func _build_overlay(rules: Dictionary) -> void:
+	overlay = []
+	cell_tile = []
+	var W := int(M.w)
+	var H := int(M.h)
+	var water: String = rules.get("water", "~")
+	var noshore: String = rules.get("noshore", "~")
+	var fringe: Dictionary = rules.get("fringe", {})
+	var cliff: String = rules.get("cliff", "")
+	var ch := func(x: int, y: int) -> String:
+		if x < 0 or y < 0 or x >= W or y >= H:
+			return ""
+		return String(M.tiles[y])[x]
+	var dirs := {"n": Vector2i(0, -1), "e": Vector2i(1, 0), "s": Vector2i(0, 1), "w": Vector2i(-1, 0)}
+	var corners := {"nw": [Vector2i(-1, -1), "n", "w"], "ne": [Vector2i(1, -1), "n", "e"], "sw": [Vector2i(-1, 1), "s", "w"], "se": [Vector2i(1, 1), "s", "e"]}
+	for y in H:
+		var orow := []
+		var trow := []
+		for x in W:
+			var c: String = ch.call(x, y)
+			var base: String = String(legend.get(c, ["grass"])[0])
+			if variants.has(base):
+				var vs: Array = variants[base]
+				base = String(vs[_cell_hash(x, y) % vs.size()])
+			trow.append(base)
+			var pieces := []
+			if edges_tex != null:
+				if c in water and c != "":
+					var land := {}
+					for d in dirs:
+						var nb: String = ch.call(x + dirs[d].x, y + dirs[d].y)
+						land[d] = nb != "" and not (nb in noshore)
+						if land[d]:
+							pieces.append("shore#_" + d)
+					for k in corners:
+						var nb2: String = ch.call(x + corners[k][0].x, y + corners[k][0].y)
+						if nb2 != "" and not (nb2 in noshore) and not land[corners[k][1]] and not land[corners[k][2]]:
+							pieces.append("shore#_" + k)
+				elif fringe.has(c):
+					var my_rank := int(fringe[c][1])
+					var higher := {}
+					for d in dirs:
+						var nb: String = ch.call(x + dirs[d].x, y + dirs[d].y)
+						higher[d] = ""
+						if fringe.has(nb) and int(fringe[nb][1]) > my_rank and String(fringe[nb][0]) != "":
+							higher[d] = String(fringe[nb][0])
+							pieces.append(higher[d] + "_" + d)
+					for k in corners:
+						var nb2: String = ch.call(x + corners[k][0].x, y + corners[k][0].y)
+						if fringe.has(nb2) and int(fringe[nb2][1]) > my_rank and String(fringe[nb2][0]) != "" \
+								and higher[corners[k][1]] == "" and higher[corners[k][2]] == "":
+							pieces.append(String(fringe[nb2][0]) + "_" + k)
+				if c in cliff and c != "":
+					if not (String(ch.call(x, y - 1)) in cliff) or ch.call(x, y - 1) == "":
+						pieces.append("lip")
+					var below: String = ch.call(x, y + 1)
+					if below != "" and not (below in cliff):
+						pieces.append("face")
+				elif c != "" and String(ch.call(x, y - 1)) != "" and String(ch.call(x, y - 1)) in cliff and not (c in water):
+					pieces.append("drop")
+				var above: String = ch.call(x, y - 1)
+				if above != "" and above in String(rules.get("shadow_from", "")) and not (c in String(rules.get("shadow_from", ""))):
+					pieces.append("drop")   # boardwalks and bridges cast a shadow on the water below
+			orow.append(pieces)
+		overlay.append(orow)
+		cell_tile.append(trow)
+
+
+func _draw_overlay(x: int, y: int) -> void:
+	if edges_tex == null or y >= overlay.size():
+		return
+	var foam := int(t * 1.5) % 2
+	for p in overlay[y][x]:
+		var n: String = String(p).replace("#", str(foam))
+		if edge_order.has(n):
+			draw_texture_rect_region(edges_tex, Rect2(x * TS, y * TS, TS, TS), Rect2(int(edge_order[n]) * TS, 0, TS, TS), tint)
+
+
+func _draw() -> void:
+	if M.is_empty():
+		return
+	var vp := get_viewport_rect().size
+	var sc_now := _cur_scale()
+	var x0 := maxi(0, int(-position.x / (TS * sc_now)) - 1)
+	var y0 := maxi(0, int(-position.y / (TS * sc_now)) - 1)
+	var x1 := mini(int(M.w), x0 + int(vp.x / (TS * sc_now)) + 3)
+	var y1 := mini(int(M.h), y0 + int(vp.y / (TS * sc_now)) + 3)
+	for y in range(y0, y1):
+		var row: String = M.tiles[y]
+		for x in range(x0, x1):
+			var tn: String = cell_tile[y][x] if y < cell_tile.size() else String(legend.get(row[x], ["grass"])[0])
+			draw_texture_rect_region(tiles_tex, Rect2(x * TS, y * TS, TS, TS), _tile(tn), tint)
+			_draw_overlay(x, y)
+	# y-sorted drawables
+	var items := []
+	for o in M.objects:
+		if gs.flags.get(String(o.get("hide_flag", "-")), false):
+			continue
+		items.append({"y": (float(o.at[1]) + float(o.h)) * TS, "kind": "obj", "o": o})
+	for n in npcs:
+		if not n.hidden and not battle_mode:
+			items.append({"y": (n.draw_pos.y + 1.0) * TS, "kind": "npc", "n": n})
+	for w in wilds:
+		var wp: Vector2 = w.from.lerp(w.to, w.t)
+		items.append({"y": (wp.y + 1.0) * TS, "kind": "wild", "w": w, "p": wp})
+	if not battle_mode:
+		items.append({"y": _player_px().y + TS * 0.5, "kind": "player"})
+		if follower_visible():
+			items.append({"y": (follower_pos().y + 1.0) * TS - 0.1, "kind": "follower"})
+	items.sort_custom(func(a, b): return a.y < b.y)
+	for it in items:
+		match it.kind:
+			"obj":
+				_draw_obj(it.o)
+			"npc":
+				_draw_char(it.n.sprite, it.n.facing, (it.n.draw_pos + Vector2(0.5, 1.0)) * TS, it.n.get("script_walk", false) or it.n.draw_pos.distance_to(Vector2(it.n.pos)) > 0.05)
+			"wild":
+				_draw_wild(it.w, it.p)
+			"follower":
+				_draw_follower()
+			"player":
+				var bob := -absf(sin(p_t * PI)) * 1.5 if p_t < 1.0 and Data.world_tex(gs.look + "_walk") == null else 0.0
+				var pcol := 0
+				if p_t < 1.0:
+					pcol = (1 if step_parity == 0 else 3) if p_t < 0.55 else 0   # foot forward, then stand
+				elif bump_t >= 0.0:
+					pcol = [0, 1, 0, 3][int(bump_t * 4.5) % 4]               # marching on the spot
+				_draw_char(gs.look, facing, _player_px() + Vector2(0, TS * 0.5 + bob), p_t < 1.0 or bump_t >= 0.0, pcol)
+				_grass_over(Vector2i(round(p_to.x), round(p_to.y)))
+				_draw_rustle()
+	if not bubble.is_empty():
+		var bp: Vector2 = (Vector2(bubble.pos) + Vector2(0.5, -1.2)) * TS
+		draw_rect(Rect2(bp - Vector2(5, 7), Vector2(10, 12)), Color.WHITE)
+		draw_rect(Rect2(bp - Vector2(1, 5), Vector2(2, 6)), Color("#d02020"))
+		draw_rect(Rect2(bp + Vector2(-1, 2), Vector2(2, 2)), Color("#d02020"))
+
+
+func _grass_over(p: Vector2i) -> void:
+	if _in(p) and terrain[p.y][p.x] == "grass":
+		var r := _tile(String(legend.get(M.tiles[p.y][p.x], ["tallgrass0"])[0]))   # reeds, ash grass and snow grass too
+		draw_texture_rect_region(tiles_tex, Rect2(p.x * TS, p.y * TS + TS * 0.5, TS, TS * 0.5), Rect2(r.position + Vector2(0, TS * 0.5), Vector2(TS, TS * 0.5)), tint)
+
+
+## Exact painted door center (in native sprite px from left edge) so the player walks dead-center into every door.
+const DOOR_ANCHOR_X := {
+	"farmhouse": 22.5,
+	"barn_lab": 62.5,
+	"house": 31.0,
+	"stilt_house": 25.0,
+	"fossil_museum": 52.5,
+	"outfitter": 36.5,
+}
+
+## Classic Pokemon Infinite Fusion style flavor text for inspectable books, furniture, lab gear, and props.
+const OBJECT_FLAVOR := {
+	"if2_bookshelf": [
+		"Crammed full of Pokémon books! One title reads: 'Fusions & DNA Splicers: A Field Guide.'",
+		"Rows of worn Trainer journals and type-matchup charts. Someone highlighted 'Water beats Fire' twice.",
+		"A thick encyclopedia on the Kindle Isles. A bookmark sticks out of the chapter on Ancient Amber.",
+		"Stack of illustrated Pokémon storybooks! There's a doodle of a tiny Rexlet in the margin.",
+	],
+	"if2_lab_shelf": [
+		"Neatly labeled binders of field research: 'Amber Resonance', 'Starter Growth Curves', and 'Fossil Revival'.",
+		"Glass jars of polished amber shards and fossil impressions sit beside dog-eared notebooks.",
+		"Professor Elmwood's reference shelves. A sticky note reads: 'Remember to feed the lab Pokémon!'",
+	],
+	"if2_chalkboard": [
+		"Chalk diagrams of type matchups and fusion genetics cover the board. 'Press Tab in battle for Manual Mode!'",
+		"Notes on the chalkboard: 'Tip — Weakening a wild Pokémon or inflicting Sleep/Paralysis boosts Poké Ball catch rates!'",
+		"Equations about Amber Epoch energy waves. Half of it is smudged by a hastily drawn Poké Ball.",
+	],
+	"if2_lab_servers": [
+		"The lab's mainframes hum quietly, blinking with amber and cyan lights. Hundreds of Pokédex entries scroll past.",
+		"A research terminal displays real-time weather and Pokémon migration telemetry across the Kindle Isles.",
+	],
+	"if2_lab_desk": [
+		"Scattered field notes, a magnifying lens, and a lukewarm mug of herbal tea.",
+		"Research papers on starter Pokémon bonding. Someone left a spare Poké Ball blueprint under a paperweight.",
+	],
+	"if2_kitchen_sink": [
+		"Spotless dishes and a kettle warming on the counter. Smells faintly of Oran Berry jam!",
+		"Freshly washed berry bowls are stacked neatly beside the faucet.",
+	],
+	"if2_wood_table": [
+		"A sturdy handcrafted timber table. A woven runner and a small bowl of Pecha Berries sit in the center.",
+		"Scratches on the tabletop tell the story of years of family meals and Pokémon strategy maps.",
+	],
+	"if2_dresser": [
+		"Neatly folded travel clothes and spare Trainer scarves. Everything is packed and ready for an adventure.",
+		"A polished wooden dresser with a small keepsake box on top.",
+	],
+	"if2_painting": [
+		"A vibrant landscape painting of Fernhollow's rolling hills and windmills at golden hour.",
+		"An oil painting depicting a legendary silhouette soaring over the Amber Peaks.",
+	],
+	"if2_potted_plant": [
+		"A lush, well-watered potted plant. Its leaves perk up slightly as you pass!",
+		"Fresh green foliage in a terracotta pot. It makes the room feel cozy and bright.",
+	],
+	"if2_palm_plant": [
+		"A tall tropical palm frond swaying gently in the indoor draft. Smells like sea breeze!",
+	],
+	"if2_window": [
+		"Sunlight streams through the clean glass. You can see the quiet paths of town outside.",
+		"A bright window overlooking the neighborhood. Great weather for a Pokémon journey!",
+	],
+	"lab_terrarium": [
+		"A warm glass terrarium lined with mossy stones and miniature ferns—perfect for studying tiny Pokémon habitats.",
+	],
+	"windmill": [
+		"The great timber sails creak rhythmically in the breeze, milling grain for all of Fernhollow.",
+	],
+	"market_stall": [
+		"Crates of fresh berries, trail rations, and brightly painted Poké Ball cases line the stall.",
+	],
+	"crate": [
+		"Sturdy wooden supply crates stamped with the Kindle Isles trading seal.",
+	],
+	"barrel": [
+		"Oak barrels smelling faintly of sweet pressed berries and sea salt.",
+	],
+	"statue": [
+		"An ancient carved Pokémon statue, weathered smooth by generations of Trainers touching it for luck.",
+	],
+}
+
+
+func _object_flavor(o: Dictionary) -> String:
+	var sp := String(o.get("sprite", ""))
+	if not OBJECT_FLAVOR.has(sp):
+		return ""
+	var pool: Array = OBJECT_FLAVOR[sp]
+	if pool.is_empty():
+		return ""
+	var seed_v := int(o.at[0]) * 31 + int(o.at[1]) * 17 + String(M.get("id", "")).hash()
+	return String(pool[posmod(seed_v, pool.size())])
+
+
+func _draw_obj(o: Dictionary) -> void:
+	if o.sprite == "campfire" and Data.world_tex("campfire") == null:
+		_draw_campfire(Vector2((float(o.at[0]) + 0.5) * TS, (float(o.at[1]) + 0.75) * TS))
+		return
+	var tex := Data.world_tex(o.sprite)
+	var foot_w := float(o.w) * TS
+	var bottom := (float(o.at[1]) + float(o.h)) * TS
+	var cx := (float(o.at[0]) + float(o.w) / 2.0) * TS
+	if tex:
+		var sz := tex.get_size()
+		var draw_x := cx - sz.x / 2.0
+		if o.has("door") and DOOR_ANCHOR_X.has(String(o.sprite)):
+			var door_cx := (float(o.door[0]) + 0.5) * TS
+			draw_x = door_cx - float(DOOR_ANCHOR_X[String(o.sprite)])
+		draw_texture_rect(tex, Rect2(draw_x, bottom - sz.y, sz.x, sz.y), false, tint)
+	else:
+		draw_rect(Rect2(cx - foot_w / 2.0, bottom - float(o.h) * TS, foot_w, float(o.h) * TS), Color(0.4, 0.3, 0.2) * tint)
+
+
+## A campfire on a route: stone ring, flickering flame, a warm glow and rising embers (rest here to heal and save).
+var camp_pulse := 0.0   # green ring when the team rests (set by adventure.gd)
+
+
+func _draw_campfire(c: Vector2) -> void:
+	var fl := 1.0 + sin(t * 13.0) * 0.06 + cos(t * 21.0) * 0.04
+	draw_set_transform(c, 0, Vector2(1.0, 0.6))
+	draw_circle(Vector2.ZERO, 26.0 * fl, Color(1.0, 0.54, 0.17, 0.16))
+	draw_circle(Vector2.ZERO, 14.0 * fl, Color(1.0, 0.72, 0.25, 0.22))
+	draw_set_transform(Vector2.ZERO)
+	for i in 7:   # stone ring
+		var a := TAU * i / 7.0
+		draw_circle(c + Vector2(cos(a) * 6.5, sin(a) * 3.2 + 1.0), 2.2, Color(0.36, 0.33, 0.31) * tint)
+	draw_line(c + Vector2(-5, 1), c + Vector2(5, -1), Color(0.35, 0.2, 0.1) * tint, 2.0)   # logs
+	draw_line(c + Vector2(-5, -1), c + Vector2(5, 1), Color(0.42, 0.25, 0.12) * tint, 2.0)
+	var h := 7.0 * fl
+	draw_colored_polygon(PackedVector2Array([c + Vector2(-4, 0), c + Vector2(0, -h - 3), c + Vector2(4, 0)]), Color(1.0, 0.42, 0.08, 0.95))
+	draw_colored_polygon(PackedVector2Array([c + Vector2(-2, 0), c + Vector2(0, -h * 0.6 - 1), c + Vector2(2, 0)]), Color(1.0, 0.92, 0.55))
+	for i in 5:   # embers drift up and fade
+		var ph := fmod(t * 0.7 + i * 0.21, 1.0)
+		var ep := c + Vector2(sin(t * 4.5 + i * 1.7) * 3.0 + (i - 2) * 1.5, -4.0 - ph * 22.0)
+		draw_circle(ep, 1.1, Color(1.0, 0.75, 0.3, 1.0 - ph))
+	if camp_pulse > 0.01:
+		draw_arc(c, lerpf(10.0, 44.0, 1.0 - camp_pulse), 0, TAU, 32, Color(0.45, 0.95, 0.68, camp_pulse), 2.0, true)
+
+
+## Walk sheets: art/world/<sprite>_walk.png, 4 rows (down, left, right, up) x 4 frames, 32x32 each - the classic layout.
+## Without one, the single down/up/side pictures are used with a small step bob.
+const WALK_ROWS := {"down": 0, "left": 1, "right": 2, "up": 3}
+
+
+func _draw_char(sprite: String, f: String, feet: Vector2, moving: bool, frame := -1) -> void:
+	var sheet := Data.world_tex("%s_walk" % sprite)
+	if sheet:
+		var fw := sheet.get_width() / 4.0
+		var fh := sheet.get_height() / 4.0
+		var col: int = frame if frame >= 0 else ([0, 1, 0, 3][int(t * 7.0 * walk_anim_k) % 4] if moving else 0)
+		# Normalize IF2 32x32 / 32x48 chibi walk sheets to exact Gen 4-5 proportion on 16px tiles (~22px tall)
+		var sc_c := 19.0 / maxf(16.0, fh)
+		var dw := fw * sc_c
+		var dh := fh * sc_c
+		draw_set_transform(feet + Vector2(0, -1), 0, Vector2(1, 0.35))
+		draw_circle(Vector2.ZERO, 5.5, Color(0, 0, 0, 0.32))
+		draw_set_transform(Vector2.ZERO)
+		draw_texture_rect_region(sheet, Rect2(feet.x - dw / 2.0, feet.y - dh + 2.0, dw, dh), Rect2(col * fw, int(WALK_ROWS.get(f, 0)) * fh, fw, fh), tint)
+		return
+	var view := "side" if f in ["left", "right"] else f
+	var tex := Data.world_tex("%s_%s" % [sprite, view])
+	if tex == null:
+		tex = Data.world_tex("%s_down" % sprite)
+	draw_set_transform(feet + Vector2(0, -1), 0, Vector2(1, 0.35))
+	draw_circle(Vector2.ZERO, 6, Color(0, 0, 0, 0.3))
+	draw_set_transform(Vector2.ZERO)
+	if tex == null:
+		draw_rect(Rect2(feet - Vector2(5, 20), Vector2(10, 20)), Color("#ff66aa"))
+		return
+	var sz := tex.get_size()
+	var sx := -1.0 if f == "left" else 1.0
+	var lean := sin(t * 12.0) * 0.6 if moving else 0.0
+	var step := -absf(sin(t * 12.0)) * 1.0 if moving else 0.0
+	draw_set_transform(feet + Vector2(lean, step), 0, Vector2(sx, 1))
+	draw_texture_rect(tex, Rect2(-sz.x / 2.0, -sz.y, sz.x, sz.y), false, tint)
+	draw_set_transform(Vector2.ZERO)
+
+
+func follower_visible() -> bool:
+	var base_id := follow_id.get_slice(".", 0) if "." in follow_id else follow_id
+	return follow_id != "" and f_out and not battle_mode and DB.DEFS.has(base_id) and Vector2i(f_to.round()) != player
+
+
+## Tile position the partner is drawn at (it walks in step with the player).
+func follower_pos() -> Vector2:
+	return f_from.lerp(f_to, clampf(p_t, 0.0, 1.0))
+
+
+## Mood bubble over the partner (♥ ♪ ✦ ... !) with a little hop.
+func follower_emote(sym: String, col: Color) -> void:
+	f_emote = {"sym": sym, "col": col, "t": 0.0}
+
+
+func _draw_follower() -> void:
+	var base_id := follow_id.get_slice(".", 0) if "." in follow_id else follow_id
+	var body_id := follow_id.get_slice(".", 1) if "." in follow_id else follow_id
+	var moving_f := p_t < 1.0
+	var st_f := "walk" if moving_f and ResourceLoader.exists("res://art/critters/%s_walk.png" % base_id) and not ("." in follow_id) else "idle"
+	var tex := Data.sheet(follow_id, st_f, "shiny" if follow_shiny else "")
+	var cell := float(tex.get_height())
+	var n := Data.frames(tex)
+	var sz := float(DB.DEFS.get(base_id, {}).get("size", 0.8)) * 0.35 + float(DB.DEFS.get(body_id, {}).get("size", 0.8)) * 0.65 if "." in follow_id else float(DB.DEFS.get(base_id, {}).get("size", 0.8))
+	var want := clampf(11.0 + 13.0 * sz, 15.0, 34.0)
+	var k := want / cell
+	var p := follower_pos()
+	var feet := (p + Vector2(0.5, 1.0)) * TS
+	var hop := -absf(sin(p_t * PI)) * 2.8 if moving_f else 0.0
+	if not f_emote.is_empty():
+		f_emote.t = float(f_emote.t) + get_process_delta_time()
+		hop += -sin(clampf(float(f_emote.t) / 0.23, 0.0, 1.0) * PI) * 10.0
+	var fi := int(t * maxf(9.0 if moving_f else 7.0, Data.anim_fps(base_id, st_f))) % maxi(1, n)
+	draw_set_transform(feet, 0, Vector2(1, 0.35))
+	if follow_shiny:
+		var pulse := 0.55 + 0.45 * sin(t * 5.0)
+		draw_circle(Vector2.ZERO, clampf(want * 0.34, 7.0, 15.0), Color(1.0, 0.88, 0.32, 0.32 * pulse))
+	draw_circle(Vector2.ZERO, clampf(want * 0.19, 4.5, 11.0), Color(0, 0, 0, 0.32))
+	draw_set_transform(feet + Vector2(0, hop), 0, Vector2(k * f_face, k))
+	draw_texture_rect_region(tex, Rect2(-cell / 2, -cell, cell, cell), Rect2(fi * cell, 0, cell, cell), tint)
+	draw_set_transform(Vector2.ZERO)
+	_grass_over(Vector2i(p.round()))
+	if follow_shiny:
+		for i in 4:
+			var ph := fmod(t * 1.4 + i * 0.25, 1.0)
+			var sp := feet + Vector2(cos(t * 2.2 + i * 1.6) * 9.0, -4.0 - ph * 16.0)
+			var r := 4.0 * sin(ph * PI)
+			var col := Color(1.0, 0.95, 0.48, sin(ph * PI))
+			draw_line(sp - Vector2(r, 0), sp + Vector2(r, 0), col, 1.5)
+			draw_line(sp - Vector2(0, r), sp + Vector2(0, r), col, 1.5)
+	if not f_emote.is_empty():
+		var et: float = f_emote.t
+		var a := clampf(1.0 - (et - 0.9) / 0.35, 0.0, 1.0)
+		var bp := feet + Vector2(6, -want * 0.8 - 4.0 - minf(et, 0.65) / 0.65 * 5.0)
+		draw_circle(bp, 6.5, Color(1, 1, 1, 0.92 * a))
+		var fs := 10
+		var sw := ThemeDB.fallback_font.get_string_size(String(f_emote.sym), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(ThemeDB.fallback_font, bp + Vector2(-sw / 2.0, 3.5), String(f_emote.sym), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(f_emote.col, a))
+		if et > 1.3:
+			f_emote = {}
+
+
+func _draw_wild(w: Dictionary, p: Vector2) -> void:
+	var moving_w := float(w.t) < 0.99
+	var anim_st := "walk" if moving_w and ResourceLoader.exists("res://art/critters/%s_walk.png" % w.id) else "idle"
+	var tex := Data.sheet(w.id, anim_st, "shiny" if w.critter.shiny else "")
+	var cell := float(tex.get_height())
+	var nf := Data.frames(tex)
+	var fi := int((t + float(w.wt)) * maxf(10.0 if moving_w else 7.0, Data.anim_fps(w.id, anim_st))) % maxi(1, nf)
+	# Uniform IF2 / PB Ranked overworld sizing relative to 22px trainer: small ~15px, mid ~22px, titans ~34px
+	var want := clampf(11.0 + 13.0 * float(DB.DEFS.get(w.id, {}).get("size", 0.8)), 15.0, 34.0)
+	var k := want / cell
+	var feet := (p + Vector2(0.5, 1.0)) * TS
+	var hop := -absf(sin(float(w.t) * PI)) * 3.2 if moving_w else -absf(sin(t * 4.0 + float(w.wt))) * 0.8
+	k *= 0.4 + 0.6 * float(w.get("pop", 1.0))
+	draw_set_transform(feet, 0, Vector2(1, 0.35))
+	draw_circle(Vector2.ZERO, clampf(want * 0.19, 4.5, 11.5), Color(0, 0, 0, 0.32))
+	draw_set_transform(feet + Vector2(0, hop), 0, Vector2(k * w.face, k))
+	draw_texture_rect_region(tex, Rect2(-cell / 2, -cell, cell, cell), Rect2(fi * cell, 0, cell, cell), tint)
+	draw_set_transform(Vector2.ZERO)
+	var gp := Vector2i(round(p.x), round(p.y))
+	_grass_over(gp)
+	# IF2-style tall grass rustle leaves when wild Pokemon move through tall grass
+	if moving_w and _in(gp) and terrain[gp.y][gp.x] == "grass":
+		var rk := float(w.t)
+		var rbase := feet + Vector2(0, -3.0)
+		for sx in [-1.0, -0.4, 0.4, 1.0]:
+			var lp := rbase + Vector2(sx * (3.0 + rk * 6.0), -sin(rk * PI) * 6.5 - absf(sx) * 1.5)
+			draw_rect(Rect2(lp, Vector2(2.5, 2.0)), Color(0.52, 0.88, 0.38, sin(rk * PI) * 0.9))
+	if not w.get("emote", {}).is_empty():   # "!" (about to charge) or "?" (about to run)
+		var ep := feet + Vector2(-4, -k * cell - 6 - (0.7 - float(w.emote.t)) * 10.0)
+		var col := Color("#ff5252") if w.emote.ch == "!" else Color("#ffd54f")
+		draw_string_outline(ThemeDB.fallback_font, ep, w.emote.ch, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color(0.05, 0.05, 0.08))
+		draw_string(ThemeDB.fallback_font, ep, w.emote.ch, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, col)
+	if w.critter.shiny:   # unmistakable shiny sparkle aura & golden 4-point star glints!
+		var pulse_w := 0.55 + 0.45 * sin(t * 5.5 + float(w.wt))
+		draw_set_transform(feet, 0, Vector2(1, 0.35))
+		draw_arc(Vector2.ZERO, clampf(want * 0.38, 8.0, 16.0), 0, TAU, 24, Color(1.0, 0.90, 0.35, 0.72 * pulse_w), 1.8)
+		draw_set_transform(Vector2.ZERO)
+		for i in 5:
+			var ph := fmod(t * 1.5 + i * 0.20 + float(w.wt), 1.0)
+			var sp := feet + Vector2(sin(i * 2.1 + t * 2.0 + float(w.wt)) * 11.0, -4.0 - ph * 18.0)
+			var r := 4.5 * sin(ph * PI)
+			var col := Color(1.0, 0.95, 0.48, sin(ph * PI))
+			draw_line(sp - Vector2(r, 0), sp + Vector2(r, 0), col, 1.6)
+			draw_line(sp - Vector2(0, r), sp + Vector2(0, r), col, 1.6)
+			draw_circle(sp, r * 0.25, Color(1, 1, 1, sin(ph * PI)))
+
+
+## Tall grass shaking where the player stepped (IF2-style sunlit leaf burst).
+func _draw_rustle() -> void:
+	if rustle.is_empty():
+		return
+	var k: float = 1.0 - float(rustle.t) / 0.35
+	var base := (Vector2(rustle.pos) + Vector2(0.5, 0.82)) * TS
+	for sx in [-1.2, -0.5, 0.5, 1.2]:
+		var p := base + Vector2(sx * (3.0 + k * 6.5), -k * 8.5 + k * k * 7.0)
+		var lc := Color(0.54, 0.90, 0.40, 1.0 - k) if absf(sx) > 0.8 else Color(0.26, 0.66, 0.24, 1.0 - k)
+		draw_rect(Rect2(p, Vector2(2.5, 2.0)), lc)

@@ -1,0 +1,306 @@
+{
+ "id": "route5",
+ "name": "Route 5 \u00b7 Highbough Spans",
+ "w": 22,
+ "h": 60,
+ "objects": [
+  {"sprite": "campfire", "at": [9, 29], "w": 1, "h": 1, "interact": {"campfire": "Route 5 · Highbough Spans"}},
+  {
+   "sprite": "tree",
+   "at": [
+    6,
+    44
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    14,
+    44
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    3,
+    28
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    13,
+    34
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    10,
+    20
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    18,
+    14
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    6,
+    4
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    14,
+    3
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    12,
+    57
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Route 5 \u00b7 Highbough Spans. North: Route 6 and Sparkcrag. No running on the planks!"
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    10,
+    59
+   ],
+   "to": "lanternmire",
+   "pos": [
+    20,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    11,
+    59
+   ],
+   "to": "lanternmire",
+   "pos": [
+    21,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    10,
+    0
+   ],
+   "to": "route6",
+   "pos": [
+    14,
+    38
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    11,
+    0
+   ],
+   "to": "route6",
+   "pos": [
+    15,
+    38
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "r5_painter",
+   "sprite": "lass",
+   "at": [
+    4,
+    33
+   ],
+   "facing": "right",
+   "script": "r5_painter_talk"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "r5_birdkeeper",
+   "name": "Bird Keeper Sol",
+   "sprite": "npc_sunny",
+   "at": [
+    8,
+    49
+   ],
+   "facing": "right",
+   "sight": 4,
+   "team": [
+    [
+     "pteryl",
+     21
+    ],
+    [
+     "hexowl",
+     22
+    ]
+   ],
+   "intro": "r5_birdkeeper_intro",
+   "defeat": "r5_birdkeeper_defeat",
+   "money": 600
+  },
+  {
+   "id": "r5_ranger",
+   "name": "Ranger Quinn",
+   "sprite": "npc_blaze",
+   "at": [
+    12,
+    30
+   ],
+   "facing": "left",
+   "sight": 5,
+   "team": [
+    [
+     "sparkit",
+     21
+    ],
+    [
+     "mossback",
+     21
+    ],
+    [
+     "stormhawk",
+     22
+    ]
+   ],
+   "intro": "r5_ranger_intro",
+   "defeat": "r5_ranger_defeat",
+   "money": 640
+  },
+  {
+   "id": "r5_kid",
+   "name": "Schoolkid Bex",
+   "sprite": "npc_kid",
+   "at": [
+    16,
+    18
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "voltmouse",
+     21
+    ],
+    [
+     "psypup",
+     21
+    ]
+   ],
+   "intro": "r5_kid_intro",
+   "defeat": "r5_kid_defeat",
+   "money": 560
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "clear",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "route_forest"
+ },
+ "region": "kindle",
+ "encounters": "route5",
+ "tiles": [
+  "hhhhhh..........hhhhhh",
+  "hhhhhh.\"\"\"......hhhhhh",
+  "hhhhhh.\"\"\"......hhhhhh",
+  "hhhhhh.\"\"\"......hhhhhh",
+  "hhhhhh..........hhhhhh",
+  "hhhhhh..........hhhhhh",
+  "hhhhhhhhhhhkkhhhhhhhhh",
+  "hhhhhhhhhhhkkhhhhhhhhh",
+  "hhhhhhhhhhhkkhhhhhhhhh",
+  "hhhhhhhhhhhkkhhhhhhhhh",
+  "hhhhhhhhhhhkkhhhhhhhhh",
+  "hhhhhhhhhhhkkhhhhhhhhh",
+  "hhhhhhhhhhhkkhhhhhhhhh",
+  "hhhhhhhhhhhkkhhhhhhhhh",
+  "hhhhhhhhhh..........hh",
+  "hhhhhhhhhh..........hh",
+  "hhhhhhhhhh.....\"\"\"\".hh",
+  "hhhhhhhhhh.....\"\"\"\".hh",
+  "hhhhhhhhhh.....\"\"\"\".hh",
+  "hhhhhhhhhh.....\"\"\"\".hh",
+  "hhhhhhhhhh..........hh",
+  "hhhhhhhhhh..........hh",
+  "hhhhhhhhhhhhhkkhhhhhhh",
+  "hhhhhhhhhhhhhkkhhhhhhh",
+  "hhhhhhhhhhhhhkkhhhhhhh",
+  "hhhhhhhhhhhhhkkhhhhhhh",
+  "hhhhhhhhhhhhhkkhhhhhhh",
+  "hhhhhhhhhhhhhkkhhhhhhh",
+  "hhh............hhhhhhh",
+  "hhh............hhhhhhh",
+  "hhh.\"\"\"\".......hhhhhhh",
+  "hhh.\"\"\"\"..\"\"\"\".hhhhhhh",
+  "hhh.\"\"\"\"..\"\"\"\".hhhhhhh",
+  "hhh.\"\"\"\"..\"\"\"\".hhhhhhh",
+  "hhh............hhhhhhh",
+  "hhh............hhhhhhh",
+  "hhhhhhhhhkkhhhhhhhhhhh",
+  "hhhhhhhhhkkhhhhhhhhhhh",
+  "hhhhhhhhhkkhhhhhhhhhhh",
+  "hhhhhhhhhkkhhhhhhhhhhh",
+  "hhhhhhhhhkkhhhhhhhhhhh",
+  "hhhhhhhhhkkhhhhhhhhhhh",
+  "hhhhhhhhhkkhhhhhhhhhhh",
+  "hhhhhhhhhkkhhhhhhhhhhh",
+  "hhhhhh..........hhhhhh",
+  "hhhhhh..........hhhhhh",
+  "hhhhhh.\"\"\"\".....hhhhhh",
+  "hhhhhh.\"\"\"\".....hhhhhh",
+  "hhhhhh.\"\"\"\".\"\"\".hhhhhh",
+  "hhhhhh......\"\"\".hhhhhh",
+  "hhhhhh......\"\"\".hhhhhh",
+  "hhhhhh..........hhhhhh",
+  "hhhhhhhhhhkkhhhhhhhhhh",
+  "hhhhhhhhhhkkhhhhhhhhhh",
+  "hhhhhhhhhhkkhhhhhhhhhh",
+  "hhhhhhhhhhkkhhhhhhhhhh",
+  "hhhhhhhhhhkkhhhhhhhhhh",
+  "hhhhhhhhhhkkhhhhhhhhhh",
+  "hhhhhhhhhhkkhhhhhhhhhh",
+  "hhhhhhhhhhkkhhhhhhhhhh"
+ ]
+}

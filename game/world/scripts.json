@@ -1,0 +1,4600 @@
+{
+ "_comment": "Event scripts. Commands: scene (dialogue scene id from story/dialogue), say, flag/unflag, if (flag, then, else), give/take, heal, warp, show/hide (npc), move (npc, to [x,y]), face, battle (trainer|wild), starter, rival_pick, nickname, wait, sound, music, save, end_slice.",
+ "wake_up": [
+  {
+   "cmd": "flag",
+   "set": "woke"
+  },
+  {
+   "cmd": "scene",
+   "id": "wake"
+  }
+ ],
+ "wren_talk": [
+  {
+   "cmd": "if",
+   "flag": "got_dex",
+   "then": [
+    {
+     "cmd": "if",
+     "flag": "got_bag",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "wren_heal"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "wren_gift"
+      },
+      {
+       "cmd": "give",
+       "item": "running_boots"
+      },
+      {
+       "cmd": "give",
+       "item": "berry_tonic",
+       "n": 3
+      },
+      {
+       "cmd": "give",
+       "item": "tether_charm",
+       "n": 5
+      },
+      {
+       "cmd": "flag",
+       "set": "got_bag"
+      },
+      {
+       "cmd": "flag",
+       "set": "route_open"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "has_starter",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "wren_errand"
+      },
+      {
+       "cmd": "heal"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "wren_morning"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "professor_stop": [
+  {
+   "cmd": "approach",
+   "npc": "professor_town"
+  },
+  {
+   "cmd": "scene",
+   "id": "professor_stop"
+  },
+  {
+   "cmd": "sound",
+   "id": "faint"
+  },
+  {
+   "cmd": "scene",
+   "id": "professor_scare"
+  },
+  {
+   "cmd": "escort",
+   "npc": "professor_town",
+   "to": [
+    23,
+    8
+   ],
+   "enter_door": true
+  },
+  {
+   "cmd": "flag",
+   "set": "led_to_lab"
+  },
+  {
+   "cmd": "warp",
+   "map": "lab",
+   "pos": [
+    7,
+    8
+   ],
+   "facing": "up"
+  },
+  {
+   "cmd": "walk_player",
+   "to": [
+    7,
+    5
+   ],
+   "facing": "up"
+  }
+ ],
+ "lab_welcome": [
+  {
+   "cmd": "scene",
+   "id": "lab_welcome"
+  }
+ ],
+ "lab_table": [
+  {
+   "cmd": "if",
+   "flag": "has_starter",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The table is empty except for a coffee ring and a lot of notebooks."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "led_to_lab",
+     "then": [
+      {
+       "cmd": "starter"
+      },
+      {
+       "cmd": "flag",
+       "set": "has_starter"
+      },
+      {
+       "cmd": "scene",
+       "id": "starter_chosen"
+      },
+      {
+       "cmd": "show",
+       "npc": "rowan_lab"
+      },
+      {
+       "cmd": "scene",
+       "id": "rival_enter"
+      },
+      {
+       "cmd": "rival_pick"
+      },
+      {
+       "cmd": "scene",
+       "id": "rival_pick"
+      },
+      {
+       "cmd": "battle",
+       "trainer": "rival_lab",
+       "lose_ok": true,
+       "tutorial": true
+      },
+      {
+       "cmd": "if",
+       "flag": "last_battle_won",
+       "then": [
+        {
+         "cmd": "scene",
+         "id": "rival_lost"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "scene",
+         "id": "rival_won"
+        }
+       ]
+      },
+      {
+       "cmd": "hide",
+       "npc": "rowan_lab"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "give",
+       "item": "tether_charm",
+       "n": 5
+      },
+      {
+       "cmd": "give",
+       "item": "berry_tonic",
+       "n": 2
+      },
+      {
+       "cmd": "say",
+       "who": "professor",
+       "text": "Before you head out, take these 5 Poké Balls and 2 Berry Tonics! You can heal your team anytime at the Recovery Station in the corner of my lab, or back home with Aunt Wren."
+      },
+      {
+       "cmd": "scene",
+       "id": "errand"
+      },
+      {
+       "cmd": "flag",
+       "set": "parcel_errand"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Three Poké Balls rest on the lab table. Better ask the Professor first."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "professor_talk": [
+  {
+   "cmd": "if",
+   "flag": "got_parcel",
+   "then": [
+    {
+     "cmd": "if",
+     "flag": "got_dex",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "professor_hint"
+      },
+      {
+       "cmd": "heal"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "take",
+       "item": "parcel"
+      },
+      {
+       "cmd": "scene",
+       "id": "parcel_return"
+      },
+      {
+       "cmd": "give",
+       "item": "critterdex"
+      },
+      {
+       "cmd": "give",
+       "item": "tether_charm",
+       "n": 5
+      },
+      {
+       "cmd": "flag",
+       "set": "got_dex"
+      },
+      {
+       "cmd": "scene",
+       "id": "catch_tutorial_pre"
+      },
+      {
+       "cmd": "battle",
+       "wild": "sparkit",
+       "level": 3,
+       "lose_ok": true,
+       "catch_tutorial": true
+      },
+      {
+       "cmd": "scene",
+       "id": "catch_tutorial_post"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "has_starter",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "errand_reminder"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "flag",
+       "set": "led_to_lab"
+      },
+      {
+       "cmd": "scene",
+       "id": "lab_welcome"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "merchant_talk": [
+  {
+   "cmd": "if",
+   "flag": "got_dex",
+   "then": [
+    {
+     "cmd": "shop"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "parcel_errand",
+     "then": [
+      {
+       "cmd": "if",
+       "flag": "got_parcel",
+       "then": [
+        {
+         "cmd": "scene",
+         "id": "merchant_after"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "scene",
+         "id": "merchant_parcel"
+        },
+        {
+         "cmd": "give",
+         "item": "parcel"
+        },
+        {
+         "cmd": "flag",
+         "set": "got_parcel"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "merchant_idle"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scout_talk": [
+  {
+   "cmd": "scene",
+   "id": "scout_block"
+  }
+ ],
+ "scout_block": [
+  {
+   "cmd": "scene",
+   "id": "scout_block"
+  },
+  {
+   "cmd": "push",
+   "dir": "down"
+  }
+ ],
+ "villager_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge1",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "villager_badge"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "has_starter",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "villager_starter"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "villager"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "town_lass_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge1",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "town_lass_badge"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "has_starter",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "town_lass_starter"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "town_lass"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "granny_talk": [
+  {
+   "cmd": "if",
+   "flag": "has_starter",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "granny"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "if",
+     "flag": "got_whistle",
+     "then": [],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "granny_whistle"
+      },
+      {
+       "cmd": "give",
+       "item": "skyreed_whistle"
+      },
+      {
+       "cmd": "flag",
+       "set": "got_whistle"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "villager",
+     "text": "Good morning, dear! Hurry east to Professor Elmwood's lab to pick your first Pokémon—then come back anytime for warm fern tea!"
+    }
+   ]
+  }
+ ],
+ "ezra_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge1",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "ezra_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "ezra_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "ezra",
+     "kind": "warden"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "ezra_post"
+      },
+      {
+       "cmd": "badge",
+       "name": "Sprout Badge"
+      },
+      {
+       "cmd": "flag",
+       "set": "badge1"
+      },
+      {
+       "cmd": "save"
+      },
+      {
+       "cmd": "show",
+       "npc": "rowan_r1"
+      },
+      {
+       "cmd": "scene",
+       "id": "rowan_reveal"
+      },
+      {
+       "cmd": "battle",
+       "trainer": "rival_reveal",
+       "lose_ok": true,
+       "kind": "rival"
+      },
+      {
+       "cmd": "scene",
+       "id": "rowan_reveal_after"
+      },
+      {
+       "cmd": "hide",
+       "npc": "rowan_r1"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      },
+      {
+       "cmd": "scene",
+       "id": "prologue_next"
+      },
+      {
+       "cmd": "flag",
+       "set": "prologue_done"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "ezra_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "meadow_ring_door": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "The Meadow Ring. Camper Ezra is waiting at the gate."
+  }
+ ],
+ "fisher_talk": [
+  {
+   "cmd": "if",
+   "flag": "got_old_rod",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "fisher",
+     "text": "Tip: the '!' only stays up for a blink. Watch the line, not the water. Night fish are the shy ones."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "has_starter",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "fisher",
+       "text": "Shh! You'll scare them. ...Oh, you're the new trainer. Ever fished for Pokémon?"
+      },
+      {
+       "cmd": "say",
+       "who": "fisher",
+       "text": "Here. My first rod. Face the water, cast, and when the '!' pops up, press again, fast. Too slow and it's gone."
+      },
+      {
+       "cmd": "give",
+       "item": "old_rod"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You got the Old Rod! (Face water and press the action key.)"
+      },
+      {
+       "cmd": "flag",
+       "set": "got_old_rod"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "fisher",
+       "text": "Shh! You'll scare the Water-types! Stop by Prof. Valencius's Research Lab for your first Pokémon partner—once you have a team, come back and I'll give you my spare Old Rod."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tailor_talk": [
+  {
+   "cmd": "scene",
+   "id": "tailor"
+  },
+  {
+   "cmd": "boutique"
+  }
+ ],
+ "ines_talk": [
+  {
+   "cmd": "if",
+   "quest": "ambrix",
+   "step": 1,
+   "then": [
+    {
+     "cmd": "if",
+     "quest": "ambrix",
+     "step": 2,
+     "then": [
+      {
+       "cmd": "if",
+       "forms": "ambrix",
+       "min": 3,
+       "then": [
+        {
+         "cmd": "if",
+         "flag": "ines_m3",
+         "then": [],
+         "else": [
+          {
+           "cmd": "say",
+           "who": "ines",
+           "text": "Three forms already! Here, these odd keepsakes might coax out new ones. And... another egg hatched in my lab. Take care of it."
+          },
+          {
+           "cmd": "give",
+           "item": "venom_sac"
+          },
+          {
+           "cmd": "give",
+           "item": "silk_cocoon"
+          },
+          {
+           "cmd": "give",
+           "item": "clay_idol"
+          },
+          {
+           "cmd": "give_critter",
+           "id": "ambrix",
+           "level": 8
+          },
+          {
+           "cmd": "flag",
+           "set": "ines_m3"
+          }
+         ]
+        }
+       ],
+       "else": []
+      },
+      {
+       "cmd": "if",
+       "forms": "ambrix",
+       "min": 6,
+       "then": [
+        {
+         "cmd": "if",
+         "flag": "ines_m6",
+         "then": [],
+         "else": [
+          {
+           "cmd": "say",
+           "who": "ines",
+           "text": "Six forms! My grant committee is thrilled. Have some stones and a share of the grant."
+          },
+          {
+           "cmd": "give",
+           "item": "ember_core"
+          },
+          {
+           "cmd": "give",
+           "item": "tide_pearl"
+          },
+          {
+           "cmd": "give",
+           "item": "verdant_seed"
+          },
+          {
+           "cmd": "money",
+           "n": 3000
+          },
+          {
+           "cmd": "flag",
+           "set": "ines_m6"
+          }
+         ]
+        }
+       ],
+       "else": []
+      },
+      {
+       "cmd": "if",
+       "forms": "ambrix",
+       "min": 10,
+       "then": [
+        {
+         "cmd": "if",
+         "flag": "ines_m10",
+         "then": [],
+         "else": [
+          {
+           "cmd": "say",
+           "who": "ines",
+           "text": "Ten! Nobody has ever seen ten. One more egg, and more stones. Let's find them all."
+          },
+          {
+           "cmd": "give_critter",
+           "id": "ambrix",
+           "level": 15
+          },
+          {
+           "cmd": "give",
+           "item": "storm_shard"
+          },
+          {
+           "cmd": "give",
+           "item": "frost_crystal"
+          },
+          {
+           "cmd": "give",
+           "item": "moon_petal"
+          },
+          {
+           "cmd": "flag",
+           "set": "ines_m10"
+          }
+         ]
+        }
+       ],
+       "else": []
+      },
+      {
+       "cmd": "if",
+       "forms": "ambrix",
+       "min": 17,
+       "then": [
+        {
+         "cmd": "if",
+         "flag": "ines_m17",
+         "then": [
+          {
+           "cmd": "say",
+           "who": "ines",
+           "text": "Every form, registered. I still can't believe it. Go show that shiny one off."
+          }
+         ],
+         "else": [
+          {
+           "cmd": "say",
+           "who": "ines",
+           "text": "All seventeen forms... You've done what my whole career couldn't."
+          },
+          {
+           "cmd": "say",
+           "who": "ines",
+           "text": "I've kept this one secret for years. An egg with a golden-violet shimmer in the amber. It hatched this morning, and it went straight to the door, waiting for you."
+          },
+          {
+           "cmd": "give_critter",
+           "id": "ambrix",
+           "level": 20,
+           "shiny": true
+          },
+          {
+           "cmd": "quest",
+           "id": "ambrix",
+           "step": 3
+          },
+          {
+           "cmd": "flag",
+           "set": "ines_m17"
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "say",
+         "who": "ines",
+         "text": "How's the research? Every new form you register helps. Check the Quest log for your count."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "take",
+       "item": "amber_egg"
+      },
+      {
+       "cmd": "say",
+       "who": "ines",
+       "text": "My egg! You found it! Oh, it's warm... it's hatching!"
+      },
+      {
+       "cmd": "give_critter",
+       "id": "ambrix",
+       "level": 5
+      },
+      {
+       "cmd": "say",
+       "who": "ines",
+       "text": "An Ambrix! Its crest takes after whatever it lives with: a stone, a habit, even a feeling. Seventeen forms are known."
+      },
+      {
+       "cmd": "say",
+       "who": "ines",
+       "text": "Will you help me? Register as many forms as you can. Evolve yours, catch wild ones, anything. I'll reward you as the count grows."
+      },
+      {
+       "cmd": "quest",
+       "id": "ambrix",
+       "step": 2
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "quest": "ambrix",
+     "step": 0,
+     "then": [
+      {
+       "cmd": "say",
+       "who": "ines",
+       "text": "Any luck with my egg? I dropped it in the grass on Route 1, up near the Meadow Ring. It glows, so look for a warm light."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "ines",
+       "text": "Oh no, oh no... Hello! Sorry. I'm Dr. Ines, I study fossils. I dropped an amber egg on Route 1 while running from a stampede."
+      },
+      {
+       "cmd": "say",
+       "who": "ines",
+       "text": "It's the size of my fist and it glows a little. If you find it, please bring it back!"
+      },
+      {
+       "cmd": "quest",
+       "id": "ambrix",
+       "step": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "amber_egg_pickup": [
+  {
+   "cmd": "if",
+   "flag": "got_amber_egg",
+   "then": [],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Half-buried in the grass: a warm, glowing amber egg. Something tiny is curled up inside."
+    },
+    {
+     "cmd": "give",
+     "item": "amber_egg"
+    },
+    {
+     "cmd": "flag",
+     "set": "got_amber_egg"
+    },
+    {
+     "cmd": "quest",
+     "id": "ambrix",
+     "step": 1
+    },
+    {
+     "cmd": "hide_self"
+    }
+   ]
+  }
+ ],
+ "kid_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge1",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "kid_badge"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "kid_talk"
+    }
+   ]
+  }
+ ],
+ "ferry_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge1",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "ferry_ready"
+    },
+    {
+     "cmd": "scene",
+     "id": "ferry_sail_cinder"
+    },
+    {
+     "cmd": "warp",
+     "map": "cinder_pier",
+     "pos": [
+      9,
+      10
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "ferry_talk"
+    }
+   ]
+  }
+ ],
+ "hiker_talk": [
+  {
+   "cmd": "if",
+   "flag": "talked_hiker",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "hiker_shiny"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "hiker_talk"
+    },
+    {
+     "cmd": "flag",
+     "set": "talked_hiker"
+    }
+   ]
+  }
+ ],
+ "ranger_talk": [
+  {
+   "cmd": "scene",
+   "id": "ranger_talk"
+  }
+ ],
+ "pier_ferry_talk": [
+  {
+   "cmd": "if",
+   "flag": "ch1_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "pier_ferry_onward"
+    },
+    {
+     "cmd": "scene",
+     "id": "ferry_sail_mire"
+    },
+    {
+     "cmd": "warp",
+     "map": "mire_landing",
+     "pos": [
+      10,
+      9
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "pier_ferry_wait"
+    }
+   ]
+  }
+ ],
+ "pier_fisher_talk": [
+  {
+   "cmd": "scene",
+   "id": "pier_fisher"
+  }
+ ],
+ "r2_kid_talk": [
+  {
+   "cmd": "scene",
+   "id": "r2_kid"
+  }
+ ],
+ "c1_arrive_go": [
+  {
+   "cmd": "scene",
+   "id": "c1_arrive"
+  },
+  {
+   "cmd": "flag",
+   "set": "c1_arrived"
+  },
+  {
+   "cmd": "hide",
+   "npc": "bram_town"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "bram_town_talk": [
+  {
+   "cmd": "scene",
+   "id": "c1_arrive"
+  },
+  {
+   "cmd": "flag",
+   "set": "c1_arrived"
+  },
+  {
+   "cmd": "hide",
+   "npc": "bram_town"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "lodge_heal": [
+  {
+   "cmd": "scene",
+   "id": "lodge_heal"
+  },
+  {
+   "cmd": "heal"
+  }
+ ],
+ "lodge_heal_door": [
+  {
+   "cmd": "scene",
+   "id": "lodge_heal"
+  },
+  {
+   "cmd": "heal"
+  }
+ ],
+ "cinder_mart_door": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Welcome to the Ashcradle Poké Mart! Poké Balls, Potions, Repels. Everything but cold water."
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "cinder_house_door": [
+  {
+   "cmd": "scene",
+   "id": "cinder_house"
+  }
+ ],
+ "c_miner_talk": [
+  {
+   "cmd": "if",
+   "flag": "ch1_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c_miner_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c_miner"
+    }
+   ]
+  }
+ ],
+ "c_lass_talk": [
+  {
+   "cmd": "scene",
+   "id": "c_lass"
+  }
+ ],
+ "c_elder_talk": [
+  {
+   "cmd": "if",
+   "flag": "ch1_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c_elder_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c_elder"
+    }
+   ]
+  }
+ ],
+ "tunnel6_guard_talk": [
+  {
+   "cmd": "scene",
+   "id": "tunnel6_guard"
+  }
+ ],
+ "tunnel6_door": [
+  {
+   "cmd": "if",
+   "flag": "badge2",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "tunnel6_1",
+     "pos": [
+      14,
+      20
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "tunnel6_guard"
+    },
+    {
+     "cmd": "push",
+     "dir": "down"
+    }
+   ]
+  }
+ ],
+ "ember_ring_door": [
+  {
+   "cmd": "if",
+   "flag": "talon1_done",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "ember_ring",
+     "pos": [
+      7,
+      16
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "bram_note"
+    }
+   ]
+  }
+ ],
+ "bram_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge2",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "bram_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c1_bram_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "bram",
+     "kind": "warden"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "c1_bram_post"
+      },
+      {
+       "cmd": "badge",
+       "name": "Ember Badge"
+      },
+      {
+       "cmd": "give",
+       "item": "heavy_carapace"
+      },
+      {
+       "cmd": "flag",
+       "set": "badge2"
+      },
+      {
+       "cmd": "give",
+       "item": "ember_core"
+      },
+      {
+       "cmd": "scene",
+       "id": "bram_tm_gift"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "bram_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "c1_talon_go": [
+  {
+   "cmd": "show",
+   "npc": "rowan_r3"
+  },
+  {
+   "cmd": "scene",
+   "id": "c1_talon"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "flint_marla_c1",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c1_talon_post"
+    },
+    {
+     "cmd": "flag",
+     "set": "talon1_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_r3"
+    },
+    {
+     "cmd": "hide",
+     "npc": "flint_r3"
+    },
+    {
+     "cmd": "hide",
+     "npc": "marla_r3"
+    },
+    {
+     "cmd": "scene",
+     "id": "c1_talon_after"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c1_talon_retry"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "push",
+     "dir": "left"
+    }
+   ]
+  }
+ ],
+ "spiral_cave_door": [
+  {
+   "cmd": "warp",
+   "map": "spiral_cave",
+   "pos": [
+    8,
+    10
+   ],
+   "facing": "up"
+  }
+ ],
+ "spiral_fossil_pickup": [
+  {
+   "cmd": "scene",
+   "id": "spiral_fossil_found"
+  },
+  {
+   "cmd": "give",
+   "item": "spiral_fossil"
+  },
+  {
+   "cmd": "flag",
+   "set": "got_spiral_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "t6_crate_a": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A miner's supply crate. Inside: two Super Tonics."
+  },
+  {
+   "cmd": "give",
+   "item": "super_tonic",
+   "n": 2
+  },
+  {
+   "cmd": "flag",
+   "set": "t6_crate_a"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "t6_crate_b": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A dusty crate. Inside: a Revive Seed."
+  },
+  {
+   "cmd": "give",
+   "item": "revive_seed"
+  },
+  {
+   "cmd": "flag",
+   "set": "t6_crate_b"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "c1_tunnel_go": [
+  {
+   "cmd": "scene",
+   "id": "c1_tunnel"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "pyrrhosk_t6",
+   "kind": "primal",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c1_end"
+    },
+    {
+     "cmd": "give_critter",
+     "id": "pyrrhosk",
+     "level": 18
+    },
+    {
+     "cmd": "flag",
+     "set": "ch1_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "bram_t6"
+    },
+    {
+     "cmd": "scene",
+     "id": "c1_next"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c1_tunnel_retry"
+    }
+   ]
+  }
+ ],
+ "mire_ferry_talk": [
+  {
+   "cmd": "scene",
+   "id": "mire_ferry"
+  }
+ ],
+ "mire_bell_talk": [
+  {
+   "cmd": "scene",
+   "id": "mire_bell"
+  }
+ ],
+ "r4_ranger_talk": [
+  {
+   "cmd": "scene",
+   "id": "r4_ranger"
+  }
+ ],
+ "canopy_gate": [
+  {
+   "cmd": "if",
+   "flag": "ch2_done",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "route5",
+     "pos": [
+      10,
+      58
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. — Bogstilt Council'"
+    },
+    {
+     "cmd": "push",
+     "dir": "down"
+    }
+   ]
+  }
+ ],
+ "c2_arrive_go": [
+  {
+   "cmd": "scene",
+   "id": "c2_arrive"
+  },
+  {
+   "cmd": "flag",
+   "set": "c2_arrived"
+  },
+  {
+   "cmd": "hide",
+   "npc": "lys_town"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "mire_mart_door": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Bogstilt Supplies. Lantern oil's sold out, but the Poké Balls are fresh."
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "mire_house_a": [
+  {
+   "cmd": "scene",
+   "id": "mire_house_a"
+  }
+ ],
+ "mire_house_b": [
+  {
+   "cmd": "if",
+   "flag": "ch2_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "mire_house_b_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "mire_house_b"
+    }
+   ]
+  }
+ ],
+ "m_lantern_girl_talk": [
+  {
+   "cmd": "if",
+   "flag": "ch2_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "m_lantern_girl_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "m_lantern_girl"
+    }
+   ]
+  }
+ ],
+ "m_elder_talk": [
+  {
+   "cmd": "scene",
+   "id": "m_elder"
+  }
+ ],
+ "m_kid_talk": [
+  {
+   "cmd": "scene",
+   "id": "m_kid"
+  }
+ ],
+ "lantern_hall_door": [
+  {
+   "cmd": "if",
+   "flag": "c2_arrived",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "lantern_hall",
+     "pos": [
+      7,
+      16
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The hall is dark. A note says the Warden is down by the boardwalk."
+    }
+   ]
+  }
+ ],
+ "lys_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge3",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "lys_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c2_lys_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "lys",
+     "kind": "warden"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "show",
+       "npc": "rowan_hall"
+      },
+      {
+       "cmd": "scene",
+       "id": "c2_lys_post"
+      },
+      {
+       "cmd": "badge",
+       "name": "Lantern Badge"
+      },
+      {
+       "cmd": "give",
+       "item": "parry_fossil"
+      },
+      {
+       "cmd": "flag",
+       "set": "badge3"
+      },
+      {
+       "cmd": "give",
+       "item": "dusk_lantern"
+      },
+      {
+       "cmd": "scene",
+       "id": "lys_gift"
+      },
+      {
+       "cmd": "scene",
+       "id": "c2_rowan_pre"
+      },
+      {
+       "cmd": "battle",
+       "trainer": "rowan_c2_adv",
+       "kind": "rival",
+       "lose_ok": true
+      },
+      {
+       "cmd": "scene",
+       "id": "c2_rowan_post"
+      },
+      {
+       "cmd": "hide",
+       "npc": "rowan_hall"
+      },
+      {
+       "cmd": "scene",
+       "id": "lys_after_rowan"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "lys_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "c2_talon_go": [
+  {
+   "cmd": "show",
+   "npc": "grunt_mire_a"
+  },
+  {
+   "cmd": "show",
+   "npc": "grunt_mire_b"
+  },
+  {
+   "cmd": "scene",
+   "id": "c2_talon"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "talon_lanterns_adv",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "hide",
+     "npc": "grunt_mire_a"
+    },
+    {
+     "cmd": "hide",
+     "npc": "grunt_mire_b"
+    },
+    {
+     "cmd": "flag",
+     "set": "lanterns_saved"
+    },
+    {
+     "cmd": "warp",
+     "map": "lantern_ruins",
+     "pos": [
+      14,
+      8
+     ],
+     "facing": "left"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c2_talon_retry"
+    }
+   ]
+  }
+ ],
+ "c2_vesper_go": [
+  {
+   "cmd": "scene",
+   "id": "c2_vesper"
+  },
+  {
+   "cmd": "flag",
+   "set": "c2_vesper_seen"
+  },
+  {
+   "cmd": "hide",
+   "npc": "vesper_ruins"
+  },
+  {
+   "cmd": "scene",
+   "id": "c2_after_vesper"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "c2_vesper_return": [
+  {
+   "cmd": "scene",
+   "id": "c2_vesper"
+  },
+  {
+   "cmd": "flag",
+   "set": "c2_vesper_seen"
+  },
+  {
+   "cmd": "hide",
+   "npc": "vesper_ruins"
+  },
+  {
+   "cmd": "scene",
+   "id": "c2_after_vesper"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "warehouse_locked": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Rows of crates stamped with a gold crest. Something inside them hums. You should see what's going on in town first."
+  },
+  {
+   "cmd": "warp",
+   "map": "lanternmire",
+   "pos": [
+    31,
+    9
+   ],
+   "facing": "left"
+  }
+ ],
+ "c2_morrowisp_go": [
+  {
+   "cmd": "scene",
+   "id": "c2_morrowisp_pre"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "morrowisp_adv",
+   "kind": "primal",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c2_end"
+    },
+    {
+     "cmd": "give_critter",
+     "id": "morrowisp",
+     "level": 24
+    },
+    {
+     "cmd": "flag",
+     "set": "ch2_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "lys_wh"
+    },
+    {
+     "cmd": "scene",
+     "id": "c2_next"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c2_morrowisp_retry"
+    }
+   ]
+  }
+ ],
+ "r5_painter_talk": [
+  {
+   "cmd": "scene",
+   "id": "r5_painter"
+  }
+ ],
+ "c3_arrive_go": [
+  {
+   "cmd": "scene",
+   "id": "c3_arrive"
+  },
+  {
+   "cmd": "flag",
+   "set": "c3_arrived"
+  },
+  {
+   "cmd": "hide",
+   "npc": "tobi_town"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "volt_mart_door": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Sparkcrag Trading Post! Storm Shards, Potions, Poké Balls. Everything charged by lightning, prices set by the Accord."
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "strata_door": [
+  {
+   "cmd": "strata_tower"
+  }
+ ],
+ "volt_house_a": [
+  {
+   "cmd": "scene",
+   "id": "volt_house_a"
+  }
+ ],
+ "volt_house_b": [
+  {
+   "cmd": "if",
+   "flag": "ch3_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "volt_house_b_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "volt_house_b"
+    }
+   ]
+  }
+ ],
+ "volt_house_c": [
+  {
+   "cmd": "scene",
+   "id": "volt_house_c"
+  }
+ ],
+ "v_worker_talk": [
+  {
+   "cmd": "scene",
+   "id": "v_worker"
+  }
+ ],
+ "v_lass_talk": [
+  {
+   "cmd": "scene",
+   "id": "v_lass"
+  }
+ ],
+ "v_old_talk": [
+  {
+   "cmd": "scene",
+   "id": "v_old"
+  }
+ ],
+ "volt_ferry_talk": [
+  {
+   "cmd": "if",
+   "flag": "c6_roof_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "volt_ferry_crown"
+    },
+    {
+     "cmd": "warp",
+     "map": "crown_landing",
+     "pos": [
+      10,
+      9
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "ch3_done",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "volt_ferry_go"
+      },
+      {
+       "cmd": "warp",
+       "map": "dune_landing",
+       "pos": [
+        10,
+        9
+       ],
+       "facing": "up"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "volt_ferry_wait"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "museum_door": [
+  {
+   "cmd": "if",
+   "flag": "ch6_vesper_done",
+   "then": [
+    {
+     "cmd": "if",
+     "flag": "ch7_done",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "museum_hello"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "museum_stolen"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "museum_hello"
+    }
+   ]
+  },
+  {
+   "cmd": "revive_fossils"
+  }
+ ],
+ "turbine_hall_door": [
+  {
+   "cmd": "if",
+   "flag": "c3_grove_done",
+   "then": [
+    {
+     "cmd": "if",
+     "flag": "ch3_done",
+     "then": [
+      {
+       "cmd": "warp",
+       "map": "turbine_hall_in",
+       "pos": [
+        7,
+        16
+       ],
+       "facing": "up"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "warp",
+       "map": "turbine_roof",
+       "pos": [
+        9,
+        14
+       ],
+       "facing": "up"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "c3_arrived",
+     "then": [
+      {
+       "cmd": "warp",
+       "map": "turbine_hall_in",
+       "pos": [
+        7,
+        16
+       ],
+       "facing": "up"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The doors are locked. 'Out on storm watch. — Tobi'"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "accord_tower_door": [
+  {
+   "cmd": "if",
+   "flag": "badge4",
+   "then": [
+    {
+     "cmd": "if",
+     "flag": "c3_tower_done",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The tower doors are sealed. Accord security everywhere."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "warp",
+       "map": "accord_archive",
+       "pos": [
+        7,
+        12
+       ],
+       "facing": "up"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "A guard in a gold-trimmed uniform blocks the door. 'Appointments only.'"
+    }
+   ]
+  }
+ ],
+ "grove_gate": [
+  {
+   "cmd": "if",
+   "flag": "c3_tower_done",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "lightning_grove",
+     "pos": [
+      12,
+      22
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The north gate is locked. A sign: 'Fulgerite Woods closed. Accord Research Zone.'"
+    },
+    {
+     "cmd": "push",
+     "dir": "down"
+    }
+   ]
+  }
+ ],
+ "tobi_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge4",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "tobi_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c3_tobi_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "tobi",
+     "kind": "warden"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "c3_tobi_post"
+      },
+      {
+       "cmd": "badge",
+       "name": "Turbine Badge"
+      },
+      {
+       "cmd": "give",
+       "item": "quick_feather"
+      },
+      {
+       "cmd": "flag",
+       "set": "badge4"
+      },
+      {
+       "cmd": "give",
+       "item": "storm_shard"
+      },
+      {
+       "cmd": "scene",
+       "id": "tobi_gift"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "tobi_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "c3_tower_go": [
+  {
+   "cmd": "scene",
+   "id": "c3_tower"
+  },
+  {
+   "cmd": "flag",
+   "set": "c3_tower_done"
+  },
+  {
+   "cmd": "hide",
+   "npc": "rowan_archive"
+  },
+  {
+   "cmd": "scene",
+   "id": "c3_tower_after"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "c3_grove_go": [
+  {
+   "cmd": "scene",
+   "id": "c3_stormwing"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "vesper_c3_adv",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "scene",
+   "id": "c3_vesper_post"
+  },
+  {
+   "cmd": "flag",
+   "set": "c3_grove_done"
+  },
+  {
+   "cmd": "hide",
+   "npc": "vesper_grove"
+  },
+  {
+   "cmd": "hide",
+   "npc": "professor_grove"
+  },
+  {
+   "cmd": "hide",
+   "npc": "rowan_grove"
+  },
+  {
+   "cmd": "scene",
+   "id": "c3_grove_after"
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "c3_roof_go": [
+  {
+   "cmd": "scene",
+   "id": "c3_engine"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "fulgaron_adv",
+   "kind": "primal",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c3_end"
+    },
+    {
+     "cmd": "give_critter",
+     "id": "fulgaron",
+     "level": 30
+    },
+    {
+     "cmd": "flag",
+     "set": "ch3_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "professor_roof"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_roof"
+    },
+    {
+     "cmd": "scene",
+     "id": "c3_next"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c3_roof_retry"
+    }
+   ]
+  }
+ ],
+ "dune_ferry_talk": [
+  {
+   "cmd": "if",
+   "flag": "ch4_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "dune_ferry_go"
+    },
+    {
+     "cmd": "warp",
+     "map": "wyrm_landing",
+     "pos": [
+      10,
+      9
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "dune_ferry_wait"
+    }
+   ]
+  }
+ ],
+ "r7_trader_talk": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Water! Potions! Poké Balls that don't melt! Desert prices, sorry."
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "c4_arrive_go": [
+  {
+   "cmd": "scene",
+   "id": "c4_arrive"
+  },
+  {
+   "cmd": "flag",
+   "set": "c4_arrived"
+  },
+  {
+   "cmd": "hide",
+   "npc": "mika_town"
+  },
+  {
+   "cmd": "hide",
+   "npc": "rowan_sand"
+  },
+  {
+   "cmd": "scene",
+   "id": "c4_arrive_after"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "sand_mart_door": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Ochrebasin Bazaar! Poké Balls, Potions, Dusk Lanterns, Fire Stones and more."
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "sand_house_a": [
+  {
+   "cmd": "scene",
+   "id": "sand_house_a"
+  }
+ ],
+ "sand_house_b": [
+  {
+   "cmd": "if",
+   "flag": "ch4_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "sand_house_b_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "sand_house_b"
+    }
+   ]
+  }
+ ],
+ "s_tourist_talk": [
+  {
+   "cmd": "scene",
+   "id": "s_tourist"
+  }
+ ],
+ "s_digger_talk": [
+  {
+   "cmd": "scene",
+   "id": "s_digger"
+  }
+ ],
+ "s_elder_talk": [
+  {
+   "cmd": "scene",
+   "id": "s_elder"
+  }
+ ],
+ "palace_door": [
+  {
+   "cmd": "if",
+   "flag": "c4_arrived",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "desert_palace",
+     "pos": [
+      11,
+      20
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The palace doors are guarded by two statues and a very serious tour guide."
+    }
+   ]
+  }
+ ],
+ "talon_fossil_pickup": [
+  {
+   "cmd": "scene",
+   "id": "talon_fossil_found"
+  },
+  {
+   "cmd": "give",
+   "item": "talon_fossil"
+  },
+  {
+   "cmd": "flag",
+   "set": "got_talon_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "mika_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge5",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "mika_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c4_mika_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "mika",
+     "kind": "warden"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "c4_mika_post"
+      },
+      {
+       "cmd": "badge",
+       "name": "Dynasty Badge"
+      },
+      {
+       "cmd": "give",
+       "item": "amber_core"
+      },
+      {
+       "cmd": "flag",
+       "set": "badge5"
+      },
+      {
+       "cmd": "give",
+       "item": "verdant_seed"
+      },
+      {
+       "cmd": "scene",
+       "id": "mika_gift"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "mika_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "palace_stair": [
+  {
+   "cmd": "if",
+   "flag": "badge5",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "talon_hideout",
+     "pos": [
+      3,
+      18
+     ],
+     "facing": "right"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Mika sits in front of a sealed stair. She'll only move for someone who's earned it."
+    }
+   ]
+  }
+ ],
+ "hideout_exit": [
+  {
+   "cmd": "warp",
+   "map": "desert_palace",
+   "pos": [
+    11,
+    3
+   ],
+   "facing": "down"
+  }
+ ],
+ "c4_hideout_go": [
+  {
+   "cmd": "scene",
+   "id": "c4_hideout"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "flint_marla_c4",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c4_fm_post"
+    },
+    {
+     "cmd": "flag",
+     "set": "c4_fm_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "flint_ho"
+    },
+    {
+     "cmd": "hide",
+     "npc": "marla_ho"
+    },
+    {
+     "cmd": "show",
+     "npc": "rowan_ho"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c4_fm_retry"
+    }
+   ]
+  }
+ ],
+ "c4_vesper_go": [
+  {
+   "cmd": "scene",
+   "id": "c4_vesper_pre"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "vesper_c4_adv",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c4_vesper_post"
+    },
+    {
+     "cmd": "flag",
+     "set": "c4_vesper_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "vesper_ho"
+    },
+    {
+     "cmd": "show",
+     "npc": "hale_ho"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c4_vesper_retry"
+    }
+   ]
+  }
+ ],
+ "c4_hale_go": [
+  {
+   "cmd": "scene",
+   "id": "c4_hale"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "sarcolith_adv",
+   "kind": "primal",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c4_end"
+    },
+    {
+     "cmd": "give_critter",
+     "id": "sarcolith",
+     "level": 36
+    },
+    {
+     "cmd": "flag",
+     "set": "ch4_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "hale_ho"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_ho"
+    },
+    {
+     "cmd": "scene",
+     "id": "c4_next"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    },
+    {
+     "cmd": "warp",
+     "map": "desert_palace",
+     "pos": [
+      11,
+      4
+     ],
+     "facing": "down"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c4_sarco_retry"
+    }
+   ]
+  }
+ ],
+ "wyrm_ferry_talk": [
+  {
+   "cmd": "say",
+   "who": "ferry",
+   "text": "I'll take you back to Ochrebasin whenever you like. ...After that dragon stops looking at me."
+  },
+  {
+   "cmd": "warp",
+   "map": "dune_landing",
+   "pos": [
+    10,
+    9
+   ],
+   "facing": "up"
+  }
+ ],
+ "w_arrive_go": [
+  {
+   "cmd": "scene",
+   "id": "w_arrive"
+  },
+  {
+   "cmd": "flag",
+   "set": "w_arrived"
+  },
+  {
+   "cmd": "hide",
+   "npc": "odessa_town"
+  },
+  {
+   "cmd": "hide",
+   "npc": "rowan_wyrm"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "relic_hall_door": [
+  {
+   "cmd": "if",
+   "flag": "w_nest_done",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "relic_hall",
+     "pos": [
+      7,
+      16
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "A note on the door, in very neat handwriting: 'Closed. On the peaks. Mind the dragons. - O.'"
+    }
+   ]
+  }
+ ],
+ "wyrm_mart_door": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Dragon Scales? Sold out. Everything else, though!"
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "wyrm_house_a": [
+  {
+   "cmd": "scene",
+   "id": "wyrm_house_a"
+  }
+ ],
+ "wyrm_house_b": [
+  {
+   "cmd": "if",
+   "flag": "w_nest_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "wyrm_house_b_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "wyrm_house_b"
+    }
+   ]
+  }
+ ],
+ "w_keeper_talk": [
+  {
+   "cmd": "scene",
+   "id": "w_keeper"
+  }
+ ],
+ "w_kid_talk": [
+  {
+   "cmd": "scene",
+   "id": "w_kid"
+  }
+ ],
+ "w_captain_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge6",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "w_captain_go"
+    },
+    {
+     "cmd": "warp",
+     "map": "rime_landing",
+     "pos": [
+      10,
+      9
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "w_captain_wait"
+    }
+   ]
+  }
+ ],
+ "w_nest_go": [
+  {
+   "cmd": "scene",
+   "id": "w_nest"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "poachers_w",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "w_nest_post"
+    },
+    {
+     "cmd": "flag",
+     "set": "w_nest_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "poacher_boss"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_peaks"
+    },
+    {
+     "cmd": "hide_self"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "w_nest_retry"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "push",
+     "dir": "left"
+    }
+   ]
+  }
+ ],
+ "dragon_scale_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Tucked in a nest of shed scales: an Obsidian Claw, sharp as glass."
+  },
+  {
+   "cmd": "give",
+   "item": "obsidian_claw"
+  },
+  {
+   "cmd": "flag",
+   "set": "got_dragon_scale"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "odessa_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge6",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "odessa_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "w_odessa_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "odessa",
+     "kind": "warden"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "w_odessa_post"
+      },
+      {
+       "cmd": "badge",
+       "name": "Wyrm Badge"
+      },
+      {
+       "cmd": "give",
+       "item": "ember_fang"
+      },
+      {
+       "cmd": "flag",
+       "set": "badge6"
+      },
+      {
+       "cmd": "give",
+       "item": "obsidian_claw"
+      },
+      {
+       "cmd": "scene",
+       "id": "w_next"
+      },
+      {
+       "cmd": "flag",
+       "set": "ch5w_done"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "odessa_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rime_captain_talk": [
+  {
+   "cmd": "say",
+   "who": "sailor",
+   "text": "Back to Drakeperch? The Old Wyrm's always ready."
+  },
+  {
+   "cmd": "warp",
+   "map": "wyrmrest",
+   "pos": [
+    24,
+    19
+   ],
+   "facing": "down"
+  }
+ ],
+ "w_ezra_talk": [
+  {
+   "cmd": "say",
+   "who": "ezra",
+   "text": "Remember the meadow? You were so nervous. Look at you now. ...Still a bit nervous. That's fine. Me too."
+  }
+ ],
+ "w_bram_talk": [
+  {
+   "cmd": "say",
+   "who": "bram",
+   "text": "Pyrrhosk's been grumpy all week. Can feel the ice from inside the mountain, I reckon."
+  }
+ ],
+ "w_lys_talk": [
+  {
+   "cmd": "say",
+   "who": "lys",
+   "text": "The ice sings in a minor key. Something under it is very frightened."
+  }
+ ],
+ "w_tobi_talk": [
+  {
+   "cmd": "say",
+   "who": "tobi",
+   "text": "My scanners say the glacier's being drilled. My gut says the drill is the smallest problem."
+  }
+ ],
+ "w_mika_talk": [
+  {
+   "cmd": "say",
+   "who": "mika",
+   "text": "I brought blankets for the Pokémon. And soup. Juno says nobody fights on an empty stomach."
+  }
+ ],
+ "w_odessa_talk": [
+  {
+   "cmd": "say",
+   "who": "odessa",
+   "text": "The White Shelf Skull. The last keeper. If they take it, Solenne has her key. We can't let that happen, can we?"
+  }
+ ],
+ "c6_bay_gate": [
+  {
+   "cmd": "warp",
+   "map": "rime_bay",
+   "pos": [
+    10,
+    14
+   ],
+   "facing": "up"
+  }
+ ],
+ "c6_arrive_go": [
+  {
+   "cmd": "scene",
+   "id": "c5_arrive_adv"
+  },
+  {
+   "cmd": "flag",
+   "set": "c6_arrived"
+  },
+  {
+   "cmd": "hide",
+   "npc": "juno_town"
+  },
+  {
+   "cmd": "show",
+   "npc": "rowan_rime"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "c6_rowan_go": [
+  {
+   "cmd": "scene",
+   "id": "c5_rowan_pre"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "rowan_c6_adv",
+   "kind": "rival",
+   "lose_ok": true
+  },
+  {
+   "cmd": "scene",
+   "id": "c5_rowan_post"
+  },
+  {
+   "cmd": "flag",
+   "set": "c6_rowan_done"
+  },
+  {
+   "cmd": "hide",
+   "npc": "rowan_rime"
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "rime_mart_door": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Frosthearth Provisions. Warm Potions, hot Poké Balls. Well, warm-ish."
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "rime_house": [
+  {
+   "cmd": "if",
+   "flag": "ch6_done",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "villager",
+     "text": "The bay's thawing. My grandmother says she can hear Thalassyr humming under the water. She's very pleased about it."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "villager",
+     "text": "The first Circuit's trainers sang Thalassyr to sleep under this bay. Now it's awake, and the songs are gone."
+    }
+   ]
+  }
+ ],
+ "tide_hall_door": [
+  {
+   "cmd": "if",
+   "flag": "c6_arrived",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "tide_hall",
+     "pos": [
+      7,
+      16
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The hall is cold and empty. Everyone seems to be down by the bay."
+    }
+   ]
+  }
+ ],
+ "juno_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge7",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "juno",
+     "text": "Breathe with them. Like the old songs said."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "c6_rowan_done",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "c5_juno_pre"
+      },
+      {
+       "cmd": "battle",
+       "trainer": "juno",
+       "kind": "warden"
+      },
+      {
+       "cmd": "if",
+       "flag": "last_battle_won",
+       "then": [
+        {
+         "cmd": "scene",
+         "id": "c5_juno_post_adv"
+        },
+        {
+         "cmd": "badge",
+         "name": "Tide Badge"
+        },
+        {
+         "cmd": "give",
+         "item": "storm_prism"
+        },
+        {
+         "cmd": "flag",
+         "set": "badge7"
+        },
+        {
+         "cmd": "heal"
+        },
+        {
+         "cmd": "scene",
+         "id": "c5_strikes"
+        },
+        {
+         "cmd": "warp",
+         "map": "glacier",
+         "pos": [
+          2,
+          11
+         ],
+         "facing": "right"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "scene",
+         "id": "juno_lost"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "juno",
+       "text": "Your friend is waiting for you down by the bay. Go and talk to him first. Some things can't wait for badges."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "glacier_gate": [
+  {
+   "cmd": "if",
+   "flag": "badge7",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "glacier",
+     "pos": [
+      2,
+      11
+     ],
+     "facing": "right"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "A Talon fence blocks the glacier path. Grunts on the other side. You'll need a reason to be out there."
+    },
+    {
+     "cmd": "push",
+     "dir": "left"
+    }
+   ]
+  }
+ ],
+ "c6_vesper_go": [
+  {
+   "cmd": "battle",
+   "trainer": "vesper_c5_adv",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "scene",
+   "id": "c5_dawn"
+  },
+  {
+   "cmd": "flag",
+   "set": "ch6_vesper_done"
+  },
+  {
+   "cmd": "hide",
+   "npc": "vesper_gl"
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
+  },
+  {
+   "cmd": "warp",
+   "map": "rime_bay",
+   "pos": [
+    10,
+    14
+   ],
+   "facing": "up"
+  }
+ ],
+ "c6_bay_go": [
+  {
+   "cmd": "scene",
+   "id": "c5_thalassyr_pre"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "thalassyr_adv",
+   "kind": "primal",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c5_end"
+    },
+    {
+     "cmd": "give_critter",
+     "id": "thalassyr",
+     "level": 48
+    },
+    {
+     "cmd": "flag",
+     "set": "ch6_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "juno_bay"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_bay"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    },
+    {
+     "cmd": "scene",
+     "id": "c6_message"
+    },
+    {
+     "cmd": "warp",
+     "map": "accord_roof",
+     "pos": [
+      9,
+      13
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c6_bay_retry"
+    }
+   ]
+  }
+ ],
+ "roof_down": [
+  {
+   "cmd": "warp",
+   "map": "voltspire",
+   "pos": [
+    19,
+    7
+   ],
+   "facing": "down"
+  }
+ ],
+ "c6_roof_go": [
+  {
+   "cmd": "scene",
+   "id": "c5_rooftop"
+  },
+  {
+   "cmd": "flag",
+   "set": "c6_roof_done"
+  },
+  {
+   "cmd": "hide",
+   "npc": "hale_roof"
+  },
+  {
+   "cmd": "scene",
+   "id": "c6_next"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "crown_arrive_go": [
+  {
+   "cmd": "scene",
+   "id": "crown_arrive"
+  },
+  {
+   "cmd": "flag",
+   "set": "crown_arrived"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "crown_ferry_talk": [
+  {
+   "cmd": "say",
+   "who": "ferry",
+   "text": "Back to Sparkcrag? Say the word."
+  },
+  {
+   "cmd": "warp",
+   "map": "voltspire",
+   "pos": [
+    6,
+    26
+   ],
+   "facing": "down"
+  }
+ ],
+ "rook_gate_talk": [
+  {
+   "cmd": "scene",
+   "id": "rook_gate"
+  }
+ ],
+ "summit_hall_door": [
+  {
+   "cmd": "if",
+   "flag": "ch7_done",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "summit_hall",
+     "pos": [
+      7,
+      16
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The hall is empty. Rook is standing at the summit gate, north of the village."
+    }
+   ]
+  }
+ ],
+ "crown_mart_door": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Pilgrim supplies! Full Potions, Revives, the best Poké Balls on the islands."
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "crown_house_a": [
+  {
+   "cmd": "if",
+   "flag": "ch7_done",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "villager",
+     "text": "The sky's one colour again. Blue. I'd forgotten how much I like blue."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "villager",
+     "text": "The crucible at the top has been humming for days. The clay cups rattle on the shelves. The Pokémon won't come out."
+    }
+   ]
+  }
+ ],
+ "crown_house_b": [
+  {
+   "cmd": "say",
+   "who": "villager",
+   "text": "Champion Aurora trained the professor, did you know? Forty years ago, on this very road. She still walks it every spring."
+  }
+ ],
+ "cv_elder_talk": [
+  {
+   "cmd": "say",
+   "who": "villager",
+   "text": "Pilgrims used to sing on the way up. A different verse on every island. The Accord said singing was 'inefficient'."
+  }
+ ],
+ "cv_kid_talk": [
+  {
+   "cmd": "say",
+   "who": "kid",
+   "text": "Rook can punch through a boulder! Well, his Pokémon can. Same thing!"
+  }
+ ],
+ "cv_hiker_talk": [
+  {
+   "cmd": "say",
+   "who": "hiker",
+   "text": "The Hexstone Hollows east of here are the last test before the Council. Bring revives. Bring lots."
+  }
+ ],
+ "route11_gate": [
+  {
+   "cmd": "if",
+   "flag": "badge8",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "route11",
+     "pos": [
+      1,
+      8
+     ],
+     "facing": "right"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "A stone arch. The carving reads: 'Eight badges, or turn back.'"
+    },
+    {
+     "cmd": "push",
+     "dir": "left"
+    }
+   ]
+  }
+ ],
+ "f_fm_go": [
+  {
+   "cmd": "flag",
+   "set": "f_fm_go"
+  },
+  {
+   "cmd": "show",
+   "npc": "rowan_sp"
+  },
+  {
+   "cmd": "scene",
+   "id": "f_arrive"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "flint_marla_f",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "f_fm_quit"
+    },
+    {
+     "cmd": "flag",
+     "set": "f_fm_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "flint_sp"
+    },
+    {
+     "cmd": "hide",
+     "npc": "marla_sp"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "f_fm_retry"
+    }
+   ]
+  }
+ ],
+ "f_vesper_go": [
+  {
+   "cmd": "scene",
+   "id": "f_vesper_pre"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "vesper_f",
+   "kind": "talon",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "f_vesper_post"
+    },
+    {
+     "cmd": "flag",
+     "set": "f_vesper_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "vesper_sp"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "f_vesper_retry"
+    }
+   ]
+  }
+ ],
+ "summit_top": [
+  {
+   "cmd": "if",
+   "flag": "f_vesper_done",
+   "then": [
+    {
+     "cmd": "warp",
+     "map": "crown_summit",
+     "pos": [
+      11,
+      17
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Vesper stands in the way. There's no going around her."
+    }
+   ]
+  }
+ ],
+ "f_hale_go": [
+  {
+   "cmd": "scene",
+   "id": "f_hale_pre"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "hale_f",
+   "kind": "boss",
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "f_hale_post"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "aurelith_f",
+     "kind": "primal",
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "f_ending"
+      },
+      {
+       "cmd": "give_critter",
+       "id": "aurelith",
+       "level": 55
+      },
+      {
+       "cmd": "give",
+       "item": "sovereign_charm"
+      },
+      {
+       "cmd": "flag",
+       "set": "ch7_done"
+      },
+      {
+       "cmd": "hide",
+       "npc": "hale_top"
+      },
+      {
+       "cmd": "hide",
+       "npc": "rowan_top"
+      },
+      {
+       "cmd": "hide",
+       "npc": "prof_top"
+      },
+      {
+       "cmd": "scene",
+       "id": "f_after_summit"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      },
+      {
+       "cmd": "warp",
+       "map": "crown_village",
+       "pos": [
+        16,
+        4
+       ],
+       "facing": "down"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "f_aurelith_retry"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "f_hale_retry"
+    }
+   ]
+  }
+ ],
+ "rook_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge8",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "rook",
+     "text": "Eight badges. The Council's waiting past the Hexstone Hollows. Hit them like you hit me."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "rook_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "rook",
+     "kind": "warden"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "rook_post"
+      },
+      {
+       "cmd": "badge",
+       "name": "Summit Badge"
+      },
+      {
+       "cmd": "flag",
+       "set": "badge8"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "rook_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bc_item_a": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Tucked behind the rocks: a Max Tonic!"
+  },
+  {
+   "cmd": "give",
+   "item": "max_tonic"
+  },
+  {
+   "cmd": "flag",
+   "set": "bc_item_a"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "bc_item_b": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Half buried in ash: a Revive Seed!"
+  },
+  {
+   "cmd": "give",
+   "item": "revive_seed"
+  },
+  {
+   "cmd": "flag",
+   "set": "bc_item_b"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "rowan_final_go": [
+  {
+   "cmd": "scene",
+   "id": "rowan_final_pre"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "rowan_final",
+   "kind": "rival",
+   "lose_ok": true
+  },
+  {
+   "cmd": "scene",
+   "id": "rowan_final_post"
+  },
+  {
+   "cmd": "flag",
+   "set": "rowan_final_done"
+  },
+  {
+   "cmd": "hide",
+   "npc": "rowan_bc"
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
+  }
+ ],
+ "council_door": [
+  {
+   "cmd": "if",
+   "flag": "rowan_final_done",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "council_welcome"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "warp",
+     "map": "council_hall",
+     "pos": [
+      9,
+      16
+     ],
+     "facing": "up"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Someone is sitting on a rock in front of the door. He looks like he's been waiting for you."
+    }
+   ]
+  }
+ ],
+ "council_ash_talk": [
+  {
+   "cmd": "if",
+   "flag": "beat_ash",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c_ash_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c_ash_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "council_ash",
+     "kind": "elite",
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "c_ash_post"
+      },
+      {
+       "cmd": "flag",
+       "set": "beat_ash"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "council_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "council_nerei_talk": [
+  {
+   "cmd": "if",
+   "flag": "beat_nerei",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c_nerei_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c_nerei_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "council_nerei",
+     "kind": "elite",
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "c_nerei_post"
+      },
+      {
+       "cmd": "flag",
+       "set": "beat_nerei"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "council_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "council_sylvan_talk": [
+  {
+   "cmd": "if",
+   "flag": "beat_sylvan",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c_sylvan_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c_sylvan_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "council_sylvan",
+     "kind": "elite",
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "c_sylvan_post"
+      },
+      {
+       "cmd": "flag",
+       "set": "beat_sylvan"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "council_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "council_vex_talk": [
+  {
+   "cmd": "if",
+   "flag": "beat_vex",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "c_vex_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "c_vex_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "council_vex",
+     "kind": "elite",
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "c_vex_post"
+      },
+      {
+       "cmd": "flag",
+       "set": "beat_vex"
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "council_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "champion_door": [
+  {
+   "cmd": "if",
+   "flag": "beat_ash",
+   "then": [
+    {
+     "cmd": "if",
+     "flag": "beat_nerei",
+     "then": [
+      {
+       "cmd": "if",
+       "flag": "beat_sylvan",
+       "then": [
+        {
+         "cmd": "if",
+         "flag": "beat_vex",
+         "then": [
+          {
+           "cmd": "warp",
+           "map": "champion_room",
+           "pos": [
+            7,
+            12
+           ],
+           "facing": "up"
+          }
+         ],
+         "else": [
+          {
+           "cmd": "say",
+           "who": "narrator",
+           "text": "The gold door won't move. One Councillor is still waiting for you."
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "The gold door won't move. One Councillor is still waiting for you."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The gold door won't move. Two Councillors are still waiting for you."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The gold door is sealed. Four arenas, four Councillors. Beat them all."
+    }
+   ]
+  }
+ ],
+ "aurora_talk": [
+  {
+   "cmd": "if",
+   "flag": "champion",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "aurora_after"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "scene",
+     "id": "aurora_pre"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "aurora",
+     "kind": "champion",
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "aurora_post"
+      },
+      {
+       "cmd": "hall_of_fame"
+      },
+      {
+       "cmd": "scene",
+       "id": "f_epilogue_adv"
+      },
+      {
+       "cmd": "flag",
+       "set": "postgame"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      },
+      {
+       "cmd": "warp",
+       "map": "crown_village",
+       "pos": [
+        16,
+        18
+       ],
+       "facing": "down"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "council_lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "legend_aeonyx": [
+  {
+   "cmd": "if",
+   "flag": "postgame",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "legend_aeonyx_meet"
+    },
+    {
+     "cmd": "battle",
+     "wild": "aeonyx",
+     "level": 70,
+     "legend": true
+    },
+    {
+     "cmd": "if",
+     "flag": "caught_aeonyx",
+     "then": [
+      {
+       "cmd": "hide_self"
+      }
+     ],
+     "else": []
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The rock here is warm, and smells faintly of resin. Something huge slept here once."
+    }
+   ]
+  }
+ ],
+ "legend_cryodon": [
+  {
+   "cmd": "if",
+   "flag": "postgame",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "legend_cryodon_meet"
+    },
+    {
+     "cmd": "battle",
+     "wild": "cryodon",
+     "level": 70,
+     "legend": true
+    },
+    {
+     "cmd": "if",
+     "flag": "caught_cryodon",
+     "then": [
+      {
+       "cmd": "hide_self"
+      }
+     ],
+     "else": []
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The ice over the bay creaks, as if something below is turning in its sleep."
+    }
+   ]
+  }
+ ],
+ "legend_voltaptera": [
+  {
+   "cmd": "if",
+   "flag": "postgame",
+   "then": [
+    {
+     "cmd": "scene",
+     "id": "legend_voltaptera_meet"
+    },
+    {
+     "cmd": "battle",
+     "wild": "voltaptera",
+     "level": 70,
+     "legend": true
+    },
+    {
+     "cmd": "if",
+     "flag": "caught_voltaptera",
+     "then": [
+      {
+       "cmd": "hide_self"
+      }
+     ],
+     "else": []
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The split tree crackles. The air tastes of a storm that hasn't arrived yet."
+    }
+   ]
+  }
+ ],
+ "v_tutor_talk": [
+  {
+   "cmd": "say",
+   "who": "local",
+   "text": "I'm a Move Tutor. I know one great move for every type. Lessons aren't cheap, but they stick for life."
+  },
+  {
+   "cmd": "move_tutor"
+  }
+ ],
+ "m_relearner_talk": [
+  {
+   "cmd": "say",
+   "who": "villager",
+   "text": "I help Pokémon remember. Moves their families knew, before they grew up and forgot. A small fee, dear."
+  },
+  {
+   "cmd": "move_relearner"
+  }
+ ],
+ "idle_flint": [
+  {
+   "cmd": "say",
+   "who": "flint",
+   "text": "Heh. Marla, look, it's the kid again."
+  }
+ ],
+ "idle_marla": [
+  {
+   "cmd": "say",
+   "who": "marla",
+   "text": "Don't chat with them, Flint. We're working."
+  }
+ ],
+ "idle_rowan": [
+  {
+   "cmd": "say",
+   "who": "rowan",
+   "text": "Don't just stand there. Keep up!"
+  }
+ ],
+ "idle_bram": [
+  {
+   "cmd": "say",
+   "who": "bram",
+   "text": "Steady. Something down here is breathing."
+  }
+ ],
+ "idle_professor": [
+  {
+   "cmd": "say",
+   "who": "professor",
+   "text": "Stay close. Whatever's ahead, we face it together."
+  }
+ ],
+ "idle_vesper": [
+  {
+   "cmd": "say",
+   "who": "vesper",
+   "text": "You again. Walk away while you still can."
+  }
+ ],
+ "idle_lys": [
+  {
+   "cmd": "say",
+   "who": "lys",
+   "text": "These crates are full of our lanterns. Who would steal light?"
+  }
+ ],
+ "idle_mika": [
+  {
+   "cmd": "say",
+   "who": "mika",
+   "text": "Mind the dunes. They move at night."
+  }
+ ],
+ "idle_hale": [
+  {
+   "cmd": "say",
+   "who": "hale",
+   "text": "Patience. You'll understand what I'm building soon enough."
+  }
+ ],
+ "idle_odessa": [
+  {
+   "cmd": "say",
+   "who": "odessa",
+   "text": "The dragons remember everyone who hurts them. And everyone who helps."
+  }
+ ],
+ "idle_poacher": [
+  {
+   "cmd": "say",
+   "who": "talon_grunt",
+   "text": "Beat it, kid. These dragons are spoken for."
+  }
+ ],
+ "idle_juno": [
+  {
+   "cmd": "say",
+   "who": "juno",
+   "text": "The sea is restless tonight. Stay sharp."
+  }
+ ],
+ "idle_prof": [
+  {
+   "cmd": "say",
+   "who": "professor",
+   "text": "Stay close. Whatever's ahead, we face it together."
+  }
+ ],
+ "legend_solaryx": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "The Worldhearth Sky Pillar trembles with solar heat. Ancient amber veins ignite along the monoliths!"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Awakened by Team Talon's tampering with the Three Fossil Seals, SOLARYX — Dragon of the Amber Sky — descends to judge your Resonance!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "amberquaza",
+   "level": 68,
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_caught",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "caught_solaryx"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Solaryx acknowledges your bond! The skies over the Kindle Isles clear in a golden dawn."
+    },
+    {
+     "cmd": "save"
+    }
+   ]
+  }
+ ],
+ "legend_sylveris": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Moonlight refracts through the astral crystal spires, humming with prehistoric Resonance."
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "SYLVERIS — Guardian of the Amber Epoch's bond between Pokémon and Trainers — steps forward to test your heart!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "ambervoir",
+   "level": 66,
+   "lose_ok": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_caught",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "caught_sylveris"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Sylveris joins your team! A gentle chime echoes across the Primeval Astral Canopy."
+    },
+    {
+     "cmd": "save"
+    }
+   ]
+  }
+ ],
+ "lab_heal": [
+  {
+   "cmd": "if",
+   "flag": "has_starter",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The lab's Recovery Station hums warmly... Your Pokémon are fully healed!"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Professor Elmwood's Recovery Station. Once you have a Pokémon, you can heal your team here anytime!"
+    }
+   ]
+  }
+ ],
+ "camp_heal": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "You rest beside the warm trail campfire. Your Pokémon are restored to full health!"
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
+  }
+ ]
+}

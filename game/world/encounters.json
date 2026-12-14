@@ -1,0 +1,2294 @@
+{
+ "_comment": "Wild critters per area. grass: hidden encounters in tall grass (grass_chance per step, the classic random battle). roam: critters you can see wandering the open ground (roam_tiles; max_wild at once; walk into one to battle, or avoid it). water: fishing, each entry needs a rod tier (1 old, 2 good, 3 super); fish_miss = chance of no bite. Entries: {id, lv:[min,max], w (weight), time: any|day|night}.",
+ "route1": {
+  "max_wild": 4,
+  "grass": [
+   {
+    "id": "sparkit",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "pebblit",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "mossback",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 6,
+    "time": "day"
+   },
+   {
+    "id": "gloomoth",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "wisplet",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 30,
+    "time": "night"
+   },
+   {
+    "id": "mindmote",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "ambrix",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 2,
+    "time": "any"
+   },
+   {
+    "id": "mosslet",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 15,
+    "time": "day"
+   },
+   {
+    "id": "zaplet",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "thornlet",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "seedling",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 8,
+    "time": "day"
+   },
+   {
+    "id": "pikachu",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "bulbasaur",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 4,
+    "time": "day"
+   },
+   {
+    "id": "charmander",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 4,
+    "time": "day"
+   },
+   {
+    "id": "squirtle",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "tyrunt",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 4,
+    "time": "any"
+   }
+  ],
+  "grass_chance": 0.1,
+  "roam": [
+   {
+    "id": "sparkit",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "pebblit",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "mossback",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 25,
+    "time": "day"
+   },
+   {
+    "id": "wisplet",
+    "lv": [
+     3,
+     4
+    ],
+    "w": 30,
+    "time": "night"
+   }
+  ],
+  "roam_tiles": [
+   "grass",
+   "grass2",
+   "flowers"
+  ]
+ },
+ "hearthmoor": {
+  "max_wild": 0,
+  "grass": [],
+  "water": [
+   {
+    "id": "finnip",
+    "lv": [
+     3,
+     5
+    ],
+    "w": 50,
+    "time": "any",
+    "rod": 1
+   },
+   {
+    "id": "shellguard",
+    "lv": [
+     4,
+     6
+    ],
+    "w": 25,
+    "time": "any",
+    "rod": 1
+   },
+   {
+    "id": "spirolith",
+    "lv": [
+     8,
+     12
+    ],
+    "w": 20,
+    "time": "any",
+    "rod": 2
+   },
+   {
+    "id": "tidecaller",
+    "lv": [
+     15,
+     20
+    ],
+    "w": 10,
+    "time": "night",
+    "rod": 3
+   },
+   {
+    "id": "razorjaw",
+    "lv": [
+     15,
+     22
+    ],
+    "w": 8,
+    "time": "any",
+    "rod": 3
+   },
+   {
+    "id": "omanyte",
+    "lv": [
+     8,
+     12
+    ],
+    "w": 4,
+    "rod": 1,
+    "time": "any"
+   },
+   {
+    "id": "kabuto",
+    "lv": [
+     8,
+     12
+    ],
+    "w": 4,
+    "rod": 1,
+    "time": "any"
+   },
+   {
+    "id": "squirtle",
+    "lv": [
+     8,
+     12
+    ],
+    "w": 4,
+    "rod": 1,
+    "time": "any"
+   },
+   {
+    "id": "lapras",
+    "lv": [
+     24,
+     30
+    ],
+    "w": 4,
+    "rod": 2,
+    "time": "any"
+   }
+  ],
+  "fish_miss": 0.15
+ },
+ "route2": {
+  "max_wild": 4,
+  "grass_chance": 0.12,
+  "roam_tiles": [
+   "ash",
+   "ash2"
+  ],
+  "grass": [
+   {
+    "id": "pebblit",
+    "lv": [
+     9,
+     12
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "cinderpup",
+    "lv": [
+     9,
+     12
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "rockram",
+    "lv": [
+     10,
+     12
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "drakeling",
+    "lv": [
+     11,
+     13
+    ],
+    "w": 8,
+    "time": "any"
+   },
+   {
+    "id": "kindlehog",
+    "lv": [
+     9,
+     11
+    ],
+    "w": 18,
+    "time": "any"
+   },
+   {
+    "id": "raptling",
+    "lv": [
+     10,
+     12
+    ],
+    "w": 12,
+    "time": "night"
+   },
+   {
+    "id": "gloomoth",
+    "lv": [
+     10,
+     12
+    ],
+    "w": 10,
+    "time": "night"
+   },
+   {
+    "id": "cranidos",
+    "lv": [
+     10,
+     14
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "larvitar",
+    "lv": [
+     11,
+     14
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "charmander",
+    "lv": [
+     10,
+     13
+    ],
+    "w": 4,
+    "time": "day"
+   },
+   {
+    "id": "tyrunt",
+    "lv": [
+     11,
+     15
+    ],
+    "w": 4,
+    "time": "any"
+   }
+  ],
+  "roam": [
+   {
+    "id": "pebblit",
+    "lv": [
+     9,
+     12
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "cinderpup",
+    "lv": [
+     9,
+     12
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "rockram",
+    "lv": [
+     10,
+     12
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "pteryl",
+    "lv": [
+     9,
+     12
+    ],
+    "w": 15,
+    "time": "day"
+   },
+   {
+    "id": "kindlehog",
+    "lv": [
+     9,
+     11
+    ],
+    "w": 15,
+    "time": "any"
+   }
+  ]
+ },
+ "route3": {
+  "max_wild": 3,
+  "grass_chance": 0.12,
+  "roam_tiles": [
+   "ash",
+   "ash2",
+   "sand"
+  ],
+  "grass": [
+   {
+    "id": "rockram",
+    "lv": [
+     11,
+     13
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "pteryl",
+    "lv": [
+     10,
+     13
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "talonyx",
+    "lv": [
+     11,
+     13
+    ],
+    "w": 6,
+    "time": "any"
+   },
+   {
+    "id": "cinderpup",
+    "lv": [
+     11,
+     13
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "drakeling",
+    "lv": [
+     12,
+     14
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "shadewraith",
+    "lv": [
+     12,
+     14
+    ],
+    "w": 3,
+    "time": "night"
+   },
+   {
+    "id": "pummeroo",
+    "lv": [
+     12,
+     14
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "cranidos",
+    "lv": [
+     14,
+     18
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "aerodactyl",
+    "lv": [
+     18,
+     22
+    ],
+    "w": 4,
+    "time": "day"
+   },
+   {
+    "id": "charmeleon",
+    "lv": [
+     16,
+     19
+    ],
+    "w": 4,
+    "time": "any"
+   }
+  ],
+  "roam": [
+   {
+    "id": "pteryl",
+    "lv": [
+     10,
+     13
+    ],
+    "w": 30,
+    "time": "day"
+   },
+   {
+    "id": "rockram",
+    "lv": [
+     11,
+     13
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "pebblit",
+    "lv": [
+     10,
+     12
+    ],
+    "w": 25,
+    "time": "any"
+   }
+  ],
+  "water": [
+   {
+    "id": "finnip",
+    "lv": [
+     10,
+     13
+    ],
+    "w": 40,
+    "time": "any",
+    "rod": 1
+   },
+   {
+    "id": "shellguard",
+    "lv": [
+     11,
+     14
+    ],
+    "w": 30,
+    "time": "any",
+    "rod": 1
+   },
+   {
+    "id": "spirolith",
+    "lv": [
+     12,
+     15
+    ],
+    "w": 15,
+    "time": "any",
+    "rod": 2
+   },
+   {
+    "id": "tidecaller",
+    "lv": [
+     14,
+     18
+    ],
+    "w": 8,
+    "time": "night",
+    "rod": 2
+   }
+  ],
+  "fish_miss": 0.2
+ },
+ "spiral_cave": {
+  "max_wild": 0,
+  "cave_chance": 0.08,
+  "cave": [
+   {
+    "id": "spirolith",
+    "lv": [
+     11,
+     14
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "pebblit",
+    "lv": [
+     11,
+     13
+    ],
+    "w": 40,
+    "time": "any"
+   },
+   {
+    "id": "shellguard",
+    "lv": [
+     11,
+     13
+    ],
+    "w": 30,
+    "time": "any"
+   }
+  ],
+  "water": [
+   {
+    "id": "spirolith",
+    "lv": [
+     12,
+     15
+    ],
+    "w": 40,
+    "time": "any",
+    "rod": 1
+   },
+   {
+    "id": "coralord",
+    "lv": [
+     15,
+     18
+    ],
+    "w": 10,
+    "time": "any",
+    "rod": 2
+   }
+  ],
+  "fish_miss": 0.2
+ },
+ "tunnel6": {
+  "max_wild": 0,
+  "cave_chance": 0.07,
+  "cave": [
+   {
+    "id": "pebblit",
+    "lv": [
+     13,
+     16
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "rockram",
+    "lv": [
+     13,
+     16
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "drakeling",
+    "lv": [
+     14,
+     16
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "magmaroo",
+    "lv": [
+     15,
+     17
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "cinderpup",
+    "lv": [
+     13,
+     15
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "gravelgolem",
+    "lv": [
+     16,
+     18
+    ],
+    "w": 3,
+    "time": "any"
+   }
+  ]
+ },
+ "route4": {
+  "max_wild": 3,
+  "grass_chance": 0.13,
+  "roam_tiles": [
+   "boardwalk",
+   "mud"
+  ],
+  "grass": [
+   {
+    "id": "gloomoth",
+    "lv": [
+     15,
+     18
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "wisplet",
+    "lv": [
+     15,
+     18
+    ],
+    "w": 20,
+    "time": "night"
+   },
+   {
+    "id": "thornbeast",
+    "lv": [
+     16,
+     18
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "mossback",
+    "lv": [
+     15,
+     17
+    ],
+    "w": 20,
+    "time": "day"
+   },
+   {
+    "id": "ambersting",
+    "lv": [
+     16,
+     18
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "puddlefin",
+    "lv": [
+     15,
+     17
+    ],
+    "w": 8,
+    "time": "any"
+   },
+   {
+    "id": "spectrail",
+    "lv": [
+     17,
+     19
+    ],
+    "w": 3,
+    "time": "night"
+   },
+   {
+    "id": "thornlet",
+    "lv": [
+     15,
+     17
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "mosslet",
+    "lv": [
+     15,
+     16
+    ],
+    "w": 12,
+    "time": "day"
+   },
+   {
+    "id": "glimmite",
+    "lv": [
+     16,
+     18
+    ],
+    "w": 8,
+    "time": "night"
+   },
+   {
+    "id": "coralit",
+    "lv": [
+     16,
+     18
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "anorith",
+    "lv": [
+     18,
+     22
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "lileep",
+    "lv": [
+     18,
+     22
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "kabuto",
+    "lv": [
+     18,
+     22
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "ivysaur",
+    "lv": [
+     18,
+     22
+    ],
+    "w": 4,
+    "time": "day"
+   }
+  ],
+  "roam": [
+   {
+    "id": "mossback",
+    "lv": [
+     15,
+     17
+    ],
+    "w": 30,
+    "time": "day"
+   },
+   {
+    "id": "gloomoth",
+    "lv": [
+     15,
+     18
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "wisplet",
+    "lv": [
+     15,
+     17
+    ],
+    "w": 25,
+    "time": "night"
+   }
+  ],
+  "water": [
+   {
+    "id": "puddlefin",
+    "lv": [
+     15,
+     18
+    ],
+    "w": 40,
+    "time": "any",
+    "rod": 1
+   },
+   {
+    "id": "tidecaller",
+    "lv": [
+     17,
+     20
+    ],
+    "w": 15,
+    "time": "any",
+    "rod": 2
+   },
+   {
+    "id": "leviawave",
+    "lv": [
+     24,
+     28
+    ],
+    "w": 3,
+    "time": "night",
+    "rod": 3
+   }
+  ],
+  "fish_miss": 0.25
+ },
+ "lantern_ruins": {
+  "max_wild": 0,
+  "grass_chance": 0.12,
+  "grass": [
+   {
+    "id": "wisplet",
+    "lv": [
+     18,
+     20
+    ],
+    "w": 40,
+    "time": "any"
+   },
+   {
+    "id": "gloomoth",
+    "lv": [
+     18,
+     20
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "spectrail",
+    "lv": [
+     19,
+     21
+    ],
+    "w": 10,
+    "time": "night"
+   },
+   {
+    "id": "glimmite",
+    "lv": [
+     18,
+     20
+    ],
+    "w": 15,
+    "time": "night"
+   },
+   {
+    "id": "echo",
+    "lv": [
+     30,
+     30
+    ],
+    "w": 1,
+    "time": "night"
+   }
+  ]
+ },
+ "route5": {
+  "max_wild": 3,
+  "grass_chance": 0.12,
+  "roam_tiles": [
+   "grass",
+   "grass2",
+   "bridge"
+  ],
+  "grass": [
+   {
+    "id": "pteryl",
+    "lv": [
+     20,
+     23
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "hexowl",
+    "lv": [
+     21,
+     24
+    ],
+    "w": 10,
+    "time": "night"
+   },
+   {
+    "id": "sparkit",
+    "lv": [
+     20,
+     23
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "fernling",
+    "lv": [
+     20,
+     22
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "stormhawk",
+    "lv": [
+     22,
+     24
+    ],
+    "w": 8,
+    "time": "any"
+   },
+   {
+    "id": "psypup",
+    "lv": [
+     21,
+     23
+    ],
+    "w": 8,
+    "time": "any"
+   },
+   {
+    "id": "ambrix",
+    "lv": [
+     20,
+     22
+    ],
+    "w": 1,
+    "time": "any"
+   },
+   {
+    "id": "zaplet",
+    "lv": [
+     20,
+     22
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "hexlet",
+    "lv": [
+     20,
+     22
+    ],
+    "w": 10,
+    "time": "night"
+   },
+   {
+    "id": "fawnbloom",
+    "lv": [
+     20,
+     22
+    ],
+    "w": 10,
+    "time": "day"
+   },
+   {
+    "id": "tropius",
+    "lv": [
+     24,
+     28
+    ],
+    "w": 4,
+    "time": "day"
+   },
+   {
+    "id": "pikachu",
+    "lv": [
+     22,
+     26
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "aerodactyl",
+    "lv": [
+     25,
+     29
+    ],
+    "w": 4,
+    "time": "day"
+   }
+  ],
+  "roam": [
+   {
+    "id": "pteryl",
+    "lv": [
+     20,
+     23
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "fernling",
+    "lv": [
+     20,
+     22
+    ],
+    "w": 30,
+    "time": "day"
+   },
+   {
+    "id": "sparkit",
+    "lv": [
+     20,
+     23
+    ],
+    "w": 20,
+    "time": "any"
+   }
+  ]
+ },
+ "route6": {
+  "max_wild": 4,
+  "grass_chance": 0.13,
+  "roam_tiles": [
+   "grass",
+   "grass2"
+  ],
+  "grass": [
+   {
+    "id": "voltmouse",
+    "lv": [
+     22,
+     25
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "sparkit",
+    "lv": [
+     22,
+     24
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "zapcoil",
+    "lv": [
+     23,
+     25
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "thunderox",
+    "lv": [
+     25,
+     26
+    ],
+    "w": 3,
+    "time": "any"
+   },
+   {
+    "id": "mossback",
+    "lv": [
+     22,
+     24
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "raptling",
+    "lv": [
+     22,
+     25
+    ],
+    "w": 12,
+    "time": "night"
+   },
+   {
+    "id": "shadewraith",
+    "lv": [
+     23,
+     25
+    ],
+    "w": 8,
+    "time": "night"
+   },
+   {
+    "id": "zaplet",
+    "lv": [
+     22,
+     24
+    ],
+    "w": 12,
+    "time": "any"
+   },
+   {
+    "id": "coralit",
+    "lv": [
+     22,
+     24
+    ],
+    "w": 8,
+    "time": "any"
+   }
+  ],
+  "roam": [
+   {
+    "id": "voltmouse",
+    "lv": [
+     22,
+     25
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "mossback",
+    "lv": [
+     22,
+     24
+    ],
+    "w": 25,
+    "time": "day"
+   },
+   {
+    "id": "fernling",
+    "lv": [
+     22,
+     24
+    ],
+    "w": 20,
+    "time": "any"
+   }
+  ],
+  "water": [
+   {
+    "id": "puddlefin",
+    "lv": [
+     22,
+     25
+    ],
+    "w": 40,
+    "time": "any",
+    "rod": 1
+   },
+   {
+    "id": "tidecaller",
+    "lv": [
+     23,
+     26
+    ],
+    "w": 20,
+    "time": "any",
+    "rod": 2
+   },
+   {
+    "id": "zapcoil",
+    "lv": [
+     24,
+     26
+    ],
+    "w": 10,
+    "time": "night",
+    "rod": 2
+   }
+  ],
+  "fish_miss": 0.2
+ },
+ "lightning_grove": {
+  "max_wild": 0,
+  "grass_chance": 0.14,
+  "grass": [
+   {
+    "id": "stormhawk",
+    "lv": [
+     24,
+     27
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "voltmouse",
+    "lv": [
+     24,
+     26
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "hexowl",
+    "lv": [
+     25,
+     27
+    ],
+    "w": 15,
+    "time": "night"
+   },
+   {
+    "id": "thunderox",
+    "lv": [
+     26,
+     28
+    ],
+    "w": 8,
+    "time": "any"
+   },
+   {
+    "id": "zapcoil",
+    "lv": [
+     24,
+     27
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "voltaros",
+    "lv": [
+     30,
+     30
+    ],
+    "w": 1,
+    "time": "any"
+   }
+  ]
+ },
+ "route7": {
+  "max_wild": 4,
+  "grass_chance": 0.13,
+  "roam_tiles": [
+   "dune",
+   "sand"
+  ],
+  "cave_chance": 0.08,
+  "grass": [
+   {
+    "id": "pebblit",
+    "lv": [
+     27,
+     30
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "drakeling",
+    "lv": [
+     28,
+     31
+    ],
+    "w": 12,
+    "time": "any"
+   },
+   {
+    "id": "ambersting",
+    "lv": [
+     27,
+     29
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "rockram",
+    "lv": [
+     28,
+     30
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "cinderkit",
+    "lv": [
+     27,
+     30
+    ],
+    "w": 12,
+    "time": "day"
+   },
+   {
+    "id": "shadewraith",
+    "lv": [
+     28,
+     31
+    ],
+    "w": 10,
+    "time": "night"
+   },
+   {
+    "id": "terrix",
+    "lv": [
+     30,
+     32
+    ],
+    "w": 3,
+    "time": "any"
+   },
+   {
+    "id": "gible",
+    "lv": [
+     26,
+     30
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "shieldon",
+    "lv": [
+     26,
+     30
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "tyrunt",
+    "lv": [
+     26,
+     30
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "pupitar",
+    "lv": [
+     28,
+     32
+    ],
+    "w": 4,
+    "time": "any"
+   }
+  ],
+  "roam": [
+   {
+    "id": "pebblit",
+    "lv": [
+     27,
+     30
+    ],
+    "w": 40,
+    "time": "any"
+   },
+   {
+    "id": "ambersting",
+    "lv": [
+     27,
+     29
+    ],
+    "w": 30,
+    "time": "any"
+   }
+  ],
+  "cave": [
+   {
+    "id": "talonyx",
+    "lv": [
+     28,
+     30
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "pebblit",
+    "lv": [
+     27,
+     29
+    ],
+    "w": 50,
+    "time": "any"
+   },
+   {
+    "id": "gravelgolem",
+    "lv": [
+     29,
+     31
+    ],
+    "w": 20,
+    "time": "any"
+   }
+  ]
+ },
+ "route8": {
+  "max_wild": 4,
+  "grass_chance": 0.12,
+  "roam_tiles": [
+   "basalt",
+   "path"
+  ],
+  "grass": [
+   {
+    "id": "drakeling",
+    "lv": [
+     35,
+     38
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "talonyx",
+    "lv": [
+     35,
+     38
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "pterion",
+    "lv": [
+     36,
+     39
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "hexowl",
+    "lv": [
+     35,
+     38
+    ],
+    "w": 10,
+    "time": "night"
+   },
+   {
+    "id": "rockram",
+    "lv": [
+     35,
+     37
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "velocirend",
+    "lv": [
+     37,
+     39
+    ],
+    "w": 8,
+    "time": "night"
+   },
+   {
+    "id": "drakorix",
+    "lv": [
+     37,
+     39
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "zephrix",
+    "lv": [
+     37,
+     39
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "gabite",
+    "lv": [
+     32,
+     36
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "tyrantrum",
+    "lv": [
+     34,
+     38
+    ],
+    "w": 4,
+    "time": "day"
+   },
+   {
+    "id": "bastiodon",
+    "lv": [
+     33,
+     37
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "rampardos",
+    "lv": [
+     33,
+     37
+    ],
+    "w": 4,
+    "time": "any"
+   }
+  ],
+  "roam": [
+   {
+    "id": "pteryl",
+    "lv": [
+     34,
+     37
+    ],
+    "w": 40,
+    "time": "any"
+   },
+   {
+    "id": "rockram",
+    "lv": [
+     35,
+     37
+    ],
+    "w": 30,
+    "time": "any"
+   }
+  ]
+ },
+ "wyrm_cave": {
+  "max_wild": 0,
+  "cave_chance": 0.09,
+  "grass_chance": 0.0,
+  "cave": [
+   {
+    "id": "drakeling",
+    "lv": [
+     36,
+     39
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "blazejaw",
+    "lv": [
+     37,
+     40
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "gravelgolem",
+    "lv": [
+     36,
+     39
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "skyserpent",
+    "lv": [
+     40,
+     42
+    ],
+    "w": 3,
+    "time": "any"
+   }
+  ],
+  "grass": [
+   {
+    "id": "drakeling",
+    "lv": [
+     36,
+     39
+    ],
+    "w": 1,
+    "time": "any"
+   }
+  ]
+ },
+ "route9": {
+  "max_wild": 4,
+  "grass_chance": 0.13,
+  "roam_tiles": [
+   "snow",
+   "path"
+  ],
+  "grass": [
+   {
+    "id": "rimerix",
+    "lv": [
+     40,
+     43
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "shellguard",
+    "lv": [
+     40,
+     42
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "maristelle",
+    "lv": [
+     41,
+     43
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "coralord",
+    "lv": [
+     40,
+     43
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "leviawave",
+    "lv": [
+     42,
+     44
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "hexowl",
+    "lv": [
+     40,
+     43
+    ],
+    "w": 15,
+    "time": "night"
+   },
+   {
+    "id": "titanshell",
+    "lv": [
+     42,
+     44
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "amaura",
+    "lv": [
+     34,
+     38
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "lapras",
+    "lv": [
+     36,
+     40
+    ],
+    "w": 4,
+    "time": "any"
+   }
+  ],
+  "roam": [
+   {
+    "id": "puddlefin",
+    "lv": [
+     38,
+     41
+    ],
+    "w": 40,
+    "time": "any"
+   },
+   {
+    "id": "rimerix",
+    "lv": [
+     40,
+     42
+    ],
+    "w": 20,
+    "time": "any"
+   }
+  ],
+  "water": [
+   {
+    "id": "tidecaller",
+    "lv": [
+     40,
+     43
+    ],
+    "w": 40,
+    "time": "any",
+    "rod": 2
+   },
+   {
+    "id": "leviawave",
+    "lv": [
+     42,
+     45
+    ],
+    "w": 15,
+    "time": "any",
+    "rod": 3
+   },
+   {
+    "id": "megalomaw",
+    "lv": [
+     44,
+     46
+    ],
+    "w": 3,
+    "time": "any",
+    "rod": 3
+   }
+  ],
+  "fish_miss": 0.2
+ },
+ "glacier": {
+  "max_wild": 0,
+  "grass_chance": 0.12,
+  "grass": [
+   {
+    "id": "rimerix",
+    "lv": [
+     43,
+     46
+    ],
+    "w": 40,
+    "time": "any"
+   },
+   {
+    "id": "maristelle",
+    "lv": [
+     44,
+     46
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "titanshell",
+    "lv": [
+     44,
+     46
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "amaura",
+    "lv": [
+     36,
+     40
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "aurorus",
+    "lv": [
+     40,
+     44
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "lapras",
+    "lv": [
+     38,
+     42
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "finnip",
+    "lv": [
+     46,
+     50
+    ],
+    "w": 2,
+    "time": "any",
+    "postgame": true
+   },
+   {
+    "id": "megalomaw",
+    "lv": [
+     52,
+     55
+    ],
+    "w": 2,
+    "time": "any",
+    "postgame": true
+   }
+  ]
+ },
+ "route10": {
+  "max_wild": 4,
+  "grass_chance": 0.12,
+  "roam_tiles": [
+   "grass",
+   "grass2",
+   "path"
+  ],
+  "grass": [
+   {
+    "id": "pterion",
+    "lv": [
+     44,
+     47
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "lumiwisp",
+    "lv": [
+     44,
+     47
+    ],
+    "w": 12,
+    "time": "any"
+   },
+   {
+    "id": "bloomstag",
+    "lv": [
+     44,
+     46
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "hexowl",
+    "lv": [
+     44,
+     47
+    ],
+    "w": 10,
+    "time": "night"
+   },
+   {
+    "id": "thunderox",
+    "lv": [
+     44,
+     47
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "glimrix",
+    "lv": [
+     45,
+     47
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "velocirend",
+    "lv": [
+     45,
+     47
+    ],
+    "w": 10,
+    "time": "night"
+   },
+   {
+    "id": "verdalune",
+    "lv": [
+     46,
+     48
+    ],
+    "w": 3,
+    "time": "any"
+   },
+   {
+    "id": "trikelet",
+    "lv": [
+     46,
+     50
+    ],
+    "w": 2,
+    "time": "any",
+    "postgame": true
+   },
+   {
+    "id": "triceragrove",
+    "lv": [
+     52,
+     55
+    ],
+    "w": 2,
+    "time": "any",
+    "postgame": true
+   }
+  ],
+  "roam": [
+   {
+    "id": "pterion",
+    "lv": [
+     44,
+     46
+    ],
+    "w": 30,
+    "time": "any"
+   },
+   {
+    "id": "bloomstag",
+    "lv": [
+     44,
+     46
+    ],
+    "w": 30,
+    "time": "day"
+   }
+  ]
+ },
+ "route11": {
+  "max_wild": 3,
+  "grass_chance": 0.12,
+  "roam_tiles": [
+   "ash",
+   "path"
+  ],
+  "grass": [
+   {
+    "id": "infernix",
+    "lv": [
+     52,
+     55
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "magmaroo",
+    "lv": [
+     52,
+     54
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "cindrix",
+    "lv": [
+     52,
+     55
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "gravelgolem",
+    "lv": [
+     52,
+     55
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "pyrophoenix",
+    "lv": [
+     54,
+     56
+    ],
+    "w": 3,
+    "time": "any"
+   },
+   {
+    "id": "tyrannoblaze",
+    "lv": [
+     54,
+     56
+    ],
+    "w": 2,
+    "time": "any",
+    "postgame": true
+   },
+   {
+    "id": "velocirend",
+    "lv": [
+     52,
+     55
+    ],
+    "w": 15,
+    "time": "night"
+   },
+   {
+    "id": "rexlet",
+    "lv": [
+     48,
+     52
+    ],
+    "w": 2,
+    "time": "any",
+    "postgame": true
+   }
+  ],
+  "roam": [
+   {
+    "id": "magmaroo",
+    "lv": [
+     50,
+     53
+    ],
+    "w": 50,
+    "time": "any"
+   }
+  ]
+ },
+ "basalt_caverns": {
+  "max_wild": 0,
+  "cave_chance": 0.08,
+  "grass_chance": 0.0,
+  "cave": [
+   {
+    "id": "gravelgolem",
+    "lv": [
+     53,
+     56
+    ],
+    "w": 25,
+    "time": "any"
+   },
+   {
+    "id": "magmaroo",
+    "lv": [
+     53,
+     56
+    ],
+    "w": 20,
+    "time": "any"
+   },
+   {
+    "id": "raptoryx",
+    "lv": [
+     54,
+     57
+    ],
+    "w": 10,
+    "time": "any"
+   },
+   {
+    "id": "abyssmaw",
+    "lv": [
+     55,
+     57
+    ],
+    "w": 5,
+    "time": "any"
+   },
+   {
+    "id": "titanshell",
+    "lv": [
+     54,
+     57
+    ],
+    "w": 15,
+    "time": "any"
+   },
+   {
+    "id": "petrix",
+    "lv": [
+     54,
+     57
+    ],
+    "w": 8,
+    "time": "any"
+   },
+   {
+    "id": "terrix",
+    "lv": [
+     54,
+     57
+    ],
+    "w": 8,
+    "time": "any"
+   }
+  ],
+  "grass": [
+   {
+    "id": "gravelgolem",
+    "lv": [
+     53,
+     56
+    ],
+    "w": 1,
+    "time": "any"
+   },
+   {
+    "id": "tyranitar",
+    "lv": [
+     46,
+     52
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "garchomp",
+    "lv": [
+     46,
+     52
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "salamence",
+    "lv": [
+     46,
+     52
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "charizard",
+    "lv": [
+     45,
+     50
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "venusaur",
+    "lv": [
+     45,
+     50
+    ],
+    "w": 4,
+    "time": "any"
+   },
+   {
+    "id": "blastoise",
+    "lv": [
+     45,
+     50
+    ],
+    "w": 4,
+    "time": "any"
+   }
+  ]
+ }
+}

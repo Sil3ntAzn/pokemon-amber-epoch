@@ -1,0 +1,1290 @@
+{
+ "_comment": "Visual effects as data, read by scripts/view/arena_view.gd. Colors are hex. particles: count, speed (px/s), life (s), size (px), gravity. shake is in px, flash and hitstop in seconds.",
+ "projectiles": {
+  "fireball": {
+   "color": "#f0803c",
+   "core": "#fff3c4",
+   "radius": 7,
+   "trail": {
+    "count": 1,
+    "life": 0.25,
+    "size": 3
+   }
+  },
+  "jet": {
+   "color": "#4f86f0",
+   "core": "#bfe0ff",
+   "radius": 5,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 2
+   }
+  },
+  "leaf": {
+   "color": "#5fb83c",
+   "core": "#d8ffb0",
+   "radius": 6,
+   "trail": {
+    "count": 1,
+    "life": 0.25,
+    "size": 3
+   }
+  },
+  "shade": {
+   "color": "#7b5ea8",
+   "core": "#2a1640",
+   "radius": 8,
+   "trail": {
+    "count": 1,
+    "life": 0.35,
+    "size": 4
+   }
+  },
+  "spark": {
+   "color": "#f2c81f",
+   "core": "#fff8a8",
+   "radius": 5,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 2
+   }
+  },
+  "dust": {
+   "color": "#c9b8ff",
+   "core": "#ffffff",
+   "radius": 5,
+   "trail": {
+    "count": 1,
+    "life": 0.3,
+    "size": 3
+   }
+  },
+  "pulse": {
+   "color": "#f2558a",
+   "core": "#ffd0e4",
+   "radius": 6,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 3
+   }
+  },
+  "beam": {
+   "color": "#ff6fb0",
+   "core": "#ffffff",
+   "radius": 5,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 3
+   }
+  },
+  "bolt": {
+   "color": "#f2c81f",
+   "core": "#fff8a8",
+   "radius": 5,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 2
+   }
+  },
+  "slam": {
+   "color": "#b39b4a",
+   "core": "#e8d9a0",
+   "radius": 7,
+   "trail": {
+    "count": 1,
+    "life": 0.25,
+    "size": 3
+   }
+  },
+  "claw": {
+   "color": "#9a7dff",
+   "core": "#e7dcff",
+   "radius": 6,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 3
+   }
+  },
+  "buff": {
+   "color": "#7dffb0",
+   "core": "#ffffff",
+   "radius": 5,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 3
+   }
+  },
+  "lantern": {
+   "color": "#ffcf6b",
+   "core": "#fff6d0",
+   "radius": 6,
+   "trail": {
+    "count": 1,
+    "life": 0.35,
+    "size": 3
+   }
+  },
+  "rock": {
+   "color": "#a89268",
+   "core": "#e4d4b0",
+   "radius": 7,
+   "trail": {
+    "count": 1,
+    "life": 0.25,
+    "size": 3
+   }
+  },
+  "ice": {
+   "color": "#8fdfff",
+   "core": "#ffffff",
+   "radius": 6,
+   "trail": {
+    "count": 1,
+    "life": 0.25,
+    "size": 3
+   }
+  },
+  "gust": {
+   "color": "#d8e8ff",
+   "core": "#ffffff",
+   "radius": 6,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 3
+   }
+  },
+  "wind": {
+   "color": "#c8e6ff",
+   "core": "#ffffff",
+   "radius": 7,
+   "trail": {
+    "count": 1,
+    "life": 0.22,
+    "size": 3
+   }
+  },
+  "crescent": {
+   "color": "#d8c8ff",
+   "core": "#ffffff",
+   "radius": 7,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 3
+   }
+  },
+  "glimmer": {
+   "color": "#ff9ee0",
+   "core": "#fff4fb",
+   "radius": 6,
+   "trail": {
+    "count": 1,
+    "life": 0.25,
+    "size": 3
+   }
+  },
+  "sting": {
+   "color": "#b460e8",
+   "core": "#f0c8ff",
+   "radius": 5,
+   "trail": {
+    "count": 1,
+    "life": 0.2,
+    "size": 2
+   }
+  },
+  "venom": {
+   "color": "#9a44cc",
+   "core": "#e0a0ff",
+   "radius": 6,
+   "trail": {
+    "count": 1,
+    "life": 0.28,
+    "size": 3
+   }
+  }
+ },
+ "events": {
+  "windup": {
+   "particles": {
+    "count": 6,
+    "speed": 40,
+    "life": 0.3,
+    "size": 2,
+    "gravity": -60
+   }
+  },
+  "hit": {
+   "particles": {
+    "count": 9,
+    "speed": 120,
+    "life": 0.5,
+    "size": 3,
+    "gravity": 260
+   },
+   "flash": 0.16,
+   "shake_per_damage": 1.0,
+   "shake_min_damage": 6,
+   "shake_max": 10
+  },
+  "super": {
+   "particles": {
+    "count": 16,
+    "speed": 160,
+    "life": 0.6,
+    "size": 3,
+    "gravity": 220
+   },
+   "flash": 0.2,
+   "shake": 6,
+   "text": "Super effective!",
+   "text_color": "#ffcf3f"
+  },
+  "guard": {
+   "color": "#8fd8ff",
+   "particles": {
+    "count": 8,
+    "speed": 90,
+    "life": 0.35,
+    "size": 2,
+    "gravity": 0
+   },
+   "shield_time": 0.3,
+   "text": "Guard!",
+   "text_color": "#8fd8ff"
+  },
+  "guard_break": {
+   "color": "#ffffff",
+   "particles": {
+    "count": 18,
+    "speed": 170,
+    "life": 0.5,
+    "size": 3,
+    "gravity": 200
+   },
+   "shake": 7,
+   "text": "Guard break!",
+   "text_color": "#ff9a52"
+  },
+  "dodge": {
+   "color": "#cfd3ff",
+   "afterimages": 3,
+   "afterimage_life": 0.25,
+   "text": "Dodge!",
+   "text_color": "#cfd3ff"
+  },
+  "clash": {
+   "color": "#ffffff",
+   "core": "#ffe680",
+   "particles": {
+    "count": 22,
+    "speed": 220,
+    "life": 0.45,
+    "size": 3,
+    "gravity": 120
+   },
+   "ring": 46,
+   "shake": 8,
+   "text": "Clash!",
+   "text_color": "#ffe680"
+  },
+  "block": {
+   "color": "#fff4a3",
+   "particles": {
+    "count": 12,
+    "speed": 120,
+    "life": 0.4,
+    "size": 3,
+    "gravity": 0
+   },
+   "ring": 46,
+   "text": "Blocked!",
+   "text_color": "#fff4a3"
+  },
+  "faint": {
+   "color": "#e8eaff",
+   "particles": {
+    "count": 14,
+    "speed": 90,
+    "life": 0.6,
+    "size": 3,
+    "gravity": -40
+   },
+   "time": 0.8,
+   "shake": 3
+  },
+  "summon": {
+   "color": "#ffffff",
+   "particles": {
+    "count": 10,
+    "speed": 120,
+    "life": 0.45,
+    "size": 3,
+    "gravity": 0
+   },
+   "ring": 34
+  },
+  "nova": {
+   "ring_time": 0.5,
+   "thick": 7,
+   "shake": 6
+  },
+  "pulse": {
+   "warn_time": 0.35,
+   "ring_time": 0.3,
+   "thick": 4
+  },
+  "bolt": {
+   "life": 0.2,
+   "width": 3,
+   "jitter": 8,
+   "segments": 7,
+   "glow": "#f2c81f",
+   "core": "#fff8a8"
+  },
+  "slash": {
+   "life": 0.22,
+   "color": "#e7dcff",
+   "lines": 3
+  },
+  "slam": {
+   "ring": 40,
+   "color": "#d9c27a",
+   "particles": {
+    "count": 12,
+    "speed": 90,
+    "life": 0.4,
+    "size": 3,
+    "gravity": 260
+   }
+  },
+  "status": {
+   "text_color": "#ffffff"
+  },
+  "stage_up": {
+   "text_color": "#7dffb0"
+  },
+  "stage_down": {
+   "text_color": "#ff8a8a"
+  },
+  "decal": {
+   "life": 6,
+   "fade": 0.15,
+   "max": 60,
+   "darken": 0.55
+  },
+  "callout": {
+   "life": 1.3,
+   "chance": 0.35
+  },
+  "mark": {
+   "color": "#ffe14a",
+   "fill": "#000000",
+   "strike_life": 0.25,
+   "shake": 4
+  },
+  "trail": {
+   "color": "#ff7a2f",
+   "core": "#ffd060",
+   "width": 10
+  },
+  "wall": {
+   "color": "#c9a66b",
+   "edge": "#6b4f2a",
+   "thick": 10
+  },
+  "wave": {
+   "color": "#4f86f0",
+   "life": 0.7,
+   "shake": 5
+  },
+  "phase": {
+   "life": 2.4,
+   "color": "#ffe680"
+  },
+  "forced": {
+   "color": "#ff5c3a",
+   "alt": "#ffd54a",
+   "spikes": 12
+  },
+  "misfire": {
+   "text": "Misfire!",
+   "text_color": "#ff8a5c"
+  }
+ },
+ "ambient": {
+  "petals": {
+   "color": "#ffc8e0",
+   "alt": "#fff6a0",
+   "count": 30,
+   "fall": 18,
+   "drift": 22,
+   "size": 2
+  },
+  "ash": {
+   "color": "#ffb05a",
+   "alt": "#6b4a3a",
+   "count": 40,
+   "fall": -14,
+   "drift": 12,
+   "size": 2
+  },
+  "wisps": {
+   "color": "#b7f0c0",
+   "alt": "#a08cff",
+   "count": 18,
+   "fall": -8,
+   "drift": 10,
+   "size": 3
+  },
+  "snow": {
+   "color": "#ffffff",
+   "alt": "#cfe8ff",
+   "count": 60,
+   "fall": 26,
+   "drift": 16,
+   "size": 2
+  },
+  "rain": {
+   "color": "#9fc8ff",
+   "alt": "#ffffff",
+   "count": 70,
+   "fall": 320,
+   "drift": -40,
+   "size": 1,
+   "streak": 8
+  },
+  "sand": {
+   "color": "#e8c98a",
+   "alt": "#c9a060",
+   "count": 70,
+   "fall": 10,
+   "drift": 140,
+   "size": 2
+  }
+ },
+ "unit_anim": {
+  "breath_speed": 2.6,
+  "breath_amount": 0.035,
+  "hop_speed": 10,
+  "hop_height": 4,
+  "lunge_reach": 0.55,
+  "faint_time": 0.8,
+  "gold_glow": "#ffd54a",
+  "size_mult": 1.0,
+  "size_spread": 0.92,
+  "_size_comment": "Battle sprite size: size_mult scales every critter (Story mode's crowded 6v6 boards); adventure_size_mult is used instead in Adventure 1v1/2v2 battles. size_spread (0-1) is how much each species' own 'size' counts, so tiny kits stay visible.",
+  "adventure_size_mult": 0.78
+ },
+ "vfx": {
+  "_comment": "Per-move look (combat.json move 'vfx'): shape of the projectile/particles, colours, contact effect for melee (jaws, slash, fist, horn), and impact style (burst, rise from ground, fall from sky, crack, splash). Poses are in view code (arena_view.gd _pose).",
+  "flame": {
+   "shape": "flame",
+   "c1": "#ff7a2f",
+   "c2": "#ffe08a",
+   "contact": "none",
+   "impact": "rise",
+   "n": 12,
+   "grav": -120,
+   "sheet": "flame"
+  },
+  "ember": {
+   "shape": "spark",
+   "c1": "#ff9a3c",
+   "c2": "#fff1b0",
+   "contact": "none",
+   "impact": "burst",
+   "n": 8,
+   "grav": 60,
+   "sheet": "flame"
+  },
+  "magma": {
+   "shape": "flame",
+   "c1": "#e8461c",
+   "c2": "#ffb340",
+   "contact": "none",
+   "impact": "splash",
+   "n": 12,
+   "grav": 240,
+   "sheet": "magma"
+  },
+  "fang_fire": {
+   "shape": "flame",
+   "c1": "#ff7a2f",
+   "c2": "#ffe08a",
+   "contact": "jaws",
+   "impact": "rise",
+   "n": 8,
+   "grav": -120,
+   "sheet": "bite"
+  },
+  "fist_fire": {
+   "shape": "flame",
+   "c1": "#ff7a2f",
+   "c2": "#ffe08a",
+   "contact": "fist",
+   "impact": "burst",
+   "n": 10,
+   "grav": -60,
+   "sheet": "fist"
+  },
+  "smoke": {
+   "shape": "smoke",
+   "c1": "#5a5560",
+   "c2": "#9a94a0",
+   "contact": "none",
+   "impact": "burst",
+   "n": 14,
+   "grav": -30,
+   "sheet": "dark"
+  },
+  "water_jet": {
+   "shape": "drop",
+   "c1": "#4f86f0",
+   "c2": "#cfe6ff",
+   "contact": "none",
+   "impact": "splash",
+   "n": 12,
+   "grav": 260,
+   "sheet": "water"
+  },
+  "water_slam": {
+   "shape": "drop",
+   "c1": "#3d72e0",
+   "c2": "#cfe6ff",
+   "contact": "horn",
+   "impact": "splash",
+   "n": 16,
+   "grav": 260,
+   "sheet": "water"
+  },
+  "water_blade": {
+   "shape": "drop",
+   "c1": "#4f9af0",
+   "c2": "#e6f3ff",
+   "contact": "slash",
+   "impact": "splash",
+   "n": 10,
+   "grav": 240,
+   "sheet": "water"
+  },
+  "fang_water": {
+   "shape": "drop",
+   "c1": "#4f86f0",
+   "c2": "#cfe6ff",
+   "contact": "jaws",
+   "impact": "splash",
+   "n": 10,
+   "grav": 240,
+   "sheet": "bite"
+  },
+  "bubble": {
+   "shape": "bubble",
+   "c1": "#7fc4ff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 8,
+   "grav": -40,
+   "sheet": "water"
+  },
+  "geyser": {
+   "shape": "drop",
+   "c1": "#4f86f0",
+   "c2": "#e6f3ff",
+   "contact": "none",
+   "impact": "rise",
+   "n": 18,
+   "grav": 200,
+   "sheet": "water"
+  },
+  "wave": {
+   "shape": "drop",
+   "c1": "#3d72e0",
+   "c2": "#cfe6ff",
+   "contact": "none",
+   "impact": "splash",
+   "n": 14,
+   "grav": 240,
+   "sheet": "water"
+  },
+  "leaf": {
+   "shape": "leaf",
+   "c1": "#5fb83c",
+   "c2": "#c8f59a",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 40,
+   "sheet": "leaf"
+  },
+  "fang_leaf": {
+   "shape": "leaf",
+   "c1": "#5fb83c",
+   "c2": "#c8f59a",
+   "contact": "jaws",
+   "impact": "burst",
+   "n": 8,
+   "grav": 40,
+   "sheet": "bite"
+  },
+  "petal": {
+   "shape": "petal",
+   "c1": "#ff8fc8",
+   "c2": "#ffe0f0",
+   "contact": "none",
+   "impact": "burst",
+   "n": 12,
+   "grav": 30,
+   "sheet": "leaf"
+  },
+  "seed": {
+   "shape": "seed",
+   "c1": "#a8823c",
+   "c2": "#e8d090",
+   "contact": "none",
+   "impact": "splash",
+   "n": 8,
+   "grav": 260,
+   "sheet": "leaf"
+  },
+  "thorn": {
+   "shape": "thorn",
+   "c1": "#4f8f2c",
+   "c2": "#b6e07a",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 80,
+   "sheet": "leaf"
+  },
+  "vine": {
+   "shape": "vine",
+   "c1": "#3f8f2c",
+   "c2": "#9ad85a",
+   "contact": "slash",
+   "impact": "rise",
+   "n": 6,
+   "grav": 0,
+   "sheet": "leaf"
+  },
+  "spore": {
+   "shape": "smoke",
+   "c1": "#c8e07a",
+   "c2": "#f6ffd0",
+   "contact": "none",
+   "impact": "burst",
+   "n": 16,
+   "grav": -20,
+   "sheet": "leaf"
+  },
+  "lightning": {
+   "shape": "spark",
+   "c1": "#f2c81f",
+   "c2": "#fff8a8",
+   "contact": "none",
+   "impact": "burst",
+   "n": 12,
+   "grav": 0,
+   "sheet": "lightning"
+  },
+  "spark": {
+   "shape": "spark",
+   "c1": "#f2d21f",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 14,
+   "grav": 0,
+   "sheet": "lightning"
+  },
+  "ice": {
+   "shape": "shard",
+   "c1": "#8fdfff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 160,
+   "sheet": "ice"
+  },
+  "fang_ice": {
+   "shape": "shard",
+   "c1": "#8fdfff",
+   "c2": "#ffffff",
+   "contact": "jaws",
+   "impact": "burst",
+   "n": 10,
+   "grav": 160,
+   "sheet": "bite"
+  },
+  "frost": {
+   "shape": "shard",
+   "c1": "#bff0ff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "crack",
+   "n": 14,
+   "grav": 60,
+   "sheet": "ice"
+  },
+  "rock": {
+   "shape": "rock",
+   "c1": "#9a8460",
+   "c2": "#d8c49a",
+   "contact": "none",
+   "impact": "fall",
+   "n": 8,
+   "grav": 420,
+   "sheet": "rock"
+  },
+  "crystal": {
+   "shape": "shard",
+   "c1": "#d6b46a",
+   "c2": "#fff0c0",
+   "contact": "none",
+   "impact": "burst",
+   "n": 8,
+   "grav": 200,
+   "sheet": "rock"
+  },
+  "amber": {
+   "shape": "shard",
+   "c1": "#ffb340",
+   "c2": "#fff0b0",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 60,
+   "sheet": "rock"
+  },
+  "quake": {
+   "shape": "rock",
+   "c1": "#8a7048",
+   "c2": "#c8b080",
+   "contact": "none",
+   "impact": "crack",
+   "n": 12,
+   "grav": 420,
+   "sheet": "quake"
+  },
+  "sand": {
+   "shape": "seed",
+   "c1": "#e0c27a",
+   "c2": "#fff0c0",
+   "contact": "none",
+   "impact": "splash",
+   "n": 14,
+   "grav": 180,
+   "sheet": "rock"
+  },
+  "mud": {
+   "shape": "drop",
+   "c1": "#7a5a34",
+   "c2": "#b08a5a",
+   "contact": "none",
+   "impact": "splash",
+   "n": 10,
+   "grav": 300,
+   "sheet": "rock"
+  },
+  "horn": {
+   "shape": "rock",
+   "c1": "#d8c49a",
+   "c2": "#ffffff",
+   "contact": "horn",
+   "impact": "burst",
+   "n": 8,
+   "grav": 300,
+   "sheet": "impact"
+  },
+  "impact": {
+   "shape": "star",
+   "c1": "#ffffff",
+   "c2": "#ffe680",
+   "contact": "horn",
+   "impact": "burst",
+   "n": 6,
+   "grav": 0,
+   "sheet": "impact"
+  },
+  "fist": {
+   "shape": "star",
+   "c1": "#ffd06a",
+   "c2": "#ffffff",
+   "contact": "fist",
+   "impact": "burst",
+   "n": 8,
+   "grav": 0,
+   "sheet": "fist"
+  },
+  "bone": {
+   "shape": "bone",
+   "c1": "#efe6d0",
+   "c2": "#ffffff",
+   "contact": "slash",
+   "impact": "burst",
+   "n": 6,
+   "grav": 300,
+   "sheet": "rock"
+  },
+  "tail": {
+   "shape": "star",
+   "c1": "#ffffff",
+   "c2": "#ffe680",
+   "contact": "slash",
+   "impact": "burst",
+   "n": 6,
+   "grav": 0,
+   "sheet": "impact"
+  },
+  "claw": {
+   "shape": "star",
+   "c1": "#e7dcff",
+   "c2": "#ffffff",
+   "contact": "slash",
+   "impact": "burst",
+   "n": 6,
+   "grav": 0,
+   "sheet": "claw"
+  },
+  "shadow_claw": {
+   "shape": "smoke",
+   "c1": "#5a3e80",
+   "c2": "#b090e0",
+   "contact": "slash",
+   "impact": "burst",
+   "n": 10,
+   "grav": -20,
+   "sheet": "claw"
+  },
+  "fang_dark": {
+   "shape": "smoke",
+   "c1": "#3a2a50",
+   "c2": "#9a7ad0",
+   "contact": "jaws",
+   "impact": "burst",
+   "n": 8,
+   "grav": -20,
+   "sheet": "bite"
+  },
+  "fang_dragon": {
+   "shape": "scale",
+   "c1": "#7a5cff",
+   "c2": "#d0c4ff",
+   "contact": "jaws",
+   "impact": "burst",
+   "n": 10,
+   "grav": 120,
+   "sheet": "bite"
+  },
+  "fang_bug": {
+   "shape": "seed",
+   "c1": "#9ab83c",
+   "c2": "#e0f090",
+   "contact": "jaws",
+   "impact": "burst",
+   "n": 8,
+   "grav": 200,
+   "sheet": "bite"
+  },
+  "scale": {
+   "shape": "scale",
+   "c1": "#7a5cff",
+   "c2": "#d0c4ff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 60,
+   "sheet": "dragon"
+  },
+  "shadow": {
+   "shape": "smoke",
+   "c1": "#5a3e80",
+   "c2": "#b090e0",
+   "contact": "none",
+   "impact": "burst",
+   "n": 12,
+   "grav": -30,
+   "sheet": "ghost"
+  },
+  "ghostface": {
+   "shape": "face",
+   "c1": "#a890ff",
+   "c2": "#f0e8ff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 6,
+   "grav": -60,
+   "sheet": "ghost"
+  },
+  "lantern": {
+   "shape": "flame",
+   "c1": "#ffcf6b",
+   "c2": "#fff6d0",
+   "contact": "none",
+   "impact": "rise",
+   "n": 8,
+   "grav": -60,
+   "sheet": "ghost"
+  },
+  "psy": {
+   "shape": "ring",
+   "c1": "#f2558a",
+   "c2": "#ffd0e4",
+   "contact": "none",
+   "impact": "burst",
+   "n": 8,
+   "grav": 0,
+   "sheet": "psy"
+  },
+  "rune": {
+   "shape": "rune",
+   "c1": "#c070ff",
+   "c2": "#f0d8ff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 6,
+   "grav": -40,
+   "sheet": "psy"
+  },
+  "beam": {
+   "shape": "star",
+   "c1": "#ff6fb0",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 0,
+   "sheet": "beam"
+  },
+  "venom": {
+   "shape": "drop",
+   "c1": "#b45cff",
+   "c2": "#e8c8ff",
+   "contact": "none",
+   "impact": "splash",
+   "n": 10,
+   "grav": 240,
+   "sheet": "venom"
+  },
+  "tar": {
+   "shape": "drop",
+   "c1": "#3a2a40",
+   "c2": "#8a6aa0",
+   "contact": "none",
+   "impact": "splash",
+   "n": 12,
+   "grav": 260,
+   "sheet": "venom"
+  },
+  "sting": {
+   "shape": "thorn",
+   "c1": "#c8a02c",
+   "c2": "#fff0a0",
+   "contact": "none",
+   "impact": "burst",
+   "n": 8,
+   "grav": 0,
+   "sheet": "venom"
+  },
+  "dust": {
+   "shape": "seed",
+   "c1": "#c9b8ff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 14,
+   "grav": -10,
+   "sheet": "wind"
+  },
+  "wind": {
+   "shape": "crescent",
+   "c1": "#bfe8ff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 6,
+   "grav": 0,
+   "sheet": "wind"
+  },
+  "feather": {
+   "shape": "feather",
+   "c1": "#e8e0d0",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 40,
+   "sheet": "wind"
+  },
+  "metal": {
+   "shape": "shard",
+   "c1": "#b8c4d0",
+   "c2": "#ffffff",
+   "contact": "horn",
+   "impact": "burst",
+   "n": 10,
+   "grav": 240,
+   "sheet": "metal"
+  },
+  "shell": {
+   "shape": "rock",
+   "c1": "#d0b080",
+   "c2": "#fff0d0",
+   "contact": "horn",
+   "impact": "burst",
+   "n": 8,
+   "grav": 240,
+   "sheet": "metal"
+  },
+  "puff": {
+   "shape": "ring",
+   "c1": "#7dffb0",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 6,
+   "grav": -40,
+   "sheet": "buff"
+  },
+  "sparkle": {
+   "shape": "star",
+   "c1": "#ffb0e0",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 12,
+   "grav": -20,
+   "sheet": "fairy"
+  },
+  "star": {
+   "shape": "star",
+   "c1": "#ffe680",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "fall",
+   "n": 10,
+   "grav": 200,
+   "sheet": "fairy"
+  },
+  "heart": {
+   "shape": "heart",
+   "c1": "#ff7ab0",
+   "c2": "#ffd0e4",
+   "contact": "none",
+   "impact": "burst",
+   "n": 8,
+   "grav": -40,
+   "sheet": "fairy"
+  },
+  "moon": {
+   "shape": "crescent",
+   "c1": "#e8e0ff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 8,
+   "grav": -20,
+   "sheet": "fairy"
+  },
+  "roar_wave": {
+   "shape": "ring",
+   "c1": "#ffffff",
+   "c2": "#ffe680",
+   "contact": "none",
+   "impact": "burst",
+   "n": 4,
+   "grav": 0,
+   "sheet": "bug"
+  },
+  "meteor": {
+   "shape": "flame",
+   "c1": "#ff7828",
+   "c2": "#fff098",
+   "contact": "none",
+   "impact": "crack",
+   "n": 18,
+   "grav": 180,
+   "sheet": "meteor"
+  },
+  "web": {
+   "shape": "smoke",
+   "c1": "#e4ecff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 20,
+   "sheet": "bug"
+  },
+  "dragon_burst": {
+   "shape": "star",
+   "c1": "#7e57ff",
+   "c2": "#ffd0ff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 14,
+   "grav": 0,
+   "sheet": "dragon"
+  },
+  "dark_pulse": {
+   "shape": "smoke",
+   "c1": "#2a1842",
+   "c2": "#e83c58",
+   "contact": "none",
+   "impact": "burst",
+   "n": 14,
+   "grav": 0,
+   "sheet": "dark"
+  },
+  "aura": {
+   "shape": "star",
+   "c1": "#4ea8ff",
+   "c2": "#d8f4ff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 12,
+   "grav": 0,
+   "sheet": "aura"
+  },
+  "heal": {
+   "shape": "sparkle",
+   "c1": "#58e88a",
+   "c2": "#e8fff0",
+   "contact": "none",
+   "impact": "rise",
+   "n": 12,
+   "grav": -60,
+   "sheet": "heal"
+  },
+  "buff": {
+   "shape": "star",
+   "c1": "#ffd44a",
+   "c2": "#fff8c8",
+   "contact": "none",
+   "impact": "rise",
+   "n": 12,
+   "grav": -70,
+   "sheet": "buff"
+  },
+  "fang_psy": {
+   "c1": "#ff66cc",
+   "c2": "#c44aff",
+   "contact": "jaws",
+   "shake": 5.5,
+   "burst": "psychic"
+  },
+  "fang_poison": {
+   "c1": "#b844e8",
+   "c2": "#66d85a",
+   "contact": "jaws",
+   "shake": 5.0,
+   "burst": "poison"
+  },
+  "poison": {
+   "c1": "#a83ce0",
+   "c2": "#5ad44e",
+   "contact": "ring",
+   "shake": 3.5,
+   "burst": "poison"
+  }
+ },
+ "camera": {
+  "_comment": "Battle camera (view only). Like the reference stream the camera is fixed on the whole arena (max_zoom 1.0 = no follow); it only punches in to ko_zoom on a knockout, holds, and eases back. Set max_zoom above 1 to have it frame the fighters instead.",
+  "max_zoom": 1.0,
+  "max_zoom_epic": 1.0,
+  "margin": 90,
+  "follow": 4.0,
+  "ko_zoom": 1.4,
+  "ko_hold": 0.5
+ },
+ "impact_frame": {
+  "_comment": "Knockout impact frame (reference stream): the battle freezes for 'time' seconds on a white screen with black speed lines and both critters as black silhouettes.",
+  "enabled": true,
+  "time": 0.4
+ },
+ "gaits": {
+  "_comment": "Per-species movement in battle (critters.json gait). move_speed/move_height: bounce while moving; move_sway/move_lean: tilt; land_squash: footfall squash; wave: body ripple; hover/hover_speed/hover_amp: height off the ground (px at 48 px cell); wingbeat/wing_speed: vertical flutter; breath_*: idle breathing; idle_sway: idle rocking.",
+  "hop": {
+   "move_speed": 10,
+   "move_height": 4
+  },
+  "walk": {
+   "move_speed": 13,
+   "move_height": 2,
+   "move_sway": 0.05,
+   "breath_speed": 2.2
+  },
+  "stomp": {
+   "move_speed": 6,
+   "move_height": 3,
+   "land_squash": 0.07,
+   "breath_speed": 1.5,
+   "breath_amount": 0.025,
+   "idle_sway": 0.015,
+   "idle_sway_speed": 1.0
+  },
+  "slither": {
+   "move_speed": 9,
+   "move_height": 0,
+   "wave": 0.09,
+   "move_sway": 0.06,
+   "breath_amount": 0.02,
+   "idle_sway": 0.06,
+   "idle_sway_speed": 2.0
+  },
+  "float": {
+   "hover": 9,
+   "hover_speed": 2.2,
+   "hover_amp": 3.5,
+   "move_speed": 4,
+   "move_height": 0,
+   "move_sway": 0.05,
+   "breath_amount": 0.045,
+   "idle_sway": 0.05,
+   "idle_sway_speed": 1.3
+  },
+  "fly": {
+   "hover": 18,
+   "hover_speed": 3.0,
+   "hover_amp": 4,
+   "move_speed": 6,
+   "move_height": 0,
+   "move_lean": 0.1,
+   "wingbeat": 0.06,
+   "wing_speed": 15,
+   "breath_amount": 0.0
+  }
+ },
+ "move_fx": {
+  "fang_psy": {
+   "shape": "ring",
+   "c1": "#f2559a",
+   "c2": "#ffd6ec",
+   "contact": "jaws",
+   "impact": "burst",
+   "n": 10,
+   "grav": 40,
+   "sheet": "bite"
+  },
+  "fang_poison": {
+   "shape": "smoke",
+   "c1": "#9d4edd",
+   "c2": "#e0aaff",
+   "contact": "jaws",
+   "impact": "burst",
+   "n": 10,
+   "grav": 80,
+   "sheet": "bite"
+  }
+ }
+}

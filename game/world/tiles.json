@@ -1,0 +1,500 @@
+{
+ "_comment": "Map legend: char -> [tile name, solid, terrain]. tiles.png holds the tiles in 'order', 16 px each; edges.png the overlay pieces in 'edge_order'. anim: frames played 4 a second; variants: picked per cell by position; edges: overlay rules. Built by tools/make-tiles.py.",
+ "size": 16,
+ "order": [
+  "grass",
+  "grass2",
+  "flowers",
+  "flowers_b",
+  "grass_v1",
+  "grass_v2",
+  "grass_v3",
+  "tallgrass0",
+  "tallgrass1",
+  "path",
+  "path_v1",
+  "path_v2",
+  "sand",
+  "sand_v1",
+  "water0",
+  "water1",
+  "water2",
+  "water3",
+  "floor",
+  "wall",
+  "walltop",
+  "rug",
+  "fence",
+  "hedge",
+  "stone",
+  "crops",
+  "void",
+  "mat",
+  "stairs",
+  "ash",
+  "ash2",
+  "ashgrass0",
+  "ashgrass1",
+  "rock",
+  "lava0",
+  "lava1",
+  "basalt",
+  "cavewall",
+  "boardwalk",
+  "bog0",
+  "bog1",
+  "mud",
+  "reeds0",
+  "reeds1",
+  "pavement",
+  "metal",
+  "neonwall",
+  "dune",
+  "dunegrass0",
+  "dunegrass1",
+  "sandstone",
+  "snow",
+  "snow_v1",
+  "snowgrass0",
+  "snowgrass1",
+  "ice",
+  "icewall",
+  "bridge",
+  "cavemouth",
+  "lab_floor",
+  "lab_wall",
+  "house_wall_top",
+  "lab_wall_top"
+ ],
+ "edge_order": [
+  "grass_n",
+  "grass_e",
+  "grass_s",
+  "grass_w",
+  "grass_nw",
+  "grass_ne",
+  "grass_sw",
+  "grass_se",
+  "snow_n",
+  "snow_e",
+  "snow_s",
+  "snow_w",
+  "snow_nw",
+  "snow_ne",
+  "snow_sw",
+  "snow_se",
+  "ash_n",
+  "ash_e",
+  "ash_s",
+  "ash_w",
+  "ash_nw",
+  "ash_ne",
+  "ash_sw",
+  "ash_se",
+  "mudf_n",
+  "mudf_e",
+  "mudf_s",
+  "mudf_w",
+  "mudf_nw",
+  "mudf_ne",
+  "mudf_sw",
+  "mudf_se",
+  "sandf_n",
+  "sandf_e",
+  "sandf_s",
+  "sandf_w",
+  "sandf_nw",
+  "sandf_ne",
+  "sandf_sw",
+  "sandf_se",
+  "shore0_n",
+  "shore0_e",
+  "shore0_s",
+  "shore0_w",
+  "shore0_nw",
+  "shore0_ne",
+  "shore0_sw",
+  "shore0_se",
+  "shore1_n",
+  "shore1_e",
+  "shore1_s",
+  "shore1_w",
+  "shore1_nw",
+  "shore1_ne",
+  "shore1_sw",
+  "shore1_se",
+  "lip",
+  "face",
+  "drop"
+ ],
+ "legend": {
+  ".": [
+   "grass",
+   false
+  ],
+  ",": [
+   "grass2",
+   false
+  ],
+  "*": [
+   "flowers",
+   false
+  ],
+  "\"": [
+   "tallgrass0",
+   false,
+   "grass"
+  ],
+  "=": [
+   "path",
+   false
+  ],
+  ":": [
+   "sand",
+   false
+  ],
+  "~": [
+   "water0",
+   true
+  ],
+  "w": [
+   "floor",
+   false
+  ],
+  "#": [
+   "wall",
+   true
+  ],
+  "T": [
+   "walltop",
+   true
+  ],
+  "r": [
+   "rug",
+   false
+  ],
+  "f": [
+   "fence",
+   true
+  ],
+  "h": [
+   "hedge",
+   true
+  ],
+  "s": [
+   "stone",
+   false
+  ],
+  "c": [
+   "crops",
+   true
+  ],
+  " ": [
+   "void",
+   true
+  ],
+  "m": [
+   "mat",
+   false
+  ],
+  "S": [
+   "stairs",
+   false
+  ],
+  "a": [
+   "ash",
+   false
+  ],
+  "A": [
+   "ash2",
+   false
+  ],
+  "g": [
+   "ashgrass0",
+   false,
+   "grass"
+  ],
+  "R": [
+   "rock",
+   true
+  ],
+  "L": [
+   "lava0",
+   true
+  ],
+  "b": [
+   "basalt",
+   false
+  ],
+  "X": [
+   "cavewall",
+   true
+  ],
+  "B": [
+   "boardwalk",
+   false
+  ],
+  "o": [
+   "bog0",
+   true
+  ],
+  "u": [
+   "mud",
+   false
+  ],
+  "e": [
+   "reeds0",
+   false,
+   "grass"
+  ],
+  "p": [
+   "pavement",
+   false
+  ],
+  "M": [
+   "metal",
+   false
+  ],
+  "N": [
+   "neonwall",
+   true
+  ],
+  "d": [
+   "dune",
+   false
+  ],
+  "D": [
+   "dunegrass0",
+   false,
+   "grass"
+  ],
+  "Z": [
+   "sandstone",
+   true
+  ],
+  "n": [
+   "snow",
+   false
+  ],
+  "G": [
+   "snowgrass0",
+   false,
+   "grass"
+  ],
+  "i": [
+   "ice",
+   false
+  ],
+  "I": [
+   "icewall",
+   true
+  ],
+  "k": [
+   "bridge",
+   false
+  ],
+  "O": [
+   "cavemouth",
+   false
+  ],
+  "v": [
+   "basalt",
+   false,
+   "cave"
+  ],
+  "y": [
+   "ice",
+   false,
+   "cave"
+  ],
+  "x": [
+   "sand",
+   false,
+   "cave"
+  ],
+  "q": [
+   "lab_floor",
+   false
+  ],
+  "W": [
+   "lab_wall",
+   true
+  ],
+  "U": [
+   "house_wall_top",
+   true
+  ],
+  "V": [
+   "lab_wall_top",
+   true
+  ]
+ },
+ "animated": {
+  "tallgrass0": "tallgrass1",
+  "water0": "water1",
+  "ashgrass0": "ashgrass1",
+  "lava0": "lava1",
+  "bog0": "bog1",
+  "reeds0": "reeds1",
+  "dunegrass0": "dunegrass1",
+  "snowgrass0": "snowgrass1",
+  "flowers": "flowers_b"
+ },
+ "anim": {
+  "tallgrass0": [
+   "tallgrass0",
+   "tallgrass1"
+  ],
+  "water0": [
+   "water0",
+   "water1",
+   "water2",
+   "water3"
+  ],
+  "ashgrass0": [
+   "ashgrass0",
+   "ashgrass1"
+  ],
+  "lava0": [
+   "lava0",
+   "lava1"
+  ],
+  "bog0": [
+   "bog0",
+   "bog1"
+  ],
+  "reeds0": [
+   "reeds0",
+   "reeds1"
+  ],
+  "dunegrass0": [
+   "dunegrass0",
+   "dunegrass1"
+  ],
+  "snowgrass0": [
+   "snowgrass0",
+   "snowgrass1"
+  ],
+  "flowers": [
+   "flowers",
+   "flowers_b"
+  ]
+ },
+ "variants": {
+  "grass": [
+   "grass",
+   "grass_v1",
+   "grass_v2",
+   "grass",
+   "grass_v1",
+   "grass_v3"
+  ],
+  "path": [
+   "path",
+   "path_v1",
+   "path_v2"
+  ],
+  "sand": [
+   "sand",
+   "sand_v1"
+  ],
+  "snow": [
+   "snow",
+   "snow",
+   "snow_v1"
+  ]
+ },
+ "edges": {
+  "_comment": "world.gd builds these overlays when a map loads. water: chars that get a foam shoreline where they meet any char not in 'noshore'. fringe: char -> [piece set, rank]; a cell's piece set spills over any neighbour with a lower rank. cliff: raised solid chars that get a lit lip on top, a dark face at the bottom and a shadow on the ground below.",
+  "water": "~",
+  "noshore": "~kBoLMN#T fhsw",
+  "fringe": {
+   ".": [
+    "grass",
+    5
+   ],
+   ",": [
+    "grass",
+    5
+   ],
+   "*": [
+    "grass",
+    5
+   ],
+   "\"": [
+    "grass",
+    5
+   ],
+   "n": [
+    "snow",
+    5
+   ],
+   "G": [
+    "snow",
+    5
+   ],
+   "a": [
+    "ash",
+    4
+   ],
+   "A": [
+    "ash",
+    4
+   ],
+   "g": [
+    "ash",
+    4
+   ],
+   ":": [
+    "sandf",
+    2
+   ],
+   "d": [
+    "sandf",
+    2
+   ],
+   "D": [
+    "sandf",
+    2
+   ],
+   "=": [
+    "",
+    1
+   ],
+   "u": [
+    "mudf",
+    1
+   ],
+   "o": [
+    "",
+    0
+   ],
+   "x": [
+    "",
+    1
+   ],
+   "b": [
+    "",
+    1
+   ],
+   "v": [
+    "",
+    1
+   ],
+   "p": [
+    "",
+    1
+   ],
+   "i": [
+    "",
+    1
+   ],
+   "y": [
+    "",
+    1
+   ]
+  },
+  "cliff": "RXIZ",
+  "shadow_from": "Bk"
+ }
+}

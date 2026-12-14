@@ -1,0 +1,474 @@
+{
+ "id": "voltspire",
+ "name": "Sparkcrag",
+ "w": 44,
+ "h": 38,
+ "objects": [
+  {
+   "sprite": "turbine_hall",
+   "at": [
+    4,
+    4
+   ],
+   "w": 8,
+   "h": 3,
+   "door": [
+    8,
+    6
+   ]
+  },
+  {
+   "sprite": "accord_tower",
+   "at": [
+    18,
+    4
+   ],
+   "w": 3,
+   "h": 3,
+   "door": [
+    19,
+    6
+   ]
+  },
+  {
+   "sprite": "heal_lodge",
+   "at": [
+    30,
+    22
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    32,
+    24
+   ],
+   "interact": {
+    "script": "lodge_heal"
+   }
+  },
+  {
+   "sprite": "outfitter",
+   "at": [
+    33,
+    9
+   ],
+   "w": 5,
+   "h": 3,
+   "door": [
+    35,
+    11
+   ]
+  },
+  {
+   "sprite": "fossil_museum",
+   "at": [
+    25,
+    9
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    28,
+    11
+   ]
+  },
+  {
+   "sprite": "strata_tower",
+   "at": [
+    38,
+    26
+   ],
+   "w": 5,
+   "h": 3,
+   "door": [
+    40,
+    28
+   ]
+  },
+  {
+   "sprite": "city_house",
+   "at": [
+    15,
+    23
+   ],
+   "w": 3,
+   "h": 2,
+   "door": [
+    16,
+    24
+   ]
+  },
+  {
+   "sprite": "city_house",
+   "at": [
+    25,
+    23
+   ],
+   "w": 3,
+   "h": 2,
+   "door": [
+    26,
+    24
+   ]
+  },
+  {
+   "sprite": "city_house",
+   "at": [
+    15,
+    13
+   ],
+   "w": 3,
+   "h": 2,
+   "door": [
+    16,
+    14
+   ]
+  },
+  {
+   "sprite": "windmill",
+   "at": [
+    1,
+    12
+   ],
+   "w": 4,
+   "h": 3
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    24,
+    35
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Sparkcrag. Town of wind-wheels. Harbor closed until the storm passes."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    10,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Geyserwind Hall. Warden: Ranger Tobi."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    21,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "The Gilded Accord. Sparkcrag Headquarters. Visitors by appointment."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    32,
+    12
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Sparkcrag Fossil Museum. Bring us your fossils!"
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    39,
+    25
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "The Strata Tower. Battle your way up the layers."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    34,
+    1
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "North: the Fulgerite Woods."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    21,
+    37
+   ],
+   "to": "route6",
+   "pos": [
+    14,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    22,
+    37
+   ],
+   "to": "route6",
+   "pos": [
+    15,
+    1
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    36,
+    0
+   ],
+   "script": "grove_gate"
+  },
+  {
+   "at": [
+    37,
+    0
+   ],
+   "script": "grove_gate"
+  },
+  {
+   "at": [
+    8,
+    6
+   ],
+   "script": "turbine_hall_door"
+  },
+  {
+   "at": [
+    19,
+    6
+   ],
+   "script": "accord_tower_door"
+  },
+  {
+   "at": [
+    32,
+    24
+   ],
+   "script": "lodge_heal_door"
+  },
+  {
+   "at": [
+    35,
+    11
+   ],
+   "script": "volt_mart_door"
+  },
+  {
+   "at": [
+    28,
+    11
+   ],
+   "script": "museum_door"
+  },
+  {
+   "at": [
+    40,
+    28
+   ],
+   "script": "strata_door"
+  },
+  {
+   "at": [
+    16,
+    24
+   ],
+   "script": "volt_house_a"
+  },
+  {
+   "at": [
+    26,
+    24
+   ],
+   "script": "volt_house_b"
+  },
+  {
+   "at": [
+    16,
+    14
+   ],
+   "script": "volt_house_c"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "tobi_town",
+   "sprite": "tobi",
+   "at": [
+    22,
+    33
+   ],
+   "facing": "down",
+   "script": "c3_arrive_go",
+   "unless": "c3_arrived"
+  },
+  {
+   "id": "v_ferry",
+   "sprite": "npc_sunny",
+   "at": [
+    6,
+    25
+   ],
+   "facing": "down",
+   "script": "volt_ferry_talk"
+  },
+  {
+   "id": "v_worker",
+   "sprite": "npc_camper",
+   "at": [
+    26,
+    17
+   ],
+   "facing": "down",
+   "script": "v_worker_talk",
+   "wander": 2
+  },
+  {
+   "id": "v_lass",
+   "sprite": "lass",
+   "at": [
+    12,
+    20
+   ],
+   "facing": "down",
+   "script": "v_lass_talk",
+   "wander": 3
+  },
+  {
+   "id": "v_old",
+   "sprite": "villager",
+   "at": [
+    31,
+    15
+   ],
+   "facing": "left",
+   "script": "v_old_talk"
+  },
+  {
+   "id": "v_tutor",
+   "sprite": "npc_mystic",
+   "at": [
+    30,
+    16
+   ],
+   "facing": "down",
+   "script": "v_tutor_talk"
+  }
+ ],
+ "trainers": [
+  {
+   "id": "volt_twins",
+   "name": "Twins Ada & Eli",
+   "sprite": "npc_kid",
+   "at": [
+    14,
+    8
+   ],
+   "facing": "right",
+   "sight": 4,
+   "doubles": true,
+   "team": [
+    [
+     "voltmouse",
+     24
+    ],
+    [
+     "voltmouse*",
+     24
+    ],
+    [
+     "zapcoil",
+     25
+    ],
+    [
+     "sparkit",
+     23
+    ]
+   ],
+   "intro": "c3_twins",
+   "defeat": "volt_twins_defeat",
+   "money": 900,
+   "forced": true
+  }
+ ],
+ "triggers": [
+  {
+   "rect": [
+    20,
+    34,
+    4,
+    1
+   ],
+   "script": "c3_arrive_go",
+   "unless": "c3_arrived"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "storm",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "town_square"
+ },
+ "region": "kindle",
+ "tiles": [
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNppNNNNNN",
+  "Nppppppppppppppppppppppppppppppppppp==pppppN",
+  "Nppppppppppppppppppppppppppppppppppp==pppppN",
+  "Nppppppppppppppppppppppppppppppppppp==pppppN",
+  "Nppppppppppppppppppppppppppppppppppp==pppppN",
+  "Nppppppppppppppppppppppppppppppppppp==pppppN",
+  "Nppppppppppppppppppppppppppppppppppp==pppppN",
+  "Npppppppppppppppppp=pppppppppppppppp==pppppN",
+  "Nppppppp==pppkkkkkkkkkkkpppp==pppppp==pppppN",
+  "Nppppppp==pppkkkkkkkkkkkpppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Nppppppp==pppppppppppppppppp==pppppp==pppppN",
+  "Npp======================================ppN",
+  "Npp======================================ppN",
+  "Npppppp==pppppppppppp==ppppppppppppppppppppN",
+  "Npppppp==pppppppppppp==ppppppppppppppppppppN",
+  "Npppppp==pppppppppppp==ppppppppppppppppppppN",
+  "Npppppp==pppppppppppp==ppppppppppppppppppppN",
+  "Npppppp==pppppppppppp==ppppppppppppppppppppN",
+  "Npppkkkkkkkkppppppppp==ppppppppppppppppppppN",
+  "Npppkkppppkkppppppppp==ppppppppppppppppppppN",
+  "Npppkkppppkkppppppppp==ppppppppppppppppppppN",
+  "N~~~kk~~~~kk~~~pppppp==ppppppppppppppppppppN",
+  "N~~~kk~~~~kk~~~pppppp==ppppppppppppppppppppN",
+  "N~~~~~~~~~kk~~~pppppp==ppppppppppppppppppppN",
+  "N~~~~~~~~~~~~~~pppppp==ppppppppppppppppppppN",
+  "N~~~~~~~~~~~~~~pppppp==ppppppppppppppppppppN",
+  "N~~~~~~~~~~~~~~pppppp==ppppppppppppppppppppN",
+  "N~~~~~~~~~~~~~~pppppp==ppppppppppppppppppppN",
+  "N~~~~~~~~~~~~~~pppppp==ppppppppppppppppppppN",
+  "NNNNNNNNNNNNNNNNNNNNNppNNNNNNNNNNNNNNNNNNNNN"
+ ]
+}

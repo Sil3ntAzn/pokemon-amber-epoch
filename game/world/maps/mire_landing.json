@@ -1,0 +1,113 @@
+{
+ "id": "mire_landing",
+ "name": "Reedmarsh Pier",
+ "w": 20,
+ "h": 14,
+ "objects": [
+  {
+   "sprite": "crate",
+   "at": [
+    5,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    14,
+    4
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    12,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Reedmarsh Pier. North: Route 4 boardwalks to Bogstilt. Stay on the planks."
+   }
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    9,
+    0
+   ],
+   "to": "route4",
+   "pos": [
+    9,
+    46
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    10,
+    0
+   ],
+   "to": "route4",
+   "pos": [
+    10,
+    46
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "mire_ferry",
+   "sprite": "npc_sunny",
+   "at": [
+    11,
+    10
+   ],
+   "facing": "left",
+   "script": "mire_ferry_talk"
+  },
+  {
+   "id": "mire_bellkeeper",
+   "sprite": "villager",
+   "at": [
+    4,
+    10
+   ],
+   "facing": "right",
+   "script": "mire_bell_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "fog",
+ "outdoor": true,
+ "battle_bg": {
+  "default": "route_forest"
+ },
+ "region": "kindle",
+ "tiles": [
+  "ooooooooBBBBoooooooo",
+  "ooooooooBBBBoooooooo",
+  "ooooooooBBBBoooooooo",
+  "oooooBBBBBBBBBBooooo",
+  "oooooBBBBBBBBBBooooo",
+  "oooooBBBBBBBBBBooooo",
+  "ooooooooBBBBoooooooo",
+  "ooooooooBBBBoooooooo",
+  "ooooooooBBBBoooooooo",
+  "oooBBBBBBBBBoooooooo",
+  "oooBBBBBBBBBoooooooo",
+  "oooBBBBBBBBBoooooooo",
+  "~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~"
+ ]
+}

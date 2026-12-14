@@ -1,0 +1,113 @@
+{
+ "_comment": "Scene id -> lines. s = speaker key in story/characters.json, t = text. {pip} = your first critter's name.",
+ "pro_arrive": [
+  {
+   "s": "narrator",
+   "t": "The supply raft bumps against the Fernhollow dock. Wind-wheels turn slowly over the fields. Somewhere, a Pokémon is snoring."
+  },
+  {
+   "s": "narrator",
+   "t": "Your aunt's note said: 'Find the Research Lab with the smoke coming out of it. Don't worry, the smoke is normal.'"
+  },
+  {
+   "s": "professor",
+   "t": "You're early. Or I'm late. Probably me. Mind the notebooks, some of them are load-bearing."
+  },
+  {
+   "s": "professor",
+   "t": "Professor Von Valencius. Retired. Mostly. Your aunt says you need something to do this season, and I need someone to help with the Pokémon."
+  },
+  {
+   "s": "professor",
+   "t": "Three of them hatched in the lab this spring, and they've been arguing ever since. Go on. One of them has already decided it likes you. Which one?"
+  }
+ ],
+ "pro_starter": [
+  {
+   "s": "professor",
+   "t": "{pip}! Good choice. Look at that, it's already humming."
+  },
+  {
+   "s": "professor",
+   "t": "That hum is Resonance: the bond that forms when a Pokémon fights in sync with its trainer. Every trainer in the Kindle Isles chases it."
+  },
+  {
+   "s": "ezra",
+   "t": "Professor! Is this the new helper? My scouts want a practice match. A friendly one!"
+  },
+  {
+   "s": "professor",
+   "t": "Camper Ezra, our Warden. Perfect timing. Go on, let {pip} stretch its legs. Battles here run on their own. You just choose the team and watch it move."
+  }
+ ],
+ "pro_circuit": [
+  {
+   "s": "ezra",
+   "t": "Not bad at all! You should enter the Clash Circuit. Every island has an arena, and every arena has a Warden."
+  },
+  {
+   "s": "ezra",
+   "t": "Beat a Warden and you get a badge. With a badge, the tall grass lets you find stronger Pokémon."
+  },
+  {
+   "s": "professor",
+   "t": "Catch a few friends for {pip} first. Three of the same Pokémon can resonate into a golden one. Try a couple of Circuit matches."
+  }
+ ],
+ "pro_ezra_pre": [
+  {
+   "s": "ezra",
+   "t": "Ready for a real Warden match? I'll go easy. Well. Easy-ish."
+  },
+  {
+   "s": "ezra",
+   "t": "Tip from a scout leader: put your toughest Pokémon where they'll get hit first, and let the ranged ones keep their distance."
+  }
+ ],
+ "pro_ezra_post": [
+  {
+   "s": "ezra",
+   "t": "Ha! You and {pip} are in sync already. Here, the Sprout Badge. The tall grass will open up for you now."
+  },
+  {
+   "s": "narrator",
+   "t": "A low hum rolls across the meadow. Above the clouds, something gold glints. An airship with a golden emblem lowers over the fields."
+  }
+ ],
+ "pro_rowan": [
+  {
+   "s": "rowan",
+   "t": "Fernhollow. Smaller than the brochure. Gilded Accord collection: the island's Circuit entry fee."
+  },
+  {
+   "s": "ezra",
+   "t": "We paid last month, {rival}."
+  },
+  {
+   "s": "rowan",
+   "t": "Prices changed. And who's this, a new trainer? A badge? You don't even have a bond. Watch what a real golden looks like."
+  },
+  {
+   "s": "narrator",
+   "t": "The band on {rival}'s wrist flares. His Stormwing shudders, and its feathers flash gold all at once, too fast and too bright."
+  }
+ ],
+ "pro_end": [
+  {
+   "s": "rowan",
+   "t": "That's the difference between a hobby and the Accord. See you on the Circuit. Maybe."
+  },
+  {
+   "s": "narrator",
+   "t": "The airship lifts away. Von Valencius hasn't moved. Her face is pale."
+  },
+  {
+   "s": "professor",
+   "t": "That golden wasn't bonded. It was forced. I... thought nobody made those anymore."
+  },
+  {
+   "s": "professor",
+   "t": "Never mind. Get some sleep. Tomorrow, the boat to Ashcradle. Their Warden has been writing to me about the mountain. He says it's breathing."
+  }
+ ]
+}

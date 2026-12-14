@@ -1,0 +1,178 @@
+{
+ "id": "tunnel6_1",
+ "name": "Ambervein Drift",
+ "w": 30,
+ "h": 22,
+ "objects": [
+  {
+   "sprite": "crate",
+   "at": [
+    2,
+    9
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "script": "t6_crate_a"
+   },
+   "hide_flag": "t6_crate_a"
+  },
+  {
+   "sprite": "crate",
+   "at": [
+    27,
+    19
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "script": "t6_crate_b"
+   },
+   "hide_flag": "t6_crate_b"
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    14,
+    21
+   ],
+   "to": "cinderreach",
+   "pos": [
+    4,
+    6
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    15,
+    21
+   ],
+   "to": "cinderreach",
+   "pos": [
+    4,
+    6
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    26,
+    2
+   ],
+   "to": "tunnel6_2",
+   "pos": [
+    12,
+    16
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [],
+ "trainers": [
+  {
+   "id": "t6_miner_a",
+   "name": "Miner Rusk",
+   "sprite": "npc_blaze",
+   "at": [
+    7,
+    8
+   ],
+   "facing": "right",
+   "sight": 4,
+   "team": [
+    [
+     "pebblit",
+     14
+    ],
+    [
+     "rockram",
+     15
+    ]
+   ],
+   "intro": "t6_miner_a_intro",
+   "defeat": "t6_miner_a_defeat",
+   "money": 450
+  },
+  {
+   "id": "t6_miner_b",
+   "name": "Miner Della",
+   "sprite": "lass",
+   "at": [
+    20,
+    9
+   ],
+   "facing": "down",
+   "sight": 3,
+   "team": [
+    [
+     "magmaroo",
+     15
+    ],
+    [
+     "drakeling",
+     15
+    ]
+   ],
+   "intro": "t6_miner_b_intro",
+   "defeat": "t6_miner_b_defeat",
+   "money": 470
+  },
+  {
+   "id": "t6_hiker",
+   "name": "Hiker Tor",
+   "sprite": "npc_camper",
+   "at": [
+    12,
+    18
+   ],
+   "facing": "up",
+   "sight": 3,
+   "team": [
+    [
+     "gravelgolem",
+     16
+    ]
+   ],
+   "intro": "t6_hiker_intro",
+   "defeat": "t6_hiker_defeat",
+   "money": 500
+  }
+ ],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "lair_pyrrhosk"
+ },
+ "region": "kindle",
+ "encounters": "tunnel6",
+ "tiles": [
+  "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "XvvvvvvvvvvvvvvvvvvvvvvvvvSvvX",
+  "XvvvvvvvvvvvvvvvvvXXXXXXXXvvvX",
+  "XvvvXXXXXXvvvvvvvvXXXXXXXXvvvX",
+  "XvvvXXXXXXvvvvvvvvXXXXXXXXvvvX",
+  "XvvvXXXXXXvvvvvvvvvvvvvvvvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvvLLLLvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvvLLLLvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvvvvvvvX",
+  "XvvvvvvvvXXXXXXXXXXvvvvvvvvvvX",
+  "XvvvvvvvvXXXXXXXXXXvvvvvvvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvXXXvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvXXXvvvvX",
+  "XvvXXXXXXvvvvvvvvvvvvvXXXvvvvX",
+  "XvvXXXXXXvvLLLLvvvvvvvXXXvvvvX",
+  "XvvXXXXXXvvLLLLvvvvvvvXXXvvvvX",
+  "XvvXXXXXXvvvvvvvvvvvvvXXXvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvvvvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvvvvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvvvvvvvX",
+  "XXXXXXXXXXXXXXSSXXXXXXXXXXXXXX"
+ ]
+}

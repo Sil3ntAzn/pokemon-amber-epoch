@@ -1,0 +1,138 @@
+{
+ "id": "tunnel6_2",
+ "name": "Deepseam Cavern",
+ "w": 24,
+ "h": 18,
+ "objects": [
+  {
+   "sprite": "fossil_shrine_amber",
+   "at": [
+    12,
+    9
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "script": "legend_aeonyx"
+   },
+   "hide_flag": "caught_aeonyx"
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    9,
+    8
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    14,
+    8
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    9,
+    12
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    14,
+    12
+   ],
+   "w": 2,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    12,
+    17
+   ],
+   "to": "tunnel6_1",
+   "pos": [
+    26,
+    3
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "bram_t6",
+   "sprite": "bram",
+   "at": [
+    9,
+    6
+   ],
+   "facing": "down",
+   "unless": "ch1_done",
+   "script": "idle_bram"
+  },
+  {
+   "id": "professor_t6",
+   "sprite": "professor",
+   "at": [
+    14,
+    6
+   ],
+   "facing": "down",
+   "hidden": true,
+   "script": "idle_professor"
+  }
+ ],
+ "trainers": [],
+ "triggers": [
+  {
+   "rect": [
+    6,
+    7,
+    12,
+    1
+   ],
+   "script": "c1_tunnel_go",
+   "unless": "ch1_done"
+  }
+ ],
+ "signs": [],
+ "auto": [],
+ "music": "music_route",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "lair_pyrrhosk"
+ },
+ "region": "kindle",
+ "encounters": "tunnel6",
+ "tiles": [
+  "XXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXX",
+  "XvvRRRRRRRRRRRRRRRRRRvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvX",
+  "XLLLvvvvvvvvvvvvvvvvLLLX",
+  "XLLLvvvvvvvvvvvvvvvvLLLX",
+  "XLLLvvvvvvvvvvvvvvvvLLLX",
+  "XLLLvvvXXvvvvvvXXvvvLLLX",
+  "XLLLvvvXXvvvvvvXXvvvLLLX",
+  "XLLLvvvvvvvvvvvvvvvvLLLX",
+  "XvvvvvvvvvvvvvvvvvvvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvX",
+  "XvvvvvvvvvvvvvvvvvvvvvvX",
+  "XXXXXXXXXXXXSXXXXXXXXXXX"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "_comment": "Regions and their data folders (future regions add an entry here).",
+ "start": {
+  "map": "farmhouse_loft",
+  "pos": [
+   3,
+   4
+  ],
+  "facing": "down"
+ },
+ "regions": {
+  "kindle": {
+   "name": "Kindle Isles",
+   "maps": "res://world/maps",
+   "encounters": "res://world/encounters.json"
+  },
+  "hoenn": {
+   "name": "Hoenn Region (Infinite Fusion)",
+   "unlock_flag": "champion_beaten",
+   "unlock_note": "Unlocked after completing the Kindle Isles story and becoming Pokemon Master.",
+   "storyline": "infinite_fusion_hoenn",
+   "maps": "res://world/maps",
+   "encounters": "res://world/hoenn_encounters.json"
+  }
+ }
+}

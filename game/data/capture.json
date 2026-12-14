@@ -1,0 +1,363 @@
+{
+ "_comment": "Real-time catching (docs/ART_AND_MECHANICS.md). chance = base_mult x species catch_rate x (1 - hp_weight x HP share) x status bonus x charm bonus x timing bonus x (1 + bond_per_level x lead Bond level), capped at max_chance. The struggle has 'shakes' steps; each passes with chance^(1/shakes).",
+ "base_mult": 1.6,
+ "hp_weight": 0.75,
+ "max_chance": 0.97,
+ "bond_per_level": 0.02,
+ "status_bonus": {
+  "sleep": 1.8,
+  "root": 1.7,
+  "shock": 1.4,
+  "poison": 1.25,
+  "burn": 1.25,
+  "daze": 1.2,
+  "fear": 1.1
+ },
+ "throw": {
+  "speed": 420,
+  "arc_height": 70,
+  "dodge_mult_normal": 1.0,
+  "dodge_mult_weak": 0.05,
+  "weak_below": 0.25,
+  "weak_statuses": [
+   "sleep",
+   "root",
+   "shock"
+  ]
+ },
+ "struggle": {
+  "shakes": 3,
+  "shake_time": 0.7,
+  "break_invuln": 1.0,
+  "break_speed_stage": 1
+ },
+ "timing": {
+  "window": 0.18,
+  "grades": [
+   {
+    "name": "Perfect",
+    "within": 0.05,
+    "bonus": 1.35
+   },
+   {
+    "name": "Great",
+    "within": 0.11,
+    "bonus": 1.2
+   },
+   {
+    "name": "Nice",
+    "within": 0.18,
+    "bonus": 1.1
+   }
+  ]
+ },
+ "odds_labels": [
+  [
+   0.15,
+   "low",
+   "#ff6b6b"
+  ],
+  [
+   0.35,
+   "fair",
+   "#ffcf3f"
+  ],
+  [
+   0.6,
+   "good",
+   "#9fe07a"
+  ],
+  [
+   1.01,
+   "great",
+   "#53d98b"
+  ]
+ ],
+ "flee": {
+  "below": 0.2,
+  "chance_per_second": 0.25,
+  "speed_mult": 1.3,
+  "blocked_by": [
+   "root",
+   "sleep"
+  ]
+ },
+ "primal": {
+  "hits_needed": 3,
+  "calm_below": 0.25,
+  "chance_mult": 0.35
+ },
+ "charms": {
+  "tether_charm": {
+   "name": "Poke Ball",
+   "bonus": 1.0,
+   "look": {
+    "top": "#e23636",
+    "bot": "#f5f7fb",
+    "band": "#1f222a",
+    "accent": "#ffffff",
+    "gem": "#ff6464",
+    "style": "poke"
+   }
+  },
+  "keen_charm": {
+   "name": "Great Ball",
+   "bonus": 1.5,
+   "look": {
+    "top": "#2f6fe0",
+    "bot": "#f5f7fb",
+    "band": "#1f222a",
+    "accent": "#e43a3a",
+    "gem": "#5aa8ff",
+    "style": "great"
+   }
+  },
+  "gilded_charm": {
+   "name": "Ultra Ball",
+   "bonus": 2.0,
+   "look": {
+    "top": "#2b2e38",
+    "bot": "#f5f7fb",
+    "band": "#1a1c24",
+    "accent": "#f6c932",
+    "gem": "#ffe066",
+    "style": "ultra"
+   }
+  },
+  "premier_ball": {
+   "name": "Premier Ball",
+   "bonus": 1.0,
+   "look": {
+    "top": "#f6f8fc",
+    "bot": "#eef2f8",
+    "band": "#de3438",
+    "accent": "#de3438",
+    "gem": "#ff6a6a",
+    "style": "premier"
+   }
+  },
+  "bramble_charm": {
+   "name": "Nest Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "low_level": true,
+    "status": "root",
+    "type": "Grass",
+    "mult": 2.0
+   },
+   "look": {
+    "top": "#52b44b",
+    "bot": "#f2edd8",
+    "band": "#242c24",
+    "accent": "#f0c844",
+    "gem": "#80e870",
+    "style": "nest"
+   }
+  },
+  "hush_charm": {
+   "name": "Dream Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "status": "sleep",
+    "mult": 4.0
+   },
+   "look": {
+    "top": "#e86aa8",
+    "bot": "#f7f3fa",
+    "band": "#2d2038",
+    "accent": "#9452c8",
+    "gem": "#ffb0e0",
+    "style": "dream"
+   }
+  },
+  "swift_charm": {
+   "name": "Quick Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "before": 10,
+    "mult": 5.0
+   },
+   "look": {
+    "top": "#3898e8",
+    "bot": "#3898e8",
+    "band": "#1f2634",
+    "accent": "#f7d438",
+    "gem": "#70d4ff",
+    "style": "quick"
+   }
+  },
+  "lure_charm": {
+   "name": "Dusk Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "night_or_cave": true,
+    "mult": 3.0
+   },
+   "look": {
+    "top": "#23683b",
+    "bot": "#262a2e",
+    "band": "#c9323e",
+    "accent": "#d93848",
+    "gem": "#ff5468",
+    "style": "dusk"
+   }
+  },
+  "net_ball": {
+   "name": "Net Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "types": [
+     "Water",
+     "Bug"
+    ],
+    "mult": 3.5
+   },
+   "look": {
+    "top": "#2ea8b8",
+    "bot": "#f5f7fb",
+    "band": "#1c2228",
+    "accent": "#1e242a",
+    "gem": "#60e8f4",
+    "style": "net"
+   }
+  },
+  "dive_ball": {
+   "name": "Dive Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "types": [
+     "Water",
+     "Ice"
+    ],
+    "mult": 3.5
+   },
+   "look": {
+    "top": "#2468c8",
+    "bot": "#d4eeff",
+    "band": "#1a2840",
+    "accent": "#ffffff",
+    "gem": "#6ec8ff",
+    "style": "dive"
+   }
+  },
+  "heavy_ball": {
+   "name": "Heavy Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "weight_tiers": true,
+    "min_weight": 100.0,
+    "mult": 2.0
+   },
+   "look": {
+    "top": "#667488",
+    "bot": "#dde4ec",
+    "band": "#222832",
+    "accent": "#3474d4",
+    "gem": "#7ab4ff",
+    "style": "heavy"
+   }
+  },
+  "timer_ball": {
+   "name": "Timer Ball",
+   "bonus": 1.0,
+   "bonus_if": {
+    "timer_scale": true,
+    "after": 10,
+    "mult": 4.0
+   },
+   "look": {
+    "top": "#f6f8fc",
+    "bot": "#f2f4f8",
+    "band": "#1f222a",
+    "accent": "#e03636",
+    "gem": "#ff8a50",
+    "style": "timer"
+   }
+  },
+  "luxury_ball": {
+   "name": "Luxury Ball",
+   "bonus": 1.0,
+   "bond_bonus": 25,
+   "look": {
+    "top": "#20222a",
+    "bot": "#262832",
+    "band": "#d8a832",
+    "accent": "#f2c444",
+    "gem": "#ffcf4a",
+    "style": "luxury"
+   }
+  },
+  "crown_charm": {
+   "name": "Fossil Ball",
+   "bonus": 3.5,
+   "look": {
+    "top": "#e89a2c",
+    "bot": "#f4ecd8",
+    "band": "#543414",
+    "accent": "#fff0b0",
+    "gem": "#ffcf3f",
+    "style": "amber"
+   }
+  },
+  "sovereign_charm": {
+   "name": "Master Ball",
+   "bonus": 1.0,
+   "always": true,
+   "look": {
+    "top": "#7638b8",
+    "bot": "#f6f6fa",
+    "band": "#221830",
+    "accent": "#dc4298",
+    "gem": "rainbow",
+    "style": "master"
+   }
+  }
+ },
+ "calls": {
+  "_comment": "Trainer Calls in battle. cooldown and duration in seconds.",
+  "focus": {
+   "name": "Focus",
+   "cooldown": 8,
+   "time": 5
+  },
+  "guard": {
+   "name": "Guard up",
+   "cooldown": 10,
+   "time": 0.9
+  },
+  "fall_back": {
+   "name": "Fall back",
+   "cooldown": 10,
+   "time": 2.5
+  },
+  "item": {
+   "name": "Use item",
+   "cooldown": 6
+  },
+  "switch": {
+   "name": "Switch",
+   "cooldown": 6
+  },
+  "hold_back": {
+   "name": "Hold Back"
+  }
+ },
+ "party": {
+  "active": 3,
+  "team_max": 6,
+  "reinforce_delay": 1.0,
+  "reveal_time": 2.5,
+  "landing_guard": 0.6,
+  "_comment": "reveal_time = how long the opponent's next critter is shown before it comes out (your chance to switch). landing_guard = Guard on landing after a switch."
+ },
+ "xp": {
+  "trainer_mult": 1.5,
+  "per_level_div": 5
+ },
+ "_charm_tiers": "Shop tiers by badges: 0 = tether; 1 = + keen, bramble, hush, swift, lure; 3 = + gilded. crown (x3) is found, never sold. sovereign never fails and cannot be dodged; only one exists (story).",
+ "_charm_look": "Charm art (CharmArt): an ammonite-shell pendant. shell/ridge colours, gem core colour (or 'rainbow'), motif: rim, studs, thorns, moon, fins, lure, crown, halo.",
+ "stagger_bonus": {
+  "_comment": "Catch-rate multiplier when the charm lands on a critter that is stunned (guard broken / staggered) or has an empty guard meter. The weak dodge rule also applies.",
+  "mult": 1.5
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "id": "council_hall",
+ "name": "The Circuit Circle",
+ "w": 20,
+ "h": 18,
+ "objects": [
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    2,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    17,
+    3
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_palm_plant",
+   "at": [
+    2,
+    16
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "storm_obelisk",
+   "at": [
+    17,
+    16
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_bookshelf",
+   "at": [
+    5,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_bookshelf",
+   "at": [
+    13,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    9,
+    2
+   ],
+   "script": "champion_door"
+  },
+  {
+   "at": [
+    10,
+    2
+   ],
+   "script": "champion_door"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "council_ash_n",
+   "sprite": "council_ash",
+   "at": [
+    2,
+    14
+   ],
+   "facing": "right",
+   "script": "council_ash_talk"
+  },
+  {
+   "id": "council_nerei_n",
+   "sprite": "council_nerei",
+   "at": [
+    2,
+    6
+   ],
+   "facing": "right",
+   "script": "council_nerei_talk"
+  },
+  {
+   "id": "council_sylvan_n",
+   "sprite": "council_sylvan",
+   "at": [
+    17,
+    14
+   ],
+   "facing": "left",
+   "script": "council_sylvan_talk"
+  },
+  {
+   "id": "council_vex_n",
+   "sprite": "council_vex",
+   "at": [
+    17,
+    6
+   ],
+   "facing": "left",
+   "script": "council_vex_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "weather": "clear",
+ "outdoor": false,
+ "battle_bg": {
+  "default": "council_hall"
+ },
+ "region": "kindle",
+ "tiles": [
+  "RRRRRRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRRRRRR",
+  "RppppppppppppppppppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RpppppppprrppppppppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RpppppppprrppppppppR",
+  "RpppRpppprrppppRpppR",
+  "RpppRpppprrppppRpppR",
+  "RRRRRRRRRRRRRRRRRRRR"
+ ]
+}

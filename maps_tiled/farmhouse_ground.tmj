@@ -1,0 +1,484 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.12.2",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "width": 12,
+ "height": 9,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "infinite": false,
+ "nextlayerid": 8,
+ "nextobjectid": 9,
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "source": "tiles.tsj"
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 12,
+   "height": 9,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    12,
+    12,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    20,
+    12,
+    12,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    12,
+    12,
+    10,
+    10,
+    10,
+    13,
+    13,
+    13,
+    13,
+    10,
+    10,
+    10,
+    12,
+    12,
+    10,
+    10,
+    10,
+    13,
+    13,
+    13,
+    13,
+    10,
+    10,
+    10,
+    12,
+    12,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    12,
+    12,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    19,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "id": 2,
+   "name": "objects",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#a0a0a0",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "id": 1,
+     "name": "stove",
+     "type": "object",
+     "x": 16,
+     "y": 32,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "stove"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "table",
+     "type": "object",
+     "x": 64,
+     "y": 48,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "table"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "name": "bookshelf",
+     "type": "object",
+     "x": 112,
+     "y": 16,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "bookshelf"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "name": "plant",
+     "type": "object",
+     "x": 16,
+     "y": 96,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "plant"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "name": "tv",
+     "type": "object",
+     "x": 128,
+     "y": 96,
+     "width": 32,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "tv"
+      },
+      {
+       "name": "interact",
+       "type": "string",
+       "value": "{\"scene\": \"tv\"}"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "wh"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "warps",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#ff4040",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "id": 6,
+     "name": "farmhouse_loft",
+     "type": "warp",
+     "x": 160,
+     "y": 32,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "farmhouse_loft"
+      },
+      {
+       "name": "pos",
+       "type": "string",
+       "value": "[8, 4]"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "at"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "name": "hearthmoor",
+     "type": "warp",
+     "x": 80,
+     "y": 128,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "hearthmoor"
+      },
+      {
+       "name": "pos",
+       "type": "string",
+       "value": "[5, 10]"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "at"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "npcs",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#40c0ff",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "id": 8,
+     "name": "wren",
+     "type": "npc",
+     "x": 48,
+     "y": 64,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "id",
+       "type": "string",
+       "value": "wren"
+      },
+      {
+       "name": "sprite",
+       "type": "string",
+       "value": "wren"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "right"
+      },
+      {
+       "name": "script",
+       "type": "string",
+       "value": "wren_talk"
+      },
+      {
+       "name": "_shape",
+       "type": "string",
+       "value": "at"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "trainers",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#ffa020",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": []
+  },
+  {
+   "id": 6,
+   "name": "triggers",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#c040ff",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": []
+  },
+  {
+   "id": 7,
+   "name": "signs",
+   "type": "objectgroup",
+   "draworder": "index",
+   "color": "#40ff80",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": []
+  }
+ ],
+ "properties": [
+  {
+   "name": "name",
+   "type": "string",
+   "value": "Aunt Wren's farmhouse"
+  },
+  {
+   "name": "auto",
+   "type": "string",
+   "value": "[]"
+  },
+  {
+   "name": "music",
+   "type": "string",
+   "value": "music_town"
+  },
+  {
+   "name": "outdoor",
+   "type": "bool",
+   "value": false
+  },
+  {
+   "name": "heal_spot",
+   "type": "bool",
+   "value": true
+  },
+  {
+   "name": "battle_bg",
+   "type": "string",
+   "value": "{\"default\": \"farmhouse_room\"}"
+  },
+  {
+   "name": "region",
+   "type": "string",
+   "value": "kindle"
+  },
+  {
+   "name": "_keys",
+   "type": "string",
+   "value": "[\"id\", \"name\", \"w\", \"h\", \"objects\", \"warps\", \"npcs\", \"trainers\", \"triggers\", \"signs\", \"auto\", \"music\", \"outdoor\", \"heal_spot\", \"battle_bg\", \"region\", \"tiles\"]"
+  }
+ ]
+}

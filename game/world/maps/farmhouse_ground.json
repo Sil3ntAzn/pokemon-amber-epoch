@@ -1,0 +1,140 @@
+{
+ "id": "farmhouse_ground",
+ "name": "Aunt Wren's Hearthstead",
+ "w": 12,
+ "h": 9,
+ "objects": [
+  {
+   "sprite": "stove",
+   "at": [
+    1,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_kitchen_sink",
+   "at": [
+    3,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "fridge",
+   "at": [
+    5,
+    1
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "tv",
+   "at": [
+    6,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_bookshelf",
+   "at": [
+    8,
+    1
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_wood_table",
+   "at": [
+    5,
+    4
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    1,
+    7
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_palm_plant",
+   "at": [
+    10,
+    7
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "warps": [
+  {
+   "at": [
+    10,
+    2
+   ],
+   "to": "farmhouse_loft",
+   "pos": [
+    8,
+    4
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    5,
+    8
+   ],
+   "to": "hearthmoor",
+   "pos": [
+    4,
+    10
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "wren",
+   "sprite": "wren",
+   "at": [
+    3,
+    4
+   ],
+   "facing": "right",
+   "script": "wren_talk"
+  }
+ ],
+ "trainers": [],
+ "triggers": [],
+ "signs": [],
+ "auto": [],
+ "music": "music_town",
+ "outdoor": false,
+ "heal_spot": true,
+ "battle_bg": {
+  "default": "farmhouse_room"
+ },
+ "region": "kindle",
+ "tiles": [
+  " UUUUUUUUUU ",
+  " ########## ",
+  " wwwwwwwwwS ",
+  " wwwwwwwwww ",
+  " wwwrrrrwww ",
+  " wwwrrrrwww ",
+  " wwwwwwwwww ",
+  " wwwwwwwwww ",
+  "     m      "
+ ]
+}

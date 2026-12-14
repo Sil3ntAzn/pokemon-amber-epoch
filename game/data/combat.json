@@ -1,0 +1,6865 @@
+{
+  "_comment": "Real-time battle tuning. Distances are arena units (arena is 800 x 440), times are seconds. Read by scripts/core/battle_sim.gd.",
+  "arena": {
+    "width": 920,
+    "height": 506,
+    "margin_x": 24,
+    "margin_top": 60,
+    "margin_bottom": 22,
+    "spawn_x": 160,
+    "col_offset": 50,
+    "row_gap": 58,
+    "_size_comment": "Story/Circuit field, 30% bigger than the original 800x440 so 2v2 fights have room; it still fills the same screen area and the battle camera zooms in when fighters are close."
+  },
+  "adventure_arena": {
+    "_comment": "Wide PB Ranked 16:9 field (fighters ~1/9 screen height) with generous room to sprint, circle, kite and dodge.",
+    "width": 1360,
+    "height": 748
+  },
+  "tick": 0.016667,
+  "time_limit": 60,
+  "unit": {
+    "retarget": 0.7,
+    "separation": 40,
+    "separation_push": 0.3,
+    "strafe_speed": 95,
+    "strafe_freq": 2.0,
+    "knockback_hit": 8,
+    "spawn_time": 0.4,
+    "first_attack_min": 0.5,
+    "first_attack_rand": 0.8,
+    "cooldown_jitter": 0.1,
+    "hurt_time": 0.22
+  },
+  "energy": {
+    "max": 100,
+    "per_second": 14,
+    "on_hit_taken": 10,
+    "on_hit_dealt": 6,
+    "start": 20
+  },
+  "dodge": {
+    "speed": 300,
+    "time": 0.22,
+    "invulnerable": 0.2,
+    "cooldown": 0.9,
+    "speed_stage_bonus": 0.05,
+    "react_time": 0.28
+  },
+  "guard": {
+    "chance": {
+      "Normal": 0.2,
+      "Fire": 0.18,
+      "Water": 0.32,
+      "Electric": 0.12,
+      "Grass": 0.22,
+      "Ice": 0.25,
+      "Fighting": 0.3,
+      "Poison": 0.18,
+      "Ground": 0.35,
+      "Flying": 0.12,
+      "Psychic": 0.18,
+      "Bug": 0.14,
+      "Rock": 0.42,
+      "Ghost": 0.12,
+      "Dragon": 0.28,
+      "Dark": 0.16,
+      "Steel": 0.45,
+      "Fairy": 0.2
+    },
+    "keyword_bonus": 0.25,
+    "time": 0.45,
+    "block": 0.7,
+    "meter": 100,
+    "regen": 14,
+    "cost_base": 22,
+    "cost_per_damage": 6,
+    "break_stun": 0.9,
+    "cooldown": 1.2
+  },
+  "clash": {
+    "projectile_radius": 16,
+    "melee_window": 0.14,
+    "knockback": 34,
+    "hitstop": 0.11,
+    "projectile_hitstop": 0.06
+  },
+  "hitstop": {
+    "heavy_damage": 6,
+    "heavy": 0.07,
+    "super_effective": 0.05
+  },
+  "stages": {
+    "step": 0.5,
+    "min": -2,
+    "max": 2,
+    "_comment": "+1 = 1.5x, +2 = 2.0x (drops are 1/1.5 and 1/2). Self-boosts: at most boost_uses per stay on the field (resets on switch)."
+  },
+  "damage": {
+    "minimum": 1,
+    "scale": 0.75,
+    "_comment": "Final damage x scale. Type multipliers come from types.json; stab from types.json."
+  },
+  "statuses": {
+    "burn": {
+      "name": "Burn",
+      "color": "#ff7a2f",
+      "duration": 3.0,
+      "tick": 1.0,
+      "damage": 1,
+      "atk_mult": 0.75
+    },
+    "shock": {
+      "name": "Shock",
+      "color": "#f2d21f",
+      "duration": 2.5,
+      "interval_mult": 1.4,
+      "stall_chance": 0.2,
+      "stall_time": 0.5
+    },
+    "sleep": {
+      "name": "Sleep",
+      "color": "#9fb4ff",
+      "duration": 2.5,
+      "wake_on_hit": true,
+      "duration_max": 5.0
+    },
+    "poison": {
+      "name": "Poison",
+      "color": "#b45cff",
+      "duration": 4.0,
+      "tick": 1.2,
+      "damage": 1,
+      "max_stacks": 3
+    },
+    "root": {
+      "name": "Root",
+      "color": "#6fbf3a",
+      "duration": 2.0
+    },
+    "daze": {
+      "name": "Daze",
+      "color": "#ff8fd0",
+      "duration": 2.5,
+      "random_target": 0.5
+    },
+    "fear": {
+      "name": "Fear",
+      "color": "#a08cd0",
+      "duration": 1.5,
+      "flee_speed": 1.2
+    },
+    "freeze": {
+      "name": "Frozen",
+      "color": "#82e8ff",
+      "duration": 2.2,
+      "duration_max": 3.6,
+      "thaw_on_fire": true
+    }
+  },
+  "weather": {
+    "clear": {
+      "name": "Clear skies",
+      "power": {}
+    },
+    "sun": {
+      "name": "Harsh sun",
+      "power": {
+        "Fire": 1.5,
+        "Water": 0.5
+      }
+    },
+    "rain": {
+      "name": "Rain",
+      "power": {
+        "Water": 1.5,
+        "Fire": 0.5
+      }
+    },
+    "storm": {
+      "name": "Thunderstorm",
+      "power": {
+        "Electric": 1.3
+      }
+    },
+    "sandstorm": {
+      "name": "Sandstorm",
+      "power": {},
+      "chip": {
+        "every": 3.0,
+        "damage": 1,
+        "immune": [
+          "Rock",
+          "Ground",
+          "Steel"
+        ],
+        "frac_timed": 0.0625
+      }
+    },
+    "snow": {
+      "name": "Snow",
+      "power": {
+        "Ice": 1.2
+      },
+      "chip": {
+        "every": 3.0,
+        "damage": 1,
+        "immune": [
+          "Ice"
+        ],
+        "frac_timed": 0.0625
+      }
+    },
+    "fog": {
+      "name": "Fog",
+      "power": {},
+      "dodge": {
+        "Ghost": 0.15,
+        "Dark": 0.15
+      }
+    },
+    "primordial_sea": {
+      "name": "Heavy Rain",
+      "primal": true,
+      "nullify": "Fire",
+      "power": {
+        "Water": 1.5
+      }
+    },
+    "desolate_land": {
+      "name": "Harsh Sunlight",
+      "primal": true,
+      "nullify": "Water",
+      "power": {
+        "Fire": 1.5
+      }
+    },
+    "delta_stream": {
+      "name": "Strong Winds",
+      "primal": true,
+      "power": {
+        "Dragon": 1.25,
+        "Flying": 1.25
+      }
+    }
+  },
+  "arenas": [
+    {
+      "key": "meadow",
+      "name": "Meadow Ring",
+      "weather": "clear",
+      "line": "#c9ecb0",
+      "tint": "#3f8f4a",
+      "ambient": "petals"
+    },
+    {
+      "key": "ember",
+      "name": "Ember Canyon",
+      "weather": "sun",
+      "line": "#f6be86",
+      "tint": "#8a4b2a",
+      "ambient": "ash"
+    },
+    {
+      "key": "swamp",
+      "name": "Haunted Swamp",
+      "weather": "fog",
+      "line": "#b7a6ff",
+      "tint": "#2d2a4a",
+      "ambient": "wisps",
+      "hazards": [
+        {
+          "kind": "slow",
+          "x": 0.3,
+          "y": 0.18,
+          "r": 90,
+          "mult": 0.78,
+          "color": "#231d29"
+        },
+        {
+          "kind": "slow",
+          "x": 0.7,
+          "y": 0.84,
+          "r": 95,
+          "mult": 0.78,
+          "color": "#231d29"
+        }
+      ]
+    },
+    {
+      "key": "frozen",
+      "name": "Frozen Ruins",
+      "weather": "snow",
+      "line": "#d8f2ff",
+      "tint": "#4a6a88",
+      "ambient": "snow"
+    },
+    {
+      "key": "storm",
+      "name": "Storm City",
+      "weather": "storm",
+      "line": "#c8f4ff",
+      "tint": "#2a3550",
+      "ambient": "rain"
+    },
+    {
+      "key": "desert",
+      "name": "Sunbone Citadel",
+      "weather": "sandstorm",
+      "line": "#ffe2a0",
+      "tint": "#a07a3a",
+      "ambient": "sand"
+    },
+    {
+      "key": "island_beach",
+      "name": "Mesozoic Atoll",
+      "weather": "clear",
+      "tint": "#e0cc9e",
+      "line": "#ffffff",
+      "ambient": "petals"
+    },
+    {
+      "key": "stadium_dirt",
+      "name": "League Dirt Pitch",
+      "weather": "clear",
+      "tint": "#b08e64",
+      "line": "#ece2cc",
+      "ambient": "dust"
+    },
+    {
+      "key": "turf_stadium",
+      "name": "Emerald League Turf",
+      "weather": "clear",
+      "tint": "#3e984e",
+      "line": "#ffffff",
+      "ambient": "petals"
+    },
+    {
+      "key": "tech_gym",
+      "name": "Amber-Tech Arena",
+      "weather": "storm",
+      "tint": "#3a404e",
+      "line": "#6ef0e6",
+      "ambient": "sparks"
+    },
+    {
+      "key": "amber_pillar",
+      "name": "Amber Chain Pillar",
+      "weather": "fog",
+      "tint": "#5c566c",
+      "line": "#ffb84d",
+      "ambient": "embers"
+    },
+    {
+      "key": "ice_rink",
+      "name": "Glacial Ice Rink",
+      "weather": "snow",
+      "tint": "#c6daea",
+      "line": "#ffffff",
+      "ambient": "snow"
+    }
+  ],
+  "basic": {
+    "Normal": "headlong_bash",
+    "Fire": "ember_shot",
+    "Water": "aqua_lance",
+    "Electric": "thunder_lance",
+    "Grass": "leaf_storm",
+    "Ice": "frost_shard",
+    "Fighting": "rally_strike",
+    "Poison": "venom_glob",
+    "Ground": "tremor_stomp",
+    "Flying": "gale_cutter",
+    "Psychic": "mind_pulse",
+    "Bug": "swarm_sting",
+    "Rock": "boulder_slam",
+    "Ghost": "shade_orb",
+    "Dragon": "dragon_rend",
+    "Dark": "night_fang",
+    "Steel": "iron_bash",
+    "Fairy": "glimmer_pulse"
+  },
+  "moves": {
+    "_comment": "kind: projectile | bolt | pulse | melee | dash | nova | spray | self. power multiplies Attack. windup/recover are animation timing; cooldown is the wait before the next basic attack.",
+    "ember_shot": {
+      "name": "Ember Shot",
+      "kind": "projectile",
+      "fx": "fireball",
+      "type": "Fire",
+      "power": 1.0,
+      "windup": 0.22,
+      "recover": 0.2,
+      "speed": 330,
+      "vfx": "flame",
+      "pose": "spit"
+    },
+    "aqua_lance": {
+      "name": "Aqua Lance",
+      "kind": "projectile",
+      "fx": "jet",
+      "type": "Water",
+      "power": 1.0,
+      "windup": 0.2,
+      "recover": 0.2,
+      "speed": 430,
+      "vfx": "water_jet",
+      "pose": "spit"
+    },
+    "leaf_storm": {
+      "name": "Leaf Squall",
+      "kind": "projectile",
+      "fx": "leaf",
+      "type": "Grass",
+      "power": 1.0,
+      "windup": 0.22,
+      "recover": 0.2,
+      "speed": 360,
+      "vfx": "leaf",
+      "pose": "cast"
+    },
+    "thunder_lance": {
+      "name": "Thunder Lance",
+      "kind": "bolt",
+      "fx": "bolt",
+      "type": "Electric",
+      "power": 1.0,
+      "windup": 0.28,
+      "recover": 0.2,
+      "vfx": "lightning",
+      "pose": "rear"
+    },
+    "boulder_slam": {
+      "name": "Boulder Slam",
+      "kind": "melee",
+      "fx": "slam",
+      "type": "Rock",
+      "power": 1.0,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "vfx": "rock",
+      "pose": "stomp"
+    },
+    "mind_pulse": {
+      "name": "Mind Pulse",
+      "kind": "pulse",
+      "fx": "pulse",
+      "type": "Psychic",
+      "power": 1.0,
+      "windup": 0.24,
+      "recover": 0.2,
+      "delay": 0.35,
+      "radius": 26,
+      "vfx": "psy",
+      "pose": "cast"
+    },
+    "shade_orb": {
+      "name": "Shade Orb",
+      "kind": "projectile",
+      "fx": "shade",
+      "type": "Ghost",
+      "power": 1.0,
+      "windup": 0.22,
+      "recover": 0.2,
+      "speed": 210,
+      "homing": true,
+      "vfx": "shadow",
+      "pose": "cast"
+    },
+    "dragon_rend": {
+      "name": "Dragon Rend",
+      "kind": "melee",
+      "fx": "claw",
+      "type": "Dragon",
+      "power": 1.0,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "vfx": "claw",
+      "pose": "swipe"
+    },
+    "coil_snap": {
+      "name": "Coil Snap",
+      "kind": "bolt",
+      "fx": "bolt",
+      "power": 0.8,
+      "range": 230,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "status": {
+        "id": "shock",
+        "chance": 0.5
+      },
+      "type": "Electric",
+      "vfx": "lightning",
+      "pose": "coil"
+    },
+    "ash_flick": {
+      "name": "Ash Flick",
+      "kind": "projectile",
+      "fx": "fireball",
+      "power": 0.8,
+      "range": 210,
+      "windup": 0.25,
+      "recover": 0.25,
+      "energy": 100,
+      "speed": 360,
+      "status": {
+        "id": "burn",
+        "chance": 0.6
+      },
+      "type": "Normal",
+      "vfx": "ember",
+      "pose": "flick"
+    },
+    "puff_up": {
+      "name": "Puff Up",
+      "kind": "self",
+      "fx": "buff",
+      "power": 0,
+      "range": 999,
+      "windup": 0.35,
+      "recover": 0.2,
+      "energy": 100,
+      "stage": {
+        "stat": "def",
+        "amount": 1,
+        "who": "self"
+      },
+      "refill_guard": true,
+      "type": "Normal",
+      "vfx": "puff",
+      "pose": "puff"
+    },
+    "seed_spit": {
+      "name": "Seed Spit",
+      "kind": "spray",
+      "fx": "leaf",
+      "power": 0.5,
+      "range": 190,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "speed": 380,
+      "count": 3,
+      "spread": 0.35,
+      "type": "Normal",
+      "vfx": "seed",
+      "pose": "spit"
+    },
+    "spook": {
+      "name": "Spook",
+      "kind": "pulse",
+      "fx": "pulse",
+      "power": 0.6,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "delay": 0.3,
+      "radius": 34,
+      "status": {
+        "id": "fear",
+        "chance": 0.7
+      },
+      "type": "Ghost",
+      "vfx": "ghostface",
+      "pose": "rear"
+    },
+    "roll_out": {
+      "name": "Boulder Roll",
+      "kind": "dash",
+      "fx": "slam",
+      "power": 1.3,
+      "range": 150,
+      "windup": 0.35,
+      "recover": 0.35,
+      "energy": 100,
+      "dash_speed": 520,
+      "knockback": 26,
+      "type": "Rock",
+      "vfx": "rock",
+      "pose": "spin"
+    },
+    "static_ruff": {
+      "name": "Static Ruff",
+      "kind": "nova",
+      "fx": "spark",
+      "power": 0.7,
+      "range": 80,
+      "windup": 0.35,
+      "recover": 0.3,
+      "energy": 100,
+      "radius": 80,
+      "status": {
+        "id": "shock",
+        "chance": 0.5
+      },
+      "type": "Electric",
+      "vfx": "spark",
+      "pose": "puff"
+    },
+    "ember_bite": {
+      "name": "Ember Bite",
+      "kind": "dash",
+      "fx": "claw",
+      "power": 1.3,
+      "range": 150,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 500,
+      "status": {
+        "id": "burn",
+        "chance": 0.4
+      },
+      "type": "Fire",
+      "vfx": "fang_fire",
+      "pose": "bite"
+    },
+    "shell_wall": {
+      "name": "Shell Wall",
+      "kind": "self",
+      "fx": "buff",
+      "power": 0,
+      "range": 999,
+      "windup": 0.4,
+      "recover": 0.2,
+      "energy": 100,
+      "stage": {
+        "stat": "def",
+        "amount": 2,
+        "who": "self"
+      },
+      "refill_guard": true,
+      "type": "Water",
+      "vfx": "shell",
+      "pose": "puff"
+    },
+    "moss_snare": {
+      "name": "Moss Snare",
+      "kind": "projectile",
+      "fx": "leaf",
+      "power": 0.6,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "speed": 340,
+      "status": {
+        "id": "root",
+        "chance": 0.8
+      },
+      "type": "Grass",
+      "vfx": "vine",
+      "pose": "cast"
+    },
+    "glass_gaze": {
+      "name": "Glass Gaze",
+      "kind": "pulse",
+      "fx": "pulse",
+      "power": 0.7,
+      "range": 230,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "delay": 0.3,
+      "radius": 32,
+      "status": {
+        "id": "daze",
+        "chance": 0.7
+      },
+      "type": "Psychic",
+      "vfx": "psy",
+      "pose": "rear"
+    },
+    "dust_veil": {
+      "name": "Dust Veil",
+      "kind": "pulse",
+      "fx": "dust",
+      "power": 0.4,
+      "range": 210,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "delay": 0.35,
+      "radius": 40,
+      "status": {
+        "id": "sleep",
+        "chance": 0.6
+      },
+      "type": "Bug",
+      "vfx": "dust",
+      "pose": "flap"
+    },
+    "ram_charge": {
+      "name": "Ram Charge",
+      "kind": "dash",
+      "fx": "slam",
+      "power": 1.6,
+      "range": 170,
+      "windup": 0.4,
+      "recover": 0.35,
+      "energy": 100,
+      "dash_speed": 560,
+      "knockback": 40,
+      "type": "Rock",
+      "vfx": "horn",
+      "pose": "charge"
+    },
+    "gale_dive": {
+      "name": "Gale Dive",
+      "kind": "dash",
+      "fx": "claw",
+      "power": 1.3,
+      "range": 220,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 620,
+      "type": "Electric",
+      "vfx": "wind",
+      "pose": "dive"
+    },
+    "flame_rush": {
+      "name": "Flame Rush",
+      "kind": "dash",
+      "fx": "fireball",
+      "power": 1.5,
+      "range": 180,
+      "windup": 0.4,
+      "recover": 0.35,
+      "energy": 100,
+      "dash_speed": 540,
+      "knockback": 30,
+      "status": {
+        "id": "burn",
+        "chance": 0.5
+      },
+      "type": "Fire",
+      "vfx": "flame",
+      "pose": "charge"
+    },
+    "riptide": {
+      "name": "Riptide",
+      "kind": "spray",
+      "fx": "jet",
+      "power": 0.6,
+      "range": 210,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "speed": 450,
+      "count": 3,
+      "spread": 0.3,
+      "type": "Water",
+      "vfx": "water_jet",
+      "pose": "spit"
+    },
+    "bramble_burst": {
+      "name": "Bramble Burst",
+      "kind": "nova",
+      "fx": "leaf",
+      "power": 0.6,
+      "range": 90,
+      "windup": 0.35,
+      "recover": 0.3,
+      "energy": 100,
+      "radius": 90,
+      "status": {
+        "id": "poison",
+        "chance": 0.8
+      },
+      "type": "Grass",
+      "vfx": "thorn",
+      "pose": "puff"
+    },
+    "mask_curse": {
+      "name": "Mask Curse",
+      "kind": "projectile",
+      "fx": "shade",
+      "power": 0.7,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "speed": 240,
+      "homing": true,
+      "stage": {
+        "stat": "atk",
+        "amount": -1,
+        "who": "target"
+      },
+      "type": "Ghost",
+      "vfx": "ghostface",
+      "pose": "cast"
+    },
+    "gem_beam": {
+      "name": "Gem Beam",
+      "kind": "bolt",
+      "fx": "beam",
+      "power": 1.2,
+      "range": 240,
+      "windup": 0.35,
+      "recover": 0.3,
+      "energy": 100,
+      "type": "Psychic",
+      "vfx": "beam",
+      "pose": "rear"
+    },
+    "tail_spin": {
+      "name": "Tail Spin",
+      "kind": "nova",
+      "fx": "claw",
+      "power": 0.9,
+      "range": 65,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "radius": 65,
+      "knockback": 24,
+      "type": "Dragon",
+      "vfx": "tail",
+      "pose": "spin"
+    },
+    "thunder_stampede": {
+      "name": "Thunder Stampede",
+      "kind": "dash",
+      "fx": "bolt",
+      "power": 1.4,
+      "range": 200,
+      "windup": 0.4,
+      "recover": 0.35,
+      "energy": 100,
+      "dash_speed": 560,
+      "knockback": 34,
+      "status": {
+        "id": "shock",
+        "chance": 0.6
+      },
+      "type": "Electric",
+      "vfx": "lightning",
+      "pose": "charge"
+    },
+    "magma_jab": {
+      "name": "Magma Jab",
+      "kind": "melee",
+      "fx": "fireball",
+      "power": 0.8,
+      "range": 52,
+      "windup": 0.2,
+      "recover": 0.25,
+      "energy": 100,
+      "lunge": 0.2,
+      "impact": 0.08,
+      "hits": 2,
+      "status": {
+        "id": "burn",
+        "chance": 0.5
+      },
+      "type": "Fighting",
+      "vfx": "fist_fire",
+      "pose": "punch"
+    },
+    "reef_crush": {
+      "name": "Reef Crush",
+      "kind": "melee",
+      "fx": "slam",
+      "power": 1.5,
+      "range": 56,
+      "windup": 0.4,
+      "recover": 0.3,
+      "energy": 100,
+      "lunge": 0.26,
+      "impact": 0.12,
+      "stage": {
+        "stat": "def",
+        "amount": -1,
+        "who": "target"
+      },
+      "type": "Water",
+      "vfx": "water_slam",
+      "pose": "stomp"
+    },
+    "petal_gale": {
+      "name": "Petal Gale",
+      "kind": "spray",
+      "fx": "leaf",
+      "power": 0.4,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "speed": 380,
+      "count": 5,
+      "spread": 0.5,
+      "type": "Grass",
+      "vfx": "petal",
+      "pose": "cast"
+    },
+    "quake_stomp": {
+      "name": "Quake Stomp",
+      "kind": "nova",
+      "fx": "slam",
+      "power": 0.9,
+      "range": 90,
+      "windup": 0.45,
+      "recover": 0.35,
+      "energy": 100,
+      "radius": 95,
+      "status": {
+        "id": "root",
+        "chance": 0.6
+      },
+      "type": "Rock",
+      "vfx": "quake",
+      "pose": "stomp"
+    },
+    "hex_sigil": {
+      "name": "Hex Sigil",
+      "kind": "pulse",
+      "fx": "pulse",
+      "power": 1.0,
+      "range": 230,
+      "windup": 0.35,
+      "recover": 0.25,
+      "energy": 100,
+      "delay": 0.4,
+      "radius": 36,
+      "status": {
+        "id": "sleep",
+        "chance": 0.5
+      },
+      "type": "Psychic",
+      "vfx": "rune",
+      "pose": "cast"
+    },
+    "web_of_woe": {
+      "name": "Web of Woe",
+      "kind": "projectile",
+      "fx": "shade",
+      "power": 0.6,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "speed": 260,
+      "homing": true,
+      "status": {
+        "id": "root",
+        "chance": 0.9
+      },
+      "type": "Ghost",
+      "vfx": "web",
+      "pose": "spit"
+    },
+    "sky_coil": {
+      "name": "Sky Coil",
+      "kind": "bolt",
+      "fx": "bolt",
+      "power": 1.3,
+      "range": 240,
+      "windup": 0.35,
+      "recover": 0.3,
+      "energy": 100,
+      "chain": 1,
+      "status": {
+        "id": "shock",
+        "chance": 0.4
+      },
+      "type": "Dragon",
+      "vfx": "lightning",
+      "pose": "coil"
+    },
+    "inferno_roar": {
+      "name": "Inferno Roar",
+      "kind": "nova",
+      "fx": "fireball",
+      "power": 1.0,
+      "range": 85,
+      "windup": 0.4,
+      "recover": 0.3,
+      "energy": 100,
+      "radius": 85,
+      "status": {
+        "id": "burn",
+        "chance": 0.6
+      },
+      "stage": {
+        "stat": "atk",
+        "amount": 1,
+        "who": "self"
+      },
+      "type": "Fire",
+      "vfx": "flame",
+      "pose": "roar"
+    },
+    "tidal_slam": {
+      "name": "Tidal Slam",
+      "kind": "pulse",
+      "fx": "jet",
+      "power": 1.2,
+      "range": 210,
+      "windup": 0.45,
+      "recover": 0.35,
+      "energy": 100,
+      "delay": 0.4,
+      "radius": 60,
+      "type": "Water",
+      "vfx": "water_slam",
+      "pose": "stomp"
+    },
+    "root_grasp": {
+      "name": "Root Grasp",
+      "kind": "pulse",
+      "fx": "leaf",
+      "power": 0.8,
+      "range": 190,
+      "windup": 0.4,
+      "recover": 0.3,
+      "energy": 100,
+      "delay": 0.35,
+      "radius": 45,
+      "status": {
+        "id": "root",
+        "chance": 0.9
+      },
+      "type": "Grass",
+      "vfx": "vine",
+      "pose": "stomp"
+    },
+    "night_swoop": {
+      "name": "Night Swoop",
+      "kind": "dash",
+      "fx": "shade",
+      "power": 1.4,
+      "range": 210,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 600,
+      "status": {
+        "id": "fear",
+        "chance": 0.5
+      },
+      "type": "Dark",
+      "vfx": "shadow_claw",
+      "pose": "dive"
+    },
+    "venom_volt": {
+      "name": "Venom Volt",
+      "kind": "bolt",
+      "fx": "bolt",
+      "power": 1.0,
+      "range": 240,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "status": {
+        "id": "poison",
+        "chance": 0.8
+      },
+      "type": "Electric",
+      "vfx": "venom",
+      "pose": "coil"
+    },
+    "prophecy_dust": {
+      "name": "Prophecy Dust",
+      "kind": "self",
+      "fx": "buff",
+      "power": 0,
+      "range": 999,
+      "windup": 0.4,
+      "recover": 0.25,
+      "energy": 100,
+      "stage": {
+        "stat": "atk",
+        "amount": 1,
+        "who": "allies"
+      },
+      "type": "Bug",
+      "vfx": "dust",
+      "pose": "flap"
+    },
+    "starfall_dive": {
+      "name": "Starfall Dive",
+      "kind": "dash",
+      "fx": "claw",
+      "power": 1.8,
+      "range": 230,
+      "windup": 0.4,
+      "recover": 0.35,
+      "energy": 100,
+      "dash_speed": 640,
+      "knockback": 36,
+      "type": "Dragon",
+      "vfx": "star",
+      "pose": "dive"
+    },
+    "landslide": {
+      "name": "Landslide",
+      "kind": "nova",
+      "fx": "slam",
+      "power": 1.1,
+      "range": 110,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "radius": 115,
+      "knockback": 30,
+      "type": "Rock",
+      "vfx": "quake",
+      "pose": "stomp"
+    },
+    "mind_storm": {
+      "name": "Mind Storm",
+      "kind": "pulse",
+      "fx": "pulse",
+      "power": 1.0,
+      "range": 240,
+      "windup": 0.4,
+      "recover": 0.3,
+      "energy": 100,
+      "delay": 0.4,
+      "radius": 55,
+      "status": {
+        "id": "daze",
+        "chance": 0.6
+      },
+      "type": "Psychic",
+      "vfx": "psy",
+      "pose": "cast"
+    },
+    "rebirth_flare": {
+      "name": "Rebirth Flare",
+      "kind": "spray",
+      "fx": "fireball",
+      "power": 0.6,
+      "range": 220,
+      "windup": 0.35,
+      "recover": 0.3,
+      "energy": 100,
+      "speed": 380,
+      "count": 5,
+      "spread": 0.55,
+      "status": {
+        "id": "burn",
+        "chance": 0.3
+      },
+      "type": "Fire",
+      "vfx": "flame",
+      "pose": "flap"
+    },
+    "lightning_pounce": {
+      "name": "Lightning Pounce",
+      "kind": "dash",
+      "fx": "bolt",
+      "power": 1.5,
+      "range": 220,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 640,
+      "status": {
+        "id": "shock",
+        "chance": 0.5
+      },
+      "type": "Electric",
+      "vfx": "lightning",
+      "pose": "dive"
+    },
+    "magma_furrow": {
+      "name": "Magma Furrow",
+      "kind": "line",
+      "fx": "fireball",
+      "power": 1.0,
+      "range": 260,
+      "windup": 0.6,
+      "recover": 0.5,
+      "energy": 100,
+      "width": 30,
+      "trail_time": 3.0,
+      "trail_status": "burn",
+      "type": "Fire",
+      "vfx": "magma",
+      "pose": "stomp"
+    },
+    "lantern_call": {
+      "name": "Lantern Call",
+      "kind": "lanterns",
+      "fx": "lantern",
+      "power": 0.4,
+      "range": 400,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "count": 5,
+      "speed": 150,
+      "status": {
+        "id": "fear",
+        "chance": 0.6
+      },
+      "type": "Ghost",
+      "vfx": "lantern",
+      "pose": "cast"
+    },
+    "anvilfall": {
+      "name": "Anvilfall",
+      "kind": "marks",
+      "fx": "bolt",
+      "power": 1.2,
+      "range": 400,
+      "windup": 0.4,
+      "recover": 0.4,
+      "energy": 100,
+      "count": 3,
+      "delay": 1.0,
+      "radius": 36,
+      "type": "Electric",
+      "vfx": "lightning",
+      "pose": "rear"
+    },
+    "dynasty_gate": {
+      "name": "Dynasty Gate",
+      "kind": "wall",
+      "fx": "slam",
+      "power": 0,
+      "range": 999,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "wall_time": 4.0,
+      "type": "Rock",
+      "vfx": "rock",
+      "pose": "stomp"
+    },
+    "breaking_tide": {
+      "name": "Breaking Tide",
+      "kind": "wave",
+      "fx": "jet",
+      "power": 0.3,
+      "range": 999,
+      "windup": 0.6,
+      "recover": 0.5,
+      "energy": 100,
+      "push": 70,
+      "type": "Water",
+      "vfx": "wave",
+      "pose": "roar"
+    },
+    "sixfold_chorus": {
+      "name": "Sixfold Chorus",
+      "kind": "chorus",
+      "fx": "beam",
+      "power": 0.8,
+      "range": 400,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "types": [
+        "Fire",
+        "Ghost",
+        "Electric",
+        "Rock",
+        "Water",
+        "Dragon"
+      ],
+      "type": "Dragon",
+      "vfx": "beam",
+      "pose": "roar",
+      "adventure_power": 0.35
+    },
+    "bloom_season": {
+      "name": "Bloom Season",
+      "kind": "bloom",
+      "fx": "leaf",
+      "power": 0,
+      "range": 999,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "heal": 3,
+      "radius": 120,
+      "status": {
+        "id": "root",
+        "chance": 1.0
+      },
+      "type": "Grass",
+      "vfx": "petal",
+      "pose": "cast"
+    },
+    "mirror_echo": {
+      "name": "Mirror Echo",
+      "kind": "pulse",
+      "fx": "pulse",
+      "power": 1.0,
+      "range": 230,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "delay": 0.35,
+      "radius": 36,
+      "type": "Psychic",
+      "vfx": "psy",
+      "pose": "cast"
+    },
+    "headlong_bash": {
+      "name": "Headlong Bash",
+      "kind": "melee",
+      "fx": "slam",
+      "type": "Normal",
+      "power": 1.0,
+      "windup": 0.24,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "vfx": "impact",
+      "pose": "charge"
+    },
+    "frost_shard": {
+      "name": "Frost Shard",
+      "kind": "projectile",
+      "fx": "ice",
+      "type": "Ice",
+      "power": 1.0,
+      "windup": 0.22,
+      "recover": 0.2,
+      "speed": 360,
+      "vfx": "ice",
+      "pose": "spit"
+    },
+    "rally_strike": {
+      "name": "Rally Strike",
+      "kind": "melee",
+      "fx": "claw",
+      "type": "Fighting",
+      "power": 1.0,
+      "windup": 0.2,
+      "recover": 0.22,
+      "lunge": 0.22,
+      "impact": 0.09,
+      "vfx": "fist",
+      "pose": "punch"
+    },
+    "venom_glob": {
+      "name": "Venom Glob",
+      "kind": "projectile",
+      "fx": "venom",
+      "type": "Poison",
+      "power": 1.0,
+      "windup": 0.24,
+      "recover": 0.2,
+      "speed": 300,
+      "status": {
+        "id": "poison",
+        "chance": 0.15
+      },
+      "vfx": "venom",
+      "pose": "spit"
+    },
+    "tremor_stomp": {
+      "name": "Tremor Stomp",
+      "kind": "nova",
+      "fx": "slam",
+      "type": "Ground",
+      "power": 1.0,
+      "windup": 0.35,
+      "recover": 0.3,
+      "radius": 70,
+      "vfx": "quake",
+      "pose": "stomp"
+    },
+    "gale_cutter": {
+      "name": "Gale Cutter",
+      "kind": "projectile",
+      "fx": "wind",
+      "type": "Flying",
+      "power": 1.0,
+      "windup": 0.18,
+      "recover": 0.18,
+      "speed": 460,
+      "vfx": "wind",
+      "pose": "flap"
+    },
+    "swarm_sting": {
+      "name": "Swarm Sting",
+      "kind": "spray",
+      "fx": "sting",
+      "type": "Bug",
+      "power": 0.45,
+      "windup": 0.2,
+      "recover": 0.2,
+      "speed": 420,
+      "count": 3,
+      "spread": 0.25,
+      "vfx": "sting",
+      "pose": "flap"
+    },
+    "night_fang": {
+      "name": "Night Fang",
+      "kind": "melee",
+      "fx": "claw",
+      "type": "Dark",
+      "power": 1.0,
+      "windup": 0.18,
+      "recover": 0.2,
+      "lunge": 0.2,
+      "impact": 0.08,
+      "vfx": "fang_dark",
+      "pose": "bite"
+    },
+    "iron_bash": {
+      "name": "Iron Bash",
+      "kind": "melee",
+      "fx": "slam",
+      "type": "Steel",
+      "power": 1.1,
+      "windup": 0.32,
+      "recover": 0.26,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "vfx": "metal",
+      "pose": "charge"
+    },
+    "glimmer_pulse": {
+      "name": "Glimmer",
+      "kind": "pulse",
+      "fx": "glimmer",
+      "type": "Fairy",
+      "power": 1.0,
+      "windup": 0.24,
+      "recover": 0.2,
+      "delay": 0.3,
+      "radius": 28,
+      "vfx": "sparkle",
+      "pose": "cast"
+    },
+    "ember_pounce": {
+      "name": "Ember Pounce",
+      "kind": "dash",
+      "fx": "fireball",
+      "type": "Fire",
+      "power": 1.2,
+      "range": 160,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 520,
+      "status": {
+        "id": "burn",
+        "chance": 0.3
+      },
+      "vfx": "fang_fire",
+      "pose": "dive"
+    },
+    "flame_lash": {
+      "name": "Flame Lash",
+      "kind": "line",
+      "fx": "fireball",
+      "type": "Fire",
+      "power": 1.1,
+      "range": 220,
+      "windup": 0.4,
+      "recover": 0.35,
+      "energy": 100,
+      "width": 22,
+      "trail_time": 1.5,
+      "trail_status": "burn",
+      "vfx": "magma",
+      "pose": "swipe"
+    },
+    "solar_crown": {
+      "name": "Solar Crown",
+      "kind": "nova",
+      "fx": "bolt",
+      "type": "Electric",
+      "power": 1.2,
+      "range": 120,
+      "windup": 0.45,
+      "recover": 0.35,
+      "energy": 100,
+      "radius": 125,
+      "status": {
+        "id": "shock",
+        "chance": 0.6
+      },
+      "vfx": "spark",
+      "pose": "roar"
+    },
+    "bubble_bop": {
+      "name": "Bubble Bop",
+      "kind": "spray",
+      "fx": "jet",
+      "type": "Water",
+      "power": 0.5,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "speed": 330,
+      "count": 3,
+      "spread": 0.4,
+      "vfx": "bubble",
+      "pose": "spit"
+    },
+    "riptide_slice": {
+      "name": "Riptide Slice",
+      "kind": "dash",
+      "fx": "jet",
+      "type": "Water",
+      "power": 1.4,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 600,
+      "knockback": 30,
+      "vfx": "water_blade",
+      "pose": "charge"
+    },
+    "pearl_tide": {
+      "name": "Pearl Tide",
+      "kind": "wave",
+      "fx": "ice",
+      "type": "Ice",
+      "power": 1.0,
+      "range": 999,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "push": 60,
+      "heal_allies": 3,
+      "vfx": "ice",
+      "pose": "roar"
+    },
+    "leaf_nibble": {
+      "name": "Leaf Nibble",
+      "kind": "melee",
+      "fx": "leaf",
+      "type": "Grass",
+      "power": 1.2,
+      "range": 50,
+      "windup": 0.22,
+      "recover": 0.25,
+      "energy": 100,
+      "lunge": 0.22,
+      "impact": 0.09,
+      "hits": 2,
+      "vfx": "fang_leaf",
+      "pose": "bite"
+    },
+    "thorn_rush": {
+      "name": "Thorn Rush",
+      "kind": "dash",
+      "fx": "leaf",
+      "type": "Grass",
+      "power": 1.4,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 600,
+      "status": {
+        "id": "poison",
+        "chance": 0.3
+      },
+      "vfx": "thorn",
+      "pose": "charge"
+    },
+    "moonbloom": {
+      "name": "Moonbloom",
+      "kind": "marks",
+      "fx": "glimmer",
+      "type": "Rock",
+      "power": 1.1,
+      "range": 400,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "count": 4,
+      "delay": 0.8,
+      "radius": 40,
+      "status": {
+        "id": "sleep",
+        "chance": 0.35
+      },
+      "vfx": "moon",
+      "pose": "cast"
+    },
+    "crescent_coil": {
+      "name": "Crescent Coil",
+      "kind": "lanterns",
+      "fx": "crescent",
+      "type": "Electric",
+      "power": 0.6,
+      "range": 400,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "count": 6,
+      "speed": 260,
+      "vfx": "moon",
+      "pose": "coil"
+    },
+    "moonstone_shard": {
+      "name": "Moonstone Shard",
+      "kind": "projectile",
+      "fx": "glimmer",
+      "type": "Rock",
+      "power": 1.0,
+      "windup": 0.24,
+      "recover": 0.2,
+      "speed": 380,
+      "vfx": "crystal",
+      "pose": "spit"
+    },
+    "crest_call": {
+      "name": "Crest Call",
+      "kind": "pulse",
+      "fx": "pulse",
+      "vfx": "roar_wave",
+      "pose": "roar",
+      "type": "Normal",
+      "power": 0.8,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "status": {
+        "id": "daze",
+        "chance": 0.4
+      },
+      "energy": 100
+    },
+    "tail_whip_crack": {
+      "name": "Tail Crack",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "tail",
+      "pose": "spin",
+      "type": "Normal",
+      "power": 1.0,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "stampede": {
+      "name": "Stampede",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "impact",
+      "pose": "charge",
+      "type": "Normal",
+      "power": 1.3,
+      "range": 160,
+      "windup": 0.35,
+      "recover": 0.35,
+      "dash_speed": 520,
+      "knockback": 24,
+      "energy": 100
+    },
+    "tar_bite": {
+      "name": "Tar Bite",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fang_fire",
+      "pose": "bite",
+      "type": "Fire",
+      "power": 1.1,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "burn",
+        "chance": 0.3
+      }
+    },
+    "ash_cloud": {
+      "name": "Ash Cloud",
+      "kind": "nova",
+      "fx": "fireball",
+      "vfx": "smoke",
+      "pose": "roar",
+      "type": "Fire",
+      "power": 0.6,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "status": {
+        "id": "burn",
+        "chance": 0.5
+      },
+      "energy": 100
+    },
+    "volcano_spit": {
+      "name": "Volcano Spit",
+      "kind": "spray",
+      "fx": "fireball",
+      "vfx": "magma",
+      "pose": "spit",
+      "type": "Fire",
+      "power": 0.55,
+      "range": 190,
+      "windup": 0.3,
+      "recover": 0.3,
+      "speed": 380,
+      "count": 4,
+      "spread": 0.35,
+      "energy": 100
+    },
+    "brine_spout": {
+      "name": "Brine Spout",
+      "kind": "pulse",
+      "fx": "jet",
+      "vfx": "geyser",
+      "pose": "stomp",
+      "type": "Water",
+      "power": 1.1,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "energy": 100
+    },
+    "shell_spin": {
+      "name": "Shell Spin",
+      "kind": "dash",
+      "fx": "jet",
+      "vfx": "water_blade",
+      "pose": "spin",
+      "type": "Water",
+      "power": 1.2,
+      "range": 160,
+      "windup": 0.35,
+      "recover": 0.35,
+      "dash_speed": 520,
+      "knockback": 24,
+      "energy": 100
+    },
+    "jaw_trap": {
+      "name": "Jaw Trap",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fang_water",
+      "pose": "bite",
+      "type": "Water",
+      "power": 1.15,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "fern_lash": {
+      "name": "Fern Lash",
+      "kind": "melee",
+      "fx": "leaf",
+      "vfx": "vine",
+      "pose": "swipe",
+      "type": "Grass",
+      "power": 1.0,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "spore_puff": {
+      "name": "Spore Puff",
+      "kind": "nova",
+      "fx": "leaf",
+      "vfx": "spore",
+      "pose": "puff",
+      "type": "Grass",
+      "power": 0.4,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "status": {
+        "id": "sleep",
+        "chance": 0.5
+      },
+      "energy": 100
+    },
+    "seed_bomb_volley": {
+      "name": "Pod Volley",
+      "kind": "spray",
+      "fx": "leaf",
+      "vfx": "seed",
+      "pose": "spit",
+      "type": "Grass",
+      "power": 0.5,
+      "range": 190,
+      "windup": 0.3,
+      "recover": 0.3,
+      "speed": 380,
+      "count": 5,
+      "spread": 0.5,
+      "energy": 100
+    },
+    "amber_flash": {
+      "name": "Amber Flash",
+      "kind": "bolt",
+      "fx": "bolt",
+      "vfx": "lightning",
+      "pose": "rear",
+      "type": "Electric",
+      "power": 1.05,
+      "windup": 0.28,
+      "recover": 0.2
+    },
+    "storm_crest": {
+      "name": "Storm Crest",
+      "kind": "nova",
+      "fx": "spark",
+      "vfx": "spark",
+      "pose": "roar",
+      "type": "Electric",
+      "power": 0.8,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "status": {
+        "id": "shock",
+        "chance": 0.5
+      },
+      "energy": 100
+    },
+    "glacier_fang": {
+      "name": "Glacier Fang",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fang_ice",
+      "pose": "bite",
+      "type": "Ice",
+      "power": 1.1,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "root",
+        "chance": 0.2
+      }
+    },
+    "permafrost": {
+      "name": "Permafrost",
+      "kind": "nova",
+      "fx": "ice",
+      "vfx": "frost",
+      "pose": "stomp",
+      "type": "Ice",
+      "power": 0.8,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "status": {
+        "id": "root",
+        "chance": 0.5
+      },
+      "energy": 100
+    },
+    "hail_tusk": {
+      "name": "Hail Tusk",
+      "kind": "dash",
+      "fx": "ice",
+      "vfx": "horn",
+      "pose": "charge",
+      "type": "Ice",
+      "power": 1.25,
+      "range": 160,
+      "windup": 0.35,
+      "recover": 0.35,
+      "dash_speed": 520,
+      "knockback": 24,
+      "energy": 100
+    },
+    "bone_club": {
+      "name": "Bone Club Swing",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "bone",
+      "pose": "swipe",
+      "type": "Fighting",
+      "power": 1.15,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "haymaker": {
+      "name": "Haymaker",
+      "kind": "dash",
+      "fx": "claw",
+      "vfx": "fist",
+      "pose": "punch",
+      "type": "Fighting",
+      "power": 1.35,
+      "range": 160,
+      "windup": 0.35,
+      "recover": 0.35,
+      "dash_speed": 520,
+      "knockback": 24,
+      "energy": 100
+    },
+    "tusk_toss": {
+      "name": "Tusk Toss",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "horn",
+      "pose": "charge",
+      "type": "Fighting",
+      "power": 1.1,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "tar_pit": {
+      "name": "Tar Pit",
+      "kind": "pulse",
+      "fx": "venom",
+      "vfx": "tar",
+      "pose": "stomp",
+      "type": "Poison",
+      "power": 0.9,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "status": {
+        "id": "poison",
+        "chance": 0.6
+      },
+      "energy": 100
+    },
+    "barb_tail": {
+      "name": "Barb Tail",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "sting",
+      "pose": "swipe",
+      "type": "Poison",
+      "power": 1.0,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "poison",
+        "chance": 0.3
+      }
+    },
+    "toxic_mist": {
+      "name": "Toxic Mist",
+      "kind": "nova",
+      "fx": "venom",
+      "vfx": "smoke",
+      "pose": "puff",
+      "type": "Poison",
+      "power": 0.5,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "status": {
+        "id": "poison",
+        "chance": 0.7
+      },
+      "energy": 100
+    },
+    "sand_burst": {
+      "name": "Sand Burst",
+      "kind": "spray",
+      "fx": "slam",
+      "vfx": "sand",
+      "pose": "stomp",
+      "type": "Ground",
+      "power": 0.5,
+      "range": 190,
+      "windup": 0.3,
+      "recover": 0.3,
+      "speed": 380,
+      "count": 3,
+      "spread": 0.35,
+      "energy": 100
+    },
+    "burrow_strike": {
+      "name": "Burrow Strike",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "quake",
+      "pose": "dive",
+      "type": "Ground",
+      "power": 1.3,
+      "range": 160,
+      "windup": 0.35,
+      "recover": 0.35,
+      "dash_speed": 520,
+      "knockback": 24,
+      "energy": 100
+    },
+    "mud_shot": {
+      "name": "Mud Lob",
+      "kind": "projectile",
+      "fx": "slam",
+      "vfx": "mud",
+      "pose": "spit",
+      "type": "Ground",
+      "power": 1.0,
+      "windup": 0.25,
+      "recover": 0.22,
+      "speed": 340
+    },
+    "wing_buffet": {
+      "name": "Wing Buffet",
+      "kind": "nova",
+      "fx": "claw",
+      "vfx": "wind",
+      "pose": "flap",
+      "type": "Flying",
+      "power": 0.7,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "energy": 100
+    },
+    "sky_drop": {
+      "name": "Thermal Drop",
+      "kind": "dash",
+      "fx": "claw",
+      "vfx": "feather",
+      "pose": "dive",
+      "type": "Flying",
+      "power": 1.3,
+      "range": 160,
+      "windup": 0.35,
+      "recover": 0.35,
+      "dash_speed": 520,
+      "knockback": 24,
+      "energy": 100
+    },
+    "feather_dart": {
+      "name": "Feather Dart",
+      "kind": "spray",
+      "fx": "claw",
+      "vfx": "feather",
+      "pose": "flap",
+      "type": "Flying",
+      "power": 0.5,
+      "range": 190,
+      "windup": 0.3,
+      "recover": 0.3,
+      "speed": 380,
+      "count": 3,
+      "spread": 0.35,
+      "energy": 100
+    },
+    "carapace_ram": {
+      "name": "Carapace Ram",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "shell",
+      "pose": "charge",
+      "type": "Bug",
+      "power": 1.2,
+      "range": 160,
+      "windup": 0.35,
+      "recover": 0.35,
+      "dash_speed": 520,
+      "knockback": 24,
+      "energy": 100
+    },
+    "mandible": {
+      "name": "Mandible Snap",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fang_bug",
+      "pose": "bite",
+      "type": "Bug",
+      "power": 1.05,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "buzz_drone": {
+      "name": "Drone Buzz",
+      "kind": "pulse",
+      "fx": "dust",
+      "vfx": "roar_wave",
+      "pose": "flap",
+      "type": "Bug",
+      "power": 0.8,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "status": {
+        "id": "daze",
+        "chance": 0.4
+      },
+      "energy": 100
+    },
+    "rock_tomb_fall": {
+      "name": "Cliff Fall",
+      "kind": "pulse",
+      "fx": "slam",
+      "vfx": "rock",
+      "pose": "rear",
+      "type": "Rock",
+      "power": 1.1,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "energy": 100
+    },
+    "fossil_spike": {
+      "name": "Fossil Spike",
+      "kind": "projectile",
+      "fx": "slam",
+      "vfx": "crystal",
+      "pose": "spit",
+      "type": "Rock",
+      "power": 1.05,
+      "windup": 0.25,
+      "recover": 0.22,
+      "speed": 340
+    },
+    "amber_trap": {
+      "name": "Amber Trap",
+      "kind": "pulse",
+      "fx": "glimmer",
+      "vfx": "amber",
+      "pose": "cast",
+      "type": "Rock",
+      "power": 0.9,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "status": {
+        "id": "root",
+        "chance": 0.6
+      },
+      "energy": 100
+    },
+    "ghost_howl": {
+      "name": "Ghost Howl",
+      "kind": "pulse",
+      "fx": "shade",
+      "vfx": "ghostface",
+      "pose": "roar",
+      "type": "Ghost",
+      "power": 0.9,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "status": {
+        "id": "fear",
+        "chance": 0.4
+      },
+      "energy": 100
+    },
+    "bone_rattle": {
+      "name": "Bone Rattle",
+      "kind": "nova",
+      "fx": "shade",
+      "vfx": "bone",
+      "pose": "puff",
+      "type": "Ghost",
+      "power": 0.6,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "status": {
+        "id": "fear",
+        "chance": 0.5
+      },
+      "energy": 100
+    },
+    "dream_drift": {
+      "name": "Dream Drift",
+      "kind": "pulse",
+      "fx": "pulse",
+      "vfx": "psy",
+      "pose": "cast",
+      "type": "Psychic",
+      "power": 0.6,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "status": {
+        "id": "sleep",
+        "chance": 0.5
+      },
+      "energy": 100
+    },
+    "third_eye": {
+      "name": "Third Eye",
+      "kind": "bolt",
+      "fx": "beam",
+      "vfx": "beam",
+      "pose": "rear",
+      "type": "Psychic",
+      "power": 1.05,
+      "windup": 0.28,
+      "recover": 0.2
+    },
+    "primal_roar": {
+      "name": "Primal Roar",
+      "kind": "nova",
+      "fx": "beam",
+      "vfx": "roar_wave",
+      "pose": "roar",
+      "type": "Dragon",
+      "power": 0.9,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "stage": {
+        "stat": "atk",
+        "amount": -1,
+        "who": "foe"
+      },
+      "energy": 100
+    },
+    "scale_storm": {
+      "name": "Scale Storm",
+      "kind": "spray",
+      "fx": "claw",
+      "vfx": "scale",
+      "pose": "flap",
+      "type": "Dragon",
+      "power": 0.55,
+      "range": 190,
+      "windup": 0.3,
+      "recover": 0.3,
+      "speed": 380,
+      "count": 4,
+      "spread": 0.35,
+      "energy": 100
+    },
+    "tyrant_fang": {
+      "name": "Tyrant Fang",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fang_dragon",
+      "pose": "bite",
+      "type": "Dragon",
+      "power": 1.25,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "ambush": {
+      "name": "Ambush",
+      "kind": "dash",
+      "fx": "shade",
+      "vfx": "shadow_claw",
+      "pose": "dive",
+      "type": "Dark",
+      "power": 1.3,
+      "range": 160,
+      "windup": 0.35,
+      "recover": 0.35,
+      "dash_speed": 520,
+      "knockback": 24,
+      "energy": 100
+    },
+    "smoke_screen_bite": {
+      "name": "Shadow Snap",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fang_dark",
+      "pose": "bite",
+      "type": "Dark",
+      "power": 1.1,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "jeer": {
+      "name": "Jeer",
+      "kind": "pulse",
+      "fx": "shade",
+      "vfx": "roar_wave",
+      "pose": "roar",
+      "type": "Dark",
+      "power": 0.5,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "stage": {
+        "stat": "def",
+        "amount": -1,
+        "who": "foe"
+      },
+      "energy": 100
+    },
+    "plate_slam": {
+      "name": "Plate Slam",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "metal",
+      "pose": "stomp",
+      "type": "Steel",
+      "power": 1.15,
+      "windup": 0.3,
+      "recover": 0.25,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "iron_scales": {
+      "name": "Iron Scales",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "metal",
+      "pose": "puff",
+      "type": "Steel",
+      "power": 0,
+      "range": 999,
+      "windup": 0.35,
+      "recover": 0.2,
+      "stage": {
+        "stat": "def",
+        "amount": 1,
+        "who": "self"
+      },
+      "refill_guard": true,
+      "energy": 100
+    },
+    "chrome_comet": {
+      "name": "Chrome Comet",
+      "kind": "projectile",
+      "fx": "slam",
+      "vfx": "metal",
+      "pose": "spit",
+      "type": "Steel",
+      "power": 1.1,
+      "windup": 0.25,
+      "recover": 0.22,
+      "speed": 340
+    },
+    "petal_waltz": {
+      "name": "Petal Waltz",
+      "kind": "nova",
+      "fx": "glimmer",
+      "vfx": "petal",
+      "pose": "spin",
+      "type": "Fairy",
+      "power": 0.7,
+      "range": 90,
+      "windup": 0.4,
+      "recover": 0.3,
+      "radius": 90,
+      "energy": 100
+    },
+    "charm_kiss": {
+      "name": "Charm Kiss",
+      "kind": "projectile",
+      "fx": "glimmer",
+      "vfx": "heart",
+      "pose": "flick",
+      "type": "Fairy",
+      "power": 1.0,
+      "windup": 0.25,
+      "recover": 0.22,
+      "speed": 340,
+      "status": {
+        "id": "daze",
+        "chance": 0.3
+      }
+    },
+    "starlight": {
+      "name": "Starlight",
+      "kind": "pulse",
+      "fx": "glimmer",
+      "vfx": "star",
+      "pose": "cast",
+      "type": "Fairy",
+      "power": 1.0,
+      "windup": 0.3,
+      "recover": 0.25,
+      "delay": 0.35,
+      "radius": 30,
+      "energy": 100
+    },
+    "zenith_dive": {
+      "name": "Zenith Dive",
+      "kind": "dash",
+      "fx": "claw",
+      "vfx": "star",
+      "pose": "dive",
+      "type": "Dragon",
+      "power": 1.5,
+      "range": 200,
+      "windup": 0.45,
+      "recover": 0.4,
+      "energy": 100,
+      "dash_speed": 620,
+      "knockback": 34
+    },
+    "ozone_breaker": {
+      "name": "Ozone Breaker",
+      "kind": "bolt",
+      "fx": "beam",
+      "vfx": "beam",
+      "pose": "roar",
+      "type": "Flying",
+      "power": 1.7,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100
+    },
+    "meteor_call": {
+      "name": "Meteor Call",
+      "kind": "marks",
+      "fx": "fireball",
+      "vfx": "rock",
+      "pose": "roar",
+      "type": "Fire",
+      "power": 1.3,
+      "range": 400,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "count": 4,
+      "delay": 1.0,
+      "radius": 40
+    },
+    "first_light": {
+      "name": "First Light",
+      "kind": "bloom",
+      "fx": "glimmer",
+      "vfx": "sparkle",
+      "pose": "cast",
+      "type": "Fairy",
+      "power": 0,
+      "range": 999,
+      "windup": 0.5,
+      "recover": 0.4,
+      "energy": 100,
+      "heal": 4,
+      "radius": 140,
+      "status": {
+        "id": "daze",
+        "chance": 0.6
+      }
+    },
+    "ancestral_waltz": {
+      "name": "Ancestral Waltz",
+      "kind": "nova",
+      "fx": "glimmer",
+      "vfx": "psy",
+      "pose": "spin",
+      "type": "Psychic",
+      "power": 1.4,
+      "range": 120,
+      "windup": 0.6,
+      "recover": 0.4,
+      "radius": 150,
+      "energy": 100,
+      "status": {
+        "id": "daze",
+        "chance": 0.5
+      }
+    },
+    "amber_crest": {
+      "name": "Amber Crest",
+      "kind": "pulse",
+      "fx": "pulse",
+      "type": "Normal",
+      "power": 0.9,
+      "range": 190,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "delay": 0.25,
+      "radius": 40,
+      "vfx": "beam",
+      "pose": "rear"
+    },
+    "cindrix_crest": {
+      "name": "Cinder Crest",
+      "kind": "dash",
+      "fx": "fireball",
+      "type": "Fire",
+      "power": 1.3,
+      "range": 160,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 520,
+      "status": {
+        "id": "burn",
+        "chance": 0.3
+      },
+      "vfx": "fang_fire",
+      "pose": "dive"
+    },
+    "marinix_crest": {
+      "name": "Tide Crest",
+      "kind": "spray",
+      "fx": "jet",
+      "power": 0.6,
+      "range": 210,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "speed": 450,
+      "count": 3,
+      "spread": 0.3,
+      "type": "Water",
+      "vfx": "water_jet",
+      "pose": "spit"
+    },
+    "verdrix_crest": {
+      "name": "Bloom Crest",
+      "kind": "spray",
+      "fx": "leaf",
+      "power": 0.4,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "speed": 380,
+      "count": 5,
+      "spread": 0.5,
+      "type": "Grass",
+      "vfx": "petal",
+      "pose": "cast"
+    },
+    "voltrix_crest": {
+      "name": "Volt Crest",
+      "kind": "dash",
+      "fx": "bolt",
+      "power": 1.3,
+      "range": 200,
+      "windup": 0.4,
+      "recover": 0.35,
+      "energy": 100,
+      "dash_speed": 560,
+      "knockback": 34,
+      "status": {
+        "id": "shock",
+        "chance": 0.6
+      },
+      "type": "Electric",
+      "vfx": "lightning",
+      "pose": "charge"
+    },
+    "rimerix_crest": {
+      "name": "Rime Crest",
+      "kind": "projectile",
+      "fx": "ice",
+      "type": "Ice",
+      "power": 1.25,
+      "windup": 0.22,
+      "recover": 0.2,
+      "speed": 360,
+      "vfx": "ice",
+      "pose": "spit",
+      "status": {
+        "id": "root",
+        "chance": 0.4
+      },
+      "energy": 100
+    },
+    "drakorix_crest": {
+      "name": "Wyrm Crest",
+      "kind": "nova",
+      "fx": "claw",
+      "power": 1.1,
+      "range": 65,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "radius": 65,
+      "knockback": 24,
+      "type": "Dragon",
+      "vfx": "tail",
+      "pose": "spin"
+    },
+    "glimrix_crest": {
+      "name": "Glimmer Crest",
+      "kind": "pulse",
+      "fx": "pulse",
+      "power": 0.6,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "delay": 0.3,
+      "radius": 34,
+      "status": {
+        "id": "daze",
+        "chance": 0.4
+      },
+      "type": "Fairy",
+      "vfx": "ghostface",
+      "pose": "rear"
+    },
+    "wraithrix_crest": {
+      "name": "Wisp Crest",
+      "kind": "projectile",
+      "fx": "shade",
+      "power": 0.7,
+      "range": 200,
+      "windup": 0.3,
+      "recover": 0.25,
+      "energy": 100,
+      "speed": 240,
+      "homing": true,
+      "stage": {
+        "stat": "atk",
+        "amount": -1,
+        "who": "target"
+      },
+      "type": "Ghost",
+      "vfx": "ghostface",
+      "pose": "cast"
+    },
+    "zephrix_crest": {
+      "name": "Gale Crest",
+      "kind": "dash",
+      "fx": "claw",
+      "power": 1.3,
+      "range": 220,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 620,
+      "type": "Flying",
+      "vfx": "wind",
+      "pose": "dive"
+    },
+    "brawlrix_crest": {
+      "name": "Crest Combo",
+      "kind": "melee",
+      "fx": "slam",
+      "power": 0.8,
+      "range": 52,
+      "windup": 0.2,
+      "recover": 0.25,
+      "energy": 100,
+      "lunge": 0.2,
+      "impact": 0.08,
+      "hits": 2,
+      "status": {
+        "id": "daze",
+        "chance": 0.3
+      },
+      "type": "Fighting",
+      "vfx": "impact",
+      "pose": "punch"
+    },
+    "ferrix_crest": {
+      "name": "Iron Crest",
+      "kind": "melee",
+      "fx": "slam",
+      "type": "Steel",
+      "power": 1.35,
+      "windup": 0.32,
+      "recover": 0.26,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "vfx": "metal",
+      "pose": "charge",
+      "knockback": 30,
+      "energy": 100
+    },
+    "mystrix_crest": {
+      "name": "Mind Crest",
+      "kind": "bolt",
+      "fx": "beam",
+      "power": 1.2,
+      "range": 240,
+      "windup": 0.35,
+      "recover": 0.3,
+      "energy": 100,
+      "type": "Psychic",
+      "vfx": "beam",
+      "pose": "rear"
+    },
+    "noctrix_crest": {
+      "name": "Night Crest",
+      "kind": "dash",
+      "fx": "shade",
+      "power": 1.4,
+      "range": 210,
+      "windup": 0.3,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 600,
+      "status": {
+        "id": "fear",
+        "chance": 0.5
+      },
+      "type": "Dark",
+      "vfx": "shadow_claw",
+      "pose": "dive"
+    },
+    "toxrix_crest": {
+      "name": "Toxin Crest",
+      "kind": "projectile",
+      "fx": "venom",
+      "type": "Poison",
+      "power": 1.2,
+      "windup": 0.24,
+      "recover": 0.2,
+      "speed": 300,
+      "status": {
+        "id": "poison",
+        "chance": 0.7
+      },
+      "vfx": "venom",
+      "pose": "spit",
+      "energy": 100
+    },
+    "chitrix_crest": {
+      "name": "Swarm Crest",
+      "kind": "spray",
+      "fx": "sting",
+      "type": "Bug",
+      "power": 0.45,
+      "windup": 0.2,
+      "recover": 0.2,
+      "speed": 420,
+      "count": 5,
+      "spread": 0.25,
+      "vfx": "sting",
+      "pose": "flap",
+      "energy": 100
+    },
+    "petrix_crest": {
+      "name": "Fossil Crest",
+      "kind": "dash",
+      "fx": "slam",
+      "power": 1.6,
+      "range": 170,
+      "windup": 0.4,
+      "recover": 0.35,
+      "energy": 100,
+      "dash_speed": 560,
+      "knockback": 40,
+      "type": "Rock",
+      "vfx": "horn",
+      "pose": "charge"
+    },
+    "terrix_crest": {
+      "name": "Quake Crest",
+      "kind": "nova",
+      "fx": "slam",
+      "type": "Ground",
+      "power": 1.25,
+      "windup": 0.35,
+      "recover": 0.3,
+      "radius": 90,
+      "vfx": "quake",
+      "pose": "stomp",
+      "status": {
+        "id": "root",
+        "chance": 0.4
+      },
+      "energy": 100
+    },
+    "head_smash": {
+      "name": "Head Smash",
+      "kind": "dash",
+      "fx": "slam",
+      "type": "Rock",
+      "power": 1.45,
+      "range": 165,
+      "windup": 0.34,
+      "recover": 0.34,
+      "energy": 100,
+      "dash_speed": 520,
+      "knockback": 36,
+      "vfx": "quake",
+      "pose": "charge"
+    },
+    "ancient_power": {
+      "name": "Ancient Power",
+      "kind": "projectile",
+      "fx": "rock",
+      "type": "Rock",
+      "power": 1.0,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 400,
+      "stage": {
+        "stat": "atk",
+        "amount": 1,
+        "who": "self",
+        "chance": 0.25
+      },
+      "vfx": "rock",
+      "pose": "rear"
+    },
+    "draco_meteor": {
+      "name": "Draco Meteor",
+      "kind": "nova",
+      "fx": "fireball",
+      "type": "Dragon",
+      "power": 1.45,
+      "range": 135,
+      "windup": 0.42,
+      "recover": 0.36,
+      "energy": 100,
+      "radius": 135,
+      "knockback": 30,
+      "vfx": "meteor",
+      "pose": "roar"
+    },
+    "flamethrower": {
+      "name": "Flamethrower",
+      "kind": "beam",
+      "fx": "fireball",
+      "type": "Fire",
+      "power": 1.3,
+      "range": 320,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100,
+      "status": {
+        "id": "burn",
+        "chance": 0.35
+      },
+      "vfx": "flame",
+      "pose": "spit"
+    },
+    "hydro_pump": {
+      "name": "Hydro Pump",
+      "kind": "beam",
+      "fx": "jet",
+      "type": "Water",
+      "power": 1.35,
+      "range": 320,
+      "windup": 0.34,
+      "recover": 0.32,
+      "energy": 100,
+      "knockback": 32,
+      "vfx": "water_jet",
+      "pose": "spit"
+    },
+    "solar_beam": {
+      "name": "Solar Beam",
+      "kind": "beam",
+      "fx": "leaf",
+      "type": "Grass",
+      "power": 1.4,
+      "range": 340,
+      "windup": 0.44,
+      "recover": 0.32,
+      "energy": 100,
+      "vfx": "leaf",
+      "pose": "rear"
+    },
+    "thunderbolt": {
+      "name": "Thunderbolt",
+      "kind": "bolt",
+      "fx": "bolt",
+      "type": "Electric",
+      "power": 1.25,
+      "range": 300,
+      "windup": 0.26,
+      "recover": 0.24,
+      "energy": 100,
+      "status": {
+        "id": "shock",
+        "chance": 0.35
+      },
+      "vfx": "lightning",
+      "pose": "rear"
+    },
+    "ice_beam": {
+      "name": "Ice Beam",
+      "kind": "beam",
+      "fx": "ice",
+      "type": "Ice",
+      "power": 1.25,
+      "range": 310,
+      "windup": 0.3,
+      "recover": 0.26,
+      "energy": 100,
+      "vfx": "ice",
+      "pose": "spit",
+      "status": {
+        "id": "freeze",
+        "chance": 0.18
+      }
+    },
+    "earthquake": {
+      "name": "Earthquake",
+      "kind": "nova",
+      "fx": "slam",
+      "type": "Ground",
+      "power": 1.35,
+      "range": 130,
+      "windup": 0.38,
+      "recover": 0.32,
+      "energy": 100,
+      "radius": 140,
+      "knockback": 34,
+      "vfx": "quake",
+      "pose": "stomp"
+    },
+    "rock_slide": {
+      "name": "Rock Slide",
+      "kind": "projectile",
+      "fx": "rock",
+      "type": "Rock",
+      "power": 1.1,
+      "range": 260,
+      "windup": 0.26,
+      "recover": 0.24,
+      "speed": 390,
+      "vfx": "rock",
+      "pose": "stomp"
+    },
+    "dragon_ascent": {
+      "name": "Dragon Ascent",
+      "kind": "dash",
+      "fx": "gust",
+      "type": "Flying",
+      "power": 1.55,
+      "range": 220,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 620,
+      "knockback": 40,
+      "vfx": "wind",
+      "pose": "charge"
+    },
+    "precipice_blades": {
+      "name": "Precipice Blades",
+      "kind": "nova",
+      "fx": "slam",
+      "type": "Ground",
+      "power": 1.55,
+      "range": 150,
+      "windup": 0.42,
+      "recover": 0.34,
+      "energy": 100,
+      "radius": 155,
+      "knockback": 42,
+      "vfx": "quake",
+      "pose": "stomp"
+    },
+    "origin_pulse": {
+      "name": "Origin Pulse",
+      "kind": "beam",
+      "fx": "jet",
+      "type": "Water",
+      "power": 1.5,
+      "range": 350,
+      "windup": 0.38,
+      "recover": 0.32,
+      "energy": 100,
+      "knockback": 36,
+      "vfx": "water_jet",
+      "pose": "roar"
+    },
+    "aqua_jet": {
+      "name": "Aqua Jet",
+      "kind": "dash",
+      "fx": "jet",
+      "type": "Water",
+      "power": 0.95,
+      "range": 160,
+      "windup": 0.16,
+      "recover": 0.18,
+      "dash_speed": 560,
+      "vfx": "water_jet",
+      "pose": "charge"
+    },
+    "crunch": {
+      "name": "Crunch",
+      "kind": "melee",
+      "fx": "claw",
+      "type": "Dark",
+      "power": 1.1,
+      "range": 72,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "vfx": "fang_fire",
+      "pose": "bite"
+    },
+    "wing_attack": {
+      "name": "Wing Attack",
+      "kind": "dash",
+      "fx": "gust",
+      "type": "Flying",
+      "power": 1.0,
+      "range": 160,
+      "windup": 0.2,
+      "recover": 0.2,
+      "dash_speed": 520,
+      "vfx": "wind",
+      "pose": "swipe"
+    },
+    "leaf_blade": {
+      "name": "Leaf Blade",
+      "kind": "melee",
+      "fx": "leaf",
+      "type": "Grass",
+      "power": 1.1,
+      "range": 74,
+      "windup": 0.2,
+      "recover": 0.2,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "vfx": "claw",
+      "pose": "swipe"
+    },
+    "fire_blast": {
+      "name": "Fire Blast",
+      "type": "Fire",
+      "kind": "nova",
+      "fx": "fireball",
+      "vfx": "flame",
+      "pose": "roar",
+      "power": 1.45,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 145,
+      "energy": 100,
+      "knockback": 32,
+      "status": {
+        "id": "burn",
+        "chance": 0.4
+      }
+    },
+    "flare_blitz": {
+      "name": "Flare Blitz",
+      "type": "Fire",
+      "kind": "dash",
+      "fx": "fireball",
+      "vfx": "flame",
+      "pose": "charge",
+      "power": 1.45,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 580,
+      "energy": 100,
+      "knockback": 36,
+      "status": {
+        "id": "burn",
+        "chance": 0.35
+      }
+    },
+    "fire_fang": {
+      "name": "Fire Fang",
+      "type": "Fire",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fang_fire",
+      "pose": "bite",
+      "power": 1.0,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "burn",
+        "chance": 0.25
+      }
+    },
+    "fire_punch": {
+      "name": "Fire Punch",
+      "type": "Fire",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fist_fire",
+      "pose": "punch",
+      "power": 1.05,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "burn",
+        "chance": 0.25
+      }
+    },
+    "heat_wave": {
+      "name": "Heat Wave",
+      "type": "Fire",
+      "kind": "spray",
+      "fx": "fireball",
+      "vfx": "flame",
+      "pose": "roar",
+      "power": 1.15,
+      "range": 210,
+      "windup": 0.26,
+      "recover": 0.24,
+      "shots": 4,
+      "spread": 0.45,
+      "speed": 400,
+      "status": {
+        "id": "burn",
+        "chance": 0.25
+      }
+    },
+    "overheat": {
+      "name": "Overheat",
+      "type": "Fire",
+      "kind": "beam",
+      "fx": "fireball",
+      "vfx": "magma",
+      "pose": "roar",
+      "power": 1.5,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100,
+      "knockback": 38
+    },
+    "eruption": {
+      "name": "Eruption",
+      "type": "Fire",
+      "kind": "nova",
+      "fx": "fireball",
+      "vfx": "magma",
+      "pose": "stomp",
+      "power": 1.55,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 160,
+      "energy": 100,
+      "knockback": 40,
+      "status": {
+        "id": "burn",
+        "chance": 0.5
+      }
+    },
+    "blast_burn": {
+      "name": "Blast Burn",
+      "type": "Fire",
+      "kind": "nova",
+      "fx": "fireball",
+      "vfx": "magma",
+      "pose": "roar",
+      "power": 1.6,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 165,
+      "energy": 100,
+      "knockback": 44
+    },
+    "will_o_wisp": {
+      "name": "Will-O-Wisp",
+      "type": "Fire",
+      "kind": "projectile",
+      "fx": "fireball",
+      "vfx": "ember",
+      "pose": "cast",
+      "power": 0.4,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 420,
+      "status": {
+        "id": "burn",
+        "chance": 0.9
+      }
+    },
+    "flame_charge": {
+      "name": "Flame Charge",
+      "type": "Fire",
+      "kind": "dash",
+      "fx": "fireball",
+      "vfx": "ember",
+      "pose": "charge",
+      "power": 0.9,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "stage": {
+        "stat": "spd",
+        "amount": 1,
+        "who": "self"
+      }
+    },
+    "surf": {
+      "name": "Surf",
+      "type": "Water",
+      "kind": "nova",
+      "fx": "jet",
+      "vfx": "wave",
+      "pose": "stomp",
+      "power": 1.2,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 145,
+      "knockback": 28
+    },
+    "waterfall": {
+      "name": "Waterfall",
+      "type": "Water",
+      "kind": "dash",
+      "fx": "jet",
+      "vfx": "water_slam",
+      "pose": "charge",
+      "power": 1.15,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 540,
+      "knockback": 24
+    },
+    "scald": {
+      "name": "Scald",
+      "type": "Water",
+      "kind": "projectile",
+      "fx": "jet",
+      "vfx": "geyser",
+      "pose": "spit",
+      "power": 1.1,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 420,
+      "status": {
+        "id": "burn",
+        "chance": 0.35
+      }
+    },
+    "liquidation": {
+      "name": "Liquidation",
+      "type": "Water",
+      "kind": "melee",
+      "fx": "jet",
+      "vfx": "water_blade",
+      "pose": "swipe",
+      "power": 1.15,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "stage": {
+        "stat": "def",
+        "amount": -1,
+        "who": "target",
+        "chance": 0.25
+      }
+    },
+    "aqua_tail": {
+      "name": "Aqua Tail",
+      "type": "Water",
+      "kind": "melee",
+      "fx": "jet",
+      "vfx": "tail",
+      "pose": "spin",
+      "power": 1.15,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "knockback": 24
+    },
+    "hydro_cannon": {
+      "name": "Hydro Cannon",
+      "type": "Water",
+      "kind": "beam",
+      "fx": "jet",
+      "vfx": "geyser",
+      "pose": "roar",
+      "power": 1.6,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100,
+      "knockback": 44
+    },
+    "muddy_water": {
+      "name": "Muddy Water",
+      "type": "Water",
+      "kind": "spray",
+      "fx": "jet",
+      "vfx": "mud",
+      "pose": "spit",
+      "power": 1.1,
+      "range": 210,
+      "windup": 0.26,
+      "recover": 0.24,
+      "shots": 4,
+      "spread": 0.4,
+      "speed": 400
+    },
+    "razor_shell": {
+      "name": "Razor Shell",
+      "type": "Water",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "water_blade",
+      "pose": "swipe",
+      "power": 1.05,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "energy_ball": {
+      "name": "Energy Ball",
+      "type": "Grass",
+      "kind": "projectile",
+      "fx": "leaf",
+      "vfx": "leaf",
+      "pose": "cast",
+      "power": 1.15,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 420
+    },
+    "giga_drain": {
+      "name": "Giga Drain",
+      "type": "Grass",
+      "kind": "projectile",
+      "fx": "leaf",
+      "vfx": "vine",
+      "pose": "cast",
+      "power": 1.05,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 420,
+      "heal": 0.25,
+      "drain": 0.5
+    },
+    "frenzy_plant": {
+      "name": "Frenzy Plant",
+      "type": "Grass",
+      "kind": "nova",
+      "fx": "leaf",
+      "vfx": "thorn",
+      "pose": "stomp",
+      "power": 1.6,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 160,
+      "energy": 100,
+      "status": {
+        "id": "root",
+        "chance": 0.5
+      }
+    },
+    "wood_hammer": {
+      "name": "Wood Hammer",
+      "type": "Grass",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "impact",
+      "pose": "charge",
+      "power": 1.4,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "energy": 100,
+      "knockback": 36
+    },
+    "power_whip": {
+      "name": "Power Whip",
+      "type": "Grass",
+      "kind": "melee",
+      "fx": "leaf",
+      "vfx": "vine",
+      "pose": "swipe",
+      "power": 1.3,
+      "range": 110,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "energy": 100
+    },
+    "petal_blizzard": {
+      "name": "Petal Blizzard",
+      "type": "Grass",
+      "kind": "nova",
+      "fx": "leaf",
+      "vfx": "petal",
+      "pose": "spin",
+      "power": 1.25,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 140
+    },
+    "razor_leaf": {
+      "name": "Razor Leaf",
+      "type": "Grass",
+      "kind": "spray",
+      "fx": "leaf",
+      "vfx": "leaf",
+      "pose": "flick",
+      "power": 0.9,
+      "range": 210,
+      "windup": 0.26,
+      "recover": 0.24,
+      "shots": 3,
+      "spread": 0.3,
+      "speed": 400
+    },
+    "synthesis": {
+      "name": "Synthesis",
+      "type": "Grass",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "heal",
+      "pose": "puff",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "heal": 0.35,
+      "energy": 100
+    },
+    "leech_seed": {
+      "name": "Leech Seed",
+      "type": "Grass",
+      "kind": "projectile",
+      "fx": "leaf",
+      "vfx": "seed",
+      "pose": "spit",
+      "power": 0.45,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 420,
+      "status": {
+        "id": "root",
+        "chance": 0.65
+      }
+    },
+    "spore": {
+      "name": "Spore",
+      "type": "Grass",
+      "kind": "nova",
+      "fx": "dust",
+      "vfx": "spore",
+      "pose": "puff",
+      "power": 0.2,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 120,
+      "status": {
+        "id": "sleep",
+        "chance": 0.85
+      }
+    },
+    "thunder": {
+      "name": "Thunder",
+      "type": "Electric",
+      "kind": "bolt",
+      "fx": "bolt",
+      "vfx": "lightning",
+      "pose": "roar",
+      "power": 1.45,
+      "range": 300,
+      "windup": 0.26,
+      "recover": 0.24,
+      "energy": 100,
+      "status": {
+        "id": "shock",
+        "chance": 0.45
+      }
+    },
+    "volt_tackle": {
+      "name": "Volt Tackle",
+      "type": "Electric",
+      "kind": "dash",
+      "fx": "spark",
+      "vfx": "lightning",
+      "pose": "charge",
+      "power": 1.45,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 600,
+      "energy": 100,
+      "status": {
+        "id": "shock",
+        "chance": 0.35
+      }
+    },
+    "wild_charge": {
+      "name": "Wild Charge",
+      "type": "Electric",
+      "kind": "dash",
+      "fx": "spark",
+      "vfx": "spark",
+      "pose": "charge",
+      "power": 1.2,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 540
+    },
+    "discharge": {
+      "name": "Discharge",
+      "type": "Electric",
+      "kind": "nova",
+      "fx": "spark",
+      "vfx": "lightning",
+      "pose": "puff",
+      "power": 1.15,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 135,
+      "status": {
+        "id": "shock",
+        "chance": 0.35
+      }
+    },
+    "thunder_punch": {
+      "name": "Thunder Punch",
+      "type": "Electric",
+      "kind": "melee",
+      "fx": "spark",
+      "vfx": "fist",
+      "pose": "punch",
+      "power": 1.05,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "shock",
+        "chance": 0.25
+      }
+    },
+    "thunder_fang": {
+      "name": "Thunder Fang",
+      "type": "Electric",
+      "kind": "melee",
+      "fx": "spark",
+      "vfx": "fang_fire",
+      "pose": "bite",
+      "power": 1.0,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "shock",
+        "chance": 0.25
+      }
+    },
+    "thunder_wave": {
+      "name": "Thunder Wave",
+      "type": "Electric",
+      "kind": "bolt",
+      "fx": "bolt",
+      "vfx": "spark",
+      "pose": "cast",
+      "power": 0.3,
+      "range": 300,
+      "windup": 0.26,
+      "recover": 0.24,
+      "status": {
+        "id": "shock",
+        "chance": 0.9
+      }
+    },
+    "electro_ball": {
+      "name": "Electro Ball",
+      "type": "Electric",
+      "kind": "projectile",
+      "fx": "spark",
+      "vfx": "spark",
+      "pose": "spit",
+      "power": 1.05,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 470
+    },
+    "blizzard": {
+      "name": "Blizzard",
+      "type": "Ice",
+      "kind": "nova",
+      "fx": "ice",
+      "vfx": "frost",
+      "pose": "roar",
+      "power": 1.45,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 155,
+      "energy": 100,
+      "knockback": 28,
+      "status": {
+        "id": "freeze",
+        "chance": 0.18
+      }
+    },
+    "ice_punch": {
+      "name": "Ice Punch",
+      "type": "Ice",
+      "kind": "melee",
+      "fx": "ice",
+      "vfx": "fist",
+      "pose": "punch",
+      "power": 1.05,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "freeze",
+        "chance": 0.18
+      }
+    },
+    "ice_fang": {
+      "name": "Ice Fang",
+      "type": "Ice",
+      "kind": "melee",
+      "fx": "ice",
+      "vfx": "fang_ice",
+      "pose": "bite",
+      "power": 1.0,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "freeze",
+        "chance": 0.18
+      }
+    },
+    "ice_shard": {
+      "name": "Ice Shard",
+      "type": "Ice",
+      "kind": "projectile",
+      "fx": "ice",
+      "vfx": "ice",
+      "pose": "flick",
+      "power": 0.85,
+      "range": 280,
+      "windup": 0.14,
+      "recover": 0.24,
+      "speed": 540
+    },
+    "icicle_crash": {
+      "name": "Icicle Crash",
+      "type": "Ice",
+      "kind": "nova",
+      "fx": "ice",
+      "vfx": "ice",
+      "pose": "stomp",
+      "power": 1.2,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 115,
+      "knockback": 24
+    },
+    "freeze_dry": {
+      "name": "Freeze-Dry",
+      "type": "Ice",
+      "kind": "beam",
+      "fx": "ice",
+      "vfx": "frost",
+      "pose": "cast",
+      "power": 1.1,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3
+    },
+    "avalanche": {
+      "name": "Avalanche",
+      "type": "Ice",
+      "kind": "dash",
+      "fx": "ice",
+      "vfx": "frost",
+      "pose": "charge",
+      "power": 1.15,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "knockback": 30
+    },
+    "stone_edge": {
+      "name": "Stone Edge",
+      "type": "Rock",
+      "kind": "bolt",
+      "fx": "rock",
+      "vfx": "rock",
+      "pose": "stomp",
+      "power": 1.35,
+      "range": 300,
+      "windup": 0.26,
+      "recover": 0.24,
+      "energy": 100,
+      "knockback": 28
+    },
+    "rock_wrecker": {
+      "name": "Rock Wrecker",
+      "type": "Rock",
+      "kind": "projectile",
+      "fx": "rock",
+      "vfx": "meteor",
+      "pose": "roar",
+      "power": 1.55,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 460,
+      "energy": 100,
+      "knockback": 44
+    },
+    "rock_blast": {
+      "name": "Rock Blast",
+      "type": "Rock",
+      "kind": "spray",
+      "fx": "rock",
+      "vfx": "rock",
+      "pose": "spit",
+      "power": 0.95,
+      "range": 210,
+      "windup": 0.26,
+      "recover": 0.24,
+      "shots": 4,
+      "spread": 0.25,
+      "speed": 400
+    },
+    "power_gem": {
+      "name": "Power Gem",
+      "type": "Rock",
+      "kind": "beam",
+      "fx": "beam",
+      "vfx": "crystal",
+      "pose": "cast",
+      "power": 1.15,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3
+    },
+    "meteor_beam": {
+      "name": "Meteor Beam",
+      "type": "Rock",
+      "kind": "beam",
+      "fx": "beam",
+      "vfx": "meteor",
+      "pose": "roar",
+      "power": 1.5,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100,
+      "stage": {
+        "stat": "atk",
+        "amount": 1,
+        "who": "self"
+      }
+    },
+    "accelerock": {
+      "name": "Accelerock",
+      "type": "Rock",
+      "kind": "dash",
+      "fx": "rock",
+      "vfx": "rock",
+      "pose": "charge",
+      "power": 0.9,
+      "range": 170,
+      "windup": 0.14,
+      "recover": 0.24,
+      "dash_speed": 580
+    },
+    "earth_power": {
+      "name": "Earth Power",
+      "type": "Ground",
+      "kind": "bolt",
+      "fx": "slam",
+      "vfx": "quake",
+      "pose": "stomp",
+      "power": 1.2,
+      "range": 300,
+      "windup": 0.26,
+      "recover": 0.24
+    },
+    "fissure": {
+      "name": "Fissure",
+      "type": "Ground",
+      "kind": "nova",
+      "fx": "slam",
+      "vfx": "quake",
+      "pose": "stomp",
+      "power": 1.55,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 140,
+      "energy": 100,
+      "knockback": 40
+    },
+    "bulldoze": {
+      "name": "Bulldoze",
+      "type": "Ground",
+      "kind": "nova",
+      "fx": "slam",
+      "vfx": "quake",
+      "pose": "stomp",
+      "power": 0.95,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 120,
+      "stage": {
+        "stat": "spd",
+        "amount": -1,
+        "who": "target"
+      }
+    },
+    "high_horsepower": {
+      "name": "High Horsepower",
+      "type": "Ground",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "impact",
+      "pose": "charge",
+      "power": 1.25,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "knockback": 32
+    },
+    "sand_tomb": {
+      "name": "Sand Tomb",
+      "type": "Ground",
+      "kind": "nova",
+      "fx": "dust",
+      "vfx": "sand",
+      "pose": "spin",
+      "power": 0.85,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 115,
+      "status": {
+        "id": "root",
+        "chance": 0.5
+      }
+    },
+    "bone_rush": {
+      "name": "Bone Rush",
+      "type": "Ground",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "bone",
+      "pose": "swipe",
+      "power": 1.05,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "outrage": {
+      "name": "Outrage",
+      "type": "Dragon",
+      "kind": "dash",
+      "fx": "claw",
+      "vfx": "fang_dragon",
+      "pose": "charge",
+      "power": 1.45,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 560,
+      "energy": 100,
+      "knockback": 34
+    },
+    "dragon_claw": {
+      "name": "Dragon Claw",
+      "type": "Dragon",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "claw",
+      "pose": "swipe",
+      "power": 1.15,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "dragon_pulse": {
+      "name": "Dragon Pulse",
+      "type": "Dragon",
+      "kind": "beam",
+      "fx": "pulse",
+      "vfx": "dragon_burst",
+      "pose": "roar",
+      "power": 1.2,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3
+    },
+    "dragon_rush": {
+      "name": "Dragon Rush",
+      "type": "Dragon",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "fang_dragon",
+      "pose": "charge",
+      "power": 1.3,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "energy": 100,
+      "knockback": 36
+    },
+    "dragon_dance": {
+      "name": "Dragon Dance",
+      "type": "Dragon",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "buff",
+      "pose": "spin",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "stage": {
+        "stat": "atk",
+        "amount": 1,
+        "who": "self"
+      }
+    },
+    "dragon_tail": {
+      "name": "Dragon Tail",
+      "type": "Dragon",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "tail",
+      "pose": "spin",
+      "power": 1.0,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "knockback": 44
+    },
+    "roar_of_time": {
+      "name": "Roar of Time",
+      "type": "Dragon",
+      "kind": "beam",
+      "fx": "beam",
+      "vfx": "dragon_burst",
+      "pose": "roar",
+      "power": 1.6,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100,
+      "knockback": 42
+    },
+    "spacial_rend": {
+      "name": "Spacial Rend",
+      "type": "Dragon",
+      "kind": "beam",
+      "fx": "crescent",
+      "vfx": "dragon_burst",
+      "pose": "swipe",
+      "power": 1.5,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100
+    },
+    "brave_bird": {
+      "name": "Brave Bird",
+      "type": "Flying",
+      "kind": "dash",
+      "fx": "gust",
+      "vfx": "wind",
+      "pose": "dive",
+      "power": 1.45,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 620,
+      "energy": 100,
+      "knockback": 36
+    },
+    "hurricane": {
+      "name": "Hurricane",
+      "type": "Flying",
+      "kind": "nova",
+      "fx": "wind",
+      "vfx": "wind",
+      "pose": "flap",
+      "power": 1.4,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 150,
+      "energy": 100,
+      "status": {
+        "id": "daze",
+        "chance": 0.35
+      }
+    },
+    "air_slash": {
+      "name": "Air Slash",
+      "type": "Flying",
+      "kind": "projectile",
+      "fx": "crescent",
+      "vfx": "wind",
+      "pose": "flap",
+      "power": 1.1,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 470
+    },
+    "aerial_ace": {
+      "name": "Aerial Ace",
+      "type": "Flying",
+      "kind": "dash",
+      "fx": "gust",
+      "vfx": "feather",
+      "pose": "dive",
+      "power": 0.95,
+      "range": 170,
+      "windup": 0.16,
+      "recover": 0.24,
+      "dash_speed": 580
+    },
+    "sky_attack": {
+      "name": "Sky Attack",
+      "type": "Flying",
+      "kind": "dash",
+      "fx": "gust",
+      "vfx": "feather",
+      "pose": "dive",
+      "power": 1.5,
+      "range": 170,
+      "windup": 0.42,
+      "recover": 0.24,
+      "dash_speed": 640,
+      "energy": 100,
+      "knockback": 40
+    },
+    "roost": {
+      "name": "Roost",
+      "type": "Flying",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "heal",
+      "pose": "puff",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "heal": 0.35,
+      "energy": 100
+    },
+    "close_combat": {
+      "name": "Close Combat",
+      "type": "Fighting",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "fist",
+      "pose": "punch",
+      "power": 1.45,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "energy": 100,
+      "knockback": 36
+    },
+    "aura_sphere": {
+      "name": "Aura Sphere",
+      "type": "Fighting",
+      "kind": "projectile",
+      "fx": "pulse",
+      "vfx": "aura",
+      "pose": "cast",
+      "power": 1.2,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 480
+    },
+    "focus_blast": {
+      "name": "Focus Blast",
+      "type": "Fighting",
+      "kind": "projectile",
+      "fx": "pulse",
+      "vfx": "aura",
+      "pose": "roar",
+      "power": 1.45,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 430,
+      "energy": 100,
+      "knockback": 38
+    },
+    "brick_break": {
+      "name": "Brick Break",
+      "type": "Fighting",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "fist",
+      "pose": "punch",
+      "power": 1.05,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "mach_punch": {
+      "name": "Mach Punch",
+      "type": "Fighting",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "fist",
+      "pose": "punch",
+      "power": 0.85,
+      "range": 170,
+      "windup": 0.12,
+      "recover": 0.24,
+      "dash_speed": 600
+    },
+    "drain_punch": {
+      "name": "Drain Punch",
+      "type": "Fighting",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "fist",
+      "pose": "punch",
+      "power": 1.05,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "heal": 0.25,
+      "drain": 0.5
+    },
+    "sky_uppercut": {
+      "name": "Sky Uppercut",
+      "type": "Fighting",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "fist",
+      "pose": "punch",
+      "power": 1.15,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "knockback": 34
+    },
+    "bulk_up": {
+      "name": "Bulk Up",
+      "type": "Fighting",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "buff",
+      "pose": "puff",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "stage": {
+        "stat": "def",
+        "amount": 1,
+        "who": "self"
+      }
+    },
+    "dark_pulse": {
+      "name": "Dark Pulse",
+      "type": "Dark",
+      "kind": "nova",
+      "fx": "shade",
+      "vfx": "dark_pulse",
+      "pose": "roar",
+      "power": 1.2,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 135
+    },
+    "night_slash": {
+      "name": "Night Slash",
+      "type": "Dark",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "shadow_claw",
+      "pose": "swipe",
+      "power": 1.1,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "sucker_punch": {
+      "name": "Sucker Punch",
+      "type": "Dark",
+      "kind": "dash",
+      "fx": "shade",
+      "vfx": "shadow_claw",
+      "pose": "charge",
+      "power": 1.05,
+      "range": 170,
+      "windup": 0.14,
+      "recover": 0.24,
+      "dash_speed": 600
+    },
+    "foul_play": {
+      "name": "Foul Play",
+      "type": "Dark",
+      "kind": "melee",
+      "fx": "shade",
+      "vfx": "fang_dark",
+      "pose": "swipe",
+      "power": 1.2,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "snarl": {
+      "name": "Snarl",
+      "type": "Dark",
+      "kind": "spray",
+      "fx": "shade",
+      "vfx": "dark_pulse",
+      "pose": "roar",
+      "power": 0.9,
+      "range": 210,
+      "windup": 0.26,
+      "recover": 0.24,
+      "shots": 3,
+      "spread": 0.32,
+      "speed": 400,
+      "stage": {
+        "stat": "atk",
+        "amount": -1,
+        "who": "target",
+        "chance": 0.5
+      }
+    },
+    "nasty_plot": {
+      "name": "Nasty Plot",
+      "type": "Dark",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "buff",
+      "pose": "cast",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "stage": {
+        "stat": "atk",
+        "amount": 2,
+        "who": "self"
+      },
+      "energy": 100
+    },
+    "shadow_ball": {
+      "name": "Shadow Ball",
+      "type": "Ghost",
+      "kind": "projectile",
+      "fx": "shade",
+      "vfx": "shadow",
+      "pose": "cast",
+      "power": 1.2,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 430
+    },
+    "shadow_claw": {
+      "name": "Shadow Claw",
+      "type": "Ghost",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "shadow_claw",
+      "pose": "swipe",
+      "power": 1.1,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "shadow_sneak": {
+      "name": "Shadow Sneak",
+      "type": "Ghost",
+      "kind": "dash",
+      "fx": "shade",
+      "vfx": "shadow",
+      "pose": "charge",
+      "power": 0.85,
+      "range": 170,
+      "windup": 0.14,
+      "recover": 0.24,
+      "dash_speed": 620
+    },
+    "phantom_force": {
+      "name": "Phantom Force",
+      "type": "Ghost",
+      "kind": "dash",
+      "fx": "shade",
+      "vfx": "ghostface",
+      "pose": "charge",
+      "power": 1.35,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 600,
+      "energy": 100
+    },
+    "hex": {
+      "name": "Hex",
+      "type": "Ghost",
+      "kind": "bolt",
+      "fx": "shade",
+      "vfx": "ghostface",
+      "pose": "cast",
+      "power": 1.1,
+      "range": 300,
+      "windup": 0.26,
+      "recover": 0.24
+    },
+    "poltergeist": {
+      "name": "Poltergeist",
+      "type": "Ghost",
+      "kind": "nova",
+      "fx": "shade",
+      "vfx": "ghostface",
+      "pose": "roar",
+      "power": 1.35,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 135,
+      "energy": 100
+    },
+    "psychic": {
+      "name": "Psychic",
+      "type": "Psychic",
+      "kind": "bolt",
+      "fx": "pulse",
+      "vfx": "psy",
+      "pose": "cast",
+      "power": 1.25,
+      "range": 300,
+      "windup": 0.26,
+      "recover": 0.24,
+      "knockback": 26
+    },
+    "psyshock": {
+      "name": "Psyshock",
+      "type": "Psychic",
+      "kind": "bolt",
+      "fx": "pulse",
+      "vfx": "psy",
+      "pose": "cast",
+      "power": 1.15,
+      "range": 300,
+      "windup": 0.26,
+      "recover": 0.24
+    },
+    "psybeam": {
+      "name": "Psybeam",
+      "type": "Psychic",
+      "kind": "beam",
+      "fx": "beam",
+      "vfx": "psy",
+      "pose": "cast",
+      "power": 1.0,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3
+    },
+    "zen_headbutt": {
+      "name": "Zen Headbutt",
+      "type": "Psychic",
+      "kind": "dash",
+      "fx": "pulse",
+      "vfx": "psy",
+      "pose": "charge",
+      "power": 1.1,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520
+    },
+    "calm_mind": {
+      "name": "Calm Mind",
+      "type": "Psychic",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "buff",
+      "pose": "cast",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "stage": {
+        "stat": "atk",
+        "amount": 1,
+        "who": "self"
+      }
+    },
+    "psystrike": {
+      "name": "Psystrike",
+      "type": "Psychic",
+      "kind": "nova",
+      "fx": "pulse",
+      "vfx": "psy",
+      "pose": "roar",
+      "power": 1.5,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 145,
+      "energy": 100,
+      "knockback": 36
+    },
+    "flash_cannon": {
+      "name": "Flash Cannon",
+      "type": "Steel",
+      "kind": "beam",
+      "fx": "beam",
+      "vfx": "metal",
+      "pose": "spit",
+      "power": 1.25,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3
+    },
+    "iron_head": {
+      "name": "Iron Head",
+      "type": "Steel",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "metal",
+      "pose": "charge",
+      "power": 1.15,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "knockback": 28
+    },
+    "iron_tail": {
+      "name": "Iron Tail",
+      "type": "Steel",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "metal",
+      "pose": "spin",
+      "power": 1.2,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "knockback": 30
+    },
+    "meteor_mash": {
+      "name": "Meteor Mash",
+      "type": "Steel",
+      "kind": "melee",
+      "fx": "slam",
+      "vfx": "metal",
+      "pose": "punch",
+      "power": 1.3,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "energy": 100,
+      "stage": {
+        "stat": "atk",
+        "amount": 1,
+        "who": "self",
+        "chance": 0.3
+      }
+    },
+    "bullet_punch": {
+      "name": "Bullet Punch",
+      "type": "Steel",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "metal",
+      "pose": "punch",
+      "power": 0.85,
+      "range": 170,
+      "windup": 0.12,
+      "recover": 0.24,
+      "dash_speed": 600
+    },
+    "heavy_slam": {
+      "name": "Heavy Slam",
+      "type": "Steel",
+      "kind": "nova",
+      "fx": "slam",
+      "vfx": "quake",
+      "pose": "stomp",
+      "power": 1.35,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 130,
+      "energy": 100,
+      "knockback": 36
+    },
+    "iron_defense": {
+      "name": "Iron Defense",
+      "type": "Steel",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "shell",
+      "pose": "puff",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "stage": {
+        "stat": "def",
+        "amount": 2,
+        "who": "self"
+      },
+      "energy": 100
+    },
+    "sludge_bomb": {
+      "name": "Sludge Bomb",
+      "type": "Poison",
+      "kind": "projectile",
+      "fx": "venom",
+      "vfx": "venom",
+      "pose": "spit",
+      "power": 1.2,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 420,
+      "status": {
+        "id": "poison",
+        "chance": 0.35
+      }
+    },
+    "sludge_wave": {
+      "name": "Sludge Wave",
+      "type": "Poison",
+      "kind": "nova",
+      "fx": "venom",
+      "vfx": "venom",
+      "pose": "stomp",
+      "power": 1.3,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 140,
+      "energy": 100,
+      "status": {
+        "id": "poison",
+        "chance": 0.35
+      }
+    },
+    "poison_jab": {
+      "name": "Poison Jab",
+      "type": "Poison",
+      "kind": "melee",
+      "fx": "sting",
+      "vfx": "sting",
+      "pose": "swipe",
+      "power": 1.1,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "poison",
+        "chance": 0.3
+      }
+    },
+    "gunk_shot": {
+      "name": "Gunk Shot",
+      "type": "Poison",
+      "kind": "projectile",
+      "fx": "venom",
+      "vfx": "tar",
+      "pose": "spit",
+      "power": 1.4,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 420,
+      "energy": 100,
+      "status": {
+        "id": "poison",
+        "chance": 0.4
+      }
+    },
+    "cross_poison": {
+      "name": "Cross Poison",
+      "type": "Poison",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "venom",
+      "pose": "swipe",
+      "power": 1.05,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "status": {
+        "id": "poison",
+        "chance": 0.3
+      }
+    },
+    "toxic": {
+      "name": "Toxic",
+      "type": "Poison",
+      "kind": "projectile",
+      "fx": "venom",
+      "vfx": "venom",
+      "pose": "spit",
+      "power": 0.35,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 420,
+      "status": {
+        "id": "poison",
+        "chance": 0.95
+      }
+    },
+    "x_scissor": {
+      "name": "X-Scissor",
+      "type": "Bug",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "claw",
+      "pose": "swipe",
+      "power": 1.15,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1
+    },
+    "bug_buzz": {
+      "name": "Bug Buzz",
+      "type": "Bug",
+      "kind": "nova",
+      "fx": "pulse",
+      "vfx": "roar_wave",
+      "pose": "roar",
+      "power": 1.2,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 130
+    },
+    "megahorn": {
+      "name": "Megahorn",
+      "type": "Bug",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "horn",
+      "pose": "charge",
+      "power": 1.4,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "energy": 100,
+      "knockback": 34
+    },
+    "leech_life": {
+      "name": "Leech Life",
+      "type": "Bug",
+      "kind": "melee",
+      "fx": "sting",
+      "vfx": "fang_bug",
+      "pose": "bite",
+      "power": 1.1,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "heal": 0.25
+    },
+    "sticky_web": {
+      "name": "Sticky Web",
+      "type": "Bug",
+      "kind": "spray",
+      "fx": "dust",
+      "vfx": "web",
+      "pose": "spit",
+      "power": 0.65,
+      "range": 210,
+      "windup": 0.26,
+      "recover": 0.24,
+      "shots": 3,
+      "spread": 0.32,
+      "speed": 400,
+      "status": {
+        "id": "root",
+        "chance": 0.5
+      }
+    },
+    "moonblast": {
+      "name": "Moonblast",
+      "type": "Fairy",
+      "kind": "projectile",
+      "fx": "glimmer",
+      "vfx": "moon",
+      "pose": "cast",
+      "power": 1.25,
+      "range": 280,
+      "windup": 0.24,
+      "recover": 0.24,
+      "speed": 430
+    },
+    "dazzling_gleam": {
+      "name": "Dazzling Gleam",
+      "type": "Fairy",
+      "kind": "nova",
+      "fx": "glimmer",
+      "vfx": "sparkle",
+      "pose": "puff",
+      "power": 1.15,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 140
+    },
+    "play_rough": {
+      "name": "Play Rough",
+      "type": "Fairy",
+      "kind": "dash",
+      "fx": "glimmer",
+      "vfx": "star",
+      "pose": "charge",
+      "power": 1.2,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520
+    },
+    "draining_kiss": {
+      "name": "Draining Kiss",
+      "type": "Fairy",
+      "kind": "melee",
+      "fx": "glimmer",
+      "vfx": "heart",
+      "pose": "bite",
+      "power": 0.95,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "heal": 0.3
+    },
+    "moonlight": {
+      "name": "Moonlight",
+      "type": "Fairy",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "heal",
+      "pose": "puff",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "heal": 0.35,
+      "energy": 100
+    },
+    "hyper_beam": {
+      "name": "Hyper Beam",
+      "type": "Normal",
+      "kind": "beam",
+      "fx": "beam",
+      "vfx": "beam",
+      "pose": "roar",
+      "power": 1.6,
+      "range": 330,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100,
+      "knockback": 44
+    },
+    "giga_impact": {
+      "name": "Giga Impact",
+      "type": "Normal",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "impact",
+      "pose": "charge",
+      "power": 1.6,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 600,
+      "energy": 100,
+      "knockback": 46
+    },
+    "extreme_speed": {
+      "name": "Extreme Speed",
+      "type": "Normal",
+      "kind": "dash",
+      "fx": "gust",
+      "vfx": "star",
+      "pose": "charge",
+      "power": 1.15,
+      "range": 170,
+      "windup": 0.1,
+      "recover": 0.24,
+      "dash_speed": 680
+    },
+    "body_slam": {
+      "name": "Body Slam",
+      "type": "Normal",
+      "kind": "dash",
+      "fx": "slam",
+      "vfx": "impact",
+      "pose": "stomp",
+      "power": 1.1,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "knockback": 28,
+      "status": {
+        "id": "shock",
+        "chance": 0.25
+      }
+    },
+    "quick_attack": {
+      "name": "Quick Attack",
+      "type": "Normal",
+      "kind": "dash",
+      "fx": "gust",
+      "vfx": "impact",
+      "pose": "charge",
+      "power": 0.85,
+      "range": 170,
+      "windup": 0.12,
+      "recover": 0.24,
+      "dash_speed": 600
+    },
+    "swords_dance": {
+      "name": "Swords Dance",
+      "type": "Normal",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "buff",
+      "pose": "spin",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "stage": {
+        "stat": "atk",
+        "amount": 2,
+        "who": "self"
+      },
+      "energy": 100
+    },
+    "recover": {
+      "name": "Recover",
+      "type": "Normal",
+      "kind": "self",
+      "fx": "buff",
+      "vfx": "heal",
+      "pose": "puff",
+      "power": 0.0,
+      "range": 999,
+      "windup": 0.26,
+      "recover": 0.22,
+      "heal": 0.38,
+      "energy": 100
+    },
+    "hyper_voice": {
+      "name": "Hyper Voice",
+      "type": "Normal",
+      "kind": "nova",
+      "fx": "pulse",
+      "vfx": "roar_wave",
+      "pose": "roar",
+      "power": 1.2,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 145
+    },
+    "amber_prison": {
+      "name": "Amber Prison",
+      "type": "Rock",
+      "kind": "nova",
+      "fx": "rock",
+      "vfx": "amber",
+      "pose": "cast",
+      "power": 1.3,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 130,
+      "energy": 100,
+      "status": {
+        "id": "root",
+        "chance": 0.7
+      }
+    },
+    "cretaceous_meteor": {
+      "name": "Cretaceous Meteor",
+      "type": "Dragon",
+      "kind": "nova",
+      "fx": "fireball",
+      "vfx": "meteor",
+      "pose": "roar",
+      "power": 1.6,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 165,
+      "energy": 100,
+      "knockback": 45,
+      "status": {
+        "id": "burn",
+        "chance": 0.45
+      }
+    },
+    "fossil_fang": {
+      "name": "Fossil Fang",
+      "type": "Rock",
+      "kind": "melee",
+      "fx": "claw",
+      "vfx": "fang_dragon",
+      "pose": "bite",
+      "power": 1.2,
+      "range": 74,
+      "windup": 0.22,
+      "recover": 0.22,
+      "lunge": 0.24,
+      "impact": 0.1,
+      "knockback": 22
+    },
+    "tectonic_stomp": {
+      "name": "Tectonic Stomp",
+      "type": "Ground",
+      "kind": "nova",
+      "fx": "slam",
+      "vfx": "quake",
+      "pose": "stomp",
+      "power": 1.35,
+      "range": 130,
+      "windup": 0.36,
+      "recover": 0.3,
+      "radius": 145,
+      "energy": 100,
+      "knockback": 36
+    },
+    "cycad_storm": {
+      "name": "Cycad Storm",
+      "type": "Grass",
+      "kind": "spray",
+      "fx": "leaf",
+      "vfx": "leaf",
+      "pose": "flap",
+      "power": 1.25,
+      "range": 210,
+      "windup": 0.26,
+      "recover": 0.24,
+      "shots": 5,
+      "spread": 0.5,
+      "speed": 400,
+      "energy": 100
+    },
+    "glacier_crush": {
+      "name": "Glacier Crush",
+      "type": "Ice",
+      "kind": "dash",
+      "fx": "ice",
+      "vfx": "frost",
+      "pose": "charge",
+      "power": 1.35,
+      "range": 170,
+      "windup": 0.24,
+      "recover": 0.24,
+      "dash_speed": 520,
+      "energy": 100,
+      "knockback": 36
+    },
+    "amber_cataclysm": {
+      "name": "Amber Cataclysm",
+      "type": "Rock",
+      "kind": "nova",
+      "fx": "rock",
+      "vfx": "amber",
+      "pose": "roar",
+      "power": 1.5,
+      "range": 145,
+      "windup": 0.4,
+      "recover": 0.32,
+      "energy": 100,
+      "radius": 150,
+      "knockback": 34,
+      "status": {
+        "id": "root",
+        "chance": 0.7
+      },
+      "stage": {
+        "stat": "def",
+        "amount": 1,
+        "who": "self"
+      }
+    },
+    "permafrost_maul": {
+      "name": "Permafrost Maul",
+      "type": "Ice",
+      "kind": "dash",
+      "fx": "ice",
+      "vfx": "frost",
+      "pose": "bite",
+      "power": 1.5,
+      "range": 185,
+      "windup": 0.34,
+      "recover": 0.3,
+      "energy": 100,
+      "dash_speed": 560,
+      "knockback": 36,
+      "stage": {
+        "stat": "spd",
+        "amount": -1,
+        "who": "target"
+      }
+    },
+    "tempest_pinion": {
+      "name": "Tempest Pinion",
+      "type": "Electric",
+      "kind": "bolt",
+      "fx": "bolt",
+      "vfx": "lightning",
+      "pose": "flap",
+      "power": 1.5,
+      "range": 320,
+      "windup": 0.3,
+      "recover": 0.26,
+      "energy": 100,
+      "knockback": 28,
+      "status": {
+        "id": "shock",
+        "chance": 0.65
+      },
+      "stage": {
+        "stat": "spd",
+        "amount": 1,
+        "who": "self"
+      }
+    },
+    "solar_amber_dive": {
+      "name": "Solar Amber Dive",
+      "type": "Rock",
+      "kind": "dash",
+      "fx": "rock",
+      "vfx": "amber",
+      "pose": "dive",
+      "power": 1.55,
+      "range": 220,
+      "windup": 0.32,
+      "recover": 0.28,
+      "energy": 100,
+      "dash_speed": 640,
+      "knockback": 42,
+      "status": {
+        "id": "burn",
+        "chance": 0.5
+      }
+    },
+    "epoch_bloom": {
+      "name": "Epoch Bloom",
+      "type": "Fairy",
+      "kind": "nova",
+      "fx": "glimmer",
+      "vfx": "petal",
+      "pose": "cast",
+      "power": 1.45,
+      "range": 150,
+      "windup": 0.34,
+      "recover": 0.28,
+      "energy": 100,
+      "radius": 155,
+      "heal": 0.25,
+      "stage": {
+        "stat": "atk",
+        "amount": 1,
+        "who": "self"
+      }
+    },
+    "cataclysmic_triad": {
+      "name": "Cataclysmic Triad",
+      "type": "Rock",
+      "kind": "nova",
+      "fx": "rock",
+      "vfx": "meteor",
+      "pose": "roar",
+      "power": 1.65,
+      "range": 165,
+      "windup": 0.42,
+      "recover": 0.34,
+      "energy": 100,
+      "radius": 170,
+      "knockback": 46,
+      "status": {
+        "id": "root",
+        "chance": 0.6
+      }
+    },
+    "apex_convergence": {
+      "name": "Apex Convergence",
+      "type": "Dragon",
+      "kind": "beam",
+      "fx": "fireball",
+      "vfx": "dragon_burst",
+      "pose": "roar",
+      "power": 1.65,
+      "range": 350,
+      "windup": 0.38,
+      "recover": 0.32,
+      "energy": 100,
+      "knockback": 44,
+      "status": {
+        "id": "burn",
+        "chance": 0.5
+      }
+    },
+    "primordial_genesis": {
+      "name": "Primordial Genesis",
+      "type": "Dragon",
+      "kind": "nova",
+      "fx": "beam",
+      "vfx": "meteor",
+      "pose": "roar",
+      "power": 1.7,
+      "range": 170,
+      "windup": 0.42,
+      "recover": 0.34,
+      "energy": 100,
+      "radius": 175,
+      "knockback": 48
+    },
+    "psychic_fangs": {
+      "name": "Psychic Fangs",
+      "type": "Psychic",
+      "kind": "melee",
+      "power": 1.15,
+      "range": 95,
+      "windup": 0.24,
+      "recover": 0.3,
+      "breaks_guard": true,
+      "fx": "pulse",
+      "sfx": "hit",
+      "desc": "Giant psychic jaws clamp down and shatter barriers and guard stances.",
+      "vfx": "fang_psy"
+    },
+    "poison_fang": {
+      "name": "Poison Fang",
+      "type": "Poison",
+      "kind": "melee",
+      "power": 0.95,
+      "range": 90,
+      "windup": 0.22,
+      "recover": 0.28,
+      "status": {
+        "id": "poison",
+        "chance": 0.55
+      },
+      "fx": "shade",
+      "sfx": "hit",
+      "desc": "Toxic fanged bite that badly poisons the target.",
+      "vfx": "fang_poison"
+    },
+    "mystical_fire": {
+      "name": "Mystical Fire",
+      "type": "Fire",
+      "kind": "projectile",
+      "power": 1.05,
+      "range": 330,
+      "speed": 390,
+      "windup": 0.26,
+      "recover": 0.3,
+      "debuff": {
+        "stat": "atk",
+        "stages": -1,
+        "chance": 0.75
+      },
+      "fx": "fireball",
+      "sfx": "fire",
+      "desc": "A spiraling mystical flame that weakens the target's attack.",
+      "vfx": "ember"
+    },
+    "seed_bomb": {
+      "name": "Seed Bomb",
+      "type": "Grass",
+      "kind": "projectile",
+      "power": 1.1,
+      "range": 310,
+      "speed": 370,
+      "windup": 0.25,
+      "recover": 0.3,
+      "aoe": 65,
+      "fx": "leaf",
+      "sfx": "hit",
+      "desc": "Hurls an explosive barrage of hard-shelled seeds.",
+      "vfx": "leaf"
+    },
+    "crabhammer": {
+      "name": "Crabhammer",
+      "type": "Water",
+      "kind": "melee",
+      "power": 1.32,
+      "range": 98,
+      "windup": 0.3,
+      "recover": 0.36,
+      "crit_bonus": 0.25,
+      "fx": "jet",
+      "sfx": "heavy",
+      "desc": "A crushing hydro-pincer smash with a high critical-hit ratio.",
+      "vfx": "wave"
+    },
+    "icy_wind": {
+      "name": "Icy Wind",
+      "type": "Ice",
+      "kind": "wave",
+      "power": 0.85,
+      "range": 290,
+      "windup": 0.24,
+      "recover": 0.28,
+      "debuff": {
+        "stat": "spd",
+        "stages": -1,
+        "chance": 1.0
+      },
+      "fx": "ice",
+      "sfx": "ice",
+      "desc": "A sweeping gust of freezing wind that lowers enemy speed.",
+      "vfx": "frost"
+    },
+    "ingrain": {
+      "name": "Ingrain",
+      "type": "Grass",
+      "kind": "self",
+      "power": 0.0,
+      "range": 0,
+      "windup": 0.28,
+      "recover": 0.28,
+      "heal": 0.24,
+      "buff": {
+        "stat": "def",
+        "stages": 1
+      },
+      "fx": "leaf",
+      "sfx": "buff",
+      "desc": "Lays roots into the arena floor to restore HP and boost Defense.",
+      "vfx": "heal"
+    },
+    "dig": {
+      "name": "Dig",
+      "type": "Ground",
+      "kind": "dash",
+      "power": 1.15,
+      "range": 270,
+      "speed": 470,
+      "windup": 0.28,
+      "recover": 0.34,
+      "fx": "slam",
+      "sfx": "heavy",
+      "desc": "Burrows rapidly beneath the arena floor and erupts under the foe.",
+      "vfx": "rock"
+    },
+    "toxic_spikes": {
+      "name": "Toxic Spikes",
+      "type": "Poison",
+      "kind": "self",
+      "power": 0.0,
+      "range": 0,
+      "windup": 0.26,
+      "recover": 0.26,
+      "hazard": "toxic_spikes",
+      "fx": "shade",
+      "sfx": "buff",
+      "desc": "Scatters venomous spikes across the enemy side to poison switch-ins.",
+      "vfx": "poison"
+    },
+    "stealth_rock": {
+      "name": "Stealth Rock",
+      "type": "Rock",
+      "kind": "self",
+      "power": 0.0,
+      "range": 0,
+      "windup": 0.26,
+      "recover": 0.26,
+      "hazard": "stealth_rock",
+      "fx": "rock",
+      "sfx": "heavy",
+      "desc": "Lays jagged floating stones on the enemy side that damage switch-ins.",
+      "vfx": "rock"
+    },
+    "spikes": {
+      "name": "Spikes",
+      "type": "Ground",
+      "kind": "self",
+      "power": 0.0,
+      "range": 0,
+      "windup": 0.26,
+      "recover": 0.26,
+      "hazard": "spikes",
+      "fx": "slam",
+      "sfx": "hit",
+      "desc": "Scatters sharp caltrops across the enemy field to injure switch-ins.",
+      "vfx": "metal"
+    },
+    "tackle": {
+      "name": "Tackle",
+      "type": "Normal",
+      "kind": "melee",
+      "power": 1.0,
+      "range": 64,
+      "windup": 0.28,
+      "recover": 0.36,
+      "lunge": 0.22,
+      "knockback": 10,
+      "fx": "normal",
+      "vfx": "dust",
+      "sfx": "slam",
+      "pose": "strike",
+      "desc": "A full-body Normal-type charge that deals neutral damage."
+    },
+    "scratch": {
+      "name": "Scratch",
+      "type": "Normal",
+      "kind": "melee",
+      "power": 1.0,
+      "range": 64,
+      "windup": 0.26,
+      "recover": 0.34,
+      "lunge": 0.2,
+      "knockback": 8,
+      "fx": "normal",
+      "vfx": "claw",
+      "sfx": "claw",
+      "pose": "claw",
+      "desc": "Hard, pointed claws rake the target for neutral Normal-type damage."
+    },
+    "growl": {
+      "name": "Growl",
+      "type": "Normal",
+      "kind": "pulse",
+      "power": 0,
+      "range": 200,
+      "radius": 180,
+      "windup": 0.28,
+      "recover": 0.34,
+      "stage": {
+        "stat": "atk",
+        "amount": -1,
+        "who": "foe"
+      },
+      "fx": "normal",
+      "vfx": "ring",
+      "sfx": "click",
+      "pose": "cast",
+      "desc": "A sharp, endearing growl that lowers the target's Attack by 1 stage."
+    },
+    "tail_whip": {
+      "name": "Tail Whip",
+      "type": "Normal",
+      "kind": "pulse",
+      "power": 0,
+      "range": 200,
+      "radius": 180,
+      "windup": 0.28,
+      "recover": 0.34,
+      "stage": {
+        "stat": "def",
+        "amount": -1,
+        "who": "foe"
+      },
+      "fx": "normal",
+      "vfx": "ring",
+      "sfx": "click",
+      "pose": "cast",
+      "desc": "Wags its tail cutely to make the target lower its guard, reducing Defense by 1 stage."
+    }
+  },
+  "traits": {
+    "_comment": "Passive traits for critters whose card has only keywords. kind: absorb (heal when hit by a type), thorns (damage melee attackers), intimidate (lower nearest enemy's stat at start), last_stand (stat up once below an HP share), stage_start (own stat at start), weather (set the weather at start), immune (no damage from a type).",
+    "soak_skin": {
+      "name": "Soak Skin",
+      "kind": "absorb",
+      "type": "Water",
+      "text": "Water attacks heal it instead."
+    },
+    "tailwind": {
+      "name": "Tailwind",
+      "kind": "stage_start",
+      "stat": "spd",
+      "amount": 1,
+      "text": "Starts battles with +1 Speed."
+    },
+    "bramble_coat": {
+      "name": "Bramble Coat",
+      "kind": "thorns",
+      "damage": 1,
+      "text": "Melee attackers take 1 damage."
+    },
+    "unnerve": {
+      "name": "Unnerve",
+      "kind": "intimidate",
+      "stat": "atk",
+      "amount": -1,
+      "text": "At the start, lowers the nearest enemy's Attack."
+    },
+    "rough_coral": {
+      "name": "Rough Coral",
+      "kind": "thorns",
+      "damage": 2,
+      "text": "Melee attackers take 2 damage."
+    },
+    "blaze_heart": {
+      "name": "Blaze Heart",
+      "kind": "last_stand",
+      "below": 0.35,
+      "stat": "atk",
+      "amount": 2,
+      "text": "Below 35% Health: +2 Attack."
+    },
+    "sky_sovereign": {
+      "name": "Sky Sovereign",
+      "kind": "immune",
+      "type": "Rock",
+      "text": "Takes no damage from Rock attacks."
+    },
+    "tide_bringer": {
+      "name": "Tide Bringer",
+      "kind": "weather",
+      "weather": "rain",
+      "text": "Brings rain at the start of battle."
+    },
+    "dust_bringer": {
+      "name": "Dust Bringer",
+      "kind": "weather",
+      "weather": "sandstorm",
+      "text": "Whips up a sandstorm at the start of battle."
+    },
+    "storm_bringer": {
+      "name": "Storm Bringer",
+      "kind": "weather",
+      "weather": "storm",
+      "text": "Calls a thunderstorm at the start of battle."
+    },
+    "kiln_heart": {
+      "name": "Kiln Heart",
+      "kind": "primal",
+      "weather": "sun",
+      "text": "Brings harsh sun. +1 Attack whenever an enemy is Burned."
+    },
+    "vigil": {
+      "name": "Vigil",
+      "kind": "primal",
+      "weather": "fog",
+      "revive_share": 0.3,
+      "text": "Brings fog. The first ally to faint returns at 30% Health."
+    },
+    "overcast": {
+      "name": "Overcast",
+      "kind": "primal",
+      "weather": "storm",
+      "electric_speed": 0.8,
+      "text": "Brings a thunderstorm. Allied Electric critters attack 20% faster."
+    },
+    "bulwark": {
+      "name": "Bulwark",
+      "kind": "primal",
+      "weather": "sandstorm",
+      "guard_regen": 2.0,
+      "text": "Brings a sandstorm. Starts with Barrier; its Guard refills twice as fast."
+    },
+    "undertow": {
+      "name": "Undertow",
+      "kind": "primal",
+      "weather": "rain",
+      "enemy_speed": 0.85,
+      "heal_every": 3.0,
+      "text": "Brings rain. Enemies move 15% slower; allied Water critters heal 1 every 3 s."
+    },
+    "first_resonance": {
+      "name": "First Resonance",
+      "kind": "primal",
+      "weather": "",
+      "text": "Your golden critters get +1/+1 at the start of battle."
+    },
+    "deep_roots": {
+      "name": "Deep Roots",
+      "kind": "primal",
+      "weather": "",
+      "heal_every": 2.0,
+      "heal_radius": 120,
+      "text": "Can't be knocked back, Rooted or Feared. Nearby allies heal 1 every 2 s."
+    },
+    "mirror": {
+      "name": "Mirror",
+      "kind": "primal",
+      "weather": "",
+      "text": "Copies the strongest enemy's signature move at the start of battle."
+    },
+    "eclipse": {
+      "name": "Eclipse",
+      "kind": "primal",
+      "weather": "",
+      "dodge_bonus": 0.2,
+      "text": "The arena darkens; its side gets +20% dodge and enemy shots lose their homing."
+    },
+    "fire_within": {
+      "name": "Fire Within",
+      "kind": "boost",
+      "type": "Fire",
+      "mult": 1.5,
+      "below": 0.34,
+      "text": "Below 1/3 Health, Fire moves hit 50% harder."
+    },
+    "undercurrent": {
+      "name": "Undercurrent",
+      "kind": "boost",
+      "type": "Water",
+      "mult": 1.5,
+      "below": 0.34,
+      "text": "Below 1/3 Health, Water moves hit 50% harder."
+    },
+    "wildgrowth": {
+      "name": "Wildgrowth",
+      "kind": "boost",
+      "type": "Grass",
+      "mult": 1.5,
+      "below": 0.34,
+      "text": "Below 1/3 Health, Grass moves hit 50% harder."
+    },
+    "hive_mind": {
+      "name": "Hive Mind",
+      "kind": "boost",
+      "type": "Bug",
+      "mult": 1.5,
+      "below": 0.34,
+      "text": "Below 1/3 Health, Bug moves hit 50% harder."
+    },
+    "static_fur": {
+      "name": "Static Fur",
+      "kind": "thorns",
+      "damage": 0,
+      "status": "shock",
+      "chance": 0.3,
+      "text": "Melee attackers may be Shocked."
+    },
+    "ember_hide": {
+      "name": "Ember Hide",
+      "kind": "thorns",
+      "damage": 0,
+      "status": "burn",
+      "chance": 0.3,
+      "text": "Melee attackers may be Burned."
+    },
+    "toxic_spines": {
+      "name": "Toxic Spines",
+      "kind": "thorns",
+      "damage": 0,
+      "status": "poison",
+      "chance": 0.3,
+      "text": "Melee attackers may be Poisoned."
+    },
+    "chill_hide": {
+      "name": "Chill Hide",
+      "kind": "thorns",
+      "damage": 0,
+      "status": "root",
+      "chance": 0.3,
+      "text": "Melee attackers may be Rooted by frost."
+    },
+    "fluff_spores": {
+      "name": "Drowsy Spores",
+      "kind": "thorns",
+      "damage": 0,
+      "status": "sleep",
+      "chance": 0.2,
+      "text": "Melee attackers may fall Asleep."
+    },
+    "night_owl": {
+      "name": "Night Owl",
+      "kind": "status_immune",
+      "statuses": [
+        "sleep"
+      ],
+      "text": "Can't fall Asleep."
+    },
+    "fearless": {
+      "name": "Fearless",
+      "kind": "status_immune",
+      "statuses": [
+        "fear",
+        "daze"
+      ],
+      "text": "Can't be Feared or Dazed."
+    },
+    "thick_scales": {
+      "name": "Thick Scales",
+      "kind": "status_immune",
+      "statuses": [
+        "burn",
+        "poison"
+      ],
+      "text": "Can't be Burned or Poisoned."
+    },
+    "stonewill": {
+      "name": "Stonewill",
+      "kind": "sturdy",
+      "above": 0.5,
+      "text": "From over half Health, survives one knockout blow with 1 HP."
+    },
+    "early_riser": {
+      "name": "Early Riser",
+      "kind": "energy_start",
+      "amount": 50,
+      "text": "Starts battles with half a special-move meter."
+    },
+    "regrowth": {
+      "name": "Regrowth",
+      "kind": "regen",
+      "amount": 1,
+      "every": 4.0,
+      "text": "Heals 1 HP every 4 seconds."
+    },
+    "ember_eater": {
+      "name": "Ember Eater",
+      "kind": "absorb",
+      "type": "Fire",
+      "text": "Fire attacks heal it instead."
+    },
+    "leaf_eater": {
+      "name": "Leaf Eater",
+      "kind": "absorb",
+      "type": "Grass",
+      "text": "Grass attacks heal it instead."
+    },
+    "grounded": {
+      "name": "Grounded",
+      "kind": "immune",
+      "type": "Electric",
+      "text": "Takes no damage from Electric attacks."
+    },
+    "hover": {
+      "name": "Hover",
+      "kind": "immune",
+      "type": "Ground",
+      "text": "Floats: takes no damage from Ground attacks."
+    },
+    "crushing_bite": {
+      "name": "Crushing Bite",
+      "kind": "boost",
+      "poses": [
+        "bite"
+      ],
+      "mult": 1.3,
+      "text": "Biting moves hit 30% harder."
+    },
+    "war_cry": {
+      "name": "War Cry",
+      "kind": "boost",
+      "poses": [
+        "roar"
+      ],
+      "mult": 1.3,
+      "text": "Roaring moves hit 30% harder."
+    },
+    "heavy_step": {
+      "name": "Heavy Step",
+      "kind": "boost",
+      "poses": [
+        "stomp"
+      ],
+      "mult": 1.3,
+      "text": "Stomping moves hit 30% harder."
+    },
+    "sharp_claws": {
+      "name": "Sharp Claws",
+      "kind": "boost",
+      "kinds": [
+        "melee",
+        "dash"
+      ],
+      "mult": 1.15,
+      "text": "Melee and dash moves hit 15% harder."
+    },
+    "venom_fang": {
+      "name": "Venom Fang",
+      "kind": "hit_status",
+      "poses": [
+        "bite"
+      ],
+      "status": "poison",
+      "chance": 0.3,
+      "text": "Biting moves may Poison."
+    },
+    "sun_bather": {
+      "name": "Sun Bather",
+      "kind": "boost",
+      "weather": "sun",
+      "mult": 1.3,
+      "text": "In harsh sun, hits 30% harder."
+    },
+    "rain_rider": {
+      "name": "Rain Rider",
+      "kind": "boost",
+      "weather": "rain",
+      "mult": 1.3,
+      "text": "In rain, hits 30% harder."
+    },
+    "sand_skin": {
+      "name": "Sand Skin",
+      "kind": "boost",
+      "weather": "sandstorm",
+      "mult": 1.3,
+      "text": "In a sandstorm, hits 30% harder."
+    },
+    "snow_coat": {
+      "name": "Snow Coat",
+      "kind": "boost",
+      "weather": "snow",
+      "mult": 1.3,
+      "text": "In snow, hits 30% harder."
+    },
+    "finisher": {
+      "name": "Finisher",
+      "kind": "boost",
+      "foe_below": 0.5,
+      "mult": 1.4,
+      "text": "Hits 40% harder against foes below half Health."
+    },
+    "swift_start": {
+      "name": "Swift Start",
+      "kind": "stage_start",
+      "stat": "spd",
+      "amount": 1,
+      "text": "Starts battles with +1 Speed."
+    },
+    "menace": {
+      "name": "Menace",
+      "kind": "intimidate",
+      "stat": "def",
+      "amount": -1,
+      "text": "At the start, lowers the nearest enemy's Defense."
+    },
+    "snowfall": {
+      "name": "Snowfall",
+      "kind": "weather",
+      "weather": "snow",
+      "text": "Brings snow at the start of battle."
+    },
+    "sunrise": {
+      "name": "Sunrise",
+      "kind": "weather",
+      "weather": "sun",
+      "text": "Brings harsh sun at the start of battle."
+    },
+    "tyrant_crown": {
+      "name": "Tyrant's Crown",
+      "parts": [
+        {
+          "kind": "intimidate",
+          "stat": "atk",
+          "amount": -1
+        },
+        {
+          "kind": "boost",
+          "poses": [
+            "bite"
+          ],
+          "mult": 1.3
+        }
+      ],
+      "text": "Unique. Lowers the nearest foe's Attack at the start; biting moves hit 30% harder."
+    },
+    "blood_in_water": {
+      "name": "Blood in the Water",
+      "parts": [
+        {
+          "kind": "stage_start",
+          "stat": "spd",
+          "amount": 1
+        },
+        {
+          "kind": "boost",
+          "foe_below": 0.5,
+          "mult": 1.4
+        }
+      ],
+      "text": "Unique. +1 Speed at the start; hits 40% harder against foes below half Health."
+    },
+    "living_grove": {
+      "name": "Living Grove",
+      "parts": [
+        {
+          "kind": "regen",
+          "amount": 1,
+          "every": 3.0
+        },
+        {
+          "kind": "thorns",
+          "damage": 1
+        }
+      ],
+      "text": "Unique. Heals 1 HP every 3 s; melee attackers take 1 damage from its thorns."
+    },
+    "amber_eternity": {
+      "name": "Amber Eternity",
+      "parts": [
+        {
+          "kind": "barrier_start"
+        },
+        {
+          "kind": "regen",
+          "amount": 1,
+          "every": 4.0
+        },
+        {
+          "kind": "status_immune",
+          "statuses": [
+            "burn",
+            "poison",
+            "root"
+          ]
+        }
+      ],
+      "text": "Unique. Starts sealed in a Barrier, heals 1 HP every 4 s and can't be Burned, Poisoned or Rooted."
+    },
+    "glacial_heart": {
+      "name": "Glacial Heart",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "snow"
+        },
+        {
+          "kind": "boost",
+          "type": "Ice",
+          "mult": 1.3
+        },
+        {
+          "kind": "status_immune",
+          "statuses": [
+            "root",
+            "burn"
+          ]
+        }
+      ],
+      "text": "Unique. Brings snow; Ice moves hit 30% harder and it can't be Rooted or Burned."
+    },
+    "storm_crown": {
+      "name": "Storm Crown",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "storm"
+        },
+        {
+          "kind": "boost",
+          "type": "Electric",
+          "mult": 1.3
+        },
+        {
+          "kind": "immune",
+          "type": "Ground"
+        }
+      ],
+      "text": "Unique. Calls a thunderstorm; Electric moves hit 30% harder and it floats over Ground attacks."
+    },
+    "stratosphere": {
+      "name": "Stratosphere",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "clear"
+        },
+        {
+          "kind": "immune",
+          "type": "Ground"
+        },
+        {
+          "kind": "ascend",
+          "form": "zenithar_ascended",
+          "item": "zenith_shard",
+          "delay": 3.0
+        }
+      ],
+      "text": "Unique. Clears the weather, floats over Ground attacks, and holding a Zenith Shard it Ascends a few seconds into battle."
+    },
+    "ozone_reign": {
+      "name": "Ozone Reign",
+      "parts": [
+        {
+          "kind": "boost",
+          "type": "Flying",
+          "mult": 1.3
+        },
+        {
+          "kind": "boost",
+          "type": "Dragon",
+          "mult": 1.3
+        },
+        {
+          "kind": "stage_start",
+          "stat": "spd",
+          "amount": 1
+        }
+      ],
+      "text": "Unique (Ascended form). Flying and Dragon moves hit 30% harder; starts with +1 Speed."
+    },
+    "extinction_event": {
+      "name": "Extinction Event",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "sun"
+        },
+        {
+          "kind": "sturdy",
+          "above": 0.5
+        },
+        {
+          "kind": "boost",
+          "foe_below": 0.5,
+          "mult": 1.3
+        }
+      ],
+      "text": "Unique. Brings harsh sun, survives one knockout blow, and hits 30% harder against weakened foes."
+    },
+    "primordial_soup": {
+      "name": "Primordial Soup",
+      "parts": [
+        {
+          "kind": "absorb",
+          "type": "Water"
+        },
+        {
+          "kind": "regen",
+          "amount": 1,
+          "every": 3.0
+        },
+        {
+          "kind": "status_immune",
+          "statuses": [
+            "burn",
+            "poison",
+            "sleep",
+            "shock",
+            "root",
+            "daze",
+            "fear"
+          ]
+        }
+      ],
+      "text": "Unique. Water attacks heal it, it heals 1 HP every 3 s, and no status can touch it."
+    },
+    "living_memory": {
+      "name": "Living Memory",
+      "parts": [
+        {
+          "kind": "barrier_start"
+        },
+        {
+          "kind": "status_immune",
+          "statuses": [
+            "daze",
+            "sleep"
+          ]
+        },
+        {
+          "kind": "boost",
+          "type": "Psychic",
+          "mult": 1.3
+        }
+      ],
+      "text": "Unique. Starts behind a shimmering barrier, can't be Dazed or put to Sleep, and its Psychic moves hit 30% harder."
+    },
+    "amber_sky": {
+      "name": "Amber Sky",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "sun"
+        },
+        {
+          "kind": "boost",
+          "type": "Rock",
+          "mult": 1.3
+        },
+        {
+          "kind": "boost",
+          "type": "Dragon",
+          "mult": 1.3
+        },
+        {
+          "kind": "immune",
+          "type": "Ground"
+        }
+      ],
+      "text": "Unique. Calls harsh prehistoric sun, boosts Rock and Dragon moves by 30%, and floats over Ground attacks."
+    },
+    "amber_oracle": {
+      "name": "Amber Oracle",
+      "parts": [
+        {
+          "kind": "barrier_start"
+        },
+        {
+          "kind": "boost",
+          "type": "Fairy",
+          "mult": 1.3
+        },
+        {
+          "kind": "boost",
+          "type": "Grass",
+          "mult": 1.3
+        },
+        {
+          "kind": "status_immune",
+          "statuses": [
+            "daze",
+            "sleep"
+          ]
+        }
+      ],
+      "text": "Unique. Starts sealed in an amber Barrier, boosts Fairy and Grass moves by 30%, and resists Daze and Sleep."
+    },
+    "tri_resonance": {
+      "name": "Tri-Resonance",
+      "parts": [
+        {
+          "kind": "barrier_start"
+        },
+        {
+          "kind": "boost",
+          "type": "Rock",
+          "mult": 1.3
+        },
+        {
+          "kind": "boost",
+          "type": "Dragon",
+          "mult": 1.3
+        },
+        {
+          "kind": "regen",
+          "amount": 2,
+          "every": 4.0
+        }
+      ],
+      "text": "Triple Fusion trait. Starts with a Barrier, regenerates HP, and boosts Rock and Dragon moves by 30%."
+    },
+    "triple_apex": {
+      "name": "Triple Apex",
+      "parts": [
+        {
+          "kind": "stage_start",
+          "stat": "atk",
+          "amount": 1
+        },
+        {
+          "kind": "stage_start",
+          "stat": "spd",
+          "amount": 1
+        },
+        {
+          "kind": "boost",
+          "type": "Fire",
+          "mult": 1.25
+        }
+      ],
+      "text": "Triple Fusion trait. Enters with +1 Attack & +1 Speed and boosts Fire moves by 25%."
+    },
+    "overgrow": {
+      "name": "Overgrow",
+      "kind": "boost",
+      "type": "Grass",
+      "below": 0.35,
+      "mult": 1.45,
+      "text": "Powers up Grass-type moves when HP is low."
+    },
+    "blaze": {
+      "name": "Blaze",
+      "kind": "boost",
+      "type": "Fire",
+      "below": 0.35,
+      "mult": 1.45,
+      "text": "Powers up Fire-type moves when HP is low."
+    },
+    "torrent": {
+      "name": "Torrent",
+      "kind": "boost",
+      "type": "Water",
+      "below": 0.35,
+      "mult": 1.45,
+      "text": "Powers up Water-type moves when HP is low."
+    },
+    "swarm": {
+      "name": "Swarm",
+      "kind": "boost",
+      "type": "Bug",
+      "below": 0.35,
+      "mult": 1.45,
+      "text": "Powers up Bug-type moves when HP is low."
+    },
+    "drought": {
+      "name": "Drought",
+      "kind": "weather",
+      "weather": "sun",
+      "text": "Turns the sunlight harsh when entering battle."
+    },
+    "drizzle": {
+      "name": "Drizzle",
+      "kind": "weather",
+      "weather": "rain",
+      "text": "Summons rain when entering battle."
+    },
+    "sand_stream": {
+      "name": "Sand Stream",
+      "kind": "weather",
+      "weather": "sandstorm",
+      "text": "Summons a sandstorm when entering battle."
+    },
+    "snow_warning": {
+      "name": "Snow Warning",
+      "kind": "weather",
+      "weather": "snow",
+      "text": "Summons snow when entering battle."
+    },
+    "desolate_land": {
+      "name": "Desolate Land",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "desolate_land"
+        },
+        {
+          "kind": "immune",
+          "type": "Water"
+        },
+        {
+          "kind": "boost",
+          "type": "Fire",
+          "mult": 1.3
+        }
+      ],
+      "text": "Intense sunlight nullifies Water moves and boosts Fire attacks."
+    },
+    "primordial_sea": {
+      "name": "Primordial Sea",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "primordial_sea"
+        },
+        {
+          "kind": "immune",
+          "type": "Fire"
+        },
+        {
+          "kind": "boost",
+          "type": "Water",
+          "mult": 1.3
+        }
+      ],
+      "text": "Heavy rain nullifies Fire moves and boosts Water attacks."
+    },
+    "delta_stream": {
+      "name": "Delta Stream",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "delta_stream"
+        },
+        {
+          "kind": "dmg_taken_mult",
+          "types": [
+            "Electric",
+            "Ice",
+            "Rock"
+          ],
+          "mult": 0.65
+        },
+        {
+          "kind": "boost",
+          "type": "Dragon",
+          "mult": 1.25
+        }
+      ],
+      "text": "Mysterious winds shield against Ice, Rock, and Electric attacks."
+    },
+    "air_lock": {
+      "name": "Air Lock",
+      "parts": [
+        {
+          "kind": "weather",
+          "weather": "clear"
+        },
+        {
+          "kind": "boost",
+          "type": "Dragon",
+          "mult": 1.2
+        }
+      ],
+      "text": "Eliminates weather effects and empowers Dragon attacks."
+    },
+    "chlorophyll": {
+      "name": "Chlorophyll",
+      "kind": "stage_start",
+      "stat": "spd",
+      "amount": 2,
+      "weather": "sun",
+      "text": "Boosts Speed sharply in harsh sunlight."
+    },
+    "solar_power": {
+      "name": "Solar Power",
+      "kind": "boost",
+      "weather": "sun",
+      "mult": 1.35,
+      "text": "Boosts offensive power in harsh sunlight."
+    },
+    "swift_swim": {
+      "name": "Swift Swim",
+      "kind": "stage_start",
+      "stat": "spd",
+      "amount": 2,
+      "weather": "rain",
+      "text": "Boosts Speed sharply in rain."
+    },
+    "rain_dish": {
+      "name": "Rain Dish",
+      "kind": "regen",
+      "every": 4.0,
+      "amount": 4,
+      "weather": "rain",
+      "text": "Gradually regains HP in rain."
+    },
+    "sand_veil": {
+      "name": "Sand Veil",
+      "kind": "boost",
+      "mult": 1.0,
+      "dodge_bonus": 0.14,
+      "weather": "sandstorm",
+      "text": "Boosts evasion in a sandstorm."
+    },
+    "sand_force": {
+      "name": "Sand Force",
+      "kind": "boost",
+      "weather": "sandstorm",
+      "mult": 1.3,
+      "text": "Boosts Rock, Ground, and Steel power in a sandstorm."
+    },
+    "sand_rush": {
+      "name": "Sand Rush",
+      "kind": "stage_start",
+      "stat": "spd",
+      "amount": 2,
+      "weather": "sandstorm",
+      "text": "Boosts Speed sharply in a sandstorm."
+    },
+    "slush_rush": {
+      "name": "Slush Rush",
+      "kind": "stage_start",
+      "stat": "spd",
+      "amount": 2,
+      "weather": "snow",
+      "text": "Boosts Speed sharply in snow."
+    },
+    "harvest": {
+      "name": "Harvest",
+      "kind": "regen",
+      "every": 4.5,
+      "amount": 5,
+      "text": "Periodically restores HP by harvesting berries."
+    },
+    "hydration": {
+      "name": "Hydration",
+      "kind": "status_immune",
+      "statuses": [
+        "burn",
+        "poison",
+        "shock",
+        "sleep"
+      ],
+      "text": "Moisture shields the Pokémon from status ailments."
+    },
+    "levitate": {
+      "name": "Levitate",
+      "kind": "immune",
+      "type": "Ground",
+      "text": "Gives full immunity to Ground-type moves."
+    },
+    "water_absorb": {
+      "name": "Water Absorb",
+      "kind": "absorb",
+      "type": "Water",
+      "text": "Restores HP if hit by a Water-type move."
+    },
+    "storm_drain": {
+      "name": "Storm Drain",
+      "kind": "absorb",
+      "type": "Water",
+      "text": "Draws in Water-type moves to restore HP."
+    },
+    "lightning_rod": {
+      "name": "Lightning Rod",
+      "kind": "absorb",
+      "type": "Electric",
+      "text": "Draws in Electric-type moves to restore HP."
+    },
+    "volt_absorb": {
+      "name": "Volt Absorb",
+      "kind": "absorb",
+      "type": "Electric",
+      "text": "Restores HP if hit by an Electric-type move."
+    },
+    "flash_fire": {
+      "name": "Flash Fire",
+      "kind": "absorb",
+      "type": "Fire",
+      "text": "Absorbs Fire-type moves to restore HP."
+    },
+    "sap_sipper": {
+      "name": "Sap Sipper",
+      "kind": "absorb",
+      "type": "Grass",
+      "text": "Absorbs Grass-type moves to restore HP."
+    },
+    "soundproof": {
+      "name": "Soundproof",
+      "kind": "dmg_taken_mult",
+      "types": [
+        "Normal",
+        "Fairy"
+      ],
+      "mult": 0.7,
+      "text": "Gives strong resistance against sound and shock waves."
+    },
+    "strong_jaw": {
+      "name": "Strong Jaw",
+      "kind": "boost",
+      "poses": [
+        "jaws"
+      ],
+      "mult": 1.35,
+      "text": "Boosts the power of biting moves by 35%."
+    },
+    "tough_claws": {
+      "name": "Tough Claws",
+      "kind": "boost",
+      "kinds": [
+        "melee",
+        "dash"
+      ],
+      "mult": 1.3,
+      "text": "Boosts the power of contact moves by 30%."
+    },
+    "mega_launcher": {
+      "name": "Mega Launcher",
+      "kind": "boost",
+      "kinds": [
+        "projectile",
+        "beam",
+        "pulse"
+      ],
+      "mult": 1.35,
+      "text": "Powers up aura, beam, and pulse moves by 35%."
+    },
+    "sheer_force": {
+      "name": "Sheer Force",
+      "kind": "boost",
+      "mult": 1.25,
+      "text": "Boosts raw move power by 25%."
+    },
+    "mold_breaker": {
+      "name": "Mold Breaker",
+      "kind": "boost",
+      "mult": 1.2,
+      "text": "Strikes through enemy defenses with 20% extra force."
+    },
+    "refrigerate": {
+      "name": "Refrigerate",
+      "kind": "boost",
+      "type": "Ice",
+      "mult": 1.3,
+      "text": "Supercharges Ice-type attacks by 30%."
+    },
+    "aerilate": {
+      "name": "Aerilate",
+      "kind": "boost",
+      "type": "Flying",
+      "mult": 1.3,
+      "text": "Supercharges Flying-type attacks by 30%."
+    },
+    "pixilate": {
+      "name": "Pixilate",
+      "kind": "boost",
+      "type": "Fairy",
+      "mult": 1.3,
+      "text": "Supercharges Fairy-type attacks by 30%."
+    },
+    "rock_head": {
+      "name": "Rock Head",
+      "kind": "dmg_taken_mult",
+      "mult": 0.85,
+      "text": "Hardened cranium reduces incoming impact damage."
+    },
+    "technician": {
+      "name": "Technician",
+      "kind": "boost",
+      "mult": 1.25,
+      "text": "Powers up swift and tactical moves by 25%."
+    },
+    "adaptability": {
+      "name": "Adaptability",
+      "kind": "boost",
+      "mult": 1.3,
+      "text": "Powers up same-type attacks dramatically."
+    },
+    "huge_power": {
+      "name": "Huge Power",
+      "kind": "boost",
+      "kinds": [
+        "melee",
+        "dash"
+      ],
+      "mult": 1.5,
+      "text": "Greatly boosts the power of physical attacks."
+    },
+    "guts": {
+      "name": "Guts",
+      "kind": "status_atk",
+      "mult": 1.45,
+      "text": "Boosts Attack by 45% when afflicted with a status condition."
+    },
+    "moxie": {
+      "name": "Moxie",
+      "kind": "on_ko_stage",
+      "stat": "atk",
+      "stages": 1,
+      "text": "Boosts Attack every time this Pokémon knocks out a foe."
+    },
+    "speed_boost": {
+      "name": "Speed Boost",
+      "kind": "periodic_stage",
+      "every": 4.5,
+      "stat": "spd",
+      "stages": 1,
+      "text": "Gradually raises Speed throughout battle."
+    },
+    "intimidate": {
+      "name": "Intimidate",
+      "kind": "intimidate",
+      "stat": "atk",
+      "amount": -1,
+      "text": "Lowers the Attack of opposing Pokémon on entry."
+    },
+    "sturdy": {
+      "name": "Sturdy",
+      "kind": "sturdy",
+      "above": 0.5,
+      "text": "Cannot be knocked out in a single hit from high HP."
+    },
+    "thick_fat": {
+      "name": "Thick Fat",
+      "kind": "dmg_taken_mult",
+      "types": [
+        "Fire",
+        "Ice"
+      ],
+      "mult": 0.5,
+      "text": "Halves damage taken from Fire- and Ice-type moves."
+    },
+    "multiscale": {
+      "name": "Multiscale",
+      "kind": "full_hp_halve",
+      "text": "Halves damage taken when HP is full."
+    },
+    "wonder_guard": {
+      "name": "Wonder Guard",
+      "kind": "wonder_guard",
+      "text": "Only super-effective moves can hit this Pokémon."
+    },
+    "battle_armor": {
+      "name": "Battle Armor",
+      "kind": "dmg_taken_mult",
+      "mult": 0.82,
+      "text": "Hard armor protects against critical strikes and reduces damage."
+    },
+    "shell_armor": {
+      "name": "Shell Armor",
+      "kind": "dmg_taken_mult",
+      "mult": 0.82,
+      "text": "A hard shell blocks critical hits and cushions blows."
+    },
+    "solid_rock": {
+      "name": "Solid Rock",
+      "kind": "dmg_taken_mult",
+      "mult": 0.8,
+      "text": "Reduces the power of heavy attacks taken."
+    },
+    "suction_cups": {
+      "name": "Suction Cups",
+      "kind": "status_immune",
+      "statuses": [
+        "fear",
+        "root"
+      ],
+      "text": "Anchors firmly to the ground, resisting displacement and fear."
+    },
+    "weak_armor": {
+      "name": "Weak Armor",
+      "kind": "last_stand",
+      "below": 0.55,
+      "stat": "spd",
+      "amount": 2,
+      "text": "Sheds armor under pressure to sharply raise Speed."
+    },
+    "shed_skin": {
+      "name": "Shed Skin",
+      "kind": "status_immune",
+      "statuses": [
+        "poison",
+        "burn",
+        "shock"
+      ],
+      "text": "Sheds its skin to shrug off status ailments."
+    },
+    "regenerator": {
+      "name": "Regenerator",
+      "kind": "regen",
+      "every": 4.0,
+      "amount": 5,
+      "text": "Steadily restores HP over the course of battle."
+    },
+    "clear_body": {
+      "name": "Clear Body",
+      "kind": "status_immune",
+      "statuses": [
+        "fear",
+        "root"
+      ],
+      "text": "Prevents other Pokémon from lowering its resolve."
+    },
+    "inner_focus": {
+      "name": "Inner Focus",
+      "kind": "status_immune",
+      "statuses": [
+        "fear",
+        "sleep"
+      ],
+      "text": "Intense focus prevents flinching and fear."
+    },
+    "pressure": {
+      "name": "Pressure",
+      "kind": "intimidate",
+      "stat": "atk",
+      "amount": -1,
+      "text": "Unnerves opposing Pokémon with an intimidating aura."
+    },
+    "rough_skin": {
+      "name": "Rough Skin",
+      "kind": "thorns",
+      "damage": 4,
+      "text": "Inflicts recoil damage on attackers that make contact."
+    },
+    "iron_barbs": {
+      "name": "Iron Barbs",
+      "kind": "thorns",
+      "damage": 5,
+      "text": "Inflicts sharp recoil damage on contact attackers."
+    },
+    "static": {
+      "name": "Static",
+      "kind": "thorns",
+      "damage": 2,
+      "status": "shock",
+      "chance": 0.35,
+      "text": "Contact with this Pokémon may cause paralysis."
+    },
+    "flame_body": {
+      "name": "Flame Body",
+      "kind": "thorns",
+      "damage": 2,
+      "status": "burn",
+      "chance": 0.35,
+      "text": "Contact with this Pokémon may burn the attacker."
+    },
+    "poison_point": {
+      "name": "Poison Point",
+      "kind": "thorns",
+      "damage": 2,
+      "status": "poison",
+      "chance": 0.35,
+      "text": "Contact with this Pokémon may poison the attacker."
+    },
+    "effect_spore": {
+      "name": "Effect Spore",
+      "kind": "thorns",
+      "damage": 1,
+      "status": "sleep",
+      "chance": 0.3,
+      "text": "Contact may scatter spores that induce sleep."
+    },
+    "cursed_body": {
+      "name": "Cursed Body",
+      "kind": "thorns",
+      "damage": 2,
+      "status": "fear",
+      "chance": 0.3,
+      "text": "May rattle and fear attackers that make contact."
+    }
+  },
+  "primal": {
+    "_comment": "Primals: tier 7 ('P'), Story-only, one per team, never tripled. Boss units are drawn at 'boss_scale'.",
+    "boss_scale": 1.0,
+    "team_scale": 0.62,
+    "forced_misfire": 0.06,
+    "hazard": {
+      "every": 3.0,
+      "count": 3,
+      "delay": 1.0,
+      "radius": 34,
+      "damage": 2
+    }
+  },
+  "events_note": "New sim events for Story: mark_warn, mark_strike, line, trail, wall, wave, chorus, phase, objective",
+  "styles": {
+    "_comment": "Battle styles: multipliers on the AI's choices. interval = time between attacks, dodge/guard = reaction chances, range = preferred distance for ranged moves, approach = move speed toward the target. dodge_cost = energy spent per dodge. block = share of damage a guarded hit removes (default guard.block).",
+    "order": [
+      "fight",
+      "dodge",
+      "guard",
+      "balanced",
+      "keep_away"
+    ],
+    "cooldown": 2.0,
+    "bond_bonus": 2,
+    "fight": {
+      "name": "Fight",
+      "interval": 0.72,
+      "dodge": 0.5,
+      "guard": 0.35,
+      "range": 0.85,
+      "approach": 1.15,
+      "color": "#ff6b4a"
+    },
+    "dodge": {
+      "name": "Dodge",
+      "interval": 1.2,
+      "dodge": 2.2,
+      "guard": 0.6,
+      "range": 1.1,
+      "approach": 0.95,
+      "dodge_cost": 5,
+      "color": "#8fd8ff"
+    },
+    "guard": {
+      "name": "Guard",
+      "interval": 1.25,
+      "dodge": 0.4,
+      "guard": 2.6,
+      "range": 1.0,
+      "approach": 0.55,
+      "guard_regen": 1.6,
+      "color": "#ffe680",
+      "block": 0.85
+    },
+    "balanced": {
+      "name": "Balanced",
+      "interval": 1.0,
+      "dodge": 1.0,
+      "guard": 1.0,
+      "range": 1.0,
+      "approach": 1.0,
+      "color": "#cfd3ff"
+    },
+    "keep_away": {
+      "name": "Keep Away",
+      "interval": 1.1,
+      "dodge": 1.25,
+      "guard": 0.8,
+      "range": 1.5,
+      "approach": 0.9,
+      "prefer_ranged": true,
+      "retreat": true,
+      "color": "#b48cff"
+    }
+  },
+  "shrink_field": {
+    "_comment": "Closing field for special battles (every Strata Tower floor, Champion and Circuit Council, Story fights with \"shrink\": true, trainers with \"shrink\": true). Timed from the battle's time limit: it starts at start_frac of the limit and eases the playable box down to min_frac of the field over duration_frac, pushing the critters together.",
+    "start_frac": 0.3,
+    "duration_frac": 0.3,
+    "min_frac": 0.45
+  },
+  "stall_breaker": {
+    "_comment": "Adventure battles have no time limit. After 'start' seconds every hit is multiplied by 1 + per_sec x seconds past start, up to 'max', so walls and healers can't stall forever. battle_sim.gd stall_mult().",
+    "start": 120.0,
+    "per_sec": 0.02,
+    "max": 4.0,
+    "text": "The crowd roars! Every hit lands harder."
+  },
+  "manual": {
+    "_comment": "Manual mode (Tab): the player steers the lead critter (WASD/arrows), dashes (Space/Shift) and braces (G). Moves fire only on 1-4.",
+    "steer_speed": 1.0,
+    "dash_speed": 430,
+    "dash_time": 0.2,
+    "dash_invulnerable": 0.25,
+    "dash_cooldown": 1.5,
+    "brace_time": 0.5,
+    "brace_block": 0.65,
+    "brace_miss_cooldown": 3.0,
+    "brace_auto_cooldown": 3.0,
+    "range_slack": 1.15
+  },
+  "crit": {
+    "chance": 0.05,
+    "mult": 1.5
+  },
+  "caps": {
+    "_comment": "Anti-stall: a heal (move or Tonic) restores at most heal_frac of max HP, heal_uses times per critter per battle.",
+    "heal_frac": 0.3,
+    "heal_uses": 2,
+    "boost_uses": 2
+  },
+  "beam_clash": {
+    "_comment": "Two beam signatures fired at each other lock in a clash; the point slides toward the weaker beam. Winner's beam lands x win_mult.",
+    "time": 1.5,
+    "push": 0.3,
+    "win_mult": 1.2,
+    "vfx": [
+      "beam",
+      "lightning",
+      "psy"
+    ],
+    "kinds": [
+      "bolt",
+      "projectile",
+      "pulse"
+    ]
+  },
+  "weather_time": 18.0,
+  "_weather_time_comment": "Weather an ability brings in (on switch-in) lasts weather_time seconds, then the arena's own weather returns. Primal and boss-cycle weather stay.",
+  "_weather_chip_comment": "chip.damage = flat HP per tick for arena weather (lasts all battle); chip.frac_timed = share of max HP per tick while an ability's 18 s weather is up. A critter is immune if ANY of its types is listed.",
+  "match_timer": {
+    "_comment": "Battle Tower only (story battles stay untimed). Seconds by team size; Sudden Death ramps damage from 1x to max_mult over the last sudden_death_frac of the clock; at time up the side with more team HP (field + bench) wins.",
+    "short": 240,
+    "long": 360,
+    "long_from_team": 4,
+    "sudden_death_frac": 0.25,
+    "max_mult": 4.0,
+    "text": "SUDDEN DEATH! Every hit lands harder."
+  },
+  "dojo": {
+    "_comment": "Training Dojo (Extras / pause menu): dummy repeat intervals, DPS window, combo idle reset, brace timing grades in ms (window = manual.brace_time), and how far off an early/late brace is still reported. Dummy HP multiplier.",
+    "intervals": [
+      1.4,
+      2.2,
+      3.5
+    ],
+    "dps_window": 3.0,
+    "combo_timeout": 2.5,
+    "perfect_ms": 120,
+    "good_ms": 350,
+    "early_ms": 320,
+    "late_ms": 280,
+    "dummy_hp_mult": 3.0
+  },
+  "relic_regen_every": 4.0,
+  "rockfall": {
+    "_comment": "Warden ace phase hazard: every 'every' s, 'count' telegraphed rocks land on your side (one on a critter, the rest near it) after 'delay' s; each deals 'hp_frac' of the target side's average max HP.",
+    "every": 5.2,
+    "count": 2,
+    "delay": 1.05,
+    "radius": 62,
+    "spread": 130,
+    "hp_frac": 0.12
+  },
+  "roam": {
+    "_comment": "Roaming wild critters on the map (world.gd). Each gets a temperament when it appears: passive ignores you, skittish runs off with a '?', aggressive charges with a '!'. An encounter-table entry can set its own \"behavior\". Tiles are map tiles; times in seconds.",
+    "weights": {
+      "passive": 0.5,
+      "skittish": 0.3,
+      "aggressive": 0.2
+    },
+    "notice_tiles": 4,
+    "forget_tiles": 7,
+    "leash_tiles": 6,
+    "alert_s": 0.45,
+    "react_step_s": 0.3,
+    "grace_s": 1.8
+  }
+}
