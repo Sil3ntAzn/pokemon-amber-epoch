@@ -6,7 +6,7 @@ const World := preload("res://scripts/view/world.gd")
 const AdvBattle := preload("res://scripts/view/adv_battle.gd")
 const Card := preload("res://scripts/view/card.gd")
 const Parade := preload("res://scripts/view/parade.gd")
-const DISCLAIMER := "Kindlewild is a free, non-commercial fan project inspired by monster-battling games. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures Inc. or The Pokémon Company."
+const DISCLAIMER := "Pokémon: Amber Epoch is a free, non-commercial fan project. Not affiliated with or endorsed by Nintendo, Game Freak, Creatures Inc., or The Pokémon Company."
 const Cinematic := preload("res://scripts/view/cinematic.gd")
 const STARTERS := ["rexlet", "finnip", "trikelet"]
 const COUNTER := {"rexlet": "finnip", "finnip": "trikelet", "trikelet": "rexlet"}
@@ -49,6 +49,25 @@ func _ready() -> void:
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(layer)
+	_boot_sequence()
+
+
+func _boot_sequence() -> void:
+	if DisplayServer.get_name() == "headless" or _title_calm():
+		title_screen()
+		return
+	_clear_layer()
+	var OpeningSc = load("res://scripts/view/opening_cinematic.gd")
+	if OpeningSc != null:
+		await OpeningSc.play_in(layer)
+	title_screen()
+
+
+func _replay_opening() -> void:
+	_clear_layer()
+	var OpeningSc = load("res://scripts/view/opening_cinematic.gd")
+	if OpeningSc != null:
+		await OpeningSc.play_in(layer)
 	title_screen()
 
 
@@ -793,13 +812,14 @@ func title_screen() -> void:
 	for c in world_root.get_children():
 		c.queue_free()
 	world = null
-	Sfx.music("music_shop")
+	Sfx.music("music_title")
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
-	# --- Living Ken-Burns backdrop
+	# --- Bespoke Primova Key-Art Backdrop with slow cinematic Ken-Burns breathe
 	var bg := TextureRect.new()
-	bg.texture = load("res://art/arenas/crown.png")
+	var title_bg_path := "res://art/ui/title_backdrop.png" if ResourceLoader.exists("res://art/ui/title_backdrop.png") else "res://art/arenas/crown.png"
+	bg.texture = load(title_bg_path)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -810,46 +830,39 @@ func title_screen() -> void:
 	root.add_child(bg)
 	if not _title_calm():
 		var bg_tw := bg.create_tween().set_loops()
-		bg_tw.tween_property(bg, "scale", Vector2(1.045, 1.045), 9.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		bg_tw.tween_property(bg, "scale", Vector2.ONE, 9.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	# Warm obsidian-indigo to amber cinematic scrim: crisp contrast behind menu, luminous stage on the right
+		bg_tw.tween_property(bg, "scale", Vector2(1.045, 1.045), 11.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		bg_tw.tween_property(bg, "scale", Vector2.ONE, 11.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# Balanced obsidian-indigo left scrim keeping Primova skyline, amber sanctum & aurora luminous on the right
 	var shade := TextureRect.new()
 	var gt := GradientTexture2D.new()
 	gt.fill_from = Vector2(0, 0.5)
 	gt.fill_to = Vector2(1, 0.5)
 	var gr := Gradient.new()
-	gr.offsets = PackedFloat32Array([0.0, 0.38, 0.68, 1.0])
-	gr.colors = PackedColorArray([Color(0.035, 0.03, 0.06, 0.93), Color(0.045, 0.035, 0.07, 0.78), Color(0.06, 0.04, 0.04, 0.24), Color(0.03, 0.025, 0.05, 0.52)])
+	gr.offsets = PackedFloat32Array([0.0, 0.36, 0.64, 1.0])
+	gr.colors = PackedColorArray([Color(0.03, 0.032, 0.068, 0.88), Color(0.035, 0.036, 0.072, 0.66), Color(0.04, 0.032, 0.055, 0.14), Color(0.025, 0.025, 0.05, 0.36)])
 	gt.gradient = gr
 	shade.texture = gt
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(shade)
-	# Atmospheric golden sunbeams + subtle top/bottom cinema vignette
+	# Atmospheric emerald-amber aurora rays + subtle cinema framing + crest divider
 	var atmo := Control.new()
 	atmo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	atmo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var atmo_t := [0.0]
 	atmo.draw.connect(func():
 		var tt: float = atmo_t[0]
-		# Slanted volumetric amber sunbeams illuminating the showcase stage
-		for bi in 3:
-			var bx := 680.0 + float(bi) * 195.0 + sin(tt * 0.45 + float(bi) * 1.4) * 24.0
-			var ba := 0.055 + 0.025 * sin(tt * 0.8 + float(bi) * 2.0)
-			atmo.draw_colored_polygon(PackedVector2Array([Vector2(bx, 0), Vector2(bx + 86.0, 0), Vector2(bx + 210.0, 720), Vector2(bx + 90.0, 720)]), Color(1.0, 0.86, 0.48, ba))
+		# Slanted volumetric amber & emerald aurora beams over the showcase vista
+		for bi in 4:
+			var bx := 610.0 + float(bi) * 175.0 + sin(tt * 0.42 + float(bi) * 1.5) * 26.0
+			var ba := 0.048 + 0.024 * sin(tt * 0.85 + float(bi) * 1.9)
+			var beam_col := Color(0.36, 0.96, 0.72, ba * 0.85) if bi == 1 else Color(1.0, 0.84, 0.44, ba)
+			atmo.draw_colored_polygon(PackedVector2Array([Vector2(bx, 0), Vector2(bx + 76.0, 0), Vector2(bx + 204.0, 720), Vector2(bx + 88.0, 720)]), beam_col)
 		# Soft top & bottom framing gradients
 		for vi in 6:
-			var va := 0.065 * (1.0 - float(vi) / 6.0)
-			atmo.draw_rect(Rect2(0, 0, 1280, 12 + vi * 10), Color(0.02, 0.02, 0.05, va))
-			atmo.draw_rect(Rect2(0, 720 - (12 + vi * 10), 1280, 12 + vi * 10), Color(0.02, 0.02, 0.05, va))
-		# Ornate Amber Epoch logo crest & divider
-		var cx := 68.0
-		atmo.draw_line(Vector2(cx + 12, 184), Vector2(526, 184), Color(0.95, 0.76, 0.34, 0.62), 2.0)
-		atmo.draw_line(Vector2(cx + 12, 187), Vector2(360, 187), Color(0.95, 0.76, 0.34, 0.20), 1.0)
-		var d1 := PackedVector2Array([Vector2(cx + 4, 178), Vector2(cx + 10, 184), Vector2(cx + 4, 190), Vector2(cx - 2, 184)])
-		atmo.draw_colored_polygon(d1, Color("#ffd86b"))
-		var d2 := PackedVector2Array([Vector2(526, 180), Vector2(530, 184), Vector2(526, 188), Vector2(522, 184)])
-		atmo.draw_colored_polygon(d2, Color("#ffd86b")))
+			var va := 0.06 * (1.0 - float(vi) / 6.0)
+			atmo.draw_rect(Rect2(0, 0, 1280, 10 + vi * 9), Color(0.015, 0.018, 0.045, va))
+			atmo.draw_rect(Rect2(0, 720 - (10 + vi * 9), 1280, 10 + vi * 9), Color(0.015, 0.018, 0.045, va)))
 	root.add_child(atmo)
 	if not _title_calm():
 		var atm_tm := Timer.new()
@@ -863,66 +876,103 @@ func title_screen() -> void:
 	# --- Luxury Frosted Obsidian-Glass Left Command Dock
 	var dock_frame := PanelContainer.new()
 	var df_sb := StyleBoxFlat.new()
-	df_sb.bg_color = Color(0.038, 0.044, 0.078, 0.84)
-	df_sb.border_color = Color(0.95, 0.76, 0.34, 0.55)
+	df_sb.bg_color = Color(0.036, 0.044, 0.082, 0.84)
+	df_sb.border_color = Color(0.96, 0.78, 0.34, 0.58)
 	df_sb.set_border_width_all(2)
 	df_sb.border_width_left = 4
 	df_sb.set_corner_radius_all(20)
-	df_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	df_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.68)
 	df_sb.shadow_size = 28
 	dock_frame.add_theme_stylebox_override("panel", df_sb)
-	dock_frame.position = Vector2(44, 24)
-	dock_frame.size = Vector2(512, 628)
+	dock_frame.position = Vector2(44, 22)
+	dock_frame.size = Vector2(512, 636)
 	dock_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(dock_frame)
 
-	# --- Iconic Amber Epoch Title Lockup (Top-Left inside Dock)
+	# --- Bespoke Crest-Anchored Pokémon: Amber Epoch Title Lockup
+	var crest_rect := TextureRect.new()
+	if ResourceLoader.exists("res://art/ui/title_crest.png"):
+		crest_rect.texture = load("res://art/ui/title_crest.png")
+	elif ResourceLoader.exists("res://icon.png"):
+		crest_rect.texture = load("res://icon.png")
+	crest_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	crest_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	crest_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	crest_rect.position = Vector2(58, 36)
+	crest_rect.size = Vector2(118, 86)
+	crest_rect.pivot_offset = Vector2(59, 43)
+	crest_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(crest_rect)
+	if not _title_calm():
+		var ctw := crest_rect.create_tween().set_loops()
+		ctw.tween_property(crest_rect, "position:y", 32.0, 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		ctw.tween_property(crest_rect, "position:y", 38.0, 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
 	var eye_pill := PanelContainer.new()
 	var ep_sb := StyleBoxFlat.new()
-	ep_sb.bg_color = Color(0.95, 0.75, 0.28, 0.16)
-	ep_sb.border_color = Color(0.95, 0.76, 0.34, 0.65)
+	ep_sb.bg_color = Color(0.32, 0.90, 0.66, 0.14)
+	ep_sb.border_color = Color(0.45, 0.94, 0.72, 0.62)
 	ep_sb.set_border_width_all(1)
 	ep_sb.set_corner_radius_all(9)
-	ep_sb.content_margin_left = 12
-	ep_sb.content_margin_right = 12
-	ep_sb.content_margin_top = 4
-	ep_sb.content_margin_bottom = 4
+	ep_sb.content_margin_left = 10
+	ep_sb.content_margin_right = 10
+	ep_sb.content_margin_top = 3
+	ep_sb.content_margin_bottom = 3
 	eye_pill.add_theme_stylebox_override("panel", ep_sb)
-	eye_pill.position = Vector2(68, 42)
+	eye_pill.position = Vector2(182, 40)
 	eye_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(eye_pill)
-	eye_pill.add_child(_label("✦  P O K É M O N  ·  A M B E R  E D I T I O N", 11, Color("#ffd86b"), false))
-	var logo := _label("AMBER EPOCH", 62, Color("#ffecaa"))
-	logo.add_theme_constant_override("outline_size", 12)
+	eye_pill.add_child(_label("✦  P O K É M O N  ·  P R I M A L  E D I T I O N", 11, Color("#7cf4c0"), false))
+
+	var logo := _label("AMBER EPOCH", 50, Color("#ffecaa"))
+	logo.add_theme_constant_override("outline_size", 11)
 	logo.add_theme_color_override("font_outline_color", Color("#2a1306"))
-	logo.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.80))
+	logo.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.82))
 	logo.add_theme_constant_override("shadow_offset_x", 0)
-	logo.add_theme_constant_override("shadow_offset_y", 5)
-	logo.position = Vector2(66, 74)
-	logo.size = Vector2(476, 78)
+	logo.add_theme_constant_override("shadow_offset_y", 4)
+	logo.position = Vector2(180, 72)
+	logo.size = Vector2(362, 66)
 	root.add_child(logo)
 	var glow := logo.create_tween().set_loops()
-	glow.tween_property(logo, "modulate", Color(1.08, 1.03, 0.92), 2.2).set_trans(Tween.TRANS_SINE)
-	glow.tween_property(logo, "modulate", Color.WHITE, 2.2).set_trans(Tween.TRANS_SINE)
-	var sub := _label("PRIMOVA  ·  HOENN (IF2)  ·  INFINITE FUSION RPG", 12, Color("#d8c8a2"), false)
-	sub.position = Vector2(70, 154)
+	glow.tween_property(logo, "self_modulate", Color(1.12, 1.06, 0.94, 1.0), 2.2).set_trans(Tween.TRANS_SINE)
+	glow.tween_property(logo, "self_modulate", Color.WHITE, 2.2).set_trans(Tween.TRANS_SINE)
+
+	var sub := _label("PRIMOVA  ·  8 GYMS  ·  SEPARATE HOENN  ·  DNA FUSION", 11, Color("#dfd0ab"), false)
+	sub.position = Vector2(68, 158)
 	sub.size = Vector2(468, 22)
 	root.add_child(sub)
-	# --- Sleek floating top-right glass utility bar
+	# Crisp ornate Amber-Emerald divider rule sitting cleanly on top of the dock panel
+	var div_rule := Control.new()
+	div_rule.position = Vector2(68, 182)
+	div_rule.size = Vector2(464, 14)
+	div_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	div_rule.draw.connect(func():
+		div_rule.draw_line(Vector2(12, 6), Vector2(452, 6), Color(0.98, 0.80, 0.36, 0.75), 2.0)
+		div_rule.draw_line(Vector2(12, 9), Vector2(310, 9), Color(0.38, 0.95, 0.72, 0.36), 1.2)
+		div_rule.draw_colored_polygon(PackedVector2Array([Vector2(4, 0), Vector2(10, 6), Vector2(4, 12), Vector2(-2, 6)]), Color("#62f0b4"))
+		div_rule.draw_colored_polygon(PackedVector2Array([Vector2(456, 2), Vector2(460, 6), Vector2(456, 10), Vector2(452, 6)]), Color("#ffd86b")))
+	root.add_child(div_rule)
+
+	# --- Sleek floating top-right glass utility bar (with Opening Movie replay!)
 	var bar_p := PanelContainer.new()
 	var bar_sb := StyleBoxFlat.new()
-	bar_sb.bg_color = Color(0.045, 0.055, 0.095, 0.85)
-	bar_sb.border_color = Color(0.95, 0.76, 0.34, 0.42)
+	bar_sb.bg_color = Color(0.042, 0.052, 0.095, 0.86)
+	bar_sb.border_color = Color(0.95, 0.78, 0.36, 0.45)
 	bar_sb.set_border_width_all(1)
 	bar_sb.set_corner_radius_all(12)
 	bar_sb.set_content_margin_all(5)
 	bar_p.add_theme_stylebox_override("panel", bar_sb)
-	bar_p.position = Vector2(886, 18)
+	bar_p.anchor_left = 1.0
+	bar_p.anchor_right = 1.0
+	bar_p.offset_right = -24.0
+	bar_p.offset_top = 18.0
+	bar_p.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	root.add_child(bar_p)
 	var bar := HBoxContainer.new()
 	bar.alignment = BoxContainer.ALIGNMENT_END
 	bar.add_theme_constant_override("separation", 6)
 	bar_p.add_child(bar)
+	_button("▶ Opening", bar, _replay_opening)
 	var mb := _button("♪ Music: %s" % ("ON" if Sfx.music_vol > 0.001 and not Sfx.muted else "OFF"), bar, func(): pass)
 	mb.pressed.connect(func():
 		if Sfx.music_vol > 0.001:
@@ -934,16 +984,31 @@ func title_screen() -> void:
 	_button("❓ Guide", bar, func(): _beginner_guide(true))
 	if not OS.has_feature("web"):
 		_button("✕ Quit", bar, func(): get_tree().quit())
-	# --- save info
+
+	# --- Save info
 	var has := GameState.has_save()
 	var sm := {}
 	if has:
 		GameState.slot = GameState.latest_slot()
 		sm = GameState.slot_summary(GameState.slot)
-	# --- Museum-quality rotating showcase stage (right side: your Lead or iconic Fusions & Legends!)
-	var title_pool := ["amberquaza.rayquaza", "tyrannoblaze.megalomaw", "amberquaza", "rayquaza.aeonyx", "ambervoir", "tyrannoblaze", "megalomaw", "triceragrove", "primal_triolith", "mega_charizard_x"]
-	var show_ids: Array = [String(sm.lead_id)] if has and String(sm.get("lead_id", "")) != "" and ("." in String(sm.lead_id) or DB.DEFS.has(String(sm.lead_id))) else title_pool.filter(func(k): return "." in k or DB.DEFS.has(k))
-	_title_showcase(root, show_ids, "shiny" if sm.get("lead_shiny", false) else "")
+
+	# --- Museum-quality rotating & browsable showcase stage (right side: your Lead + iconic Primova Legends & Fusions!)
+	var title_pool := ["amberquaza", "ambervoir", "amberquaza.rayquaza", "ambrix", "tyrannoblaze.megalomaw", "rexlet", "finnip", "trikelet", "primal_triolith", "mega_charizard_x"]
+	var valid_pool: Array = title_pool.filter(func(k): return "." in k or DB.DEFS.has(k))
+	var show_entries: Array = []
+	if has and String(sm.get("lead_id", "")) != "" and ("." in String(sm.lead_id) or DB.DEFS.has(String(sm.lead_id))):
+		show_entries.append({
+			"id": String(sm.lead_id),
+			"shiny": bool(sm.get("lead_shiny", false)),
+			"label": "%s  ·  Lv%d" % [String(sm.get("lead", "")), int(sm.get("lead_lv", 1))],
+			"is_lead": true,
+		})
+	for k in valid_pool:
+		if not show_entries.is_empty() and String(show_entries[0].id) == String(k):
+			continue
+		show_entries.append({"id": String(k), "shiny": false, "label": "", "is_lead": false})
+	_title_showcase(root, show_entries)
+
 	# --- Streamlined left-hand frosted-glass menu column
 	var hero: Button
 	if has:
@@ -951,8 +1016,9 @@ func title_screen() -> void:
 		if String(sm.map) != "" and FileAccess.file_exists("res://world/maps/%s.json" % sm.map):
 			place = String(DB._read("res://world/maps/%s.json" % sm.map).get("name", ""))
 		var secs := int(sm.play_seconds)
+		var lead_tag := ("★ " if bool(sm.get("lead_shiny", false)) else "") + ("Lead: %s Lv%d" % [sm.lead, sm.lead_lv] if int(sm.lead_lv) > 0 else "No partner yet")
 		var lines := ["%s  ·  Badges %d/8  ·  %d:%02d" % [sm.name, int(sm.badges), secs / 3600, (secs / 60) % 60],
-			(place + "  ·  " if place != "" else "") + ("Lead: %s Lv%d" % [sm.lead, sm.lead_lv] if int(sm.lead_lv) > 0 else "No partner yet")]
+			(place + "  ·  " if place != "" else "") + lead_tag]
 		var tag := ""
 		var ngp := int(sm.get("ng_plus", 0))
 		if ngp > 0:
@@ -960,10 +1026,10 @@ func title_screen() -> void:
 		if sm.get("one_life", false):
 			var ext_t := ("✝ Extinction Mode over · %d lost" if sm.run_over else "✝ Extinction Mode · %d lost") % int(sm.lost)
 			tag = (tag + "  ·  " + ext_t) if tag != "" else ext_t
-		hero = _title_card(root, Rect2(68, 206, 464, 134), "CONTINUE STORY", lines, Color("#ffcf3f"), _continue, tag, String(sm.lead_id))
+		hero = _title_card(root, Rect2(68, 208, 464, 136), "CONTINUE STORY", lines, Color("#ffcf3f"), _continue, tag, String(sm.lead_id))
 		# Visual 8-Badge Progress Pips right on the Hero Continue card!
 		var bpips := HBoxContainer.new()
-		bpips.position = Vector2(142, 108)
+		bpips.position = Vector2(142, 110)
 		bpips.add_theme_constant_override("separation", 5)
 		bpips.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hero.add_child(bpips)
@@ -971,17 +1037,17 @@ func title_screen() -> void:
 		for bi in 8:
 			var pip := ColorRect.new()
 			pip.custom_minimum_size = Vector2(22, 6)
-			pip.color = Color("#ffd86b") if bi < nb_got else Color(1, 1, 1, 0.16)
+			pip.color = Color("#62f0b4") if bi < nb_got else Color(1, 1, 1, 0.16)
 			pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			bpips.add_child(pip)
 	else:
-		hero = _title_card(root, Rect2(68, 206, 464, 134), "NEW ADVENTURE", ["Explore Primova & separate Hoenn, fuse 168 species & stop Team Talon."], Color("#ffcf3f"), _new_game_confirm, "PRIMOVA", "amberquaza.rayquaza")
+		hero = _title_card(root, Rect2(68, 208, 464, 136), "NEW ADVENTURE", ["Explore Primova's 8 Gyms & Hoenn, hunt Rare Shinies, fuse 168 species & stop Team Talon."], Color("#ffcf3f"), _new_game_confirm, "✦ PRIMOVA REGION", "amberquaza")
 	var open_battle_modes := func():
 		_modal(func(mv: VBoxContainer, mm: Control):
 			mv.add_child(_label("BATTLE MODES", 28, Color("#ffcf3f")))
-			mv.add_child(_label("Jump straight into real-time PB Ranked 1v1 / 2v2 action.", 14, Color("#c8cee8"), false))
+			mv.add_child(_label("Jump straight into real-time PB Ranked 1v1 / 2v2 arena action.", 14, Color("#c8cee8"), false))
 			for bm in [
-				["PB RANKED TOWER", "Timed 1v1 / 2v2 climb · Best floor %d" % _tower_best(), strata_tower],
+				["PB RANKED TOWER", "Real-time 1v1 / 2v2 climb · Best floor %d" % _tower_best(), strata_tower],
 				["CATCH & EVOLVE", "Draft, battle & evolve · Cups won %d" % int(_ce_stats().get_value("cup", "won", 0)), catch_evolve],
 				["TRAINING DOJO", "Test all 319 moves, combos, Megas & brace timing", training_dojo],
 			]:
@@ -1008,14 +1074,14 @@ func title_screen() -> void:
 				bb.custom_minimum_size = Vector2(560, 48)
 			_button("Back", mv, func(): mm.queue_free(), true))
 	var cards: Array = []
-	cards.append(_title_card(root, Rect2(68, 358, 464, 76), "⚔  BATTLE MODES", ["PB Ranked Tower  ·  Catch & Evolve  ·  Training Dojo"], Color("#48c6d8"), open_battle_modes))
-	cards.append(_title_card(root, Rect2(68, 448, 464, 76), "◈  SAVE SLOTS & NEW GAME+", ["Switch saves, Extinction Mode, or New Game+"], Color("#69f0ae"), _slots_menu))
-	cards.append(_title_card(root, Rect2(68, 538, 464, 76), "⚙  OPTIONS & EXTRAS", ["Settings  ·  Daily Poké Grid  ·  Circuit & Shiny Dex"], Color("#c898f0"), open_extras_opts))
+	cards.append(_title_card(root, Rect2(68, 362, 464, 76), "⚔  BATTLE MODES", ["PB Ranked Tower  ·  Catch & Evolve  ·  Training Dojo"], Color("#48c6d8"), open_battle_modes))
+	cards.append(_title_card(root, Rect2(68, 452, 464, 76), "◈  SAVE SLOTS & NEW GAME+", ["Switch saves, Extinction Mode, or New Game+"], Color("#69f0ae"), _slots_menu))
+	cards.append(_title_card(root, Rect2(68, 542, 464, 76), "⚙  OPTIONS & EXTRAS", ["Settings  ·  Daily Poké Grid  ·  Circuit & Shiny Dex"], Color("#c898f0"), open_extras_opts))
 	# --- Clean footer bar
-	var disc := _label(DISCLAIMER + "  ·  Free, non-commercial fan project.", 12, Color("#969cc4"), false)
+	var disc := _label(DISCLAIMER, 11, Color("#a6acd0"), false)
 	disc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	disc.position = Vector2(100, 682)
-	disc.size = Vector2(1080, 24)
+	disc.position = Vector2(40, 686)
+	disc.size = Vector2(1200, 22)
 	root.add_child(disc)
 	# --- Crisp vertical keyboard / gamepad navigation
 	var all_btns: Array = [hero] + cards
@@ -1028,11 +1094,15 @@ func title_screen() -> void:
 	# --- Smooth staggered entrance animation
 	if _title_calm():
 		return
-	logo.position.y -= 48
+	logo.position.y -= 36
 	logo.modulate.a = 0.0
+	crest_rect.scale = Vector2(0.75, 0.75)
+	crest_rect.modulate.a = 0.0
 	var tw := logo.create_tween().set_parallel()
-	tw.tween_property(logo, "position:y", 70.0, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(logo, "position:y", 72.0, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(logo, "modulate:a", 1.0, 0.28)
+	tw.tween_property(crest_rect, "scale", Vector2.ONE, 0.48).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(crest_rect, "modulate:a", 1.0, 0.30)
 	var k := 0
 	for n in all_btns:
 		var x0: float = n.position.x
@@ -1172,22 +1242,25 @@ func _title_anim(cid: String, variant: String, sz: Vector2) -> TextureRect:
 	return tr
 
 
-## Museum-grade right-hand showcase stage: rotating ancient amber runic pedestal, spotlight, animated Pokémon & glass nameplate.
-func _title_showcase(root: Control, ids: Array, variant: String) -> void:
-	if ids.is_empty():
+## Museum-grade right-hand showcase stage: type-tinted spotlight, rotating ancient amber runic pedestal,
+## live Let's Go Shiny sparkles, interactive prev/next browsing, & glass nameplate.
+func _title_showcase(root: Control, entries: Array) -> void:
+	if entries.is_empty():
 		return
 	var stage := Control.new()
-	stage.position = Vector2(690, 148)
-	stage.size = Vector2(520, 440)
-	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.position = Vector2(690, 146)
+	stage.size = Vector2(520, 460)
+	stage.mouse_filter = Control.MOUSE_FILTER_PASS
 	root.add_child(stage)
+	var cur_col := [Color("#ffd86b")]
+	var cur_shiny := [false]
 	var spot := TextureRect.new()
 	var gt := GradientTexture2D.new()
 	gt.fill = GradientTexture2D.FILL_RADIAL
 	gt.fill_from = Vector2(0.5, 0.50)
 	gt.fill_to = Vector2(0.5, 0.0)
 	var gr := Gradient.new()
-	gr.colors = PackedColorArray([Color(1.0, 0.84, 0.42, 0.36), Color(1.0, 0.62, 0.24, 0.10), Color(1.0, 0.5, 0.2, 0.0)])
+	gr.colors = PackedColorArray([Color(1.0, 0.84, 0.42, 0.34), Color(1.0, 0.62, 0.24, 0.10), Color(1.0, 0.5, 0.2, 0.0)])
 	gr.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
 	gt.gradient = gr
 	spot.texture = gt
@@ -1201,49 +1274,92 @@ func _title_showcase(root: Control, ids: Array, variant: String) -> void:
 	var ped_t := [0.0]
 	ped.draw.connect(func():
 		var tt: float = ped_t[0]
+		var ac: Color = cur_col[0]
 		ped.draw_set_transform(Vector2(260, 318), 0.0, Vector2(1.0, 0.30))
-		ped.draw_circle(Vector2.ZERO, 148.0, Color(0.02, 0.015, 0.04, 0.55))
-		ped.draw_circle(Vector2.ZERO, 134.0, Color(1.0, 0.78, 0.32, 0.14 + 0.05 * sin(tt * 2.2)))
-		ped.draw_arc(Vector2.ZERO, 140.0, 0, TAU, 56, Color(1.0, 0.84, 0.42, 0.62), 3.0)
-		ped.draw_arc(Vector2.ZERO, 114.0, 0, TAU, 48, Color(1.0, 0.92, 0.68, 0.32), 1.8)
+		ped.draw_circle(Vector2.ZERO, 152.0, Color(0.02, 0.018, 0.045, 0.58))
+		ped.draw_circle(Vector2.ZERO, 136.0, Color(ac.r, ac.g, ac.b, 0.16 + 0.06 * sin(tt * 2.2)))
+		ped.draw_arc(Vector2.ZERO, 142.0, 0, TAU, 56, Color(ac.r, ac.g, ac.b, 0.68), 3.0)
+		ped.draw_arc(Vector2.ZERO, 114.0, 0, TAU, 48, Color(1.0, 0.94, 0.72, 0.35), 1.8)
 		for ri in 12:
-			var a: float = TAU * float(ri) / 12.0 + tt * 0.35
-			var rp := Vector2.from_angle(a) * 127.0
-			ped.draw_circle(rp, 3.2, Color(1.0, 0.90, 0.52, 0.72))
+			var a: float = TAU * float(ri) / 12.0 + tt * 0.38
+			var rp := Vector2.from_angle(a) * 128.0
+			ped.draw_circle(rp, 3.4, Color(ac.lightened(0.25), 0.78))
 		ped.draw_set_transform(Vector2.ZERO))
 	stage.add_child(ped)
+	var holder := Control.new()
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(holder)
+	# Live Let's Go Shiny orbiting diamond-star overlay above the showcased Pokémon
+	var fx := Control.new()
+	fx.size = stage.size
+	fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx.draw.connect(func():
+		if not bool(cur_shiny[0]):
+			return
+		var tt: float = ped_t[0]
+		var cen := Vector2(260.0, 178.0)
+		for si in 6:
+			var ang := tt * 1.45 + float(si) * TAU / 6.0
+			var sp := cen + Vector2(cos(ang) * 116.0, sin(ang) * 84.0)
+			var sr := (5.0 + 4.5 * sin(tt * 4.5 + float(si) * 1.3))
+			if sr > 1.0:
+				var pts := PackedVector2Array([
+					sp + Vector2(0, -sr * 1.6), sp + Vector2(sr * 0.42, -sr * 0.42),
+					sp + Vector2(sr * 1.6, 0), sp + Vector2(sr * 0.42, sr * 0.42),
+					sp + Vector2(0, sr * 1.6), sp + Vector2(-sr * 0.42, sr * 0.42),
+					sp + Vector2(-sr * 1.6, 0), sp + Vector2(-sr * 0.42, -sr * 0.42),
+				])
+				fx.draw_colored_polygon(pts, Color(1.0, 0.95, 0.52, 0.92))
+				fx.draw_circle(sp, sr * 0.35, Color.WHITE))
+	stage.add_child(fx)
 	if not _title_calm():
 		var ptm := Timer.new()
 		ptm.wait_time = 0.05
 		ptm.autostart = true
 		ptm.timeout.connect(func():
 			ped_t[0] += 0.05
-			ped.queue_redraw())
+			ped.queue_redraw()
+			if bool(cur_shiny[0]):
+				fx.queue_redraw())
 		ped.add_child(ptm)
-	var holder := Control.new()
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stage.add_child(holder)
-	# Sleek frosted-glass nameplate pill below the pedestal
+	# Sleek frosted-glass nameplate pill below the pedestal with interactive ◀ / ▶ browse buttons
 	var pill := PanelContainer.new()
 	var psb := StyleBoxFlat.new()
-	psb.bg_color = Color(0.05, 0.045, 0.085, 0.84)
-	psb.border_color = Color(0.95, 0.78, 0.36, 0.55)
+	psb.bg_color = Color(0.048, 0.048, 0.092, 0.86)
+	psb.border_color = Color(0.95, 0.78, 0.36, 0.58)
 	psb.set_border_width_all(1)
 	psb.set_corner_radius_all(14)
-	psb.content_margin_left = 20
-	psb.content_margin_right = 20
+	psb.content_margin_left = 14
+	psb.content_margin_right = 14
 	psb.content_margin_top = 8
 	psb.content_margin_bottom = 8
 	pill.add_theme_stylebox_override("panel", psb)
-	pill.position = Vector2(70, 356)
-	pill.size = Vector2(380, 78)
-	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.position = Vector2(46, 356)
+	pill.size = Vector2(428, 82)
 	stage.add_child(pill)
+	var ph := HBoxContainer.new()
+	ph.alignment = BoxContainer.ALIGNMENT_CENTER
+	ph.add_theme_constant_override("separation", 8)
+	pill.add_child(ph)
+	var prev_btn := Button.new()
+	prev_btn.text = "◀"
+	prev_btn.custom_minimum_size = Vector2(32, 46)
+	prev_btn.focus_mode = Control.FOCUS_NONE
+	ph.add_child(prev_btn)
 	var pv := VBoxContainer.new()
 	pv.alignment = BoxContainer.ALIGNMENT_CENTER
+	pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pv.add_theme_constant_override("separation", 4)
-	pill.add_child(pv)
-	var name_l := _label("", 19, Color("#ffe59e"))
+	pv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ph.add_child(pv)
+	var next_btn := Button.new()
+	next_btn.text = "▶"
+	next_btn.custom_minimum_size = Vector2(32, 46)
+	next_btn.focus_mode = Control.FOCUS_NONE
+	ph.add_child(next_btn)
+	prev_btn.visible = entries.size() > 1
+	next_btn.visible = entries.size() > 1
+	var name_l := _label("", 18, Color("#ffe59e"))
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pv.add_child(name_l)
 	var fuse_row := HBoxContainer.new()
@@ -1257,41 +1373,74 @@ func _title_showcase(root: Control, ids: Array, variant: String) -> void:
 			c.queue_free()
 		for c2 in fuse_row.get_children():
 			c2.queue_free()
-		var cid: String = ids[idx[0] % ids.size()]
-		var a := _title_anim(cid, variant, Vector2(292, 292))
-		a.position = Vector2(114, 24)
-		a.pivot_offset = Vector2(146, 260)
+		var ent: Dictionary = entries[posmod(idx[0], entries.size())]
+		var cid: String = String(ent.id)
+		var is_sh: bool = bool(ent.get("shiny", false))
+		var variant := "shiny" if is_sh else ""
+		cur_shiny[0] = is_sh
+		# Dynamic primary-type accent color
+		var base_key := cid.split("#")[0].split(".")[0]
+		var ac := Color("#ffd86b")
+		if DB.DEFS.has(base_key):
+			var tps0: Array = DB.DEFS[base_key].get("types", [])
+			if not tps0.is_empty():
+				ac = Data.type_color(String(tps0[0])).lightened(0.18)
+		cur_col[0] = ac
+		psb.border_color = Color(ac.r, ac.g, ac.b, 0.65)
+		gr.colors = PackedColorArray([Color(ac.r, ac.g, ac.b, 0.34), Color(ac.r, ac.g, ac.b, 0.10), Color(ac.r, ac.g, ac.b, 0.0)])
+		ped.queue_redraw()
+		fx.queue_redraw()
+		var a := _title_anim(cid, variant, Vector2(296, 296))
+		a.position = Vector2(112, 22)
+		a.pivot_offset = Vector2(148, 260)
 		a.modulate.a = 0.0
 		a.scale = Vector2(0.88, 0.88)
 		holder.add_child(a)
 		var atw := a.create_tween().set_parallel(true)
-		atw.tween_property(a, "modulate:a", 1.0, 0.36)
-		atw.tween_property(a, "scale", Vector2.ONE, 0.40).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		atw.tween_property(a, "modulate:a", 1.0, 0.34)
+		atw.tween_property(a, "scale", Vector2.ONE, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		var star_pfx := "★ " if is_sh else ""
 		if "." in cid:
 			var base_cid := cid.split("#")[0]
 			var ps := base_cid.split(".")
 			var h_name := String(DB.DEFS[ps[0]].name) if DB.DEFS.has(ps[0]) else ps[0].capitalize()
 			var b_name := String(DB.DEFS[ps[1]].name) if ps.size() > 1 and DB.DEFS.has(ps[1]) else (ps[1].capitalize() if ps.size() > 1 else "")
-			name_l.text = "✦ %s  ·  DNA FUSION" % Fusion.fuse_name(h_name, b_name).to_upper()
-			fuse_row.add_child(_title_anim(ps[0], "", Vector2(34, 34)))
+			var lead_lbl := String(ent.get("label", ""))
+			name_l.text = (star_pfx + lead_lbl.to_upper() + "  ·  FUSION") if bool(ent.get("is_lead", false)) and lead_lbl != "" else (star_pfx + "✦ %s  ·  DNA FUSION" % Fusion.fuse_name(h_name, b_name).to_upper())
+			fuse_row.add_child(_title_anim(ps[0], "", Vector2(32, 32)))
 			fuse_row.add_child(_label("+", 16, Color("#ffd86b")))
-			fuse_row.add_child(_title_anim(ps[1] if ps.size() > 1 else ps[0], "", Vector2(34, 34)))
+			fuse_row.add_child(_title_anim(ps[1] if ps.size() > 1 else ps[0], "", Vector2(32, 32)))
 		else:
-			name_l.text = String(DB.DEFS[cid].name).to_upper()
-			var cat := String(DB.DEFS[cid].get("category", ""))
-			var tps: Array = DB.DEFS[cid].get("types", [])
+			var sp_name := String(DB.DEFS[cid].name) if DB.DEFS.has(cid) else cid.capitalize()
+			var lead_lbl := String(ent.get("label", ""))
+			name_l.text = (star_pfx + "YOUR LEAD: " + lead_lbl.to_upper()) if bool(ent.get("is_lead", false)) and lead_lbl != "" else (star_pfx + sp_name.to_upper())
+			var cat := String(DB.DEFS[cid].get("category", "")) if DB.DEFS.has(cid) else ""
+			var tps: Array = DB.DEFS[cid].get("types", []) if DB.DEFS.has(cid) else []
 			var sub_s := (cat + "  ·  " if cat != "" else "") + "/".join(tps)
 			if sub_s != "":
 				fuse_row.add_child(_label(sub_s, 13, Color("#d4c8a8"), false))
 	show_next.call()
-	if ids.size() > 1:
-		var tm := Timer.new()
-		tm.wait_time = 4.2
+	var tm: Timer = null
+	if entries.size() > 1:
+		tm = Timer.new()
+		tm.wait_time = 4.8
 		tm.autostart = true
 		tm.timeout.connect(func():
 			idx[0] += 1
 			show_next.call())
 		stage.add_child(tm)
+		prev_btn.pressed.connect(func():
+			Sfx.play("draw", -12.0)
+			idx[0] -= 1
+			show_next.call()
+			if tm:
+				tm.start())
+		next_btn.pressed.connect(func():
+			Sfx.play("draw", -12.0)
+			idx[0] += 1
+			show_next.call()
+			if tm:
+				tm.start())
 
 
 ## Slow amber embers rising over the title backdrop.
@@ -1893,72 +2042,249 @@ func new_game(ng_src_slot := 0) -> void:
 		else:
 			gs.options.one_life = mode == 1
 	_clear_layer()
-	Sfx.music("music_town")
-	# 2. the professor's welcome in a dark void
-	var void_bg := ColorRect.new()
-	void_bg.color = Color("#05060f")
-	void_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(void_bg)
-	var glow := TextureRect.new()
-	glow.texture = Data.portrait_tex("professor")
-	glow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	glow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	glow.position = Vector2(490, 70)
-	glow.size = Vector2(300, 300)
-	glow.modulate.a = 0.0
-	layer.add_child(glow)
-	glow.create_tween().tween_property(glow, "modulate:a", 1.0, 1.2)
-	var sprout := TextureRect.new()
-	var stex := Data.sheet("sproutling", "idle")
-	var at := AtlasTexture.new()
-	at.atlas = stex
-	at.region = Rect2(0, 0, stex.get_height(), stex.get_height())
-	sprout.texture = at
-	sprout.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprout.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	sprout.size = Vector2(130, 130)
-	sprout.position = Vector2(820, 230)
-	sprout.visible = false
-	layer.add_child(sprout)
-	await get_tree().create_timer(0.8).timeout
+	Sfx.music("music_intro")
+	# 2. B2W2-style Professor Von Valencius Introduction Stage
+	var stage_root := Control.new()
+	stage_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(stage_root)
+
+	var stage_bg := TextureRect.new()
+	if ResourceLoader.exists("res://art/ui/intro_stage_bg.png"):
+		stage_bg.texture = load("res://art/ui/intro_stage_bg.png")
+	stage_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	stage_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	stage_bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	stage_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	stage_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage_root.add_child(stage_bg)
+
+	# Dynamic spotlight & rotating runic dais halo + floating golden amber motes
+	var spot_col := [Color("#ffd86b")]
+	var stage_t := [0.0]
+	var motes: Array[Dictionary] = []
+	var mrng := RandomNumberGenerator.new()
+	mrng.seed = 4421
+	for mi in 28:
+		motes.append({"x": mrng.randf_range(80.0, 1200.0), "y": mrng.randf_range(20.0, 680.0), "vy": mrng.randf_range(14.0, 36.0), "r": mrng.randf_range(1.8, 3.8), "ph": mrng.randf_range(0.0, TAU)})
+	var stage_fx := Control.new()
+	stage_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	stage_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage_fx.draw.connect(func():
+		var tt: float = stage_t[0]
+		var ac: Color = spot_col[0]
+		# Top volumetric spotlight cone hugging the dais
+		var pulse := 0.85 + 0.15 * sin(tt * 2.2)
+		stage_fx.draw_colored_polygon(PackedVector2Array([
+			Vector2(500.0, 0.0), Vector2(780.0, 0.0), Vector2(960.0, 560.0), Vector2(320.0, 560.0)
+		]), Color(ac.r, ac.g, ac.b, 0.11 * pulse))
+		# Rotating subtle golden-accent ring hugging the studio floor dais
+		stage_fx.draw_set_transform(Vector2(640.0, 512.0), 0.0, Vector2(1.0, 0.27))
+		stage_fx.draw_arc(Vector2.ZERO, 248.0, 0.0, TAU, 64, Color(ac.r, ac.g, ac.b, 0.55 * pulse), 3.0)
+		stage_fx.draw_arc(Vector2.ZERO, 212.0, 0.0, TAU, 56, Color(1.0, 0.96, 0.82, 0.28), 1.8)
+		for ri in 12:
+			var ang := tt * 0.35 + float(ri) * TAU / 12.0
+			stage_fx.draw_circle(Vector2.from_angle(ang) * 230.0, 4.0, Color(ac.lightened(0.25), 0.75))
+		stage_fx.draw_set_transform(Vector2.ZERO)
+		# Floating luminous amber/emerald dust motes
+		for m_i in motes:
+			var my: float = fposmod(float(m_i.y) - tt * float(m_i.vy), 700.0)
+			var mx: float = float(m_i.x) + sin(tt * 1.2 + float(m_i.ph)) * 16.0
+			var ma := (0.35 + 0.35 * sin(tt * 3.0 + float(m_i.ph)))
+			stage_fx.draw_circle(Vector2(mx, my), float(m_i.r), Color(ac.lightened(0.2), ma)))
+	stage_root.add_child(stage_fx)
+	var fx_tm := Timer.new()
+	fx_tm.wait_time = 0.05
+	fx_tm.autostart = true
+	fx_tm.timeout.connect(func():
+		stage_t[0] += 0.05
+		stage_fx.queue_redraw())
+	stage_fx.add_child(fx_tm)
+
+	# Act 1: Brief Primova Crest Prologue Card
+	var intro_banner := VBoxContainer.new()
+	intro_banner.alignment = BoxContainer.ALIGNMENT_CENTER
+	intro_banner.add_theme_constant_override("separation", 10)
+	intro_banner.position = Vector2(340, 175)
+	intro_banner.size = Vector2(600, 260)
+	intro_banner.modulate.a = 0.0
+	intro_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage_root.add_child(intro_banner)
+	if ResourceLoader.exists("res://art/ui/title_crest.png"):
+		var ic := TextureRect.new()
+		ic.texture = load("res://art/ui/title_crest.png")
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.custom_minimum_size = Vector2(180, 130)
+		intro_banner.add_child(ic)
+	var ib_eye := _label("✦   T H E   P R I M O V A   R E G I O N   ✦", 14, Color("#7cf4c0"), false)
+	ib_eye.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intro_banner.add_child(ib_eye)
+	var ib_ttl := _label("POKÉMON: AMBER EPOCH", 38, Color("#ffecaa"))
+	ib_ttl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intro_banner.add_child(ib_ttl)
+	var ib_tw := intro_banner.create_tween()
+	ib_tw.tween_property(intro_banner, "modulate:a", 1.0, 0.55)
+	ib_tw.tween_interval(1.1)
+	ib_tw.tween_property(intro_banner, "modulate:a", 0.0, 0.5)
+	await ib_tw.finished
+	intro_banner.queue_free()
+
+	# Act 2: Full-Body Professor Von Valencius on the Spotlight Dais
+	var actor := TextureRect.new()
+	var prof_tex := Data.showdown_tex("professor")
+	actor.texture = prof_tex if prof_tex != null else Data.portrait_tex("professor")
+	actor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	actor.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	actor.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	actor.size = Vector2(320, 340)
+	actor.position = Vector2(480, 185)
+	actor.pivot_offset = Vector2(160, 320)
+	actor.modulate.a = 0.0
+	actor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage_root.add_child(actor)
+	var a_in := actor.create_tween().set_parallel(true)
+	a_in.tween_property(actor, "modulate:a", 1.0, 0.75)
+	a_in.tween_property(actor, "position:y", 174.0, 0.75).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await a_in.finished
+	# Subtle living idle breath on full-body character
+	var breath := actor.create_tween().set_loops()
+	breath.tween_property(actor, "scale", Vector2(1.015, 0.99), 1.8).set_trans(Tween.TRANS_SINE)
+	breath.tween_property(actor, "scale", Vector2.ONE, 1.8).set_trans(Tween.TRANS_SINE)
+
 	var lines: Array = Story.SCENES.intro_welcome
 	await say(lines.slice(0, 3))
-	sprout.visible = true
-	sprout.scale = Vector2(0.1, 0.1)
-	sprout.pivot_offset = Vector2(65, 120)
-	sprout.create_tween().tween_property(sprout, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	# Act 3: Animated Spinning Poké Ball Toss -> Live Animated Ambrix bounces onto the dais!
+	var slide_p := actor.create_tween()
+	slide_p.tween_property(actor, "position:x", 392.0, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await slide_p.finished
+
+	var ball_fx := Control.new()
+	ball_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ball_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ball_prog := [0.0]
+	var ball_burst := [0.0]
+	ball_fx.draw.connect(func():
+		var p: float = ball_prog[0]
+		if p > 0.0 and p < 1.0:
+			var bx := lerpf(565.0, 760.0, p)
+			var by := lerpf(315.0, 448.0, p) - sin(p * PI) * 140.0
+			var rot := p * TAU * 3.0
+			ball_fx.draw_set_transform(Vector2(bx, by), rot)
+			ball_fx.draw_circle(Vector2.ZERO, 16.0, Color("#1b1a24"))
+			ball_fx.draw_arc(Vector2.ZERO, 14.0, PI, TAU, 24, Color("#f09b28"), 8.0)
+			ball_fx.draw_arc(Vector2.ZERO, 14.0, 0.0, PI, 24, Color("#f4f2ec"), 8.0)
+			ball_fx.draw_rect(Rect2(-15, -2.5, 30, 5), Color("#1b1a24"))
+			ball_fx.draw_circle(Vector2.ZERO, 5.5, Color("#ffd86b"))
+			ball_fx.draw_set_transform(Vector2.ZERO)
+		var b: float = ball_burst[0]
+		if b > 0.0 and b < 1.0:
+			var cen := Vector2(760.0, 412.0)
+			var alpha := 1.0 - b
+			ball_fx.draw_circle(cen, 20.0 + b * 130.0, Color(1.0, 0.90, 0.48, alpha * 0.65))
+			ball_fx.draw_arc(cen, 24.0 + b * 175.0, 0.0, TAU, 48, Color(0.42, 0.98, 0.74, alpha * 0.95), 5.0)
+			for si in 8:
+				var ang := float(si) * TAU / 8.0 + b * 1.4
+				var sp := cen + Vector2.from_angle(ang) * (32.0 + b * 135.0)
+				ball_fx.draw_circle(sp, 5.5 * alpha, Color("#fff2aa", alpha)))
+	stage_root.add_child(ball_fx)
+	Sfx.play("draw")
+	var bt := 0.0
+	while bt < 0.52:
+		bt += get_process_delta_time()
+		ball_prog[0] = clampf(bt / 0.52, 0.0, 1.0)
+		ball_fx.queue_redraw()
+		await get_tree().process_frame
+	ball_prog[0] = 1.0
+	spot_col[0] = Color("#62f0b4")
 	Sfx.play("summon")
+	Sfx.play("cry_ambrix", -2.0)
+	var partner_id := "ambrix" if DB.DEFS.has("ambrix") else "rexlet"
+	var partner_anim := _title_anim(partner_id, "", Vector2(188, 188))
+	partner_anim.position = Vector2(666, 304)
+	partner_anim.pivot_offset = Vector2(94, 170)
+	partner_anim.scale = Vector2(0.12, 0.12)
+	stage_root.add_child(partner_anim)
+	var ptw := partner_anim.create_tween()
+	ptw.tween_property(partner_anim, "scale", Vector2.ONE, 0.42).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var ft := 0.0
+	while ft < 0.48:
+		ft += get_process_delta_time()
+		ball_burst[0] = clampf(ft / 0.48, 0.0, 1.0)
+		ball_fx.queue_redraw()
+		await get_tree().process_frame
+	ball_fx.queue_free()
+	var hop := partner_anim.create_tween().set_loops()
+	hop.tween_property(partner_anim, "position:y", 294.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	hop.tween_property(partner_anim, "position:y", 304.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	await say(lines.slice(3))
-	# 3. who are you?
+
+	# Act 4: Full-Stage Stylized B2W2 Character Creation
+	spot_col[0] = Color("#72c8ff")
+	actor.create_tween().tween_property(actor, "modulate:a", 0.15, 0.3)
+	partner_anim.create_tween().tween_property(partner_anim, "modulate:a", 0.15, 0.3)
 	await _character_creation()
+	# Show your newly chosen Trainer standing proudly in the spotlight!
+	actor.texture = Data.showdown_tex(gs.look, "you")
+	actor.position = Vector2(480, 174)
+	actor.modulate.a = 0.0
+	partner_anim.visible = false
+	spot_col[0] = Color("#ffd86b")
+	actor.create_tween().tween_property(actor, "modulate:a", 1.0, 0.45)
 	await scene("intro_confirm")
-	# 4. the rival
-	glow.texture = Data.portrait_tex("rowan")
-	sprout.visible = false
+
+	# Act 5: Full-Body Rival Rowan Spotlight Showcase + Inline Name Card
+	var out_me := actor.create_tween().set_parallel(true)
+	out_me.tween_property(actor, "position:x", 360.0, 0.32)
+	out_me.tween_property(actor, "modulate:a", 0.0, 0.32)
+	await out_me.finished
+	spot_col[0] = Color("#ff5b6c")
+	var rowan_tex := Data.showdown_tex("rowan")
+	actor.texture = rowan_tex if rowan_tex != null else Data.portrait_tex("rowan")
+	actor.position = Vector2(580, 174)
+	Sfx.play("draw", -6.0)
+	var in_r := actor.create_tween().set_parallel(true)
+	in_r.tween_property(actor, "position:x", 480.0, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	in_r.tween_property(actor, "modulate:a", 1.0, 0.42)
+	await in_r.finished
 	await scene("intro_rival")
-	gs.rival_name = await _ask_name("His name is...", "Rowan")
+	gs.rival_name = await _intro_ask_name("What is your rival's name?", "Rowan", ["Rowan", "Hugh", "Silver", "Blue", "Axel"], Color("#ff6b7a"))
 	await scene("intro_rival_confirm")
-	# 5. send-off: shrink and fade to white
-	glow.texture = Data.portrait_tex("professor")
+
+	# Act 6: B2W2 Heroic Send-Off into Ambercrest City
+	spot_col[0] = Color("#ffd86b")
+	actor.texture = prof_tex if prof_tex != null else Data.portrait_tex("professor")
+	actor.position = Vector2(480, 174)
 	await scene("intro_sendoff")
-	var me := TextureRect.new()
-	me.texture = Data.world_tex(gs.look + "_down")
-	me.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	me.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	me.size = Vector2(120, 240)
-	me.position = Vector2(580, 220)
-	me.pivot_offset = Vector2(60, 240)
-	layer.add_child(me)
-	glow.create_tween().tween_property(glow, "modulate:a", 0.0, 0.6)
-	var white := ColorRect.new()
-	white.color = Color(1, 1, 1, 0)
-	white.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(white)
-	var tw := create_tween()
-	tw.tween_property(me, "scale", Vector2(0.15, 0.15), 1.4)
-	tw.parallel().tween_property(white, "color:a", 1.0, 1.6)
+
+	# Trainer steps into center spotlight -> morphs into live animated overworld walker -> radiant golden portal!
+	var out_p := actor.create_tween()
+	out_p.tween_property(actor, "modulate:a", 0.0, 0.38)
+	await out_p.finished
+	actor.texture = Data.showdown_tex(gs.look, "you")
+	actor.scale = Vector2(0.92, 0.92)
+	var in_hero := actor.create_tween().set_parallel(true)
+	in_hero.tween_property(actor, "modulate:a", 1.0, 0.4)
+	in_hero.tween_property(actor, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await in_hero.finished
+	await get_tree().create_timer(0.32).timeout
+
+	var walker := _intro_walk_preview(gs.look, Vector2(148, 148))
+	walker.position = Vector2(566, 310)
+	walker.pivot_offset = Vector2(74, 128)
+	walker.modulate.a = 0.0
+	stage_root.add_child(walker)
+	var portal_flash := ColorRect.new()
+	portal_flash.color = Color(1.0, 0.96, 0.84, 0.0)
+	portal_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	stage_root.add_child(portal_flash)
 	Sfx.play("evolve")
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(actor, "modulate:a", 0.0, 0.45)
+	tw.tween_property(actor, "scale", Vector2(0.45, 0.45), 0.45)
+	tw.tween_property(walker, "modulate:a", 1.0, 0.35).set_delay(0.18)
+	tw.tween_property(walker, "scale", Vector2(0.28, 0.28), 1.25).set_delay(0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_property(portal_flash, "color:a", 1.0, 1.35).set_delay(0.35)
 	await tw.finished
 	_clear_layer()
 	var st: Dictionary = DB._read("res://world/world.json").start
@@ -1968,46 +2294,267 @@ func new_game(ng_src_slot := 0) -> void:
 		toast("★ New Game+! %d Pokémon (reset to Lv5 base form) are waiting in your PC Box!" % carried_count)
 
 
+## Live 4-frame animated down-facing overworld walking sprite preview (from *_walk.png 4x4 sheet).
+func _intro_walk_preview(sprite_id: String, sz: Vector2) -> TextureRect:
+	var tr := TextureRect.new()
+	tr.size = sz
+	tr.custom_minimum_size = sz
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var wtex := Data.world_tex(sprite_id + "_walk")
+	if wtex != null:
+		var cw := float(wtex.get_width()) / 4.0
+		var ch := float(wtex.get_height()) / 4.0
+		var at := AtlasTexture.new()
+		at.atlas = wtex
+		at.region = Rect2(0.0, 0.0, cw, ch)
+		tr.texture = at
+		var fr := [0]
+		var tm := Timer.new()
+		tm.wait_time = 0.18
+		tm.autostart = true
+		tm.timeout.connect(func():
+			fr[0] = (fr[0] + 1) % 4
+			at.region = Rect2(float(fr[0]) * cw, 0.0, cw, ch))
+		tr.add_child(tm)
+	else:
+		tr.texture = Data.world_tex(sprite_id + "_down")
+	return tr
+
+
+## Sleek inline B2W2 name-entry card anchored at lower third so full-body character stays visible on stage.
+func _intro_ask_name(prompt: String, default_name: String, presets: Array, accent := Color("#ffd86b")) -> String:
+	var out := {"name": default_name}
+	var wrap := Control.new()
+	wrap.set_meta("box", true)
+	wrap.set_meta("no_esc", true)
+	wrap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(wrap)
+	var card := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.042, 0.048, 0.092, 0.94)
+	sb.border_color = accent
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(18)
+	sb.set_content_margin_all(20)
+	sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	sb.shadow_size = 24
+	card.add_theme_stylebox_override("panel", sb)
+	card.position = Vector2(320, 494)
+	card.size = Vector2(640, 198)
+	wrap.add_child(card)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.add_child(v)
+	var pl := _label(prompt, 21, accent)
+	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(pl)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
+	var le := LineEdit.new()
+	le.text = default_name
+	le.max_length = 12
+	le.custom_minimum_size = Vector2(280, 42)
+	le.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	row.add_child(le)
+	var ok := func():
+		var nm := le.text.strip_edges()
+		out.name = nm if nm != "" else default_name
+		Sfx.play("click")
+		wrap.queue_free()
+		choice_done.emit(true)
+	le.text_submitted.connect(func(_t): ok.call())
+	var confirm_b := _button("Confirm ▸", row, ok, true)
+	confirm_b.custom_minimum_size = Vector2(140, 42)
+	var chips := HBoxContainer.new()
+	chips.alignment = BoxContainer.ALIGNMENT_CENTER
+	chips.add_theme_constant_override("separation", 8)
+	v.add_child(chips)
+	chips.add_child(_label("Quick pick:", 12, Color("#9ca6cc"), false))
+	for pn in presets:
+		var cb := _button(String(pn), chips, func():
+			le.text = String(pn)
+			Sfx.play("draw", -12.0))
+		cb.custom_minimum_size = Vector2(72, 28)
+	le.grab_focus.call_deferred()
+	le.select_all.call_deferred()
+	await choice_done
+	return String(out.name)
+
+
 func _character_creation() -> void:
 	var result := {"look": "player_a"}
-	var m := _modal(func(v: VBoxContainer, mm: Control):
-		mm.set_meta("no_esc", true)
-		v.add_child(_label("Who are you?", 30, Color("#ffcf3f")))
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 30)
-		h.alignment = BoxContainer.ALIGNMENT_CENTER
-		v.add_child(h)
-		var picks := {}
-		for lk in ["player_a", "player_b"]:
-			var col := VBoxContainer.new()
-			h.add_child(col)
-			col.add_child(_label("Boy" if lk == "player_a" else "Girl", 22, Color("#9fd0ff") if lk == "player_a" else Color("#ffb0d0")))
-			var tr := TextureRect.new()
-			tr.texture = Data.showdown_tex(lk, "you")
-			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			tr.custom_minimum_size = Vector2(180, 300)
-			col.add_child(tr)
-			picks[lk] = _button("This look", col, func():
-				result.look = lk
-				for k in picks:
-					picks[k].text = "Chosen" if k == lk else "This look")
-		picks.player_a.text = "Chosen"
-		v.add_child(_label("Your name:", 18))
-		var le := LineEdit.new()
-		le.text = "Kai"
-		le.max_length = 12
-		le.custom_minimum_size = Vector2(300, 0)
-		v.add_child(le)
-		le.grab_focus.call_deferred()
-		var ok := func():
-			gs.look = result.look
-			gs.player_name = le.text.strip_edges() if le.text.strip_edges() != "" else "Kai"
-			mm.queue_free()
-			choice_done.emit(true)
-		le.text_submitted.connect(func(_t): ok.call())
-		_button("Confirm", v, ok, true))
+	var wrap := Control.new()
+	wrap.set_meta("box", true)
+	wrap.set_meta("no_esc", true)
+	wrap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(wrap)
+
+	var frame := PanelContainer.new()
+	var fsb := StyleBoxFlat.new()
+	fsb.bg_color = Color(0.04, 0.048, 0.092, 0.92)
+	fsb.border_color = Color("#ffd86b")
+	fsb.set_border_width_all(2)
+	fsb.set_corner_radius_all(22)
+	fsb.set_content_margin_all(24)
+	fsb.shadow_color = Color(0.0, 0.0, 0.0, 0.70)
+	fsb.shadow_size = 30
+	frame.add_theme_stylebox_override("panel", fsb)
+	frame.position = Vector2(210, 44)
+	frame.size = Vector2(860, 632)
+	wrap.add_child(frame)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	frame.add_child(v)
+
+	var eye := _label("✦   P R I M O V A   T R A I N E R   R E G I S T R A T I O N   ✦", 12, Color("#7cf4c0"), false)
+	eye.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(eye)
+	var ttl := _label("WHO ARE YOU?", 34, Color("#ffecaa"))
+	ttl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ttl)
+
+	var cards_row := HBoxContainer.new()
+	cards_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	cards_row.add_theme_constant_override("separation", 28)
+	v.add_child(cards_row)
+
+	var card_styles := {}
+	var card_tags := {}
+	var card_sprites := {}
+	var le := LineEdit.new()
+
+	var refresh_cards := func():
+		for k in card_styles:
+			var sel: bool = (k == result.look)
+			var ac := Color("#6ecbff") if k == "player_a" else Color("#ff98c8")
+			var csb: StyleBoxFlat = card_styles[k]
+			csb.border_color = ac if sel else Color(ac.darkened(0.55), 0.55)
+			csb.set_border_width_all(3 if sel else 1)
+			csb.bg_color = Color(0.09, 0.10, 0.18, 0.96) if sel else Color(0.055, 0.06, 0.105, 0.85)
+			csb.shadow_color = Color(ac, 0.35 if sel else 0.0)
+			csb.shadow_size = 16 if sel else 0
+			card_tags[k].text = "★ SELECTED" if sel else "Click to Select"
+			card_tags[k].add_theme_color_override("font_color", Color("#ffd86b") if sel else Color("#9aa4c8"))
+
+	for lk: String in ["player_a", "player_b"]:
+		var is_boy: bool = (lk == "player_a")
+		var ac := Color("#6ecbff") if is_boy else Color("#ff98c8")
+		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(346, 336)
+		btn.focus_mode = Control.FOCUS_ALL
+		var csb := StyleBoxFlat.new()
+		csb.set_corner_radius_all(16)
+		btn.add_theme_stylebox_override("normal", csb)
+		btn.add_theme_stylebox_override("hover", csb)
+		btn.add_theme_stylebox_override("focus", csb)
+		btn.add_theme_stylebox_override("pressed", csb)
+		card_styles[lk] = csb
+		cards_row.add_child(btn)
+
+		var cv := VBoxContainer.new()
+		cv.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cv.offset_left = 14
+		cv.offset_right = -14
+		cv.offset_top = 12
+		cv.offset_bottom = -12
+		cv.alignment = BoxContainer.ALIGNMENT_CENTER
+		cv.add_theme_constant_override("separation", 6)
+		cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn.add_child(cv)
+
+		var hdr := _label("BOY  ·  EXPLORER" if is_boy else "GIRL  ·  EXPLORER", 18, ac)
+		hdr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hdr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(hdr)
+
+		var art_row := HBoxContainer.new()
+		art_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		art_row.add_theme_constant_override("separation", 10)
+		art_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(art_row)
+
+		var show_tr := TextureRect.new()
+		show_tr.texture = Data.showdown_tex(lk, "you")
+		show_tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		show_tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		show_tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		show_tr.custom_minimum_size = Vector2(188, 232)
+		show_tr.pivot_offset = Vector2(94, 220)
+		show_tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art_row.add_child(show_tr)
+		card_sprites[lk] = show_tr
+
+		var walk_col := VBoxContainer.new()
+		walk_col.alignment = BoxContainer.ALIGNMENT_CENTER
+		walk_col.add_theme_constant_override("separation", 4)
+		walk_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art_row.add_child(walk_col)
+		walk_col.add_child(_intro_walk_preview(lk, Vector2(90, 90)))
+		var wlbl := _label("Overworld", 11, Color("#9ca6cc"), false)
+		wlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		wlbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		walk_col.add_child(wlbl)
+
+		var tag_l := _label("", 13, Color("#ffd86b"), false)
+		tag_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tag_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cv.add_child(tag_l)
+		card_tags[lk] = tag_l
+
+		btn.pressed.connect(func():
+			result.look = lk
+			Sfx.play("draw", -10.0)
+			if le.text in ["Kai", "Amber", ""]:
+				le.text = "Kai" if lk == "player_a" else "Amber"
+			refresh_cards.call()
+			var sp: TextureRect = card_sprites[lk]
+			var htw := sp.create_tween()
+			htw.tween_property(sp, "scale", Vector2(1.07, 1.07), 0.11).set_trans(Tween.TRANS_BACK)
+			htw.tween_property(sp, "scale", Vector2.ONE, 0.14))
+
+	refresh_cards.call()
+
+	# Name entry + Quick-pick chips + Confirm
+	var nrow := HBoxContainer.new()
+	nrow.alignment = BoxContainer.ALIGNMENT_CENTER
+	nrow.add_theme_constant_override("separation", 12)
+	v.add_child(nrow)
+	nrow.add_child(_label("Trainer Name:", 17, Color("#e8e4d8")))
+	le.text = "Kai"
+	le.max_length = 12
+	le.custom_minimum_size = Vector2(260, 42)
+	le.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nrow.add_child(le)
+	var ok := func():
+		gs.look = result.look
+		gs.player_name = le.text.strip_edges() if le.text.strip_edges() != "" else ("Kai" if result.look == "player_a" else "Amber")
+		Sfx.play("click")
+		wrap.queue_free()
+		choice_done.emit(true)
+	le.text_submitted.connect(func(_t): ok.call())
+	var ok_b := _button("Confirm Trainer ▸", nrow, ok, true)
+	ok_b.custom_minimum_size = Vector2(190, 42)
+
+	var chips := HBoxContainer.new()
+	chips.alignment = BoxContainer.ALIGNMENT_CENTER
+	chips.add_theme_constant_override("separation", 8)
+	v.add_child(chips)
+	chips.add_child(_label("Quick names:", 12, Color("#9ca6cc"), false))
+	for nm in ["Kai", "Amber", "Leo", "Maya", "Lyra", "Red"]:
+		var nb := _button(String(nm), chips, func():
+			le.text = String(nm)
+			Sfx.play("draw", -12.0))
+		nb.custom_minimum_size = Vector2(72, 28)
+
+	le.grab_focus.call_deferred()
 	await choice_done
 
 
@@ -2042,18 +2589,18 @@ func _beginner_guide(allow_esc := false) -> void:
 				["AUTO Mode (Default)", "Your Pokémon fights automatically! Pick Styles (1-5), Guard (G), Potion (I), or Switch (S)."],
 				["MANUAL Mode (Tab)", "Take direct control! Move with WASD, Dash (Space), Brace (G), and fire Moves (1-4)."],
 				["Hold Back (H)", "Keeps wild Pokémon at 1 HP so you won't accidentally knock out one you want to catch!"],
-				["Throw Poké Ball (T)", "Weaken a wild Pokémon, press T to throw a Ball, then press Space on the white ring!"],
+				["Throw Poké Ball (T)", "Weaken or inflict status on a wild Pokémon, then press T to throw a Poké Ball for a classic catch!"],
 				["Cycle Ball (C)", "Switch between Poké Ball, Great Ball, Quick Ball, Dusk Ball, Repeat Ball, and more."],
 			],
 			"tip": "You can switch between AUTO and MANUAL anytime mid-battle by pressing Tab!",
 		},
 		{
-			"tag": "PAGE 3 OF 3  ·  DNA FUSION & TIPS",
-			"title": "DNA Splicing, Fishing & Healing",
+			"tag": "PAGE 3 OF 3  ·  DNA FUSION, SHINIES & TIPS",
+			"title": "DNA Splicing, Rare Shinies & Healing",
 			"accent": Color("#69f0ae"),
 			"rows": [
 				["DNA Splicers", "Open your Bag (Esc → Bag → Key/Splicers) and use a DNA Splicer to fuse ANY two Pokémon!"],
-				["Custom Fusions", "Fused Pokémon combine stats, types, moves, and custom sprites (use ⇄ Sprite in Party UI!)."],
+				["Overworld Shinies", "Watch tall grass & Hidden Grottos — wild Shinies sparkle with golden stars and chime aloud!"],
 				["Fishing (Old Rod)", "Stand facing any pond, river, or ocean and press Space/E — press again fast when '!' appears!"],
 				["Free Healing", "Rest anytime at Aunt Wren's house, the Lab Recovery Station, or any Campfire / Healing Center."],
 				["Save & Help Anytime", "Press Esc → Save (F5), Load (F9), or open this Help Guide anytime with F1 or Esc → Help!"],

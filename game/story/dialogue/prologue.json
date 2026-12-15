@@ -3,7 +3,7 @@
  "intro_welcome": [
   {
    "s": "professor",
-   "t": "Ah, there you are! Welcome to Ambercrest City\u2014and welcome to Primova!"
+   "t": "Ah, there you are! Welcome to Ambercrest City\u2014and welcome to the Primova Region!"
   },
   {
    "s": "professor",
@@ -11,11 +11,15 @@
   },
   {
    "s": "professor",
-   "t": "Modern cities and ancient fossils share the same soil here\u2014and with DNA Splicers, Trainers have even discovered how to fuse Pok\u00e9mon across eras!"
+   "t": "Modern cities and primeval fossils share the same soil here\u2014and with DNA Splicers, Trainers can even fuse Pok\u00e9mon across eras!"
   },
   {
    "s": "professor",
-   "t": "Before your journey across Primova begins, tell me a little about yourself."
+   "t": "Meet my lab partner, Ambrix! Born from pure primal amber, it can resonate with and evolve into every single type in existence."
+  },
+  {
+   "s": "professor",
+   "t": "Before your journey across Primova's 8 Gyms, Hidden Grottos, and Legendary Sanctums begins... tell me a little about yourself!"
   }
  ],
  "intro_confirm": [
@@ -69,7 +73,7 @@
  "wren_morning": [
   {
    "s": "wren",
-   "t": "Morning, sleepyhead! First day on the islands, and you slept right through the rooster Pok\u00e9mon."
+   "t": "Morning, sleepyhead! Your first big morning in Primova, and you slept right through the rooster Pok\u00e9mon!"
   },
   {
    "s": "wren",
@@ -127,7 +131,7 @@
  "professor_scare": [
   {
    "s": "narrator",
-   "t": "The Professor's Sproutling bounces forward and puffs up its leaf. The wild Pok\u00e9mon squeaks and darts back into the grass."
+   "t": "The Professor's Ambrix darts forward with a bright amber flash! The wild Pok\u00e9mon squeaks and scurries back into the tall grass."
   },
   {
    "s": "professor",
