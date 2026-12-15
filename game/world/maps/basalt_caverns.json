@@ -1,6 +1,6 @@
 {
  "id": "basalt_caverns",
- "name": "Caldera Maw \u00b7 Magma Rift",
+ "name": "Caldera Maw · Magma Rift",
  "w": 30,
  "h": 24,
  "objects": [
@@ -54,7 +54,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "FIRST-AGE CALDERA TABLET: 'Deep inside Caldera Maw glows ORIGENIX, Progenitor of the First Amber \u2014 testing Trainers of seven Primova Badges.'"
+    "text": "FIRST-AGE CALDERA TABLET: 'Deep inside Caldera Maw glows ORIGENIX, Progenitor of the First Amber — testing Trainers of seven Primova Badges.'"
    }
   },
   {
@@ -122,6 +122,38 @@
    "facing": "down",
    "unless": "rowan_final_done",
    "script": "idle_rowan"
+  },
+  {
+   "id": "rare_basalt_pyrophoenix",
+   "name": "Pyrophoenix",
+   "sprite": "pyrophoenix",
+   "at": [
+    14,
+    4
+   ],
+   "facing": "down",
+   "script": "rare_basalt_pyrophoenix",
+   "unless": "rare_basalt_pyrophoenix_done",
+   "shiny": false,
+   "rare_ha": true
+  },
+  {
+   "id": "rare_basalt_pyrophoenix_post",
+   "name": "Pyrophoenix",
+   "sprite": "pyrophoenix",
+   "at": [
+    14,
+    4
+   ],
+   "facing": "down",
+   "script": "rare_basalt_pyrophoenix_post",
+   "unless": "rare_basalt_pyrophoenix_post_done",
+   "if_all": [
+    "rare_basalt_pyrophoenix_done",
+    "champion"
+   ],
+   "shiny": true,
+   "rare_ha": false
   }
  ],
  "trainers": [

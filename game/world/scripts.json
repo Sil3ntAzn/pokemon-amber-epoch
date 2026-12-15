@@ -7138,5 +7138,1366 @@
    "who": "narrator",
    "text": "Warden Rook's Tri-Seal Iron Vault Gate! Activate all THREE Trial Seals (Force, Resolve, Mind) across the three wings to shatter it."
   }
+ ],
+ "rare_grotto_ambrix": [
+  {
+   "cmd": "if",
+   "flag": "rare_grotto_ambrix_done",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Hidden Grotto is peaceful and quiet now—only fallen cycad leaves and warm amber sap remain."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "alert",
+     "sfx": "alert",
+     "sec": 0.4
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "A narrow Hidden Grotto glows between the mossy cypress trunks! Something quick darts out of the amber leaves..."
+    },
+    {
+     "cmd": "sound",
+     "id": "cry_ambrix"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "It's a rare Ambrix brimming with its Hidden Ability (Swift Start)!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "ambrix",
+     "level": 12,
+     "rare_interact": true,
+     "hidden": true,
+     "held": "quick_feather"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "rare_grotto_ambrix_done"
+      },
+      {
+       "cmd": "if",
+       "flag": "last_battle_caught",
+       "then": [
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "You caught the Hidden Grotto's rare Ambrix! (It was holding a Quick Feather!)"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "The swift Ambrix vanishes back into the emerald canopy."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The rustling inside the Hidden Grotto settles—it is still waiting if you return!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rare_grotto_bulbasaur": [
+  {
+   "cmd": "if",
+   "flag": "rare_grotto_bulbasaur_done",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Resin Grove Hidden Grotto smells softly of sweet sap and damp moss."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "alert",
+     "sfx": "alert",
+     "sec": 0.4
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Sunlight filters into a Hidden Grotto tucked beneath the resin-soaked boughs! A fragrant vine rustles inside..."
+    },
+    {
+     "cmd": "sound",
+     "id": "cry_bulbasaur"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "A rare Bulbasaur with its Hidden Ability (Chlorophyll) steps out to challenge you!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "bulbasaur",
+     "level": 14,
+     "rare_interact": true,
+     "hidden": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "rare_grotto_bulbasaur_done"
+      },
+      {
+       "cmd": "if",
+       "flag": "last_battle_caught",
+       "then": [
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "You caught the Hidden Grotto's rare Chlorophyll Bulbasaur!"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "The Bulbasaur retreats deeper into the sunlit hollow."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The rustling inside the Hidden Grotto settles—it is still waiting if you return!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rare_grotto_velocirend": [
+  {
+   "cmd": "if",
+   "flag": "rare_grotto_velocirend_done",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Only claw marks on the bark remain inside this Route 5 Hidden Grotto."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "alert",
+     "sfx": "alert",
+     "sec": 0.4
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Just off Route 5, two ancient trees form a Hidden Grotto! Razor claws scrape stone in the shadows..."
+    },
+    {
+     "cmd": "sound",
+     "id": "cry_velocirend"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "A fierce Velocirend with its Hidden Ability (Sharp Claws) leaps from the grotto!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "velocirend",
+     "level": 28,
+     "rare_interact": true,
+     "hidden": true,
+     "held": "obsidian_claw"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "rare_grotto_velocirend_done"
+      },
+      {
+       "cmd": "if",
+       "flag": "last_battle_caught",
+       "then": [
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "You caught the Hidden Grotto's rare Velocirend! (It was clutching an Obsidian Claw!)"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "Velocirend melts back into the dense forest shadows."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The rustling inside the Hidden Grotto settles—it is still waiting if you return!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rare_mimic_thornbeast": [
+  {
+   "cmd": "alert",
+   "sfx": "alert",
+   "sec": 0.45
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Wait—this Poké Ball is twitching! It's not an item at all!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_thornbeast"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A disguised Thornbeast with its Hidden Ability (Toxic Spines) ambushed you!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "thornbeast",
+   "level": 20,
+   "rare_interact": true,
+   "hidden": true,
+   "held": "venom_sac"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_mimic_thornbeast_done"
+    },
+    {
+     "cmd": "hide_self"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught the tricky Thornbeast! (It was holding a Venom Sac!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The rattled Thornbeast scurries away into the refinery ash."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The disguised Pokémon curls right back into a Poké Ball shape!"
+    }
+   ]
+  }
+ ],
+ "rare_mimic_glimmite": [
+  {
+   "cmd": "alert",
+   "sfx": "alert",
+   "sec": 0.45
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "You reach for the Poké Ball—and it blinks back at you with glowing spores!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_glimmite"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A disguised Glimmite with its Hidden Ability (Toxic Spines) springs out!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "glimmite",
+   "level": 24,
+   "rare_interact": true,
+   "hidden": true,
+   "held": "venom_sac"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_mimic_glimmite_done"
+    },
+    {
+     "cmd": "hide_self"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught the disguised Glimmite! (It was holding a Venom Sac!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Glimmite pops in a puff of luminous spores and vanishes into the ferns."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The disguised Pokémon curls right back into a Poké Ball shape!"
+    }
+   ]
+  }
+ ],
+ "rare_mimic_spectrail": [
+  {
+   "cmd": "alert",
+   "sfx": "alert",
+   "sec": 0.45
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Just as you touch the Poké Ball along Route 6, it rattles violently and erupts in eerie violet mist!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_spectrail"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A disguised Spectrail with its Hidden Ability (Toxic Spines) lunged out!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "spectrail",
+   "level": 44,
+   "rare_interact": true,
+   "hidden": true,
+   "held": "venom_sac"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_mimic_spectrail_done"
+    },
+    {
+     "cmd": "hide_self"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught the Phantom Mimic Spectrail! (It was holding a Venom Sac!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Spectrail dissolves into mist between the voltstones."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The disguised Pokémon curls right back into a Poké Ball shape!"
+    }
+   ]
+  }
+ ],
+ "rare_r4_stormwing": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A proud Stormwing watches over the western dunes of Route 4, feathers crackling with desert wind!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_stormhawk"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "KREEE-YAAAH! The Hidden Ability (Swift Start) Stormwing swoops down to test your strength!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "stormhawk",
+   "level": 26,
+   "rare_interact": true,
+   "hidden": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_r4_stormwing_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_r4_stormwing"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught the proud desert Stormwing!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Stormwing spreads its wings and rides the desert updraft away."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_r4_shadewraith": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A brooding Shadewraith perches atop the eastern fossil ruins of Route 4, eyeing travelers below!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_shadewraith"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "SHRRAAK! The Hidden Ability (Crushing Bite) Shadewraith glides into battle!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "shadewraith",
+   "level": 26,
+   "rare_interact": true,
+   "hidden": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_r4_shadewraith_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_r4_shadewraith"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught the rare Shadewraith of Route 4!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Shadewraith fades into the heat haze over the fossil dunes."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_basalt_pyrophoenix": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "An ancient Solar Guardian roosts beside the magma rift, bathing Caldera Maw in golden heat!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_pyrophoenix"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "PYROOO-AAH! A rare Pyrophoenix with its Hidden Ability (Swift Start) flares its solar wings!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "pyrophoenix",
+   "level": 36,
+   "rare_interact": true,
+   "hidden": true,
+   "held": "storm_prism"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_basalt_pyrophoenix_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_basalt_pyrophoenix"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught the Caldera's solar Pyrophoenix! (Legend says a radiant Shiny returns once you become Champion...)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Pyrophoenix dissolves into embers... Legend says a radiant Shiny will be reborn here once you become Champion!"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_basalt_pyrophoenix_post": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "The magma chamber erupts with blinding starlight—a reborn ★ RARE SHINY Pyrophoenix awaits the Champion!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_pyrophoenix"
+  },
+  {
+   "cmd": "sound",
+   "id": "shiny_sparkle"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "KRRAAA-SOL! The Lv65 ★ RARE SHINY Pyrophoenix descends in blazing glory!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "pyrophoenix",
+   "level": 65,
+   "rare_interact": true,
+   "shiny": true,
+   "held": "storm_prism"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_basalt_pyrophoenix_post_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_basalt_pyrophoenix_post"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You captured the Champion's ★ RARE SHINY Pyrophoenix!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The radiant Shiny Pyrophoenix ascends into the caldera ceiling in a shower of golden sparks."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_bay_lapras": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A gentle melody echoes across Tideglass Bay... A dazzling ★ RARE SHINY Lapras rests upon the frost shelf!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_lapras"
+  },
+  {
+   "cmd": "sound",
+   "id": "shiny_sparkle"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "LAAA-PRUUU! The ★ RARE SHINY Lapras greets you with a crystalline song!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "lapras",
+   "level": 38,
+   "rare_interact": true,
+   "shiny": true,
+   "held": "amber_core"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_bay_lapras_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_bay_lapras"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You befriended and caught the ★ RARE SHINY Lapras of Tideglass Bay! (Holding an Amber Core!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Shiny Lapras slips gracefully back into the shimmering tide."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_quarry_titanshell": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "An enormous amber-crusted boulder beside the quarry suddenly shifts and lifts on four stone legs!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_titanshell"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "GRROOOM! A rare Titanshell with its Hidden Ability (Thick Scales) blocks your stance!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "titanshell",
+   "level": 42,
+   "rare_interact": true,
+   "hidden": true,
+   "held": "parry_fossil"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_quarry_titanshell_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_quarry_titanshell"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught the Quarrymaw's rare Titanshell! (Holding a Parry Fossil!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Titanshell rumbles down into a deeper quarry ledge."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_shiny_tyrantrum": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "In the heart of the untouched Canopy Atoll preserve stands a legendary sovereign—a ★ RARE SHINY Tyrantrum!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_tyrantrum"
+  },
+  {
+   "cmd": "sound",
+   "id": "shiny_sparkle"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "GRRROOOAAAR! The ★ RARE SHINY Tyrantrum shakes the entire sanctuary!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "tyrantrum",
+   "level": 60,
+   "rare_interact": true,
+   "shiny": true,
+   "held": "ember_fang"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_shiny_tyrantrum_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_shiny_tyrantrum"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You captured Canopy Atoll's legendary ★ RARE SHINY Tyrantrum! (Holding an Ember Fang!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The regal Shiny Tyrantrum nods in respect and strides back into the primal woods."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_city_pikachu": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Sparks dance near Solflare Stadium's plaza! A dazzling ★ RARE SHINY Pikachu turns and waves its tail!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_pikachu"
+  },
+  {
+   "cmd": "sound",
+   "id": "shiny_sparkle"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "PIKA-CHUUU! The ★ RARE SHINY Pikachu bounces eagerly into battle!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "pikachu",
+   "level": 18,
+   "rare_interact": true,
+   "shiny": true,
+   "held": "quick_feather"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_city_pikachu_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_city_pikachu"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught Solflare City's ★ RARE SHINY Pikachu! (Holding a Quick Feather!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Shiny Pikachu zips off in a flash of golden sparks!"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_cinder_charmander": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Beside Cinderport's warm volcanic vents, a spirited Charmander basks in a blaze of sunlight!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_charmander"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "CHAR-CHAR! This rare Charmander radiates its Hidden Ability (Solar Power)!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "charmander",
+   "level": 15,
+   "rare_interact": true,
+   "hidden": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_cinder_charmander_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_cinder_charmander"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught Cinderport's rare Solar Power Charmander!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Charmander darts playfully behind the glowing refinery vents."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_coral_squirtle": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "On the sunlit edge of Coralspire's lagoon, a cheerful Squirtle splashes in the sea mist!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_squirtle"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "SQUIRT-SQUIRT! This rare Squirtle sparkles with its Hidden Ability (Rain Dish)!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "squirtle",
+   "level": 15,
+   "rare_interact": true,
+   "hidden": true
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_coral_squirtle_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_coral_squirtle"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught Coralspire's rare Rain Dish Squirtle!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Squirtle dives cleanly into the turquoise lagoon."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_citadel_aerodactyl": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Perched proudly on the ancient basalt rim of Wyrmspine Citadel is a gleaming ★ RARE SHINY Aerodactyl!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_aerodactyl"
+  },
+  {
+   "cmd": "sound",
+   "id": "shiny_sparkle"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "SKREEE-YAAAH! The ★ RARE SHINY Aerodactyl dives straight at you!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "aerodactyl",
+   "level": 40,
+   "rare_interact": true,
+   "shiny": true,
+   "held": "fossil_chip"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_citadel_aerodactyl_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_citadel_aerodactyl"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You caught Wyrmspine Citadel's ★ RARE SHINY Aerodactyl! (Holding a Fossil Chip!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Shiny Aerodactyl soars up over the dragon spires and disappears into the clouds."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_basin_garchomp": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A razor-sharp dorsal fin slices through the amber dunes of Fossil Basin—an apex Garchomp stands its ground!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_garchomp"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "GAAAR-CHOMP! The rare Garchomp bristles with its Hidden Ability (Rough Skin)!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "garchomp",
+   "level": 52,
+   "rare_interact": true,
+   "hidden": true,
+   "held": "ember_fang"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_basin_garchomp_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_basin_garchomp"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You tamed and caught Fossil Basin's rare Rough Skin Garchomp! (Holding an Ember Fang!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Garchomp bursts across the amber dunes at supersonic speed."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_victory_tyranitar": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Amber Canyon trembles as a towering ★ RARE SHINY Tyranitar steps from the cliffside alcove!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_tyranitar"
+  },
+  {
+   "cmd": "sound",
+   "id": "shiny_sparkle"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "TYRAAAN-ROAR! The ★ RARE SHINY Tyranitar challenges your League-bound team!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "tyranitar",
+   "level": 54,
+   "rare_interact": true,
+   "shiny": true,
+   "held": "heavy_carapace"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_victory_tyranitar_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_victory_tyranitar"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You captured Amber Canyon's ★ RARE SHINY Tyranitar! (Holding a Heavy Carapace!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Shiny Tyranitar stomps proudly back up the canyon crags."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_shiny_salamence": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "High atop Heartgrove's World-Tree summit, an emerald-winged ★ RARE SHINY Salamence awaits an 8-Badge challenger!"
+  },
+  {
+   "cmd": "sound",
+   "id": "cry_salamence"
+  },
+  {
+   "cmd": "sound",
+   "id": "shiny_sparkle"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "SALAAA-MENCE! The ★ RARE SHINY Salamence unleashes a sky-splitting roar!"
+  },
+  {
+   "cmd": "battle",
+   "wild": "salamence",
+   "level": 64,
+   "rare_interact": true,
+   "shiny": true,
+   "held": "quick_feather"
+  },
+  {
+   "cmd": "if",
+   "flag": "last_battle_won",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "rare_shiny_salamence_done"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rare_shiny_salamence"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "You captured Heartgrove's ★ RARE SHINY Salamence! (Holding a Quick Feather!)"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Shiny Salamence banks across the summit clouds in a blaze of starlight."
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+    }
+   ]
+  }
+ ],
+ "rare_guide_grotto": [
+  {
+   "cmd": "say",
+   "who": "local",
+   "text": "Psst! See that glowing tree hollow tucked along the route? Locals call them Hidden Grottos!"
+  },
+  {
+   "cmd": "say",
+   "who": "local",
+   "text": "Every rare overworld Pokémon across Primova is special: look for golden stars for a ★ Rare Shiny, or a cyan-gold aura & Hidden Grottos for a ✦ Hidden Ability Pokémon!"
+  }
+ ],
+ "rare_guide_mimic": [
+  {
+   "cmd": "say",
+   "who": "local",
+   "text": "Ranger's tip for Route 4 & beyond: keep your eyes peeled for rare Pokémon perched off the main road—some carry rare Hidden Abilities, and others gleam with ★ Shiny starlight!"
+  },
+  {
+   "cmd": "say",
+   "who": "local",
+   "text": "Oh, and watch out for Poké Balls on the ground that twitch slightly—sometimes they're disguised Hidden Ability Pokémon waiting to ambush you!"
+  }
  ]
 }

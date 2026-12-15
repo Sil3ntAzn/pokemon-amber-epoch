@@ -1,6 +1,6 @@
 {
  "id": "voltspire",
- "name": "Solflare City \u00b7 Amber Stadium",
+ "name": "Solflare City · Amber Stadium",
  "w": 44,
  "h": 38,
  "objects": [
@@ -414,7 +414,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "SOLFLARE STADIUM PYLON \u2014 Twin amber-trimmed battle domes illuminate Solflare City's skyline every night."
+    "text": "SOLFLARE STADIUM PYLON — Twin amber-trimmed battle domes illuminate Solflare City's skyline every night."
    }
   },
   {
@@ -427,7 +427,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Solflare Fossil Museum Courtyard \u2014 Ancient Amber DNA recovered from Fossil Basin and Voltstone Cavern is studied inside."
+    "text": "Solflare Fossil Museum Courtyard — Ancient Amber DNA recovered from Fossil Basin and Voltstone Cavern is studied inside."
    }
   },
   {
@@ -440,7 +440,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "North Avenue to Dawnfern Amber Woods \u2014 Electric resonance crackles from the canopy where Fulgaron & Voltaptera dwell."
+    "text": "North Avenue to Dawnfern Amber Woods — Electric resonance crackles from the canopy where Fulgaron & Voltaptera dwell."
    }
   }
  ],
@@ -621,6 +621,20 @@
    "facing": "down",
    "script": "quest_fusion_connoisseur",
    "_quest_npc": true
+  },
+  {
+   "id": "rare_city_pikachu",
+   "name": "Pikachu",
+   "sprite": "pikachu",
+   "at": [
+    38,
+    9
+   ],
+   "facing": "down",
+   "script": "rare_city_pikachu",
+   "unless": "rare_city_pikachu_done",
+   "shiny": true,
+   "rare_ha": false
   }
  ],
  "trainers": [

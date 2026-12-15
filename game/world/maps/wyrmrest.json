@@ -1,6 +1,6 @@
 {
  "id": "wyrmrest",
- "name": "Wyrmspine Citadel \u00b7 Dragon Plaza",
+ "name": "Wyrmspine Citadel · Dragon Plaza",
  "w": 34,
  "h": 28,
  "objects": [
@@ -238,7 +238,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "WYRMSPINE DRAGON PLAZA \u2014 Colossal stone likeness of Solaryx, Sovereign of the Primordial Sky, standing watch over Wyrmspine Citadel."
+    "text": "WYRMSPINE DRAGON PLAZA — Colossal stone likeness of Solaryx, Sovereign of the Primordial Sky, standing watch over Wyrmspine Citadel."
    }
   },
   {
@@ -251,7 +251,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Twin Guardian Statue of Sylveris, Oracle of the Primeval Canopy \u2014 legend says Solaryx and Sylveris together sealed the First Age."
+    "text": "Twin Guardian Statue of Sylveris, Oracle of the Primeval Canopy — legend says Solaryx and Sylveris together sealed the First Age."
    }
   },
   {
@@ -264,7 +264,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "SCORCHED SIEGE SHARD \u2014 Director Hale's flying Amber Frigate blasted this plaza to shatter the Dragon-Rib Seal and steal the Amber Chain Core!"
+    "text": "SCORCHED SIEGE SHARD — Director Hale's flying Amber Frigate blasted this plaza to shatter the Dragon-Rib Seal and steal the Amber Chain Core!"
    }
   },
   {
@@ -277,7 +277,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Ancient Dragon-Rib Arch \u2014 Warden Odessa's ancestors raised these pillars when Wyrmspine Citadel was founded."
+    "text": "Ancient Dragon-Rib Arch — Warden Odessa's ancestors raised these pillars when Wyrmspine Citadel was founded."
    }
   }
  ],
@@ -419,6 +419,20 @@
    "facing": "left",
    "script": "w_kid_talk",
    "wander": 2
+  },
+  {
+   "id": "rare_citadel_aerodactyl",
+   "name": "Aerodactyl",
+   "sprite": "aerodactyl",
+   "at": [
+    6,
+    7
+   ],
+   "facing": "down",
+   "script": "rare_citadel_aerodactyl",
+   "unless": "rare_citadel_aerodactyl_done",
+   "shiny": true,
+   "rare_ha": false
   }
  ],
  "trainers": [],

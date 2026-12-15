@@ -145,7 +145,13 @@ func load_map(mid: String, game: GameState) -> void:
 		var e: Dictionary = n.duplicate()
 		e.pos = Vector2i(int(n.at[0]), int(n.at[1]))
 		e.home = e.pos
-		e.hidden = n.get("hidden", false) or (n.has("unless") and gs.flags.get(n.unless, false)) or (n.has("if") and not gs.flags.get(n["if"], false))
+		var ok_if_all := true
+		if n.has("if_all"):
+			for fl in n.if_all:
+				if not bool(gs.flags.get(String(fl), false)):
+					ok_if_all = false
+					break
+		e.hidden = n.get("hidden", false) or (n.has("unless") and gs.flags.get(n.unless, false)) or (n.has("if") and not gs.flags.get(n["if"], false)) or not ok_if_all
 		e.draw_pos = Vector2(e.pos)
 		e.wt = randf() * 3.0
 		npcs.append(e)
@@ -939,7 +945,7 @@ func _draw() -> void:
 			"obj":
 				_draw_obj(it.o)
 			"npc":
-				_draw_char(it.n.sprite, it.n.facing, (it.n.draw_pos + Vector2(0.5, 1.0)) * TS, it.n.get("script_walk", false) or it.n.draw_pos.distance_to(Vector2(it.n.pos)) > 0.05)
+				_draw_char(it.n.sprite, it.n.facing, (it.n.draw_pos + Vector2(0.5, 1.0)) * TS, it.n.get("script_walk", false) or it.n.draw_pos.distance_to(Vector2(it.n.pos)) > 0.05, -1, it.n)
 			"wild":
 				_draw_wild(it.w, it.p)
 			"follower":
@@ -1104,7 +1110,10 @@ func _draw_obj(o: Dictionary) -> void:
 		_draw_campfire(Vector2((float(o.at[0]) + 0.5) * TS, (float(o.at[1]) + 0.75) * TS))
 		return
 	if o.sprite == "item_ball":
-		_draw_item_ball(Vector2((float(o.at[0]) + 0.5) * TS, (float(o.at[1]) + 0.62) * TS))
+		_draw_item_ball(Vector2((float(o.at[0]) + 0.5) * TS, (float(o.at[1]) + 0.62) * TS), bool(o.get("mimic", false)))
+		return
+	if o.sprite == "hidden_grotto":
+		_draw_hidden_grotto(o)
 		return
 	if o.sprite == "amber_crystal":
 		_draw_amber_crystal(Vector2((float(o.at[0]) + float(o.w) * 0.5) * TS, (float(o.at[1]) + float(o.h)) * TS))
@@ -1174,12 +1183,19 @@ func _draw_ledge(x: int, y: int) -> void:
 
 
 ## Classic Pokémon overworld item Poké Ball (red/white orb + center button + metallic glint + ground shadow).
-func _draw_item_ball(c: Vector2) -> void:
+## Disguised Mimic balls (B2W2 Foongus/Amoonguss homage) twitch subtly every few seconds if you watch closely!
+func _draw_item_ball(c: Vector2, is_mimic := false) -> void:
 	draw_set_transform(c + Vector2(0, 3.5), 0.0, Vector2(1.0, 0.5))
 	draw_circle(Vector2.ZERO, 5.2, Color(0, 0, 0, 0.32))
 	draw_set_transform(Vector2.ZERO)
 	var bob := sin(t * 2.6 + c.x * 0.1) * 0.4
-	var p := c + Vector2(0, bob)
+	var twitch_x := 0.0
+	if is_mimic:
+		var cyc := fmod(t + c.x * 0.07, 4.2)
+		if cyc < 0.28:
+			twitch_x = sin(cyc * 45.0) * 1.1
+			bob -= absf(sin(cyc * 22.0)) * 0.9
+	var p := c + Vector2(twitch_x, bob)
 	draw_circle(p, 5.2, Color(0.08, 0.08, 0.10) * tint)
 	draw_circle(p, 4.3, Color(0.95, 0.96, 0.98) * tint)
 	# Red top hemisphere
@@ -1192,6 +1208,50 @@ func _draw_item_ball(c: Vector2) -> void:
 	draw_circle(p, 1.8, Color(0.10, 0.10, 0.12) * tint)
 	draw_circle(p, 1.1, Color.WHITE)
 	draw_circle(p + Vector2(-1.6, -2.0), 0.9, Color(1, 1, 1, 0.78))
+
+
+## B2W2-style Hidden Grotto: lush shaded ancient tree hollow between boughs with shimmering forest motes.
+func _draw_hidden_grotto(o: Dictionary) -> void:
+	var px := float(o.at[0]) * TS
+	var py := float(o.at[1]) * TS
+	var pw := float(o.get("w", 1)) * TS
+	var ph := float(o.get("h", 1)) * TS
+	var cx := px + pw * 0.5
+	var bot := py + ph
+	var cleared := o.has("state_flag") and bool(gs.flags.get(String(o.state_flag), false))
+	var pulse := 0.65 + 0.35 * sin(t * 3.4 + px * 0.09)
+	# Mossy floor shadow & soft amber-emerald glow spilling from the hollow
+	draw_set_transform(Vector2(cx, bot - 2.0), 0.0, Vector2(1.0, 0.5))
+	draw_circle(Vector2.ZERO, pw * 0.68, Color(0.06, 0.14, 0.07, 0.42))
+	if not cleared:
+		draw_circle(Vector2.ZERO, pw * 0.78 * pulse, Color(0.36, 0.96, 0.64, 0.22))
+	draw_set_transform(Vector2.ZERO)
+	# Twin ancient gnarled trunks framing the hollow
+	draw_rect(Rect2(px, py - 5.0, 5.0, ph + 4.0), Color(0.34, 0.22, 0.12) * tint)
+	draw_rect(Rect2(px + pw - 5.0, py - 5.0, 5.0, ph + 4.0), Color(0.34, 0.22, 0.12) * tint)
+	draw_rect(Rect2(px + 1.0, py - 4.0, 2.0, ph + 2.0), Color(0.48, 0.33, 0.19) * tint)
+	draw_rect(Rect2(px + pw - 3.0, py - 4.0, 2.0, ph + 2.0), Color(0.48, 0.33, 0.19) * tint)
+	# Deep shaded archway interior
+	var arch_r := Rect2(px + 4.0, py - 1.0, maxf(8.0, pw - 8.0), ph)
+	draw_rect(arch_r, Color(0.06, 0.11, 0.09) * tint)
+	draw_rect(arch_r.grow(-1.5), Color(0.03, 0.06, 0.06) * tint)
+	# Lush leafy canopy crown arching over the hollow
+	draw_circle(Vector2(cx - 5.0, py - 4.5), 6.2, Color(0.14, 0.42, 0.18) * tint)
+	draw_circle(Vector2(cx + 5.0, py - 4.5), 6.2, Color(0.14, 0.42, 0.18) * tint)
+	draw_circle(Vector2(cx, py - 7.0), 7.0, Color(0.22, 0.56, 0.24) * tint)
+	draw_circle(Vector2(cx - 2.0, py - 8.2), 4.0, Color(0.40, 0.74, 0.34) * tint)
+	draw_circle(Vector2(cx + 3.0, py - 6.8), 3.4, Color(0.40, 0.74, 0.34) * tint)
+	# Mysterious glowing eyes & forest fireflies when a rare Hidden Ability Pokémon is inside!
+	if not cleared:
+		var glow_a := 0.55 + 0.45 * sin(t * 4.2)
+		draw_circle(Vector2(cx, py + ph * 0.42), 5.5 * pulse, Color(0.35, 0.98, 0.78, 0.26 * glow_a))
+		draw_circle(Vector2(cx - 2.2, py + ph * 0.42), 1.2, Color(1.0, 0.92, 0.45, glow_a))
+		draw_circle(Vector2(cx + 2.2, py + ph * 0.42), 1.2, Color(1.0, 0.92, 0.45, glow_a))
+		for i in 3:
+			var ph_m := fmod(t * 0.75 + i * 0.33, 1.0)
+			var mp := Vector2(cx + sin(t * 2.8 + i * 2.1) * 6.0, bot - 3.0 - ph_m * 16.0)
+			var mc := Color(0.48, 1.0, 0.80, sin(ph_m * PI)) if i % 2 == 0 else Color(1.0, 0.90, 0.46, sin(ph_m * PI))
+			draw_circle(mp, 1.3, mc)
 
 
 ## Primal Amber Epoch landmark: glowing translucent amber monolith with pulsing warm aura and rising motes.
@@ -1231,7 +1291,50 @@ func _draw_amber_crystal(base: Vector2) -> void:
 const WALK_ROWS := {"down": 0, "left": 1, "right": 2, "up": 3}
 
 
-func _draw_char(sprite: String, f: String, feet: Vector2, moving: bool, frame := -1) -> void:
+func _draw_char(sprite: String, f: String, feet: Vector2, moving: bool, frame := -1, extra := {}) -> void:
+	# Static Overworld Pokémon NPC (B2W2-style rare Shiny / Hidden Ability overworld encounters!)
+	if DB.DEFS.has(sprite):
+		var is_shiny := bool(extra.get("shiny", false))
+		var is_ha := bool(extra.get("rare_ha", false)) and not is_shiny
+		var tex_p := Data.sheet(sprite, "idle", "shiny" if is_shiny else "")
+		if tex_p != null:
+			var cell := float(tex_p.get_height())
+			var nf := Data.frames(tex_p)
+			var fi := int((t + feet.x * 0.013) * maxf(7.0, Data.anim_fps(sprite, "idle"))) % maxi(1, nf)
+			var sz_p := float(DB.DEFS.get(sprite, {}).get("size", 0.9))
+			var want := clampf(12.5 + 13.0 * sz_p, 17.0, 35.0)
+			var k := want / maxf(1.0, cell)
+			var face_x := -1.0 if f == "left" else 1.0
+			var bob := -absf(sin(t * 3.8 + feet.x * 0.05)) * 1.15
+			draw_set_transform(feet + Vector2(0, -1.0), 0.0, Vector2(1.0, 0.38))
+			if is_shiny:
+				var spulse := 0.55 + 0.45 * sin(t * 5.2)
+				draw_circle(Vector2.ZERO, clampf(want * 0.42, 7.5, 16.0), Color(1.0, 0.88, 0.30, 0.28 * spulse))
+				draw_arc(Vector2.ZERO, clampf(want * 0.42, 7.5, 16.0), 0, TAU, 24, Color(1.0, 0.92, 0.42, 0.82 * spulse), 1.8)
+			elif is_ha:
+				var hpulse := 0.55 + 0.45 * sin(t * 4.4)
+				draw_circle(Vector2.ZERO, clampf(want * 0.40, 7.0, 15.0), Color(0.28, 0.92, 0.96, 0.24 * hpulse))
+				draw_arc(Vector2.ZERO, clampf(want * 0.40, 7.0, 15.0), 0, TAU, 24, Color(0.42, 0.96, 0.92, 0.78 * hpulse), 1.6)
+			draw_circle(Vector2.ZERO, clampf(want * 0.22, 5.0, 12.0), Color(0.0, 0.0, 0.0, 0.34))
+			draw_set_transform(feet + Vector2(0, bob), 0.0, Vector2(k * face_x, k))
+			draw_texture_rect_region(tex_p, Rect2(-cell / 2.0, -cell, cell, cell), Rect2(fi * cell, 0, cell, cell), tint)
+			draw_set_transform(Vector2.ZERO)
+			if is_shiny:
+				for i in 5:
+					var ph := fmod(t * 1.45 + i * 0.20, 1.0)
+					var sp := feet + Vector2(sin(i * 2.1 + t * 2.1) * 11.0, -4.0 - ph * 20.0)
+					var r := 4.4 * sin(ph * PI)
+					var col := Color(1.0, 0.95, 0.45, sin(ph * PI))
+					draw_line(sp - Vector2(r, 0), sp + Vector2(r, 0), col, 1.6)
+					draw_line(sp - Vector2(0, r), sp + Vector2(0, r), col, 1.6)
+					draw_circle(sp, r * 0.26, Color(1.0, 1.0, 1.0, sin(ph * PI)))
+			elif is_ha:
+				for i in 4:
+					var ph := fmod(t * 1.15 + i * 0.25, 1.0)
+					var sp := feet + Vector2(cos(i * 1.8 + t * 2.3) * 9.5, -3.0 - ph * 17.0)
+					var mc := Color(0.45, 0.98, 0.92, sin(ph * PI)) if i % 2 == 0 else Color(0.95, 0.88, 0.48, sin(ph * PI))
+					draw_circle(sp, 1.8 * sin(ph * PI) + 0.5, mc)
+			return
 	# Crisp Gen 4/5 ground shadow under every character
 	draw_set_transform(feet + Vector2(0, -1.5), 0.0, Vector2(1.0, 0.48))
 	draw_circle(Vector2.ZERO, 5.6, Color(0.0, 0.0, 0.0, 0.28))

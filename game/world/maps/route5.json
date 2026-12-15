@@ -1,6 +1,6 @@
 {
  "id": "route5",
- "name": "Route 4 \u00b7 Fossil Boulevard",
+ "name": "Route 4 · Fossil Boulevard",
  "w": 22,
  "h": 60,
  "objects": [
@@ -13,7 +13,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "campfire": "Route 5 \u00b7 Highbough Spans"
+    "campfire": "Route 5 · Highbough Spans"
    }
   },
   {
@@ -97,7 +97,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 5 \u00b7 Highbough Spans. North: Route 6 and Solflare City. No running on the planks!"
+    "text": "Route 5 · Highbough Spans. North: Route 6 and Solflare City. No running on the planks!"
    }
   },
   {
@@ -110,7 +110,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 5 \u00b7 Highbough Spans. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 5 · Highbough Spans. Its golden glow pulses steadily."
    }
   },
   {
@@ -190,6 +190,45 @@
    ],
    "facing": "right",
    "script": "r5_painter_talk"
+  },
+  {
+   "id": "rare_r4_stormwing",
+   "name": "Stormwing",
+   "sprite": "stormhawk",
+   "at": [
+    4,
+    29
+   ],
+   "facing": "right",
+   "script": "rare_r4_stormwing",
+   "unless": "rare_r4_stormwing_done",
+   "shiny": false,
+   "rare_ha": true
+  },
+  {
+   "id": "rare_r4_shadewraith",
+   "name": "Shadewraith",
+   "sprite": "shadewraith",
+   "at": [
+    18,
+    15
+   ],
+   "facing": "left",
+   "script": "rare_r4_shadewraith",
+   "unless": "rare_r4_shadewraith_done",
+   "shiny": false,
+   "rare_ha": true
+  },
+  {
+   "id": "rare_guide_mimic_npc",
+   "name": "Scout Tariq",
+   "sprite": "npc_sunny",
+   "at": [
+    8,
+    44
+   ],
+   "facing": "left",
+   "script": "rare_guide_mimic"
   }
  ],
  "trainers": [

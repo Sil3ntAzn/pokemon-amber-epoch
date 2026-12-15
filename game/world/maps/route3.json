@@ -23,7 +23,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 3 \u00b7 Cinderport Refinery. The ridge rig is private property of the Gilded Accord. KEEP OUT."
+    "text": "Route 3 · Cinderport Refinery. The ridge rig is private property of the Gilded Accord. KEEP OUT."
    }
   },
   {
@@ -56,7 +56,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 3 \u00b7 Cinderport Refinery. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 3 · Cinderport Refinery. Its golden glow pulses steadily."
    }
   },
   {
@@ -73,6 +73,21 @@
     "item": "lure_charm",
     "n": 2,
     "flag": "pickup_route3_ball"
+   }
+  },
+  {
+   "id": "rare_mimic_thornbeast",
+   "sprite": "item_ball",
+   "mimic": true,
+   "at": [
+    36,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "rare_mimic_thornbeast_done",
+   "interact": {
+    "script": "rare_mimic_thornbeast"
    }
   }
  ],

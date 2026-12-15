@@ -140,7 +140,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 4 \u00b7 Tarbog Walkways. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 4 · Tarbog Walkways. Its golden glow pulses steadily."
    }
   },
   {
@@ -157,6 +157,21 @@
     "item": "swift_charm",
     "n": 2,
     "flag": "pickup_route4_ball"
+   }
+  },
+  {
+   "id": "rare_mimic_glimmite",
+   "sprite": "item_ball",
+   "mimic": true,
+   "at": [
+    15,
+    22
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "rare_mimic_glimmite_done",
+   "interact": {
+    "script": "rare_mimic_glimmite"
    }
   }
  ],

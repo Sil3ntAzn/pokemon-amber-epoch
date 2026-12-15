@@ -1,6 +1,6 @@
 {
  "id": "rime_bay",
- "name": "Tideglass Bay \u00b7 Abyssal Trench",
+ "name": "Tideglass Bay · Abyssal Trench",
  "w": 22,
  "h": 18,
  "objects": [
@@ -142,6 +142,20 @@
    "facing": "up",
    "unless": "ch6_done",
    "script": "idle_rowan"
+  },
+  {
+   "id": "rare_bay_lapras",
+   "name": "Lapras",
+   "sprite": "lapras",
+   "at": [
+    11,
+    10
+   ],
+   "facing": "down",
+   "script": "rare_bay_lapras",
+   "unless": "rare_bay_lapras_done",
+   "shiny": true,
+   "rare_ha": false
   }
  ],
  "trainers": [],

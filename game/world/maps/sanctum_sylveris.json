@@ -1,6 +1,6 @@
 {
  "id": "sanctum_sylveris",
- "name": "Canopy Atoll \u00b7 Sylveris Sanctuary",
+ "name": "Canopy Atoll · Sylveris Sanctuary",
  "w": 16,
  "h": 20,
  "outdoor": true,
@@ -104,7 +104,22 @@
    "facing": "down"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "rare_shiny_tyrantrum",
+   "name": "Tyrantrum",
+   "sprite": "tyrantrum",
+   "at": [
+    4,
+    5
+   ],
+   "facing": "down",
+   "script": "rare_shiny_tyrantrum",
+   "unless": "rare_shiny_tyrantrum_done",
+   "shiny": true,
+   "rare_ha": false
+  }
+ ],
  "trainers": [],
  "triggers": [],
  "signs": [],

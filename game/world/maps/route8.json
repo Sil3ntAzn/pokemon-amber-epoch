@@ -1,6 +1,6 @@
 {
  "id": "route8",
- "name": "Route 6 \u00b7 Voltstone Valley",
+ "name": "Route 6 · Voltstone Valley",
  "w": 40,
  "h": 40,
  "objects": [
@@ -13,7 +13,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "campfire": "Route 8 \u00b7 Fangcrest Ridge"
+    "campfire": "Route 8 · Fangcrest Ridge"
    }
   },
   {
@@ -25,7 +25,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 8 \u00b7 Fangcrest Ridge. Nesting cliffs at the top. Keep your voice down."
+    "text": "Route 8 · Fangcrest Ridge. Nesting cliffs at the top. Keep your voice down."
    }
   },
   {
@@ -208,7 +208,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 8 \u00b7 Fangcrest Ridge. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 8 · Fangcrest Ridge. Its golden glow pulses steadily."
    }
   },
   {
@@ -225,6 +225,21 @@
     "item": "gilded_charm",
     "n": 2,
     "flag": "pickup_route8_ball"
+   }
+  },
+  {
+   "id": "rare_mimic_spectrail",
+   "sprite": "item_ball",
+   "mimic": true,
+   "at": [
+    33,
+    12
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "rare_mimic_spectrail_done",
+   "interact": {
+    "script": "rare_mimic_spectrail"
    }
   }
  ],

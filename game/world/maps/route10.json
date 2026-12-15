@@ -1,6 +1,6 @@
 {
  "id": "route10",
- "name": "Route 23 \u00b7 Amber Canyon",
+ "name": "Route 23 · Amber Canyon",
  "w": 26,
  "h": 48,
  "objects": [
@@ -13,7 +13,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "campfire": "Route 10 \u00b7 Fossilway"
+    "campfire": "Route 10 · Fossilway"
    }
   },
   {
@@ -88,7 +88,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 10 \u00b7 Fossilway. North: Wallstone Village. The first trainers walked this way."
+    "text": "Route 10 · Fossilway. North: Wallstone Village. The first trainers walked this way."
    }
   },
   {
@@ -311,7 +311,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 10 \u00b7 Fossilway. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 10 · Fossilway. Its golden glow pulses steadily."
    }
   },
   {
@@ -381,7 +381,22 @@
    "facing": "up"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "rare_victory_tyranitar",
+   "name": "Tyranitar",
+   "sprite": "tyranitar",
+   "at": [
+    24,
+    24
+   ],
+   "facing": "down",
+   "script": "rare_victory_tyranitar",
+   "unless": "rare_victory_tyranitar_done",
+   "shiny": true,
+   "rare_ha": false
+  }
+ ],
  "trainers": [
   {
    "id": "r10_veteran",

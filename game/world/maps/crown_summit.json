@@ -1,6 +1,6 @@
 {
  "id": "crown_summit",
- "name": "Heartgrove \u00b7 First World-Tree",
+ "name": "Heartgrove · First World-Tree",
  "w": 24,
  "h": 20,
  "objects": [
@@ -74,6 +74,21 @@
    "facing": "up",
    "unless": "ch7_done",
    "script": "idle_prof"
+  },
+  {
+   "id": "rare_shiny_salamence",
+   "name": "Salamence",
+   "sprite": "salamence",
+   "at": [
+    4,
+    5
+   ],
+   "facing": "down",
+   "script": "rare_shiny_salamence",
+   "unless": "rare_shiny_salamence_done",
+   "shiny": true,
+   "rare_ha": false,
+   "if": "badge8"
   }
  ],
  "trainers": [],

@@ -3058,6 +3058,19 @@ func run_cmd(c: Dictionary) -> bool:
 				toast(String(c.toast))
 		"toast":
 			toast(String(c.text))
+		"alert":
+			if world:
+				var apos: Vector2i = world.player
+				if c.has("npc"):
+					var an: Dictionary = world.npc(String(c.npc))
+					if not an.is_empty():
+						apos = an.pos
+				world.bubble = {"pos": apos, "t": 0.65}
+				Sfx.play(String(c.get("sfx", "alert")))
+				world.queue_redraw()
+				await get_tree().create_timer(float(c.get("sec", 0.45))).timeout
+				world.bubble = {}
+				world.queue_redraw()
 		"start_trainer":
 			var tr_id := String(c.get("id", ""))
 			if world and tr_id != "":
@@ -3297,7 +3310,20 @@ func run_cmd(c: Dictionary) -> bool:
 		"battle":
 			var res := {}
 			if c.has("wild"):
-				res = await battle_wild(Rpg.make(c.wild, int(c.get("level", 3)), false), c)
+				var wc := Rpg.make(String(c.wild), int(c.get("level", 3)), false)
+				# Rare interactables are cleanly either a Rare Shiny OR a Hidden Ability Rare Pokémon
+				if bool(c.get("shiny", false)):
+					wc.shiny = true
+					wc.hidden = false
+				elif bool(c.get("hidden", false)):
+					wc.hidden = true
+					wc.shiny = false
+				if String(c.get("held", "")) != "":
+					wc.held = String(c.held)
+				Sfx.play("cry_" + wc.id)
+				if wc.shiny:
+					Sfx.play("shiny_sparkle")
+				res = await battle_wild(wc, c)
 			else:
 				if String(c.get("kind", "")) == "rival":
 					var hurt := false
@@ -3313,8 +3339,9 @@ func run_cmd(c: Dictionary) -> bool:
 				var tr: Dictionary = TRAINERS[c.trainer].duplicate(true)
 				tr.name = _tok(tr.name)
 				res = await battle_trainer(tr, c.get("lose_ok", false), c)
-			gs.flags.last_battle_won = res.get("winner", -1) == 0
+			gs.flags.last_battle_won = (res.get("winner", -1) == 0 and not bool(res.get("fled", false))) or bool(res.get("caught", false))
 			gs.flags["last_battle_caught"] = bool(res.get("caught", false))
+			gs.flags["last_battle_fled"] = bool(res.get("fled", false))
 			if c.has("wild") and bool(res.get("caught", false)):
 				gs.flags["caught_" + String(c.wild)] = true
 				_sync_story_quests()
@@ -4255,7 +4282,13 @@ func battle_wild(c: Critter, opts := {}) -> Dictionary:
 			starter_locked = true
 	var no_catch: bool = starter_locked or (gs.options.get("one_life", false) and zone != "" and gs.life_zones.has(zone) and not c.shiny and not opts.get("catch_tutorial", false))
 	var no_catch_reason := "Rare Starter — catchable in Post-Game sanctuaries!" if starter_locked else ("Extinction Mode: already met this area's Pokémon" if no_catch else "")
-	var res := await _run_battle(sim, {"kind": "wild", "no_catch": no_catch, "no_catch_reason": no_catch_reason, "enemy_name": "Wild %s Lv%d" % [c.name, c.level], "intro_text": "A wild %s appeared!%s" % [c.name, "  ✦ Shiny!" if c.shiny else ""],
+	var ha_label := ""
+	if c.hidden and not c.shiny:
+		var ht_id := String(dw.get("hidden_trait", ""))
+		var ht_name := String(DB.TRAITS.get(ht_id, {}).get("name", ht_id.capitalize().replace("_", " "))) if ht_id != "" else ""
+		ha_label = "  ✦ Hidden Ability (%s)!" % ht_name if ht_name != "" else "  ✦ Hidden Ability!"
+	var intro_msg := String(opts.get("intro_text", "A wild %s appeared!%s%s" % [c.name, "  ★ RARE SHINY!" if c.shiny else "", ha_label]))
+	var res := await _run_battle(sim, {"kind": "wild", "no_catch": no_catch, "no_catch_reason": no_catch_reason, "enemy_name": "Wild %s Lv%d" % [c.name, c.level], "intro_text": intro_msg,
 		"wild_id": c.id, "tint": _tint_for(ar) if not ar.has("epic") else "#ffffff", "epic": ar.get("epic", {}), "music": _legend_music(c.id, ar, true), "ring": ar.ring, "tips": tips, "catch_tutorial": opts.get("catch_tutorial", false)})
 	if gs.options.get("one_life", false) and zone != "" and not gs.life_zones.has(zone):
 		gs.life_zones[zone] = {"species": c.id, "outcome": "caught" if res.caught else ("fled" if res.get("fled", false) else ("defeated" if res.winner == 0 else "lost"))}

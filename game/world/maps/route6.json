@@ -1,6 +1,6 @@
 {
  "id": "route6",
- "name": "Route 5 \u00b7 Drawbridge Approach",
+ "name": "Route 5 · Drawbridge Approach",
  "w": 30,
  "h": 40,
  "objects": [
@@ -13,7 +13,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "campfire": "Route 6 \u00b7 Thunderfen"
+    "campfire": "Route 6 · Thunderfen"
    }
   },
   {
@@ -88,7 +88,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 6 \u00b7 Thunderfen. North: Solflare City. Lightning strikes often. Stay off the high ground."
+    "text": "Route 6 · Thunderfen. North: Solflare City. Lightning strikes often. Stay off the high ground."
    }
   },
   {
@@ -311,7 +311,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 6 \u00b7 Thunderfen. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 6 · Thunderfen. Its golden glow pulses steadily."
    }
   },
   {
@@ -328,6 +328,20 @@
     "item": "swift_charm",
     "n": 2,
     "flag": "pickup_route6_ball"
+   }
+  },
+  {
+   "id": "rare_grotto_velocirend",
+   "sprite": "hidden_grotto",
+   "at": [
+    1,
+    9
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "rare_grotto_velocirend_done",
+   "interact": {
+    "script": "rare_grotto_velocirend"
    }
   }
  ],

@@ -1,6 +1,6 @@
 {
  "id": "sandhollow",
- "name": "Quarrymaw City \u00b7 Amber Quarry",
+ "name": "Quarrymaw City · Amber Quarry",
  "w": 34,
  "h": 32,
  "objects": [
@@ -330,7 +330,7 @@
    "h": 2,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Quarrymaw Amber-Vein Drill \u2014 Deep shafts beneath Quarrymaw City connect straight into Ambervein Quarry and Team Talon's hidden vault!"
+    "text": "Quarrymaw Amber-Vein Drill — Deep shafts beneath Quarrymaw City connect straight into Ambervein Quarry and Team Talon's hidden vault!"
    }
   },
   {
@@ -343,7 +343,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "QUARRYMAW BAZAAR \u2014 Trainers gather here from across Primova to trade fossils, herbs, and prepare for Sunbone Citadel Gym."
+    "text": "QUARRYMAW BAZAAR — Trainers gather here from across Primova to trade fossils, herbs, and prepare for Sunbone Citadel Gym."
    }
   },
   {
@@ -356,7 +356,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Sunbone Citadel Gate \u2014 Breeder Mika guards the ancient sandstone seal of Primal Sarcolith inside."
+    "text": "Sunbone Citadel Gate — Breeder Mika guards the ancient sandstone seal of Primal Sarcolith inside."
    }
   }
  ],
@@ -474,6 +474,20 @@
    ],
    "facing": "left",
    "script": "s_elder_talk"
+  },
+  {
+   "id": "rare_quarry_titanshell",
+   "name": "Titanshell",
+   "sprite": "titanshell",
+   "at": [
+    32,
+    8
+   ],
+   "facing": "down",
+   "script": "rare_quarry_titanshell",
+   "unless": "rare_quarry_titanshell_done",
+   "shiny": false,
+   "rare_ha": true
   }
  ],
  "trainers": [],

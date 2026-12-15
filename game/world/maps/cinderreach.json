@@ -1,6 +1,6 @@
 {
  "id": "cinderreach",
- "name": "Cinderport City \u00b7 Amber Refinery",
+ "name": "Cinderport City · Amber Refinery",
  "w": 32,
  "h": 26,
  "objects": [
@@ -252,7 +252,7 @@
    "h": 2,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Cinderport Amber-Steam Refinery Rig \u2014 Team Talon grunts were spotted siphoning First-Age resin from these conduits before fleeing east!"
+    "text": "Cinderport Amber-Steam Refinery Rig — Team Talon grunts were spotted siphoning First-Age resin from these conduits before fleeing east!"
    }
   },
   {
@@ -265,7 +265,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Cinderport Crucible Pillar \u2014 Heat from the refinery keeps Hiker Bram's Magma Crucible roaring day and night."
+    "text": "Cinderport Crucible Pillar — Heat from the refinery keeps Hiker Bram's Magma Crucible roaring day and night."
    }
   },
   {
@@ -278,7 +278,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Cinderport Harbor Beacon \u2014 Ferries depart from Cinderport Pier straight across Strataholm Bay."
+    "text": "Cinderport Harbor Beacon — Ferries depart from Cinderport Pier straight across Strataholm Bay."
    }
   }
  ],
@@ -421,6 +421,20 @@
    "facing": "down",
    "script": "tunnel6_guard_talk",
    "unless": "badge2"
+  },
+  {
+   "id": "rare_cinder_charmander",
+   "name": "Charmander",
+   "sprite": "charmander",
+   "at": [
+    7,
+    6
+   ],
+   "facing": "right",
+   "script": "rare_cinder_charmander",
+   "unless": "rare_cinder_charmander_done",
+   "shiny": false,
+   "rare_ha": true
   }
  ],
  "trainers": [],

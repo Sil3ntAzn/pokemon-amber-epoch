@@ -1,6 +1,6 @@
 {
  "id": "route2",
- "name": "Route 20 \u00b7 Resin Grove Trail",
+ "name": "Route 20 · Resin Grove Trail",
  "w": 22,
  "h": 40,
  "objects": [
@@ -25,7 +25,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 2. North: Cinderport City. The ash grass hides Pok\u00e9mon that love the heat."
+    "text": "Route 2. North: Cinderport City. The ash grass hides Pokémon that love the heat."
    }
   },
   {
@@ -238,7 +238,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 2 \u00b7 Conifer Brook. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 2 · Conifer Brook. Its golden glow pulses steadily."
    }
   },
   {
@@ -255,6 +255,20 @@
     "item": "keen_charm",
     "n": 2,
     "flag": "pickup_route2_ball"
+   }
+  },
+  {
+   "id": "rare_grotto_bulbasaur",
+   "sprite": "hidden_grotto",
+   "at": [
+    20,
+    21
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "rare_grotto_bulbasaur_done",
+   "interact": {
+    "script": "rare_grotto_bulbasaur"
    }
   }
  ],

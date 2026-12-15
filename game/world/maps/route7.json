@@ -1,6 +1,6 @@
 {
  "id": "route7",
- "name": "Fossil Basin \u00b7 Amber Dunes",
+ "name": "Fossil Basin · Amber Dunes",
  "w": 24,
  "h": 44,
  "objects": [
@@ -13,7 +13,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "campfire": "Route 7 \u00b7 Redrock Saltpan"
+    "campfire": "Route 7 · Redrock Saltpan"
    }
   },
   {
@@ -61,7 +61,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 7 \u00b7 Redrock Saltpan. North: Quarrymaw City. Carry water. Carry two."
+    "text": "Route 7 · Redrock Saltpan. North: Quarrymaw City. Carry water. Carry two."
    }
   },
   {
@@ -344,7 +344,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 7 \u00b7 Redrock Saltpan. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 7 · Redrock Saltpan. Its golden glow pulses steadily."
    }
   },
   {
@@ -424,6 +424,20 @@
    ],
    "facing": "right",
    "script": "r7_trader_talk"
+  },
+  {
+   "id": "rare_basin_garchomp",
+   "name": "Garchomp",
+   "sprite": "garchomp",
+   "at": [
+    21,
+    12
+   ],
+   "facing": "down",
+   "script": "rare_basin_garchomp",
+   "unless": "rare_basin_garchomp_done",
+   "shiny": false,
+   "rare_ha": true
   }
  ],
  "trainers": [
