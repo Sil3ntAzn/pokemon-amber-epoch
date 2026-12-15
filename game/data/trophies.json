@@ -10,15 +10,15 @@
     },
     {
       "id": "first_badge",
-      "title": "Island Challenger",
-      "desc": "Earn your first Warden badge.",
+      "title": "Primova Challenger",
+      "desc": "Earn your first Gym Badge.",
       "stat": "badges",
       "need": 1
     },
     {
       "id": "all_badges",
-      "title": "Isles Champion-to-be",
-      "desc": "Earn all eight Warden badges.",
+      "title": "League Contender",
+      "desc": "Earn all eight Primova Gym Badges.",
       "stat": "badges",
       "need": 8
     },
@@ -315,6 +315,32 @@
       "need": 1,
       "category": "legendary",
       "species": "kyogre"
+    },
+    {
+      "id": "catch_velaurex",
+      "title": "Suncrown Sovereign",
+      "desc": "Revive and raise Velaurex, the 600-BST Suncrown Fossil Titan.",
+      "stat": "catch_spinozar",
+      "need": 1,
+      "category": "fossil",
+      "species": "spinozar"
+    },
+    {
+      "id": "catch_bastimaul",
+      "title": "Ironmaul Juggernaut",
+      "desc": "Revive and raise Bastimaul, the Ironmaul Fossil Fortress.",
+      "stat": "catch_ankylodon",
+      "need": 1,
+      "category": "fossil",
+      "species": "ankylodon"
+    },
+    {
+      "id": "graffiti_gazer",
+      "title": "Graffiti Gazer",
+      "desc": "Discover the secret Unova explorer graffiti behind the Route 20 signpost.",
+      "stat": "flag_graffiti_gazer_done",
+      "need": 1,
+      "category": "secret"
     }
   ]
 }

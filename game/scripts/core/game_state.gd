@@ -266,6 +266,8 @@ func trophy_stat(stat: String, tower_best := 0) -> int:
 				if String(dex[cid]) == "caught" and Rpg.is_legend(String(cid)):
 					ln += 1
 			return ln
+	if stat.begins_with("flag_"):
+		return 1 if bool(flags.get(stat.substr(5), false)) else 0
 	if stat.begins_with("catch_"):
 		var target_id := stat.substr(6)
 		return 1 if String(dex.get(target_id, "")) == "caught" else 0
