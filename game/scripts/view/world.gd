@@ -74,6 +74,9 @@ var f_out := false               # false until the player's first step after a w
 var f_emote := {}                # {sym, col, t}: mood bubble and hop after talking to it
 var walk_anim_k := 1.0           # walk-cycle speed (1.45 while running)
 var rustle := {}                # tall grass shaking under the player {pos, t}
+var _wild_rustles: Array = []   # [{pos, t, dur, gold}] leaf bursts when wild Pokémon emerge/hop/burrow in tall grass
+var shaking_grass := {}         # B2W2-style visibly shaking tall-grass spot {pos, t, tick}
+var _shake_cd := 12.0           # seconds until next B2W2 shaking-grass phenomenon
 var _grass_steps := 0           # consecutive tall grass steps without an encounter (classic Pokemon pacing)
 var _grass_grace := 0           # short post-battle grace steps so you aren't ambushed on step 1
 var bubble := {}                # "!" over a trainer
@@ -167,10 +170,13 @@ func load_map(mid: String, game: GameState) -> void:
 	if M.has("encounters"):
 		enc = DB._read("res://world/encounters.json").get(M.encounters, {})
 	_has_tall_grass = _grass_tiles().size() > 0
+	_wild_rustles = []
+	shaking_grass = {}
+	_shake_cd = randf_range(8.0, 14.0)
 	wilds = []
 	if not battle_mode:
 		for i in int(enc.get("max_wild", 0)):
-			_spawn_wild()
+			_spawn_wild(false)
 	var sc_now := _cur_scale()
 	scale = Vector2(sc_now, sc_now)
 
@@ -335,37 +341,124 @@ func roam_ok(p: Vector2i) -> bool:
 	return String(lg[0]) in enc.get("roam_tiles", ["grass", "grass2", "flowers"])
 
 
-func _spawn_wild() -> void:
+func _wild_temper(cid: String, pick: Dictionary) -> String:
+	var explicit := String(pick.get("behavior", ""))
+	if explicit != "":
+		return explicit
+	var d: Dictionary = DB.DEFS.get(cid, {})
+	var types: Array = d.get("types", [String(d.get("type", ""))])
+	var sz := float(d.get("size", 0.8))
+	var tier := int(d.get("tier", 1))
+	var atk_v := int(d.get("atk", 4))
+	var hp_v := int(d.get("hp", 5))
+	var r := randf()
+	# Authentic Pokémon species-driven overworld personalities (SwSh / Let's Go / Visible Overworld Encounters)
+	if ("Dragon" in types) or ("Dark" in types) or ("Fighting" in types) or ("Fire" in types and tier >= 2) or tier >= 3 or atk_v >= 6:
+		if r < 0.55:
+			return "aggressive"
+		elif r < 0.80:
+			return "calm"
+		return "curious"
+	if ("Rock" in types) or ("Steel" in types) or ("Ground" in types) or ("Ice" in types) or bool(d.get("guard", false)) or hp_v >= 7:
+		if r < 0.55:
+			return "calm"
+		elif r < 0.80:
+			return "passive"
+		return "aggressive"
+	if ("Electric" in types) or ("Psychic" in types) or ("Water" in types) or bool(d.get("starter", false)) or cid in ["ambrix", "pikachu"]:
+		if r < 0.52:
+			return "curious"
+		elif r < 0.78:
+			return "skittish"
+		return "calm"
+	if ("Bug" in types) or ("Fairy" in types) or ("Ghost" in types) or ("Flying" in types) or (sz <= 0.78 and tier <= 1):
+		if r < 0.52:
+			return "skittish"
+		elif r < 0.82:
+			return "curious"
+		return "passive"
+	# Fallback balanced blend
+	if r < 0.25:
+		return "aggressive"
+	elif r < 0.52:
+		return "skittish"
+	elif r < 0.76:
+		return "curious"
+	return "calm"
+
+
+func _is_repelled(w: Dictionary) -> bool:
+	if gs == null or gs.repel_steps <= 0:
+		return false
+	var lead := gs.healthy()
+	return lead.size() > 0 and int(w.get("level", 1)) < int(lead[0].level)
+
+
+func _player_noisy() -> bool:
+	if gs == null:
+		return false
+	var running: bool = Input.is_key_pressed(KEY_SHIFT) != bool(gs.options.get("auto_run", false))
+	return (walking or p_t < 1.0) and (gs.bike_on or (running and gs.bag.has("running_boots")))
+
+
+func _add_wild_rustle(p: Vector2i, dur := 0.42, gold := false) -> void:
+	if _in(p) and terrain[p.y][p.x] == "grass":
+		_wild_rustles.append({"pos": p, "t": dur, "dur": dur, "gold": gold})
+
+
+func _spawn_wild(audible := true) -> void:
 	var table: Array = enc.get("grass", enc.get("roam", [])) if _has_tall_grass else enc.get("roam", enc.get("grass", []))
 	var pick := pick_entry(table)
 	if pick.is_empty():
 		return
-	var tiles := []
-	var min_d := 2.5 if _has_tall_grass else 4.0
+	var near_tiles := []
+	var far_tiles := []
+	var min_d := 3.0 if _has_tall_grass else 4.0
 	for y in int(M.h):
 		for x in int(M.w):
 			var q := Vector2i(x, y)
-			if roam_ok(q) and q.distance_to(player) > min_d and not wilds.any(func(w): return w.pos == q) and not npcs.any(func(n): return n.pos == q):
-				tiles.append(q)
-	if tiles.is_empty():
+			if roam_ok(q) and q.distance_to(player) > min_d and not wilds.any(func(w): return w.pos == q) and not npcs.any(func(n): return not n.hidden and n.pos == q):
+				if q.distance_to(player) <= 11.5:
+					near_tiles.append(q)
+				else:
+					far_tiles.append(q)
+	var pool_t: Array = near_tiles if not near_tiles.is_empty() else far_tiles
+	if pool_t.is_empty():
 		return
-	var p: Vector2i = tiles[randi() % tiles.size()]
+	var p: Vector2i = pool_t[randi() % pool_t.size()]
 	var lv: int = int(pick.lv[0]) + randi() % (int(pick.lv[1]) - int(pick.lv[0]) + 1)
 	var c := Rpg.make(pick.id, lv)
-	var RM: Dictionary = DB.COMBAT.roam
-	var temper := String(pick.get("behavior", ""))
-	if temper == "":
-		var roll := randf()
-		for k in RM.weights:
-			roll -= float(RM.weights[k])
-			if roll <= 0.0:
-				temper = k
-				break
-	var w := {"id": pick.id, "level": lv, "pos": p, "from": Vector2(p), "to": Vector2(p), "t": 1.0, "critter": c, "wt": randf() * 2.0, "face": 1, "pop": 0.0,
-		"home": p, "temper": temper if temper != "" else "passive", "alert": false, "emote": {}}
+	var temper := _wild_temper(String(pick.id), pick)
+	var w := {
+		"id": pick.id, "level": lv, "pos": p, "from": Vector2(p), "to": Vector2(p), "t": 1.0,
+		"critter": c, "wt": 0.6 + randf() * 1.8, "face": 1 if randi() % 2 == 0 else -1,
+		"pop": 0.0, "home": p, "temper": temper, "alert": false, "emote": {},
+		"life": 99999.0 if c.shiny else randf_range(28.0, 46.0),
+		"sleep_t": 0.0, "flee_t": 0.0, "hop_t": 0.0, "despawning": false,
+	}
 	wilds.append(w)
+	_add_wild_rustle(p, 0.48, c.shiny)
 	if c.shiny:
 		shiny_seen.emit(w)
+	elif audible and not battle_mode and Vector2(p).distance_to(Vector2(player)) <= 9.0:
+		Sfx.play("cry_" + String(pick.id), -14.0)
+
+
+func _spawn_shaking_grass() -> void:
+	if not _has_tall_grass or enc.is_empty() or enc.get("grass", []).is_empty():
+		return
+	var cands := []
+	for y in int(M.h):
+		for x in int(M.w):
+			var q := Vector2i(x, y)
+			if terrain[y][x] == "grass" and not solid[y][x] and q.distance_to(player) >= 3.5 and q.distance_to(player) <= 10.0:
+				if not wilds.any(func(w): return w.pos == q) and not npcs.any(func(n): return not n.hidden and n.pos == q):
+					cands.append(q)
+	if cands.is_empty():
+		return
+	var pick_p: Vector2i = cands[randi() % cands.size()]
+	shaking_grass = {"pos": pick_p, "t": randf_range(16.0, 24.0), "tick": 0.6}
+	_add_wild_rustle(pick_p, 0.45, true)
 
 
 func remove_wild(w: Dictionary) -> void:
@@ -375,12 +468,14 @@ func remove_wild(w: Dictionary) -> void:
 ## After a battle: wild critters calm down for a moment, so the next one can't pounce at once.
 func grace() -> void:
 	grace_until = Time.get_ticks_msec() + int(float(DB.COMBAT.roam.grace_s) * 1000.0)
+	_grass_grace = maxi(_grass_grace, 3)
 	for w in wilds:
 		w.alert = false
+		w["flee_t"] = 0.0
 
 
-## One step for an alerted critter: toward the player (aggressive) or away (skittish), staying near home.
-func _react_step(w: Dictionary, toward: bool, calm: bool) -> void:
+## One step for an alerted critter: toward the player (aggressive/curious) or away (skittish/repelled), staying near home.
+func _react_step(w: Dictionary, toward: bool, calm: bool) -> bool:
 	var diff: Vector2i = player - w.pos
 	var dirs: Array = []
 	var sx := signi(diff.x)
@@ -391,23 +486,26 @@ func _react_step(w: Dictionary, toward: bool, calm: bool) -> void:
 		dirs = [Vector2i(0, sy), Vector2i(sx if sx != 0 else 1, 0), Vector2i(-sx if sx != 0 else -1, 0)]
 	if not toward:
 		dirs = dirs.map(func(d): return -d)
-	var leash := float(DB.COMBAT.roam.leash_tiles) * (1.0 if toward else 1.5)
+	var leash := float(DB.COMBAT.roam.leash_tiles) * (1.0 if toward else 1.6)
 	for d in dirs:
 		if d == Vector2i.ZERO:
 			continue
 		var np: Vector2i = w.pos + d
 		if np == player:
-			if toward and not calm:
+			if toward and not calm and not _is_repelled(w):
+				w.face = 1 if diff.x > 0 else (-1 if diff.x < 0 else w.face)
 				wild_bump.emit(w)
-			return
-		if roam_ok(np) and not wilds.any(func(o): return o.pos == np) and not npcs.any(func(o): return o.pos == np) \
+			return true
+		if roam_ok(np) and not wilds.any(func(o): return o.pos == np) and not npcs.any(func(o): return not o.hidden and o.pos == np) \
 				and Vector2(np).distance_to(Vector2(w.home)) <= leash:
 			w.from = Vector2(w.pos)
 			w.pos = np
 			w.to = Vector2(np)
 			w.t = 0.0
 			w.face = 1 if d.x > 0 else (-1 if d.x < 0 else w.face)
-			return
+			_add_wild_rustle(np, 0.32, false)
+			return true
+	return false
 
 
 # ------------------------------------------------------------------ update
@@ -517,42 +615,139 @@ func _process(delta: float) -> void:
 		rustle.t -= delta
 		if rustle.t <= 0:
 			rustle = {}
-	# wild critters roam the open ground
+	for wr in _wild_rustles:
+		wr.t = float(wr.t) - delta
+	_wild_rustles = _wild_rustles.filter(func(r): return float(r.t) > 0.0)
+	# B2W2-style Shaking Tall Grass phenomenon timer
+	if _has_tall_grass and not enc.is_empty() and not locked:
+		if not shaking_grass.is_empty():
+			shaking_grass.t = float(shaking_grass.t) - delta
+			shaking_grass.tick = float(shaking_grass.tick) - delta
+			if float(shaking_grass.tick) <= 0.0:
+				shaking_grass.tick = randf_range(1.6, 2.4)
+				_add_wild_rustle(shaking_grass.pos, 0.36, true)
+			if float(shaking_grass.t) <= 0.0 or Vector2(shaking_grass.pos).distance_to(Vector2(player)) > 15.0:
+				shaking_grass = {}
+				_shake_cd = randf_range(12.0, 20.0)
+		else:
+			_shake_cd -= delta
+			if _shake_cd <= 0.0:
+				_spawn_shaking_grass()
+				_shake_cd = randf_range(14.0, 22.0)
+	# Wild Pokémon roam & behave authentically inside tall grass (SwSh / Let's Go / Essentials style)
 	var RM: Dictionary = DB.COMBAT.roam
 	var calm := Time.get_ticks_msec() < grace_until
+	var noisy := _player_noisy()
+	var notice_r := 5.4 if noisy else maxf(3.5, float(RM.notice_tiles) - 0.5)
+	var to_remove := []
 	for w in wilds:
+		var is_sh := bool(w.critter.shiny)
+		if bool(w.get("despawning", false)):
+			w.pop = maxf(0.0, float(w.get("pop", 1.0)) - delta * 2.8)
+			if float(w.pop) <= 0.02:
+				to_remove.append(w)
+			continue
 		w.pop = minf(1.0, float(w.get("pop", 1.0)) + delta * 3.0)
+		if float(w.get("hop_t", 0.0)) > 0.0:
+			w["hop_t"] = maxf(0.0, float(w["hop_t"]) - delta)
 		if not w.get("emote", {}).is_empty():
 			w.emote.t -= delta
 			if w.emote.t <= 0:
 				w.emote = {}
-		var temper := String(w.get("temper", "passive"))
 		var dist: float = Vector2(w.pos).distance_to(Vector2(player))
-		if temper != "passive" and not locked and not calm:
-			if not w.alert and dist <= float(RM.notice_tiles):   # it notices you: "!" or "?" and a short pause
+		# Natural despawn back into tall grass if stale or far off-screen (NEVER despawn Shiny!)
+		if not is_sh and w.has("life") and not locked:
+			w["life"] = float(w["life"]) - delta
+			if (float(w["life"]) <= 0.0 and dist > 4.5) or dist > 15.5:
+				w["despawning"] = true
+				_add_wild_rustle(w.pos, 0.45, false)
+				continue
+		var temper := String(w.get("temper", "passive"))
+		var repelled := _is_repelled(w)
+		var eff_temper := "skittish" if (repelled and temper != "passive") else temper
+		# Calm species occasionally nap in the tall grass (zZ), waking up if you run nearby!
+		if float(w.get("sleep_t", 0.0)) > 0.0:
+			w["sleep_t"] = float(w["sleep_t"]) - delta
+			if noisy and dist <= 4.5:
+				w["sleep_t"] = 0.0
+				w.emote = {"ch": "?", "t": 0.75}
+				w["hop_t"] = 0.28
+				w.face = 1 if player.x > w.pos.x else (-1 if player.x < w.pos.x else w.face)
+			else:
+				if w.get("emote", {}).is_empty():
+					w.emote = {"ch": "zZ", "t": 1.3}
+				continue
+		if eff_temper != "passive" and eff_temper != "calm" and not locked and not calm:
+			if not w.alert and dist <= notice_r:
 				w.alert = true
-				w.emote = {"ch": "!" if temper == "aggressive" else "?", "t": 0.7}
+				w.face = 1 if player.x > w.pos.x else (-1 if player.x < w.pos.x else w.face)
+				if eff_temper == "aggressive":
+					w.emote = {"ch": "!", "t": 0.75}
+					w["hop_t"] = 0.28
+					if dist <= 8.0 and not battle_mode:
+						Sfx.play("cry_" + String(w.id), -12.0)
+				elif eff_temper == "curious":
+					w.emote = {"ch": "?", "t": 0.85}
+					w["hop_t"] = 0.30
+				else:
+					w.emote = {"ch": "?", "t": 0.75}
+					w["hop_t"] = 0.22
 				w.wt = float(RM.alert_s)
 			elif w.alert and dist > float(RM.forget_tiles):
 				w.alert = false
+				w["flee_t"] = 0.0
 		if w.t < 1.0:
-			w.t = minf(1.0, w.t + delta * (4.0 if w.get("alert", false) else 2.5))
+			var move_spd := 4.4 if (w.get("alert", false) and eff_temper in ["aggressive", "skittish"]) else 2.6
+			w.t = minf(1.0, w.t + delta * move_spd)
 		elif w.get("alert", false) and not locked:
-			w.wt -= delta
-			if w.wt <= 0:
-				w.wt = float(RM.react_step_s)
-				_react_step(w, temper == "aggressive", calm)
+			if eff_temper == "curious":
+				# Curious Pokémon face you, hop playfully with ♪, and gently take a peek without ambush-charging!
+				w.face = 1 if player.x > w.pos.x else (-1 if player.x < w.pos.x else w.face)
+				w.wt -= delta
+				if w.wt <= 0.0:
+					w.wt = randf_range(1.1, 2.0)
+					if dist > 2.2:
+						_react_step(w, true, true)
+					else:
+						w.emote = {"ch": "♪", "t": 0.85}
+						w["hop_t"] = 0.30
+						_add_wild_rustle(w.pos, 0.32, false)
+			else:
+				if eff_temper == "skittish":
+					w["flee_t"] = float(w.get("flee_t", 0.0)) + delta
+				w.wt -= delta
+				if w.wt <= 0:
+					w.wt = float(RM.react_step_s)
+					var moved := _react_step(w, eff_temper == "aggressive", calm)
+					# Skittish Pokémon that get chased too long or cornered burrow safely back into the grass (never Shinies!)
+					if eff_temper == "skittish" and not is_sh and not repelled and w.has("life"):
+						if (not moved and float(w.get("flee_t", 0.0)) >= 2.0) or float(w.get("flee_t", 0.0)) >= 4.8:
+							w.emote = {"ch": "~", "t": 0.45}
+							w["despawning"] = true
+							_add_wild_rustle(w.pos, 0.48, false)
 		else:
 			w.wt -= delta
 			if w.wt <= 0 and not locked:
-				w.wt = 0.8 + randf() * 2.0
+				w.wt = 0.9 + randf() * 2.1
+				# Calm species occasionally settle down for a brief nap in the tall grass
+				if temper == "calm" and w.has("life") and randf() < 0.24:
+					w["sleep_t"] = randf_range(4.0, 6.8)
+					w.emote = {"ch": "zZ", "t": 1.3}
+					continue
+				# Occasional playful idle hop in place inside tall grass
+				if temper != "passive" and w.has("life") and randf() < 0.16:
+					w["hop_t"] = 0.28
+					_add_wild_rustle(w.pos, 0.32, false)
+					if temper == "curious":
+						w.emote = {"ch": "♪", "t": 0.75}
+					continue
 				var dirs := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 				var d: Vector2i = dirs[randi() % 4]
 				var np: Vector2i = w.pos + d
-				if roam_ok(np) and not wilds.any(func(o): return o.pos == np) and not npcs.any(func(o): return o.pos == np) \
+				if roam_ok(np) and not wilds.any(func(o): return o.pos == np) and not npcs.any(func(o): return not o.hidden and o.pos == np) \
 						and Vector2(np).distance_to(Vector2(w.get("home", np))) <= float(RM.leash_tiles):
 					if np == player:
-						if not calm:
+						if not calm and not repelled:
 							wild_bump.emit(w)
 					else:
 						w.from = Vector2(w.pos)
@@ -560,11 +755,14 @@ func _process(delta: float) -> void:
 						w.to = Vector2(np)
 						w.t = 0.0
 						w.face = 1 if d.x > 0 else (-1 if d.x < 0 else w.face)
+						_add_wild_rustle(np, 0.28, false)
+	for rw in to_remove:
+		wilds.erase(rw)
 	if not enc.is_empty() and wilds.size() < int(enc.get("max_wild", 0)):
 		spawn_t += delta
-		if spawn_t > 6.0:
+		if spawn_t > 2.8:
 			spawn_t = 0.0
-			_spawn_wild()
+			_spawn_wild(true)
 	if not bubble.is_empty():
 		bubble.t -= delta
 		if bubble.t <= 0:
@@ -704,6 +902,19 @@ func _arrived() -> void:
 				return
 	if _in(player) and terrain[player.y][player.x] == "grass":
 		rustle = {"pos": player, "t": 0.35}
+		# B2W2 Shaking Tall Grass phenomenon: stepping onto the rustling grass guarantees a rare/HA encounter!
+		if not shaking_grass.is_empty() and Vector2i(shaking_grass.pos) == player and not enc.is_empty():
+			var se: Dictionary = pick_entry(enc.get("grass", [])).duplicate(true)
+			shaking_grass = {}
+			_shake_cd = randf_range(16.0, 24.0)
+			if not se.is_empty():
+				se["shaking"] = true
+				_grass_steps = 0
+				_grass_grace = 3
+				walking = false
+				locked = true
+				grass_encounter.emit(se)
+				return
 		if not enc.is_empty():
 			var base_ch := float(enc.get("grass_chance", 0.125))
 			if base_ch > 0.0:
@@ -711,13 +922,14 @@ func _arrived() -> void:
 					_grass_grace -= 1
 				else:
 					_grass_steps += 1
-					# Authentic Pokemon tall-grass pacing: ~12-14% base rate, gently ramping after 6 dry steps
-					var eff_ch := maxf(0.115, base_ch) + maxf(0.0, float(_grass_steps - 6) * 0.035)
-					if randf() < minf(0.45, eff_ch):
+					# Authentic Pokemon tall-grass pacing: slightly gentler random ambush when visible wilds roam the grass
+					var visible_k := 0.78 if not wilds.is_empty() else 1.0
+					var eff_ch := maxf(0.085, base_ch * visible_k) + maxf(0.0, float(_grass_steps - 6) * 0.032)
+					if randf() < minf(0.42, eff_ch):
 						var e := pick_entry(enc.get("grass", []))
 						if not e.is_empty():
 							_grass_steps = 0
-							_grass_grace = 2
+							_grass_grace = 3
 							walking = false
 							locked = true
 							grass_encounter.emit(e)
@@ -964,6 +1176,9 @@ func _draw() -> void:
 				if not jumping:
 					_grass_over(Vector2i(round(p_to.x), round(p_to.y)))
 					_draw_rustle()
+	if not battle_mode:
+		_draw_shaking_grass()
+		_draw_wild_rustles()
 	if not _warp_fx.is_empty():
 		var wp_c := (Vector2(_warp_fx.pos) + Vector2(0.5, 0.5)) * TS
 		var wa := clampf(float(_warp_fx.t) / 0.45, 0.0, 1.0)
@@ -973,10 +1188,8 @@ func _draw() -> void:
 	if bool(M.get("gym_darkness", false)) and not battle_mode:
 		_draw_gym_darkness(x0, y0, x1, y1)
 	if not bubble.is_empty():
-		var bp: Vector2 = (Vector2(bubble.pos) + Vector2(0.5, -1.2)) * TS
-		draw_rect(Rect2(bp - Vector2(5, 7), Vector2(10, 12)), Color.WHITE)
-		draw_rect(Rect2(bp - Vector2(1, 5), Vector2(2, 6)), Color("#d02020"))
-		draw_rect(Rect2(bp + Vector2(-1, 2), Vector2(2, 2)), Color("#d02020"))
+		var bp: Vector2 = (Vector2(bubble.pos) + Vector2(0.5, -0.85)) * TS
+		_draw_emote_bubble(bp, String(bubble.get("ch", "!")), clampf(float(bubble.t) / 0.18, 0.0, 1.0))
 	# Subtle Gen 5 / Pokémon Studio outdoor atmosphere motes (sunlit pollen, embers, snow)
 	if bool(M.get("outdoor", false)) and not battle_mode:
 		var mid_s := String(M.get("id", ""))
@@ -1302,7 +1515,7 @@ func _draw_char(sprite: String, f: String, feet: Vector2, moving: bool, frame :=
 			var nf := Data.frames(tex_p)
 			var fi := int((t + feet.x * 0.013) * maxf(7.0, Data.anim_fps(sprite, "idle"))) % maxi(1, nf)
 			var sz_p := float(DB.DEFS.get(sprite, {}).get("size", 0.9))
-			var want := clampf(12.5 + 13.0 * sz_p, 17.0, 35.0)
+			var want := clampf(12.0 + 8.0 * sz_p, 15.0, 26.0)
 			var k := want / maxf(1.0, cell)
 			var face_x := -1.0 if f == "left" else 1.0
 			var bob := -absf(sin(t * 3.8 + feet.x * 0.05)) * 1.15
@@ -1438,49 +1651,124 @@ func _draw_follower() -> void:
 
 func _draw_wild(w: Dictionary, p: Vector2) -> void:
 	var moving_w := float(w.t) < 0.99
+	var sleeping := float(w.get("sleep_t", 0.0)) > 0.0
 	var anim_st := "walk" if moving_w and ResourceLoader.exists("res://art/critters/%s_walk.png" % w.id) else "idle"
 	var tex := Data.sheet(w.id, anim_st, "shiny" if w.critter.shiny else "")
 	var cell := float(tex.get_height())
 	var nf := Data.frames(tex)
-	var fi := int((t + float(w.wt)) * maxf(10.0 if moving_w else 7.0, Data.anim_fps(w.id, anim_st))) % maxi(1, nf)
-	# Uniform IF2 / PB Ranked overworld sizing relative to 22px trainer: small ~15px, mid ~22px, titans ~34px
-	var want := clampf(11.0 + 13.0 * float(DB.DEFS.get(w.id, {}).get("size", 0.8)), 15.0, 34.0)
-	var k := want / cell
-	var feet := (p + Vector2(0.5, 1.0)) * TS
-	var hop := -absf(sin(float(w.t) * PI)) * 3.2 if moving_w else -absf(sin(t * 4.0 + float(w.wt))) * 0.8
-	k *= 0.4 + 0.6 * float(w.get("pop", 1.0))
-	draw_set_transform(feet, 0, Vector2(1, 0.35))
-	draw_circle(Vector2.ZERO, clampf(want * 0.19, 4.5, 11.5), Color(0, 0, 0, 0.32))
-	draw_set_transform(feet + Vector2(0, hop), 0, Vector2(k * w.face, k))
-	draw_texture_rect_region(tex, Rect2(-cell / 2, -cell, cell, cell), Rect2(fi * cell, 0, cell, cell), tint)
-	draw_set_transform(Vector2.ZERO)
+	var fi := 0 if sleeping else (int((t + float(w.wt)) * maxf(9.5 if moving_w else 6.5, Data.anim_fps(w.id, anim_st))) % maxi(1, nf))
+	# Classic HGSS / B2W2 / Essentials overworld proportion matching the 19px trainer & 13-22px follower
+	var want := clampf(11.5 + 7.0 * float(DB.DEFS.get(w.id, {}).get("size", 0.8)), 13.5, 23.0)
+	var pop_v := clampf(float(w.get("pop", 1.0)), 0.0, 1.0)
+	var k := (want / maxf(1.0, cell)) * (0.45 + 0.55 * pop_v)
 	var gp := Vector2i(round(p.x), round(p.y))
-	_grass_over(gp)
-	# IF2-style tall grass rustle leaves when wild Pokemon move through tall grass
-	if moving_w and _in(gp) and terrain[gp.y][gp.x] == "grass":
-		var rk := float(w.t)
-		var rbase := feet + Vector2(0, -3.0)
-		for sx in [-1.0, -0.4, 0.4, 1.0]:
-			var lp := rbase + Vector2(sx * (3.0 + rk * 6.0), -sin(rk * PI) * 6.5 - absf(sx) * 1.5)
-			draw_rect(Rect2(lp, Vector2(2.5, 2.0)), Color(0.52, 0.88, 0.38, sin(rk * PI) * 0.9))
-	if not w.get("emote", {}).is_empty():   # "!" (about to charge) or "?" (about to run)
-		var ep := feet + Vector2(-4, -k * cell - 6 - (0.7 - float(w.emote.t)) * 10.0)
-		var col := Color("#ff5252") if w.emote.ch == "!" else Color("#ffd54f")
-		draw_string_outline(ThemeDB.fallback_font, ep, w.emote.ch, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color(0.05, 0.05, 0.08))
-		draw_string(ThemeDB.fallback_font, ep, w.emote.ch, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, col)
+	var in_grass: bool = _in(gp) and String(terrain[gp.y][gp.x]) == "grass"
+	# Tuck Pokémon naturally into tall grass blades (and sink down gently as they emerge/burrow)
+	var sink_y := (1.0 - pop_v) * 4.5 + (1.5 if in_grass else 0.0)
+	var feet := (p + Vector2(0.5, 1.0)) * TS + Vector2(0.0, sink_y)
+	var hop := -absf(sin(float(w.t) * PI)) * 2.8 if moving_w else (0.0 if sleeping else -absf(sin(t * 3.6 + float(w.wt))) * 0.65)
+	if float(w.get("hop_t", 0.0)) > 0.0:
+		hop -= sin(clampf(float(w["hop_t"]) / 0.30, 0.0, 1.0) * PI) * 5.2
+	var sleep_squish := 0.92 + 0.05 * sin(t * 2.4 + float(w.wt)) if sleeping else 1.0
+	var col_mod := Color(tint.r, tint.g, tint.b, tint.a * clampf(pop_v * 1.35, 0.0, 1.0))
+	draw_set_transform(feet - Vector2(0.0, 1.0), 0.0, Vector2(1.0, 0.36))
+	draw_circle(Vector2.ZERO, clampf(want * 0.24, 4.2, 8.0), Color(0, 0, 0, 0.30 * pop_v))
+	draw_set_transform(feet + Vector2(0.0, hop), 0.0, Vector2(k * float(w.face), k * sleep_squish))
+	draw_texture_rect_region(tex, Rect2(-cell / 2.0, -cell, cell, cell), Rect2(fi * cell, 0, cell, cell), col_mod)
+	draw_set_transform(Vector2.ZERO)
+	# Foreground tall-grass overlap tucked across the lower body so Pokémon truly sit INSIDE the grass
+	if in_grass:
+		var r_g := _tile(String(legend.get(M.tiles[gp.y][gp.x], ["tallgrass0"])[0]))
+		var sway_x := sin(t * 14.0 + float(gp.x)) * 0.9 if (moving_w or float(w.get("hop_t", 0.0)) > 0.0 or pop_v < 0.98) else 0.0
+		draw_texture_rect_region(tiles_tex, Rect2(gp.x * TS + sway_x, gp.y * TS + TS * 0.44, TS, TS * 0.56), Rect2(r_g.position + Vector2(0, TS * 0.44), Vector2(TS, TS * 0.56)), tint)
+	if not w.get("emote", {}).is_empty():
+		var ech := String(w.emote.ch)
+		var et := float(w.emote.t)
+		var float_y := -sin(clampf(et, 0.0, 0.7) * 2.2) * 2.5 if ech == "zZ" else -minf(0.25, maxf(0.0, 0.75 - et)) * 10.0
+		var ep := feet + Vector2(0.0, -want - 7.5 + float_y)
+		_draw_emote_bubble(ep, ech, clampf(et / 0.18, 0.0, 1.0))
 	if w.critter.shiny:   # unmistakable shiny sparkle aura & golden 4-point star glints!
 		var pulse_w := 0.55 + 0.45 * sin(t * 5.5 + float(w.wt))
-		draw_set_transform(feet, 0, Vector2(1, 0.35))
-		draw_arc(Vector2.ZERO, clampf(want * 0.38, 8.0, 16.0), 0, TAU, 24, Color(1.0, 0.90, 0.35, 0.72 * pulse_w), 1.8)
+		draw_set_transform(feet, 0.0, Vector2(1.0, 0.35))
+		draw_arc(Vector2.ZERO, clampf(want * 0.42, 7.0, 13.0), 0, TAU, 24, Color(1.0, 0.90, 0.35, 0.74 * pulse_w), 1.6)
 		draw_set_transform(Vector2.ZERO)
 		for i in 5:
 			var ph := fmod(t * 1.5 + i * 0.20 + float(w.wt), 1.0)
-			var sp := feet + Vector2(sin(i * 2.1 + t * 2.0 + float(w.wt)) * 11.0, -4.0 - ph * 18.0)
-			var r := 4.5 * sin(ph * PI)
+			var sp := feet + Vector2(sin(i * 2.1 + t * 2.0 + float(w.wt)) * 9.5, -4.0 - ph * 16.0)
+			var r := 4.0 * sin(ph * PI)
 			var col := Color(1.0, 0.95, 0.48, sin(ph * PI))
-			draw_line(sp - Vector2(r, 0), sp + Vector2(r, 0), col, 1.6)
-			draw_line(sp - Vector2(0, r), sp + Vector2(0, r), col, 1.6)
+			draw_line(sp - Vector2(r, 0), sp + Vector2(r, 0), col, 1.5)
+			draw_line(sp - Vector2(0, r), sp + Vector2(0, r), col, 1.5)
 			draw_circle(sp, r * 0.25, Color(1, 1, 1, sin(ph * PI)))
+
+
+## Classic Gen 4/5 / Essentials white pixel-art speech-bubble emote (!, ?, ♪, zZ, ~).
+func _draw_emote_bubble(c: Vector2, ch: String, alpha := 1.0) -> void:
+	if alpha <= 0.02:
+		return
+	var a := clampf(alpha, 0.0, 1.0)
+	var bw := 15.0 if ch == "zZ" else 12.0
+	var bh := 11.0
+	var r := Rect2(c.x - bw * 0.5, c.y - bh * 0.5, bw, bh)
+	# Crisp dark ink outline + white fill + speech tail
+	draw_rect(r.grow(1.0), Color(0.08, 0.10, 0.14, 0.95 * a))
+	draw_rect(r, Color(0.99, 0.99, 0.98, 0.96 * a))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(c.x - 2.2, r.end.y),
+		Vector2(c.x + 2.2, r.end.y),
+		Vector2(c.x, r.end.y + 3.2)
+	]), Color(0.99, 0.99, 0.98, 0.96 * a))
+	draw_line(Vector2(c.x - 2.2, r.end.y + 0.5), Vector2(c.x, r.end.y + 3.6), Color(0.08, 0.10, 0.14, 0.95 * a), 1.0)
+	draw_line(Vector2(c.x + 2.2, r.end.y + 0.5), Vector2(c.x, r.end.y + 3.6), Color(0.08, 0.10, 0.14, 0.95 * a), 1.0)
+	match ch:
+		"!":
+			draw_rect(Rect2(c.x - 1.1, c.y - 4.0, 2.2, 5.2), Color(0.86, 0.14, 0.16, a))
+			draw_rect(Rect2(c.x - 1.1, c.y + 2.0, 2.2, 2.0), Color(0.86, 0.14, 0.16, a))
+		"?":
+			var qc := Color(0.90, 0.56, 0.08, a)
+			draw_string(ThemeDB.fallback_font, c + Vector2(-2.8, 3.6), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, qc)
+		"♪":
+			draw_string(ThemeDB.fallback_font, c + Vector2(-3.2, 3.6), "♪", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.90, 0.28, 0.62, a))
+		"zZ":
+			draw_string(ThemeDB.fallback_font, c + Vector2(-5.4, 3.4), "zZ", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(0.24, 0.56, 0.92, a))
+		"~":
+			# Startled blue sweat-drop
+			draw_circle(c + Vector2(0.0, 1.2), 2.3, Color(0.24, 0.68, 0.98, a))
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-2.0, 0.8), c + Vector2(0.0, -3.5), c + Vector2(2.0, 0.8)]), Color(0.24, 0.68, 0.98, a))
+		_:
+			draw_string(ThemeDB.fallback_font, c + Vector2(-3.0, 3.6), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.14, 0.18, 0.24, a))
+
+
+## Leaf bursts when wild Pokémon emerge from tall grass, hop playfully, or burrow back in.
+func _draw_wild_rustles() -> void:
+	for wr in _wild_rustles:
+		var dur := maxf(0.1, float(wr.get("dur", 0.42)))
+		var k := clampf(1.0 - float(wr.t) / dur, 0.0, 1.0)
+		var base := (Vector2(wr.pos) + Vector2(0.5, 0.78)) * TS
+		var is_gold := bool(wr.get("gold", false))
+		for raw_sx in [-1.2, -0.5, 0.5, 1.2]:
+			var sx: float = float(raw_sx)
+			var lp := base + Vector2(sx * (2.5 + k * 6.5), -sin(k * PI) * 8.0 + k * 2.5)
+			var lc := Color(0.96, 0.88, 0.36, (1.0 - k) * 0.95) if (is_gold and absf(sx) > 0.8) else (Color(0.54, 0.92, 0.40, 1.0 - k) if absf(sx) > 0.8 else Color(0.24, 0.64, 0.24, 1.0 - k))
+			draw_rect(Rect2(lp, Vector2(2.6, 2.0)), lc)
+
+
+## B2W2 Shaking Tall Grass phenomenon: rustling blades + flying leaves + subtle emerald-gold glints!
+func _draw_shaking_grass() -> void:
+	if shaking_grass.is_empty():
+		return
+	var gp: Vector2i = shaking_grass.pos
+	if not _in(gp) or terrain[gp.y][gp.x] != "grass":
+		return
+	var shake_x := sin(t * 24.0) * 1.55
+	var r_g := _tile(String(legend.get(M.tiles[gp.y][gp.x], ["tallgrass0"])[0]))
+	draw_texture_rect_region(tiles_tex, Rect2(gp.x * TS + shake_x, gp.y * TS, TS, TS), r_g, tint)
+	var base := (Vector2(gp) + Vector2(0.5, 0.65)) * TS
+	for i in 3:
+		var ph := fmod(t * 1.8 + i * 0.33, 1.0)
+		var sp := base + Vector2(sin(t * 7.0 + i * 2.1) * 5.5, -2.0 - ph * 10.0)
+		var col := Color(0.56, 0.98, 0.48, sin(ph * PI)) if i % 2 == 0 else Color(1.0, 0.92, 0.44, sin(ph * PI))
+		draw_rect(Rect2(sp, Vector2(2.2, 2.2)), col)
 
 
 ## Tall grass shaking where the player stepped (IF2-style sunlit leaf burst).

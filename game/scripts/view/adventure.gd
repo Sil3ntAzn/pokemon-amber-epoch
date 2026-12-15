@@ -2679,31 +2679,67 @@ func _on_wild(w: Dictionary) -> void:
 	if gs.repel_steps > 0 and lead.size() > 0 and int(w.level) < int(lead[0].level):
 		return
 	busy = true
+	if world:
+		world.locked = true
+		world.walking = false
+		w.face = 1 if world.player.x > w.pos.x else (-1 if world.player.x < w.pos.x else w.face)
+		w.emote = {"ch": "!", "t": 0.50}
+		w["hop_t"] = 0.28
+		world.queue_redraw()
+	Sfx.play("cry_" + String(w.id))
+	if w.critter.shiny:
+		Sfx.play("shiny_sparkle")
+	await get_tree().create_timer(0.36).timeout
 	var res := await battle_wild(w.critter)
 	if world:
 		world.remove_wild(w)
 		world.grace()
+		world.locked = false
 	busy = false
 
 
-## A hidden encounter in tall grass: "!" over the player, then the battle (musk keeps weaker ones away).
+## A hidden encounter in tall grass (or B2W2 Shaking Tall Grass): crisp "!" over the player + cry, then battle.
 func _on_grass(e: Dictionary) -> void:
 	if busy or gs == null or gs.healthy().is_empty():   # no partner yet (or none awake): no wild battles
+		if world:
+			world.locked = false
 		return
 	var lv: int = int(e.lv[0]) + randi() % (int(e.lv[1]) - int(e.lv[0]) + 1)
+	var is_shaking := bool(e.get("shaking", false))
 	var lead := gs.healthy()
-	if gs.repel_steps > 0 and lead.size() > 0 and lv < int(lead[0].level):
+	if not is_shaking and gs.repel_steps > 0 and lead.size() > 0 and lv < int(lead[0].level):
+		if world:
+			world.locked = false
 		return
 	busy = true
 	world.locked = true
-	world.bubble = {"pos": world.player, "t": 0.6}
-	Sfx.play("guard")
-	await get_tree().create_timer(0.55).timeout
-	var c := Rpg.make(String(e.id), lv)
-	await battle_wild(c)
+	world.bubble = {"pos": world.player, "t": 0.6, "ch": "!"}
+	Sfx.play("alert" if is_shaking else "guard")
+	await get_tree().create_timer(0.42).timeout
+	var c := Rpg.make(String(e.id), lv + (2 if is_shaking else 0), not is_shaking)
+	var opts := {}
+	if is_shaking:
+		# B2W2 Shaking Grass phenomenon: either boosted Rare Shiny OR guaranteed Hidden Ability (strictly one or the other!)
+		var has_ha := String(DB.DEFS.get(c.id, {}).get("hidden_trait", "")) != ""
+		if (DB.rng.randi() % 12 == 0) or not has_ha:
+			c.shiny = true
+			c.hidden = false
+		else:
+			c.hidden = true
+			c.shiny = false
+		var ha_tag := ""
+		if c.hidden:
+			var ht_id := String(DB.DEFS[c.id].get("hidden_trait", ""))
+			var ht_name := String(DB.TRAITS.get(ht_id, {}).get("name", ht_id.capitalize().replace("_", " ")))
+			ha_tag = "  ✦ Hidden Ability (%s)!" % ht_name
+		opts["intro_text"] = "The shaking grass burst open! A wild %s appeared!%s%s" % [c.name, "  ★ RARE SHINY!" if c.shiny else "", ha_tag]
+	Sfx.play("cry_" + c.id)
+	if c.shiny:
+		Sfx.play("shiny_sparkle")
+	await battle_wild(c, opts)
 	if world:
 		world.grace()
-	world.locked = false
+		world.locked = false
 	busy = false
 
 
