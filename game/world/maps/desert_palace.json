@@ -99,11 +99,11 @@
    "name": "Breeder Tamsin",
    "sprite": "lass",
    "at": [
-    7,
+    5,
     10
    ],
    "facing": "right",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "drakeling",
@@ -123,11 +123,11 @@
    "name": "Tour Guide Oren",
    "sprite": "npc_camper",
    "at": [
-    16,
+    15,
     14
    ],
    "facing": "left",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "gravelgolem",
@@ -162,23 +162,23 @@
   "RRRRRRRRRRRRRRRRRRRRRRRR",
   "RssssssssssppssssssssssR",
   "RssssssssssppssssssssssR",
-  "RssssssssssppssssssssssR",
-  "RssssssssssppssssssssssR",
-  "RsssRssssssppssssssRsssR",
-  "RsssRssssssppssssssRsssR",
-  "RsssRssssssppsRRRssRsssR",
-  "RsssRssssssppssssssRsssR",
-  "RsssRssssssppssssssRsssR",
-  "RsssRssssssppssssssRsssR",
-  "RsssRssRRRsppssssssRsssR",
-  "RsssRssssssppssssssRsssR",
-  "RsssRssssssppssssssRsssR",
-  "RsssRssssssppssssssRsssR",
-  "RxxxsssssssppssssssssssR",
-  "RxxxsssssssppssssssssssR",
-  "RxxxsssssssppssssssssssR",
-  "RxxxsssssssppssssssssssR",
-  "RssssssssssppssssssssssR",
+  "RssZZZZZZssppZZssZZZZssR",
+  "RssZssssZssppZZssZssZssR",
+  "RssZssssZssppZZssZssZssR",
+  "RssZssssZZZZZZZssZssZssR",
+  "RssZsssssssssssssZssZssR",
+  "RssZZZZZZZZZZZsssZssZssR",
+  "RssssssssssssZssssssZssR",
+  "RssZZZZZsssssZZZZZZZZssR",
+  "RssZsssZsssssssssssssssR",
+  "RssZsssZZZZZZZZZZZsssssR",
+  "RssZsssssssssssssZsssssR",
+  "RssZZZZZZZZZsssssZsssssR",
+  "RxxxsssssssZsssssZZZZssR",
+  "RxxxsssssssZsssssssssssR",
+  "RxxxsssssssZZZZZZssssssR",
+  "RxxxssssssssssppsssssssR",
+  "RsssssssssssssppsssssssR",
   "RRRRRRRRRRRppRRRRRRRRRRR"
  ]
 }

@@ -96,15 +96,6 @@
    ],
    "w": 2,
    "h": 1
-  },
-  {
-   "sprite": "if2_lab_shelf",
-   "at": [
-    12,
-    14
-   ],
-   "w": 2,
-   "h": 1
   }
  ],
  "warps": [
@@ -155,7 +146,7 @@
     12
    ],
    "facing": "right",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "drakeling",
@@ -179,7 +170,7 @@
     7
    ],
    "facing": "left",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "blazejaw",
@@ -210,18 +201,18 @@
   "RRRRRRRRRRRRRRRR",
   "RppppppppppppppR",
   "RppppppppppppppR",
-  "RppppppppppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
+  "RppRRRRrrRRRRppR",
+  "RppRppprrpppRppR",
+  "RppRppRRRRppRppR",
+  "RppRppppppppRppR",
+  "RppRRRRRRpppRppR",
+  "RpppppppRpppRppR",
+  "RppRppppRpppRppR",
+  "RppRppRRRpppRppR",
+  "RppRppppppppRppR",
+  "RppRpppRRRRRRppR",
+  "RppRppppppprrppR",
+  "RpppppprrrrppppR",
   "RpppppprrppppppR",
   "RRRRRRRmmRRRRRRR"
  ]

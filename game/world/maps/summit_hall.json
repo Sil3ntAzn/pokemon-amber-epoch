@@ -104,10 +104,10 @@
    "sprite": "npc_camper",
    "at": [
     4,
-    8
+    7
    ],
    "facing": "right",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "thornhorn",
@@ -128,10 +128,10 @@
    "sprite": "lass",
    "at": [
     11,
-    13
+    12
    ],
    "facing": "left",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "ferrix",
@@ -162,17 +162,17 @@
   "RRRRRRRRRRRRRRRR",
   "RppppppppppppppR",
   "RppppppppppppppR",
+  "RppIIIIppIIIIppR",
+  "RppIpppRRpppIppR",
+  "RppIppRRRRppIppR",
+  "RppIppppppppIppR",
+  "RppIIIppppIIIppR",
   "RppppppppppppppR",
-  "RppRRRprrpRRRppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RppRRRprrpRRRppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
-  "RpppppprrppppppR",
+  "RppRRRppppRRRppR",
+  "RppRppIIIIppRppR",
+  "RppRppppppppRppR",
+  "RppRppRRRRppRppR",
+  "RppRppppppppRppR",
   "RpppppprrppppppR",
   "RpppppprrppppppR",
   "RRRRRRRmmRRRRRRR"

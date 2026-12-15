@@ -5,33 +5,6 @@
  "h": 18,
  "objects": [
   {
-   "sprite": "fossil_shrine_amber",
-   "at": [
-    2,
-    3
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "fossil_shrine_amber",
-   "at": [
-    13,
-    3
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "if2_bookshelf",
-   "at": [
-    2,
-    8
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
    "sprite": "if2_potted_plant",
    "at": [
     2,
@@ -109,7 +82,7 @@
     12
    ],
    "facing": "right",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "wisplet",
@@ -133,7 +106,7 @@
     8
    ],
    "facing": "left",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "gloomoth",
@@ -165,17 +138,17 @@
   "XooBBBBBBBBBBooX",
   "XooBBBBBBBBBBooX",
   "XooBBBBBBBBBBooX",
+  "XooBBooooooBBooX",
+  "XooBBooBBBBBBooX",
+  "XooBBooBBooooooX",
+  "XooBBooBBBBBBooX",
+  "XooooooBBBBBBooX",
+  "XooBBBBBBooBBooX",
+  "XooBBooooooBBooX",
   "XooBBBBBBBBBBooX",
-  "XooBoooBBBBBBooX",
-  "XooBBBBBBBBBBooX",
-  "XooBBBBBBBBBBooX",
-  "XooBBBBBBBBBBooX",
-  "XooBBBBBBoooBooX",
-  "XooBBBBBBBBBBooX",
-  "XooBBBBBBBBBBooX",
-  "XooBBBBBBBBBBooX",
-  "XooBBBBBBBBBBooX",
-  "XBBBBBBBBBBBBBBX",
+  "XooBBooooooBBooX",
+  "XooBBooBBBBBBooX",
+  "XBBBBooBBBBBBBBX",
   "XBBBBBBBBBBBBBBX",
   "XXXXXXXmmXXXXXXX"
  ]

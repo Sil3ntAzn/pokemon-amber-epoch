@@ -32,15 +32,6 @@
    "h": 1
   },
   {
-   "sprite": "lab_terrarium",
-   "at": [
-    12,
-    8
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
    "sprite": "if2_palm_plant",
    "at": [
     2,
@@ -103,11 +94,11 @@
    "name": "Swimmer Oda",
    "sprite": "npc_tide",
    "at": [
-    7,
+    3,
     11
    ],
-   "facing": "left",
-   "sight": 3,
+   "facing": "right",
+   "sight": 4,
    "team": [
     [
      "maristelle",
@@ -127,11 +118,11 @@
    "name": "Choir Singer Ren",
    "sprite": "npc_mystic",
    "at": [
-    9,
+    12,
     6
    ],
    "facing": "left",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "cosmind",
@@ -166,18 +157,18 @@
   "IIIIIIIIIIIIIIII",
   "IiiiiiiiiiiiiiiI",
   "IiiiiiiiiiiiiiiI",
-  "IiiiiiiiiiiiiiiI",
-  "I~~~~iiiiiiiiiiI",
-  "I~~~~iiiiiiiiiiI",
-  "I~~~~iiiiiiiiiiI",
-  "IiiiiiiiiiiiiiiI",
-  "Iiiiiiiiiii~~~~I",
-  "Iiiiiiiiiii~~~~I",
-  "Iiiiiiiiiii~~~~I",
-  "IiiiiiiiiiiiiiiI",
-  "Iiii~~~iiiiiiiiI",
-  "Iiii~~~iiiiiiiiI",
-  "IiiiiiiiiiiiiiiI",
+  "I~~~~~~ii~~~~~~I",
+  "I~~~~~~ii~~~~~~I",
+  "Iiiiiiiiii~iiiiI",
+  "Iii~~~~~~~~~~iiI",
+  "Iiiiiii~~iiiiiiI",
+  "I~~~~ii~~ii~~~~I",
+  "I~~~~iiiiii~~~~I",
+  "Iiiiiii~~iiiiiiI",
+  "Iii~~~~~~~~~~iiI",
+  "Iiiiiii~~iiiiiiI",
+  "I~~~~ii~~ii~~~~I",
+  "Iiiiiii~~iiiiiiI",
   "IiiiiiiiiiiiiiiI",
   "IIIIIIImmIIIIIII"
  ]

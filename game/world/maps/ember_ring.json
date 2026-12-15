@@ -8,42 +8,6 @@
    "sprite": "amber_pillar_statue",
    "at": [
     2,
-    3
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "amber_pillar_statue",
-   "at": [
-    13,
-    3
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "rock",
-   "at": [
-    2,
-    10
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "rock",
-   "at": [
-    13,
-    10
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "amber_pillar_statue",
-   "at": [
-    2,
     15
    ],
    "w": 1,
@@ -107,7 +71,7 @@
     11
    ],
    "facing": "right",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "cinderpup",
@@ -128,10 +92,10 @@
    "sprite": "npc_camper",
    "at": [
     11,
-    6
+    7
    ],
    "facing": "left",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "magmaroo",
@@ -161,19 +125,19 @@
   "XXXXXXXXXXXXXXXX",
   "XXXXXXXXXXXXXXXX",
   "XLLbbbbbbbbbbLLX",
+  "XLLbbLLLLLLbbLLX",
+  "XLLbbLLLLLLbbLLX",
+  "XLLbbbbbLLLbbLLX",
+  "XLLLLLbbLLLbbLLX",
+  "XLLbbbLLLLbbbLLX",
+  "XLLbbLLLLLLbbLLX",
   "XLLbbbbbbbbbbLLX",
+  "XLLbbLLLLLLLLLLX",
   "XLLbbbbbbbbbbLLX",
-  "XLLLLLbbbbbbbLLX",
+  "XLLLLLLLLLLbbLLX",
   "XLLbbbbbbbbbbLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLbbbbbbbLLLLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XbbbbbbbbbbbbbbX",
+  "XLLbbLLLLLLbbLLX",
+  "XbbbbbbLLbbbbbbX",
   "XbbbbbbbbbbbbbbX",
   "XXXXXXXmmXXXXXXX"
  ]

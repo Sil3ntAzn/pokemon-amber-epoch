@@ -39,15 +39,6 @@
    ],
    "w": 1,
    "h": 1
-  },
-  {
-   "sprite": "if2_lab_servers",
-   "at": [
-    2,
-    8
-   ],
-   "w": 3,
-   "h": 1
   }
  ],
  "warps": [
@@ -98,7 +89,7 @@
     11
    ],
    "facing": "right",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "voltmouse",
@@ -122,7 +113,7 @@
     7
    ],
    "facing": "left",
-   "sight": 3,
+   "sight": 4,
    "team": [
     [
      "stormhawk",
@@ -151,19 +142,19 @@
  "tiles": [
   "NNNNNNNNNNNNNNNN",
   "NNNNNNNNNNNNNNNN",
-  "NMMMMMMMMMMMMMMN",
-  "NMMMMMMMMMMMMMMN",
-  "NMMMMMMrrMMMMMMN",
-  "NMMNNNNrrMMMMMMN",
   "NMMMMMMrrMMMMMMN",
   "NMMMMMMrrMMMMMMN",
-  "NMMMMMMrrMMMMMMN",
-  "NMMMMMMrrNNNNMMN",
-  "NMMMMMMrrMMMMMMN",
-  "NMMMMMMrrMMMMMMN",
-  "NMMMMMMrrMMMMMMN",
-  "NMMNNNMrrMMMMMMN",
-  "NMMMMMMrrMMMMMMN",
+  "NMMNNNNrrNNNNMMN",
+  "NMMrrMMrrMMrrMMN",
+  "NMMrrNNNNNNrrMMN",
+  "NMMrrrrrrrrrrMMN",
+  "NNNNNNNNNNNrrMMN",
+  "NMMrrrrrrrrrrMMN",
+  "NMMrrNNNNNNNNNNN",
+  "NMMrrrrrrrrrrMMN",
+  "NMMrrNNNNNNrrMMN",
+  "NMMrrMMMMMMrrMMN",
+  "NMMNNNNMMNNNNMMN",
   "NMMMMMMrrMMMMMMN",
   "NMMMMMMrrMMMMMMN",
   "NNNNNNNmmNNNNNNN"

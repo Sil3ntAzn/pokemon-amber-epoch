@@ -761,6 +761,10 @@ func _input(e: InputEvent) -> void:
 			_open_help_guide()
 			get_viewport().set_input_as_handled()
 			return
+		if e.keycode == KEY_M and world != null and dlg == null and not busy:
+			_region_map_menu(false)
+			get_viewport().set_input_as_handled()
+			return
 	if dlg == null:
 		return
 	if (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_Z, KEY_E]) or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
@@ -3158,6 +3162,17 @@ func run_cmd(c: Dictionary) -> bool:
 			if c.has("wild"):
 				res = await battle_wild(Rpg.make(c.wild, int(c.get("level", 3)), false), c)
 			else:
+				if String(c.get("kind", "")) == "rival":
+					var hurt := false
+					for pc in gs.team:
+						if pc.cur_hp < pc.hp:
+							hurt = true
+							break
+					if hurt:
+						await say([{"s": "rowan", "t": "Hold on — your Pokémon look worn out! I want to beat you at full strength. Let me heal your team first!"}])
+						gs.heal_all()
+						Sfx.play("buff")
+						toast("Your team was restored to full HP before the Rival battle!")
 				var tr: Dictionary = TRAINERS[c.trainer].duplicate(true)
 				tr.name = _tok(tr.name)
 				res = await battle_trainer(tr, c.get("lose_ok", false), c)
@@ -3248,7 +3263,7 @@ func _wardrobe(shop: bool) -> void:
 		await _wardrobe(shop)
 
 
-## Skyreed Whistle (Infinite Fusion's Teleport idea): a glider carries you to any heal spot you've visited.
+## Skyreed Whistle (Infinite Fusion's Teleport idea): opens the Pokémon-style Region Map in Fly mode!
 func _fast_travel() -> void:
 	if world == null or not world.M.get("outdoor", true):
 		toast("You need open sky to call the glider.")
@@ -3256,29 +3271,14 @@ func _fast_travel() -> void:
 	if gs.travel_points.is_empty():
 		toast("Rest at a heal spot first, and the glider will know the way.")
 		return
-	var pick := {"v": ""}
-	busy = true
-	_modal(func(v: VBoxContainer, m: Control):
-		v.add_child(_label("Fly where?", 26, Color("#ffcf3f")))
-		for mid in gs.travel_points:
-			var nm := String(mid)
-			var f := FileAccess.open("res://world/maps/%s.json" % mid, FileAccess.READ)
-			if f:
-				var md = JSON.parse_string(f.get_as_text())
-				if md is Dictionary:
-					nm = String(md.get("name", mid))
-			_button(nm, v, func():
-				pick.v = String(mid)
-				m.queue_free()
-				choice_done.emit(true))
-		var cancel_fly := func():
-			m.queue_free()
-			choice_done.emit(false)
-		m.set_meta("esc_close", cancel_fly)
-		_button("Cancel", v, cancel_fly, true))
-	if not await choice_done or pick.v == "":
-		busy = false
+	_region_map_menu(true)
+
+
+func _do_fly_to(mid: String) -> void:
+	if not gs.travel_points.has(mid):
+		toast("Visit and rest at that town's heal spot first to Fly there!")
 		return
+	busy = true
 	Sfx.play("whoosh")
 	toast("A glider swoops down and lifts you into the sky!")
 	var fade := ColorRect.new()
@@ -3287,16 +3287,278 @@ func _fast_travel() -> void:
 	fade.z_index = 60
 	add_child(fade)
 	var tw := create_tween()
-	tw.tween_property(fade, "color:a", 1.0, 0.6)
+	tw.tween_property(fade, "color:a", 1.0, 0.55)
 	await tw.finished
-	var p: Array = gs.travel_points[pick.v]
-	enter_map(pick.v, Vector2i(int(p[0]), int(p[1])), "down")
+	var p: Array = gs.travel_points[mid]
+	enter_map(mid, Vector2i(int(p[0]), int(p[1])), "down")
 	Sfx.play("whoosh")
 	var tw2 := create_tween()
-	tw2.tween_property(fade, "color:a", 0.0, 0.6)
+	tw2.tween_property(fade, "color:a", 0.0, 0.55)
 	await tw2.finished
 	fade.queue_free()
 	busy = false
+
+
+## Authentic Pokémon Hoenn/Sinnoh-style Interactive Region Map of the Kindle Isles (accessible via [M], Poké Gear, or Fly).
+func _region_map_menu(fly_mode := false) -> void:
+	busy = true
+	var root := Control.new()
+	root.set_meta("box", true)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+	var close_fn := func():
+		if is_instance_valid(root):
+			root.queue_free()
+		busy = false
+	root.set_meta("esc_close", close_fn)
+
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color(0.03, 0.045, 0.08, 0.96)
+	root.add_child(bg)
+
+	var frame := PanelContainer.new()
+	var fsb := StyleBoxFlat.new()
+	fsb.bg_color = Color(0.055, 0.072, 0.12, 0.98)
+	fsb.border_color = Color("#e8b648")
+	fsb.set_border_width_all(2)
+	fsb.set_corner_radius_all(16)
+	fsb.set_content_margin_all(14)
+	frame.add_theme_stylebox_override("panel", fsb)
+	frame.position = Vector2(46, 26)
+	frame.size = Vector2(1188, 668)
+	root.add_child(frame)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	frame.add_child(v)
+
+	var hdr := HBoxContainer.new()
+	hdr.add_theme_constant_override("separation", 12)
+	v.add_child(hdr)
+	var ttl := _label("🗺  KINDLE ISLES REGION MAP" + ("  ·  SELECT DESTINATION TO FLY" if fly_mode else "  ·  TOWN MAP [M]"), 22, Color("#ffd86b"))
+	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr.add_child(ttl)
+	hdr.add_child(_label("Badges: %d / 8" % gs.badges.size(), 14, Color("#69f0ae"), false))
+	_button("Close [Esc]", hdr, close_fn, true)
+
+	var body := HBoxContainer.new()
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 14)
+	v.add_child(body)
+
+	# Region data: 7 islands, land routes, sea lanes, and interactive town/landmark nodes
+	var islands := [
+		{"name": "FERN & EMBER ISLE", "col": Color("#428e4e"), "rim": Color("#64b468"), "pts": PackedVector2Array([Vector2(56, 395), Vector2(190, 368), Vector2(285, 412), Vector2(272, 515), Vector2(150, 538), Vector2(62, 495)])},
+		{"name": "MIRE ISLE", "col": Color("#446c56"), "rim": Color("#5c8c72"), "pts": PackedVector2Array([Vector2(66, 212), Vector2(198, 192), Vector2(240, 268), Vector2(188, 326), Vector2(74, 304)])},
+		{"name": "VOLT ISLE", "col": Color("#547858"), "rim": Color("#7ca86e"), "pts": PackedVector2Array([Vector2(305, 224), Vector2(468, 210), Vector2(512, 298), Vector2(455, 368), Vector2(320, 344)])},
+		{"name": "DUNE ISLE", "col": Color("#c89b52"), "rim": Color("#e4bc72"), "pts": PackedVector2Array([Vector2(570, 206), Vector2(738, 198), Vector2(776, 295), Vector2(710, 355), Vector2(586, 336)])},
+		{"name": "WYRM ISLE", "col": Color("#7d5e4c"), "rim": Color("#a47e66"), "pts": PackedVector2Array([Vector2(525, 396), Vector2(718, 392), Vector2(764, 488), Vector2(648, 534), Vector2(518, 494)])},
+		{"name": "RIME ISLE", "col": Color("#a8cee0"), "rim": Color("#d6eef8"), "pts": PackedVector2Array([Vector2(98, 48), Vector2(288, 36), Vector2(332, 118), Vector2(266, 168), Vector2(114, 152)])},
+		{"name": "WORLDHEARTH CALDERA", "col": Color("#5c4448"), "rim": Color("#c86840"), "pts": PackedVector2Array([Vector2(422, 34), Vector2(632, 34), Vector2(668, 126), Vector2(592, 168), Vector2(436, 156), Vector2(398, 92)])},
+	]
+	var nodes := [
+		{"id": "hearthmoor", "name": "Fernhollow", "kind": "town", "pos": Vector2(112, 484), "badge": "", "desc": "Peaceful starting village. Home to Aunt Wren, Prof. Von Valencius's Lab, and the Pond Fisher."},
+		{"id": "route1", "name": "Route 1 · Meadow Ring", "kind": "gym", "pos": Vector2(146, 434), "badge": "Sprout Badge", "leader": "Camper Ezra (Grass)", "desc": "Sunlit Cycad Trail leading north to the Meadow Ring."},
+		{"id": "cinderreach", "name": "Ashcradle", "kind": "gym", "pos": Vector2(228, 444), "badge": "Ember Badge", "leader": "Warden Bram (Fire)", "desc": "Volcanic foothill town built around the fiery Ember Ring Gym."},
+		{"id": "lanternmire", "name": "Bogstilt", "kind": "gym", "pos": Vector2(146, 260), "badge": "Lantern Badge", "leader": "Warden Lys (Ghost)", "desc": "Mist-wrapped stilt village above the glowing Lantern Hall."},
+		{"id": "lantern_ruins", "name": "Sunken Mirestones", "kind": "poi", "pos": Vector2(102, 224), "badge": "", "desc": "Ancient mossy monoliths steeped in spectral resonance."},
+		{"id": "voltspire", "name": "Sparkcrag", "kind": "gym", "pos": Vector2(404, 286), "badge": "Turbine Badge", "leader": "Warden Tobi (Electric)", "desc": "Bustling wind-turbine city with the Fossil Museum, Strata Tower & Turbine Hall."},
+		{"id": "lightning_grove", "name": "Fulgerite Woods", "kind": "poi", "pos": Vector2(466, 244), "badge": "", "desc": "Storm-charged forest crackling with Electric Pokémon."},
+		{"id": "sandhollow", "name": "Ochrebasin", "kind": "gym", "pos": Vector2(664, 276), "badge": "Dynasty Badge", "leader": "Warden Mika (Rock)", "desc": "Sun-baked oasis city guarding the Sandstone Desert Palace."},
+		{"id": "wyrmrest", "name": "Drakeperch", "kind": "gym", "pos": Vector2(638, 464), "badge": "Wyrm Badge", "leader": "Warden Odessa (Dragon)", "desc": "Highland dragon sanctuary home to the ancient Relic Hall."},
+		{"id": "rimeholt", "name": "Frosthearth", "kind": "gym", "pos": Vector2(214, 108), "badge": "Tide Badge", "leader": "Warden Juno (Water)", "desc": "Glacial harbor town overlooking Frostbite Sound and Tide Hall."},
+		{"id": "glacier", "name": "The White Shelf", "kind": "poi", "pos": Vector2(144, 88), "badge": "", "desc": "Frozen ice shelf inhabited by rare Ice-type Pokémon."},
+		{"id": "crown_village", "name": "Rimwatch Camp", "kind": "gym", "pos": Vector2(492, 118), "badge": "Summit Badge", "leader": "Warden Rook (Fighting)", "desc": "High-altitude basecamp below the final Summit Hall."},
+		{"id": "crown_summit", "name": "The Worldhearth", "kind": "league", "pos": Vector2(576, 78), "badge": "", "leader": "Kindle Isles League", "desc": "The volcanic crown of the Kindle Isles: Elite Council, Champion Aurora & Post-Game Sanctums!"},
+	]
+	var land_links := [
+		["hearthmoor", "route1"], ["route1", "cinderreach"],
+		["lanternmire", "lantern_ruins"], ["voltspire", "lightning_grove"],
+		["rimeholt", "glacier"], ["crown_village", "crown_summit"],
+	]
+	var sea_links := [
+		["cinderreach", "lanternmire"], ["lanternmire", "voltspire"], ["voltspire", "sandhollow"],
+		["sandhollow", "wyrmrest"], ["voltspire", "rimeholt"], ["rimeholt", "crown_village"], ["sandhollow", "crown_village"],
+	]
+	var by_id := {}
+	for nd in nodes:
+		by_id[nd.id] = nd
+
+	# Map current indoor/route map to nearest region node for "YOU ARE HERE" marker
+	var cur_map := String(world.M.id) if (world and not world.M.is_empty()) else String(gs.map)
+	var alias_map := {
+		"farmhouse_loft": "hearthmoor", "farmhouse_ground": "hearthmoor", "lab": "hearthmoor", "cottage": "hearthmoor",
+		"route2": "cinderreach", "route3": "cinderreach", "cinder_pier": "cinderreach", "ember_ring": "cinderreach",
+		"mire_landing": "lanternmire", "route4": "lanternmire", "lantern_hall": "lanternmire", "accord_warehouse": "lanternmire",
+		"route5": "voltspire", "route6": "voltspire", "turbine_hall_in": "voltspire", "turbine_roof": "voltspire", "accord_archive": "voltspire",
+		"dune_landing": "sandhollow", "route7": "sandhollow", "desert_palace": "sandhollow", "talon_hideout": "sandhollow",
+		"wyrm_landing": "wyrmrest", "route8": "wyrmrest", "relic_hall": "wyrmrest",
+		"rime_landing": "rimeholt", "route9": "rimeholt", "tide_hall": "rimeholt", "rime_bay": "rimeholt",
+		"crown_landing": "crown_village", "route10": "crown_village", "summit_hall": "crown_village",
+		"route11": "crown_summit", "summit_path": "crown_summit", "council_hall": "crown_summit", "champion_room": "crown_summit",
+		"sanctum_solaryx": "crown_summit", "sanctum_sylveris": "crown_summit",
+	}
+	var player_node_id := String(alias_map.get(cur_map, cur_map))
+	if not by_id.has(player_node_id):
+		player_node_id = "hearthmoor"
+
+	var state := {"sel": player_node_id}
+
+	# Left: Custom-Drawn Pokémon Region Map Canvas
+	var map_frame := PanelContainer.new()
+	var mfsb := StyleBoxFlat.new()
+	mfsb.bg_color = Color("#13385e")
+	mfsb.border_color = Color("#48c6d8")
+	mfsb.set_border_width_all(2)
+	mfsb.set_corner_radius_all(12)
+	mfsb.set_content_margin_all(4)
+	map_frame.add_theme_stylebox_override("panel", mfsb)
+	map_frame.custom_minimum_size = Vector2(820, 578)
+	body.add_child(map_frame)
+
+	var canvas := Control.new()
+	canvas.custom_minimum_size = Vector2(812, 570)
+	canvas.clip_contents = true
+	map_frame.add_child(canvas)
+
+	# Right: Location Inspector Card
+	var info_p := PanelContainer.new()
+	var ipsb := StyleBoxFlat.new()
+	ipsb.bg_color = Color(0.075, 0.095, 0.155, 0.96)
+	ipsb.border_color = Color("#3a4e72")
+	ipsb.set_border_width_all(2)
+	ipsb.set_corner_radius_all(12)
+	ipsb.set_content_margin_all(14)
+	info_p.add_theme_stylebox_override("panel", ipsb)
+	info_p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(info_p)
+
+	var iv := VBoxContainer.new()
+	iv.add_theme_constant_override("separation", 10)
+	info_p.add_child(iv)
+	var loc_name := _label("", 22, Color("#ffd86b"))
+	iv.add_child(loc_name)
+	var loc_tag := _label("", 12, Color("#48c6d8"), false)
+	iv.add_child(loc_tag)
+	var loc_desc := _label("", 13, Color("#dce6f6"), false)
+	loc_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	iv.add_child(loc_desc)
+	var loc_gym := _label("", 13, Color("#69f0ae"), false)
+	loc_gym.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	iv.add_child(loc_gym)
+	var loc_sp := Control.new()
+	loc_sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	iv.add_child(loc_sp)
+	var fly_btn := _button("✈ Fly Here!", iv, func():
+		var target_id: String = state.sel
+		if is_instance_valid(root):
+			root.queue_free()
+		_do_fly_to(target_id), true)
+	var legend_l := _label("■ Gold = Gym City   ■ Teal = Town/Landmark\n★ Star = League   ◎ White Ring = You Are Here\nClick any island town to inspect" + (" or Fly!" if fly_mode else "."), 11, Color("#8aa4c4"), false)
+	iv.add_child(legend_l)
+
+	var update_info := func():
+		var nd: Dictionary = by_id[state.sel]
+		loc_name.text = String(nd.name)
+		var is_here: bool = (state.sel == player_node_id)
+		var visited: bool = gs.travel_points.has(state.sel)
+		loc_tag.text = ("◎ CURRENT LOCATION" if is_here else ("✈ FLY POINT UNLOCKED" if visited else "◈ EXPLORE TO UNLOCK FLY"))
+		loc_desc.text = String(nd.desc)
+		var bname := String(nd.get("badge", ""))
+		if bname != "":
+			var got_b: bool = bname in gs.badges
+			loc_gym.text = "GYM: %s\nBadge: %s (%s)" % [String(nd.get("leader", "")), bname, "★ EARNED" if got_b else "Not yet earned"]
+			loc_gym.add_theme_color_override("font_color", Color("#69f0ae") if got_b else Color("#ffd54f"))
+		elif nd.kind == "league":
+			loc_gym.text = "FINAL CHALLENGE: Kindle Isles Council & Champion Aurora"
+			loc_gym.add_theme_color_override("font_color", Color("#ff8a65"))
+		else:
+			loc_gym.text = ""
+		var can_fly: bool = visited and (fly_mode or gs.bag.get("skyreed_whistle", 0) > 0) and world != null and world.M.get("outdoor", true)
+		fly_btn.visible = fly_mode or gs.bag.get("skyreed_whistle", 0) > 0
+		fly_btn.disabled = not can_fly
+		fly_btn.text = "✈ Fly to %s!" % String(nd.name) if can_fly else ("Rest at %s to Unlock Fly" % String(nd.name))
+		canvas.queue_redraw()
+
+	canvas.draw.connect(func():
+		var W := canvas.size.x
+		var H := canvas.size.y
+		# Deep Hoenn-style Ocean + subtle nautical grid
+		canvas.draw_rect(Rect2(0, 0, W, H), Color("#144672"))
+		for gx in range(0, int(W), 32):
+			canvas.draw_line(Vector2(gx, 0), Vector2(gx, H), Color(1, 1, 1, 0.045), 1.0)
+		for gy in range(0, int(H), 32):
+			canvas.draw_line(Vector2(0, gy), Vector2(W, gy), Color(1, 1, 1, 0.045), 1.0)
+		# Sea Ferry Lanes (dashed turquoise)
+		for sl in sea_links:
+			var a: Vector2 = by_id[sl[0]].pos
+			var b: Vector2 = by_id[sl[1]].pos
+			canvas.draw_dashed_line(a, b, Color(0.55, 0.88, 1.0, 0.45), 2.5, 8.0)
+		# Islands: outer turquoise shoal -> rim -> biome landmass
+		for isl in islands:
+			var pts: PackedVector2Array = isl.pts
+			var cen := Vector2.ZERO
+			for pt in pts:
+				cen += pt
+			cen /= float(pts.size())
+			var shoal := PackedVector2Array()
+			var coast := PackedVector2Array()
+			for pt in pts:
+				shoal.append(cen + (pt - cen) * 1.14)
+				coast.append(cen + (pt - cen) * 1.05)
+			canvas.draw_colored_polygon(shoal, Color("#22729c"))
+			canvas.draw_colored_polygon(coast, Color("#3aa0b8"))
+			canvas.draw_colored_polygon(pts, isl.col)
+			var loop := pts.duplicate()
+			loop.append(pts[0])
+			canvas.draw_polyline(loop, isl.rim, 2.5)
+			canvas.draw_string(Data.font_body, cen + Vector2(-46, 46), String(isl.name), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1, 1, 1, 0.55))
+		# Land Routes (crisp cream-gold paved roads)
+		for ll in land_links:
+			var a: Vector2 = by_id[ll[0]].pos
+			var b: Vector2 = by_id[ll[1]].pos
+			canvas.draw_line(a, b, Color(0.12, 0.16, 0.22, 0.8), 7.0)
+			canvas.draw_line(a, b, Color("#f2dc9b"), 3.5)
+		# Interactive Town / Gym / League Nodes
+		for nd in nodes:
+			var p: Vector2 = nd.pos
+			var is_sel: bool = (nd.id == state.sel)
+			var is_here: bool = (nd.id == player_node_id)
+			var visited: bool = gs.travel_points.has(nd.id)
+			var bname := String(nd.get("badge", ""))
+			var earned := bname != "" and (bname in gs.badges)
+			var n_col := Color("#ffd86b") if nd.kind == "league" else (Color("#ff6b52") if nd.kind == "gym" else Color("#48c6d8"))
+			if earned:
+				n_col = Color("#69f0ae")
+			if is_sel:
+				canvas.draw_circle(p, 16.0, Color(1.0, 0.88, 0.42, 0.32))
+				canvas.draw_arc(p, 15.0, 0, TAU, 24, Color("#ffe878"), 2.2)
+			var r := 9.5 if nd.kind in ["gym", "league"] else 7.0
+			canvas.draw_rect(Rect2(p - Vector2(r + 2, r + 2), Vector2((r + 2) * 2, (r + 2) * 2)), Color(0.06, 0.08, 0.14, 0.95))
+			canvas.draw_rect(Rect2(p - Vector2(r, r), Vector2(r * 2, r * 2)), n_col)
+			if visited:
+				canvas.draw_circle(p, 3.0, Color.WHITE)
+			if is_here:
+				canvas.draw_arc(p, 12.5, 0, TAU, 24, Color.WHITE, 2.5)
+			canvas.draw_string(Data.font_body, p + Vector2(13, 4), String(nd.name).get_slice(" ·", 0), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#fff8dc") if is_sel else Color("#e6f0ff")))
+
+	# Clickable transparent hit-buttons over every node on the Region Map
+	for nd in nodes:
+		var hb := Button.new()
+		hb.flat = true
+		hb.focus_mode = Control.FOCUS_NONE
+		hb.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		hb.position = nd.pos - Vector2(18, 18)
+		hb.size = Vector2(36, 36)
+		var nid: String = nd.id
+		hb.pressed.connect(func():
+			Sfx.play("click")
+			state.sel = nid
+			update_info.call())
+		canvas.add_child(hb)
+
+	update_info.call()
 
 
 ## Script conditions: flag, quest step (at least), Ambrix-style family forms registered.
@@ -5127,6 +5389,9 @@ func _poke_gear_menu() -> void:
 		g.add_theme_constant_override("h_separation", 10)
 		g.add_theme_constant_override("v_separation", 10)
 		v.add_child(g)
+		_button("🗺 Region Map [M]", g, func():
+			m.queue_free()
+			_region_map_menu(false))
 		_button("🥚 Eggs & Nursery (%d/%d)" % [gs.eggs.size(), GameState.MAX_EGGS], g, func():
 			m.queue_free()
 			_eggs_menu())
