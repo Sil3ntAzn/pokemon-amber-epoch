@@ -746,6 +746,11 @@ func _input(e: InputEvent) -> void:
 			_slots_menu(false)
 			get_viewport().set_input_as_handled()
 			return
+		if e.keycode == KEY_F1 and world != null and dlg == null and not busy:
+			busy = true
+			_open_help_guide()
+			get_viewport().set_input_as_handled()
+			return
 	if dlg == null:
 		return
 	if (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_Z, KEY_E]) or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
@@ -1950,8 +1955,15 @@ func _character_creation() -> void:
 	await choice_done
 
 
+## Reopen the 3-page Quick-Start Help & Controls Guide anytime (from Pause Menu or F1).
+func _open_help_guide() -> void:
+	await _beginner_guide(true)
+	if not _has_open_modal():
+		busy = false
+
+
 ## New-player-friendly 3-page Quick-Start Handbook (waits for the player to read and click Next/Start — never auto-skips).
-func _beginner_guide() -> void:
+func _beginner_guide(allow_esc := false) -> void:
 	var pages := [
 		{
 			"tag": "PAGE 1 OF 3  ·  EXPLORING THE KINDLE ISLES",
@@ -1988,15 +2000,23 @@ func _beginner_guide() -> void:
 				["Custom Fusions", "Fused Pokémon combine stats, types, moves, and custom sprites (use ⇄ Sprite in Party UI!)."],
 				["Fishing (Old Rod)", "Stand facing any pond, river, or ocean and press Space/E — press again fast when '!' appears!"],
 				["Free Healing", "Rest anytime at Aunt Wren's house, the Lab Recovery Station, or any Campfire / Healing Center."],
-				["Save Anytime", "Press Esc → Save (or F9 to Load a Save Slot) whenever you want!"],
+				["Save & Help Anytime", "Press Esc → Save (F5), Load (F9), or open this Help Guide anytime with F1 or Esc → Help!"],
 			],
 			"tip": "Take your time exploring Fernhollow — talk to neighbors, check your Trainer Card, and enjoy the Amber Epoch!",
 		},
 	]
 	var idx := 0
+	var closed := {"v": false}
 	var root := Control.new()
 	root.set_meta("box", true)
-	root.set_meta("no_esc", true)
+	if allow_esc:
+		root.set_meta("esc_close", func():
+			closed.v = true
+			if is_instance_valid(root):
+				root.queue_free()
+			choice_done.emit(99))
+	else:
+		root.set_meta("no_esc", true)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 
@@ -2009,7 +2029,7 @@ func _beginner_guide() -> void:
 	host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(host)
 
-	while idx < pages.size():
+	while idx < pages.size() and not closed.v:
 		for ch in host.get_children():
 			ch.queue_free()
 		var p: Dictionary = pages[idx]
@@ -2091,7 +2111,8 @@ func _beginner_guide() -> void:
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nav.add_child(spacer)
 		var is_last: bool = idx >= pages.size() - 1
-		var nxt := _button("Start Adventure! ★" if is_last else "Next Page →", nav, func():
+		var end_lbl := "Close [Esc]" if (is_last and allow_esc) else ("Start Adventure! ★" if is_last else "Next Page →")
+		var nxt := _button(end_lbl, nav, func():
 			if step.done:
 				return
 			step.done = true
@@ -2099,6 +2120,8 @@ func _beginner_guide() -> void:
 			choice_done.emit(1), true)
 		nxt.grab_focus.call_deferred()
 		await choice_done
+		if closed.v:
+			break
 		idx = maxi(0, idx + int(step.delta))
 
 	if is_instance_valid(root):
@@ -4457,7 +4480,7 @@ func _menu() -> void:
 	outer.create_tween().tween_property(outer, "position:x", 944.0, 0.14).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 5)
+	v.add_theme_constant_override("separation", 4)
 	outer.add_child(v)
 
 	# Glowing Amber-Teal Header Banner
@@ -4519,6 +4542,9 @@ func _menu() -> void:
 			root.queue_free()
 			_slots_menu(false)],
 		["OPTIONS", "Rules & Audio", Color("#5c6c84"), "⚙", _options],
+		["HELP / GUIDE", "Controls & Tips [F1]", Color("#48b8d0"), "❓", func():
+			root.queue_free()
+			_open_help_guide()],
 	]
 
 	var first_btn: Button = null
@@ -4529,7 +4555,7 @@ func _menu() -> void:
 		var ico_txt: String = row[3]
 		var cb: Callable = row[4]
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(288, 42)
+		b.custom_minimum_size = Vector2(288, 38)
 		b.focus_mode = Control.FOCUS_ALL
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0.095, 0.125, 0.21, 0.92)
