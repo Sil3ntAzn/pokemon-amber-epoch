@@ -1605,13 +1605,13 @@ func _draw_ledge(x: int, y: int) -> void:
 	draw_rect(Rect2(px, py + 2.0, TS, 1.5), Color(0.56, 0.84, 0.38) * tint)
 
 
-## Classic Pokémon overworld item Poké Ball (red/white orb + center button + metallic glint + ground shadow).
+## Classic Pokémon B2W2 overworld item Poké Ball (crisp pixel-art sprite + soft ground shadow).
 ## Disguised Mimic balls (B2W2 Foongus/Amoonguss homage) twitch subtly every few seconds if you watch closely!
 func _draw_item_ball(c: Vector2, is_mimic := false) -> void:
-	draw_set_transform(c + Vector2(0, 3.5), 0.0, Vector2(1.0, 0.5))
-	draw_circle(Vector2.ZERO, 5.2, Color(0, 0, 0, 0.32))
+	draw_set_transform(c + Vector2(0, 4.5), 0.0, Vector2(1.0, 0.45))
+	draw_circle(Vector2.ZERO, 5.4, Color(0, 0, 0, 0.34))
 	draw_set_transform(Vector2.ZERO)
-	var bob := sin(t * 2.6 + c.x * 0.1) * 0.4
+	var bob := sin(t * 2.6 + c.x * 0.1) * 0.35
 	var twitch_x := 0.0
 	if is_mimic:
 		var cyc := fmod(t + c.x * 0.07, 4.2)
@@ -1619,9 +1619,13 @@ func _draw_item_ball(c: Vector2, is_mimic := false) -> void:
 			twitch_x = sin(cyc * 45.0) * 1.1
 			bob -= absf(sin(cyc * 22.0)) * 0.9
 	var p := c + Vector2(twitch_x, bob)
+	var tex := Data.world_tex("item_ball")
+	if tex != null:
+		var sz := 13.0
+		draw_texture_rect(tex, Rect2(p - Vector2(sz * 0.5, sz * 0.5), Vector2(sz, sz)), false, tint)
+		return
 	draw_circle(p, 5.2, Color(0.08, 0.08, 0.10) * tint)
 	draw_circle(p, 4.3, Color(0.95, 0.96, 0.98) * tint)
-	# Red top hemisphere
 	var top_pts := PackedVector2Array()
 	for i in 11:
 		var a := PI + PI * float(i) / 10.0
@@ -1643,70 +1647,56 @@ func _draw_hidden_grotto(o: Dictionary) -> void:
 	var bot := py + ph
 	var cleared := o.has("state_flag") and bool(gs.flags.get(String(o.state_flag), false))
 	var pulse := 0.65 + 0.35 * sin(t * 3.4 + px * 0.09)
-	# Mossy floor shadow & soft amber-emerald glow spilling from the hollow
+	var gtex := Data.world_tex("hidden_grotto")
+	if gtex != null:
+		draw_set_transform(Vector2(cx, bot - 1.5), 0.0, Vector2(1.0, 0.45))
+		draw_circle(Vector2.ZERO, maxf(pw * 0.75, 16.0), Color(0.05, 0.12, 0.06, 0.38))
+		draw_set_transform(Vector2.ZERO)
+		var dw := maxf(pw * 1.65, 34.0)
+		var dh := dw * (float(gtex.get_height()) / maxf(1.0, float(gtex.get_width())))
+		draw_texture_rect(gtex, Rect2(cx - dw * 0.5, bot - dh + 2.0, dw, dh), false, tint)
+		if not cleared:
+			for i in 3:
+				var ph_m := fmod(t * 0.75 + i * 0.33, 1.0)
+				var mp := Vector2(cx + sin(t * 2.8 + i * 2.1) * 6.0, bot - 4.0 - ph_m * 14.0)
+				var mc := Color(0.48, 1.0, 0.80, sin(ph_m * PI)) if i % 2 == 0 else Color(1.0, 0.90, 0.46, sin(ph_m * PI))
+				draw_circle(mp, 1.1, mc)
+		return
+	# Fallback procedural draw if texture missing
 	draw_set_transform(Vector2(cx, bot - 2.0), 0.0, Vector2(1.0, 0.5))
 	draw_circle(Vector2.ZERO, pw * 0.68, Color(0.06, 0.14, 0.07, 0.42))
 	if not cleared:
 		draw_circle(Vector2.ZERO, pw * 0.78 * pulse, Color(0.36, 0.96, 0.64, 0.22))
 	draw_set_transform(Vector2.ZERO)
-	# Twin ancient gnarled trunks framing the hollow
 	draw_rect(Rect2(px, py - 5.0, 5.0, ph + 4.0), Color(0.34, 0.22, 0.12) * tint)
 	draw_rect(Rect2(px + pw - 5.0, py - 5.0, 5.0, ph + 4.0), Color(0.34, 0.22, 0.12) * tint)
-	draw_rect(Rect2(px + 1.0, py - 4.0, 2.0, ph + 2.0), Color(0.48, 0.33, 0.19) * tint)
-	draw_rect(Rect2(px + pw - 3.0, py - 4.0, 2.0, ph + 2.0), Color(0.48, 0.33, 0.19) * tint)
-	# Deep shaded archway interior
 	var arch_r := Rect2(px + 4.0, py - 1.0, maxf(8.0, pw - 8.0), ph)
 	draw_rect(arch_r, Color(0.06, 0.11, 0.09) * tint)
-	draw_rect(arch_r.grow(-1.5), Color(0.03, 0.06, 0.06) * tint)
-	# Lush leafy canopy crown arching over the hollow
-	draw_circle(Vector2(cx - 5.0, py - 4.5), 6.2, Color(0.14, 0.42, 0.18) * tint)
-	draw_circle(Vector2(cx + 5.0, py - 4.5), 6.2, Color(0.14, 0.42, 0.18) * tint)
 	draw_circle(Vector2(cx, py - 7.0), 7.0, Color(0.22, 0.56, 0.24) * tint)
-	draw_circle(Vector2(cx - 2.0, py - 8.2), 4.0, Color(0.40, 0.74, 0.34) * tint)
-	draw_circle(Vector2(cx + 3.0, py - 6.8), 3.4, Color(0.40, 0.74, 0.34) * tint)
-	# Mysterious glowing eyes & forest fireflies when a rare Hidden Ability Pokémon is inside!
-	if not cleared:
-		var glow_a := 0.55 + 0.45 * sin(t * 4.2)
-		draw_circle(Vector2(cx, py + ph * 0.42), 5.5 * pulse, Color(0.35, 0.98, 0.78, 0.26 * glow_a))
-		draw_circle(Vector2(cx - 2.2, py + ph * 0.42), 1.2, Color(1.0, 0.92, 0.45, glow_a))
-		draw_circle(Vector2(cx + 2.2, py + ph * 0.42), 1.2, Color(1.0, 0.92, 0.45, glow_a))
-		for i in 3:
-			var ph_m := fmod(t * 0.75 + i * 0.33, 1.0)
-			var mp := Vector2(cx + sin(t * 2.8 + i * 2.1) * 6.0, bot - 3.0 - ph_m * 16.0)
-			var mc := Color(0.48, 1.0, 0.80, sin(ph_m * PI)) if i % 2 == 0 else Color(1.0, 0.90, 0.46, sin(ph_m * PI))
-			draw_circle(mp, 1.3, mc)
 
 
-## Primal Amber Epoch landmark: glowing translucent amber monolith with pulsing warm aura and rising motes.
+## Primal Amber Epoch landmark: crisp B2W2 pixel-art Amber Monolith Shrine with warm golden aura.
 func _draw_amber_crystal(base: Vector2) -> void:
 	var pulse := 0.85 + sin(t * 2.4 + base.x * 0.05) * 0.15
-	draw_set_transform(base + Vector2(0, -2.0), 0.0, Vector2(1.0, 0.48))
-	draw_circle(Vector2.ZERO, 16.0 * pulse, Color(1.0, 0.68, 0.16, 0.18))
-	draw_circle(Vector2.ZERO, 9.5, Color(0.12, 0.08, 0.03, 0.42))
+	draw_set_transform(base + Vector2(0, -1.5), 0.0, Vector2(1.0, 0.45))
+	draw_circle(Vector2.ZERO, 13.5 * pulse, Color(1.0, 0.68, 0.16, 0.18))
+	draw_circle(Vector2.ZERO, 8.5, Color(0.10, 0.07, 0.03, 0.36))
 	draw_set_transform(Vector2.ZERO)
-	# Ancient mossy stone pedestal
-	draw_colored_polygon(PackedVector2Array([
-		base + Vector2(-9, 0), base + Vector2(-7, -5), base + Vector2(7, -5), base + Vector2(9, 0)
-	]), Color(0.36, 0.34, 0.30) * tint)
-	# Translucent faceted Amber spire
-	draw_colored_polygon(PackedVector2Array([
-		base + Vector2(-5.5, -4), base + Vector2(-6.5, -14), base + Vector2(-1.0, -24),
-		base + Vector2(4.5, -15), base + Vector2(5.5, -4)
-	]), Color(0.92, 0.54, 0.08, 0.94) * tint)
-	# Bright inner golden core facet
-	draw_colored_polygon(PackedVector2Array([
-		base + Vector2(-2.5, -5), base + Vector2(-3.0, -14), base + Vector2(-0.5, -21),
-		base + Vector2(2.2, -13), base + Vector2(2.0, -5)
-	]), Color(1.0, 0.84, 0.32, 0.92))
-	# Side crystal shard
-	draw_colored_polygon(PackedVector2Array([
-		base + Vector2(4.0, -4), base + Vector2(8.0, -11), base + Vector2(7.5, -4)
-	]), Color(0.96, 0.64, 0.14, 0.90) * tint)
+	var atex := Data.world_tex("amber_crystal")
+	if atex != null:
+		var dw := 20.0
+		var dh := dw * (float(atex.get_height()) / maxf(1.0, float(atex.get_width())))
+		draw_texture_rect(atex, Rect2(base.x - dw * 0.5, base.y - dh + 1.0, dw, dh), false, tint)
+	else:
+		draw_colored_polygon(PackedVector2Array([
+			base + Vector2(-5.5, -4), base + Vector2(-6.5, -14), base + Vector2(-1.0, -24),
+			base + Vector2(4.5, -15), base + Vector2(5.5, -4)
+		]), Color(0.92, 0.54, 0.08, 0.94) * tint)
 	# Rising golden amber sparkles
 	for i in 3:
 		var ph := fmod(t * 0.55 + i * 0.33, 1.0)
-		var sp := base + Vector2(sin(t * 2.5 + i * 2.1) * 5.0, -8.0 - ph * 18.0)
-		draw_circle(sp, 1.0, Color(1.0, 0.92, 0.48, (1.0 - ph) * 0.9))
+		var sp := base + Vector2(sin(t * 2.5 + i * 2.1) * 4.5, -8.0 - ph * 16.0)
+		draw_circle(sp, 1.0, Color(1.0, 0.92, 0.48, (1.0 - ph) * 0.85))
 
 
 ## Walk sheets: art/world/<sprite>_walk.png, 4 rows (down, left, right, up) x 4 frames, 32x32 each - the classic layout.
