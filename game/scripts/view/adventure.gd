@@ -8040,7 +8040,7 @@ func _bag_menu(pocket_override := -1) -> void:
 			var badge := _label(pk.tag, 20, pk.bar)
 			icon_holder.add_child(badge)
 		var kd := String(it.get("kind", ""))
-		var can_use := kd in ["heal", "revive", "repel", "escape", "evo", "hold", "fusion", "reverse", "tm", "bike", "dive", "radar"] or item_id in ["old_rod", "good_rod", "super_rod", "skyreed_whistle", "critterdex"]
+		var can_use := kd in ["heal", "revive", "candy", "repel", "escape", "evo", "hold", "fusion", "reverse", "tm", "bike", "dive", "radar"] or item_id in ["old_rod", "good_rod", "super_rod", "skyreed_whistle", "critterdex"]
 		use_btn.visible = can_use
 		if can_use:
 			use_btn.text = "GIVE" if kd == "hold" else ("REVERSE" if kd == "reverse" else ("FUSE" if kd == "fusion" else ("TEACH" if kd == "tm" else ("CAST" if item_id in ["old_rod", "good_rod", "super_rod"] else "USE"))))
@@ -8788,6 +8788,26 @@ func _use_item(id: String) -> void:
 								Sfx.play("toast")
 								toast("%s is now holding the %s." % [c.display_name(), it.name]))
 					b.disabled = it.kind == "evo" and ev.is_empty()
+				_button("Back", v, func():
+					m.queue_free()
+					busy = false, true))
+		"candy":
+			busy = true
+			_modal(func(v: VBoxContainer, m: Control):
+				v.add_child(_label("Give %s to..." % it.name, 22, Color("#ffcf3f")))
+				for c in gs.team:
+					var ok: bool = c.level < 100
+					var b := _button("%s  Lv%d" % [c.display_name(), c.level], v, func():
+						if gs.take(id):
+							var before_hp: int = c.hp
+							c.level = mini(100, c.level + 1)
+							Rpg.recompute(c)
+							c.cur_hp = mini(c.hp, c.cur_hp + maxi(1, c.hp - before_hp))
+							Sfx.play("buff")
+							toast("%s grew to Lv%d!" % [c.display_name(), c.level])
+						m.queue_free()
+						busy = false)
+					b.disabled = not ok
 				_button("Back", v, func():
 					m.queue_free()
 					busy = false, true))

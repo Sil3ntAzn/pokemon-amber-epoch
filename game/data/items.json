@@ -1,7 +1,7 @@
 {
  "_comment": "Bag items. kind: charm (capture.json has the numbers), heal (hp), revive (share of max HP), evo (evolution item), key (story item), hold (held item), repel (steps), escape (back to the last heal), fossil (revived at the barn lab; revives = critter id, level). badges = Trading Post stock from that many badges (price 0 = never sold).",
  "tether_charm": {
-  "name": "Poke Ball",
+  "name": "Poké Ball",
   "kind": "charm",
   "price": 200,
   "text": "A classic Poke Ball for catching wild Pokémon.",
@@ -120,65 +120,65 @@
   "badges": 1
  },
  "ember_core": {
-  "name": "Ember Core",
+  "name": "Fire Stone",
   "kind": "evo",
-  "text": "A stone that is always warm.",
+  "text": "A peculiar stone that makes certain Fire-type Pokémon evolve.",
   "price": 2100,
   "badges": 2
  },
  "tide_pearl": {
-  "name": "Tide Pearl",
+  "name": "Water Stone",
   "kind": "evo",
-  "text": "A pearl that hums like the sea.",
+  "text": "A peculiar stone that makes certain Water-type Pokémon evolve.",
   "price": 2100,
   "badges": 2
  },
  "verdant_seed": {
-  "name": "Verdant Seed",
+  "name": "Leaf Stone",
   "kind": "evo",
-  "text": "A seed that never stops sprouting.",
+  "text": "A peculiar stone that makes certain Grass-type Pokémon evolve.",
   "price": 2100,
   "badges": 2
  },
  "storm_shard": {
-  "name": "Storm Shard",
+  "name": "Thunder Stone",
   "kind": "evo",
-  "text": "A crystal crackling with static.",
+  "text": "A peculiar stone that makes certain Electric-type Pokémon evolve.",
   "price": 2100,
   "badges": 2
  },
  "dusk_lantern": {
-  "name": "Dusk Lantern",
+  "name": "Dusk Stone",
   "kind": "evo",
-  "text": "A lantern that only lights at dusk.",
+  "text": "A peculiar stone that makes certain Ghost/Dark-type Pokémon evolve.",
   "price": 2100,
   "badges": 2
  },
  "moon_petal": {
-  "name": "Moon Petal",
+  "name": "Moon Stone",
   "kind": "evo",
-  "text": "A petal that glows in moonlight.",
+  "text": "A peculiar stone that makes certain species of Pokémon evolve.",
   "price": 2100,
   "badges": 2
  },
  "frost_crystal": {
-  "name": "Frost Crystal",
+  "name": "Ice Stone",
   "kind": "evo",
-  "text": "Ice that never melts.",
+  "text": "A peculiar stone that makes certain Ice-type Pokémon evolve.",
   "price": 2100,
   "badges": 2
  },
  "wyrm_scale": {
-  "name": "Wyrm Scale",
+  "name": "Dragon Scale",
   "kind": "evo",
-  "text": "A scale shed by a sky dragon.",
+  "text": "A thick and tough scale prized by Dragon-type Pokémon for evolution.",
   "price": 2100,
   "badges": 2
  },
  "still_stone": {
-  "name": "Still Stone",
+  "name": "Everstone",
   "kind": "hold",
-  "text": "Held: stops a Pokémon from evolving."
+  "text": "Held: Prevents the holder from evolving."
  },
  "resonance_shard": {
   "name": "Resonance Shard",
@@ -196,9 +196,9 @@
   "text": "Records every Pokémon and fusion you see and catch."
  },
  "running_boots": {
-  "name": "Running Boots",
+  "name": "Running Shoes",
   "kind": "key",
-  "text": "Hold Shift to run."
+  "text": "Hold Shift to dash briskly across routes and cities."
  },
  "spiral_fossil": {
   "name": "Spiral Fossil",
@@ -264,27 +264,27 @@
   "text": "Revives a fainted Pokemon with full HP."
  },
  "fern_musk": {
-  "name": "Fern Musk",
+  "name": "Repel",
   "kind": "repel",
-  "steps": 120,
+  "steps": 100,
   "price": 350,
   "badges": 1,
-  "text": "For 120 steps, wild Pokémon weaker than your lead won't approach."
+  "text": "An item that prevents weak wild Pokémon from appearing for 100 steps."
  },
  "strong_musk": {
-  "name": "Strong Musk",
+  "name": "Super Repel",
   "kind": "repel",
-  "steps": 250,
-  "price": 600,
+  "steps": 200,
+  "price": 500,
   "badges": 3,
-  "text": "For 250 steps, wild Pokémon weaker than your lead won't approach."
+  "text": "An item that prevents weak wild Pokémon from appearing for 200 steps."
  },
  "glow_rope": {
-  "name": "Glow Rope",
+  "name": "Escape Rope",
   "kind": "escape",
   "price": 550,
   "badges": 1,
-  "text": "Leads you straight back to the last place you healed."
+  "text": "A long, durable rope. Use it to escape instantly from a cave or dungeon."
  },
  "link_cord": {
   "name": "Link Cord",
@@ -294,11 +294,11 @@
   "text": "A woven cord that mimics a link with another trainer. Lets a Pokémon that evolves by trading evolve on its own."
  },
  "obsidian_claw": {
-  "name": "Obsidian Claw",
+  "name": "Razor Claw",
   "kind": "hold",
   "price": 2500,
   "badges": 4,
-  "text": "Held: a raptor that levels up at night holding this evolves."
+  "text": "Held: A sharply hooked claw that boosts critical strikes and triggers night evolution."
  },
  "abyss_lure": {
   "name": "Abyss Lure",
@@ -339,32 +339,32 @@
   "text": "Blow it outdoors and a friendly glider swoops down to carry you to any heal spot you've visited."
  },
  "venom_sac": {
-  "name": "Venom Sac",
+  "name": "Poison Barb",
   "kind": "hold",
   "price": 2000,
   "badges": 2,
-  "text": "Held: a pouch of harmless glowing venom. Some Pokémon change when they level up holding it."
+  "text": "Held: A small, poisonous barb that boosts the power of Poison-type moves."
  },
  "silk_cocoon": {
-  "name": "Silk Cocoon",
+  "name": "Silver Powder",
   "kind": "hold",
   "price": 2000,
   "badges": 2,
-  "text": "Held: an empty cocoon of tough silk. Some Pokémon change when they level up holding it."
+  "text": "Held: Shiny silver powder that boosts the power of Bug-type moves."
  },
  "fossil_chip": {
-  "name": "Fossil Chip",
+  "name": "Hard Stone",
   "kind": "hold",
   "price": 2000,
   "badges": 2,
-  "text": "Held: a chip of ancient bone in amber. Some Pokémon change when they level up holding it."
+  "text": "Held: An unbreakable stone that boosts the power of Rock-type moves."
  },
  "clay_idol": {
-  "name": "Clay Idol",
+  "name": "Soft Sand",
   "kind": "hold",
   "price": 2000,
   "badges": 2,
-  "text": "Held: a little figure of island clay. Some Pokémon change when they level up holding it."
+  "text": "Held: Loose, silky sand that boosts the power of Ground-type moves."
  },
  "amber_egg": {
   "name": "Amber Egg",
@@ -383,33 +383,33 @@
   }
  },
  "ember_fang": {
-  "name": "Ember Fang",
+  "name": "Charcoal",
   "kind": "hold",
   "price": 3000,
   "badges": 3,
-  "text": "Held relic: melee and dash moves deal 18% more, and crits come 5% more often.",
+  "text": "Held: Combustible fuel that boosts the power of Fire-type moves.",
   "relic": {
    "phys": 1.18,
    "crit": 0.05
   }
  },
  "storm_prism": {
-  "name": "Storm Prism",
+  "name": "Magnet",
   "kind": "hold",
   "price": 3000,
   "badges": 3,
-  "text": "Held relic: ranged moves deal 18% more, and its beams push 15% harder in a clash.",
+  "text": "Held: A powerful magnet that boosts the power of Electric-type moves.",
   "relic": {
    "spec": 1.18,
    "clash": 1.15
   }
  },
  "heavy_carapace": {
-  "name": "Heavy Carapace",
+  "name": "Assault Vest",
   "kind": "hold",
   "price": 3000,
   "badges": 3,
-  "text": "Held relic: takes 15% less damage and 35% less knockback, but moves 10% slower.",
+  "text": "Held: Raises defensive resilience (-15% damage taken, -35% knockback).",
   "relic": {
    "taken": 0.85,
    "knockback": 0.65,
@@ -417,22 +417,22 @@
   }
  },
  "quick_feather": {
-  "name": "Quick Feather",
+  "name": "Quick Claw",
   "kind": "hold",
   "price": 3000,
   "badges": 3,
-  "text": "Held relic: 16% less time between moves, and the manual dash recharges 0.3 s sooner.",
+  "text": "Held: A light, sharp claw that cuts move cooldowns by 16% and speeds dashes.",
   "relic": {
    "cooldown": 0.84,
    "dash_cd": -0.3
   }
  },
  "parry_fossil": {
-  "name": "Parry Fossil",
+  "name": "Shell Bell",
   "kind": "hold",
   "price": 3000,
   "badges": 3,
-  "text": "Held relic: catching a hit with a brace restores 8% of max HP.",
+  "text": "Held: Restores 8% max HP whenever the holder braces against a hit.",
   "relic": {
    "parry_heal": 0.08
   }
@@ -1454,5 +1454,209 @@
   "price": 700,
   "badges": 1,
   "text": "3.5x catch rate on species you have already caught in your Pokédex."
+ },
+ "fresh_water": {
+  "name": "Fresh Water",
+  "kind": "heal",
+  "hp": 30,
+  "price": 200,
+  "badges": 0,
+  "text": "Water with high mineral content. Restores 30 HP."
+ },
+ "soda_pop": {
+  "name": "Soda Pop",
+  "kind": "heal",
+  "hp": 50,
+  "price": 300,
+  "badges": 1,
+  "text": "A fizzy soda drink. Restores 50 HP."
+ },
+ "lemonade": {
+  "name": "Lemonade",
+  "kind": "heal",
+  "hp": 70,
+  "price": 350,
+  "badges": 2,
+  "text": "A very sweet drink. Restores 70 HP."
+ },
+ "moomoo_milk": {
+  "name": "Moomoo Milk",
+  "kind": "heal",
+  "hp": 100,
+  "price": 500,
+  "badges": 2,
+  "text": "Milk with high nutrition. Restores 100 HP."
+ },
+ "hyper_potion": {
+  "name": "Hyper Potion",
+  "kind": "heal",
+  "hp": 120,
+  "price": 1200,
+  "badges": 3,
+  "text": "A spray-type medicine that restores 120 HP."
+ },
+ "full_restore": {
+  "name": "Full Restore",
+  "kind": "heal",
+  "hp": 9999,
+  "price": 3000,
+  "badges": 5,
+  "text": "Fully restores HP and heals all status problems."
+ },
+ "max_repel": {
+  "name": "Max Repel",
+  "kind": "repel",
+  "steps": 250,
+  "price": 700,
+  "badges": 4,
+  "text": "Prevents weak wild Pokémon from appearing for 250 steps."
+ },
+ "rare_candy": {
+  "name": "Rare Candy",
+  "kind": "candy",
+  "price": 4800,
+  "badges": 5,
+  "text": "A candy packed with energy. Raises a Pokémon's level by 1."
+ },
+ "infinite_reverser": {
+  "name": "Infinite Reverser",
+  "kind": "reverse",
+  "infinite": true,
+  "price": 10000,
+  "badges": 6,
+  "text": "A reusable DNA Reverser that swaps Head and Body of any fused Pokémon endlessly."
+ },
+ "mist_stone": {
+  "name": "Mist Stone",
+  "kind": "evo",
+  "price": 3500,
+  "badges": 5,
+  "text": "An Infinite Fusion relic stone pulsing with mist—triggers evolution in rare species."
+ },
+ "sun_stone": {
+  "name": "Sun Stone",
+  "kind": "evo",
+  "price": 2100,
+  "badges": 2,
+  "text": "A peculiar stone that makes certain solar Pokémon evolve."
+ },
+ "shiny_stone": {
+  "name": "Shiny Stone",
+  "kind": "evo",
+  "price": 2100,
+  "badges": 3,
+  "text": "A stone that shines with dazzling light, evolving certain species."
+ },
+ "dawn_stone": {
+  "name": "Dawn Stone",
+  "kind": "evo",
+  "price": 2100,
+  "badges": 3,
+  "text": "A peculiar stone that sparkles like eyes, evolving certain species."
+ },
+ "leftovers": {
+  "name": "Leftovers",
+  "kind": "hold",
+  "price": 4000,
+  "badges": 4,
+  "text": "Held: Gradually restores the holder's HP throughout battle.",
+  "relic": {
+   "parry_heal": 0.1,
+   "taken": 0.94
+  }
+ },
+ "life_orb": {
+  "name": "Life Orb",
+  "kind": "hold",
+  "price": 4500,
+  "badges": 5,
+  "text": "Held: Boosts move damage by 25% for overwhelming offensive power.",
+  "relic": {
+   "damage": 1.25
+  }
+ },
+ "choice_band": {
+  "name": "Choice Band",
+  "kind": "hold",
+  "price": 4000,
+  "badges": 5,
+  "text": "Held: A curious headband that boosts attack power by 22%.",
+  "relic": {
+   "damage": 1.22
+  }
+ },
+ "choice_specs": {
+  "name": "Choice Specs",
+  "kind": "hold",
+  "price": 4000,
+  "badges": 5,
+  "text": "Held: Curious glasses that boost special attack power by 22%.",
+  "relic": {
+   "damage": 1.22
+  }
+ },
+ "choice_scarf": {
+  "name": "Choice Scarf",
+  "kind": "hold",
+  "price": 4000,
+  "badges": 5,
+  "text": "Held: Boosts movement speed by 20% and cuts move cooldowns by 15%.",
+  "relic": {
+   "speed": 1.2,
+   "cooldown": 0.85
+  }
+ },
+ "focus_sash": {
+  "name": "Focus Sash",
+  "kind": "hold",
+  "price": 2500,
+  "badges": 4,
+  "text": "Held: Helps the holder endure heavy blows (-18% damage taken, -30% knockback).",
+  "relic": {
+   "taken": 0.82,
+   "knockback": 0.7
+  }
+ },
+ "eviolite": {
+  "name": "Eviolite",
+  "kind": "hold",
+  "price": 3500,
+  "badges": 4,
+  "text": "Held: A mysterious evolutionary lump that cuts incoming damage by 20%.",
+  "relic": {
+   "taken": 0.8
+  }
+ },
+ "rocky_helmet": {
+  "name": "Rocky Helmet",
+  "kind": "hold",
+  "price": 3500,
+  "badges": 4,
+  "text": "Held: Hard helmet that reduces damage taken by 14% and resists knockback.",
+  "relic": {
+   "taken": 0.86,
+   "knockback": 0.72
+  }
+ },
+ "expert_belt": {
+  "name": "Expert Belt",
+  "kind": "hold",
+  "price": 3500,
+  "badges": 4,
+  "text": "Held: A well-worn belt that boosts offensive damage by 16%.",
+  "relic": {
+   "damage": 1.16
+  }
+ },
+ "lucky_egg": {
+  "name": "Lucky Egg",
+  "kind": "hold",
+  "price": 4500,
+  "badges": 4,
+  "text": "Held: An egg filled with happiness that energizes its holder (+10% speed & damage).",
+  "relic": {
+   "speed": 1.1,
+   "damage": 1.1
+  }
  }
 }
