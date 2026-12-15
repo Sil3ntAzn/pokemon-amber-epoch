@@ -532,32 +532,55 @@ func start(s: BattleSim, game: GameState, inf: Dictionary) -> void:
 	tp.content_margin_left = 16
 	tp.content_margin_right = 16
 	timer_lbl.add_theme_stylebox_override("normal", tp)
-	timer_lbl.position = Vector2(604, 10)
+	timer_lbl.position = Vector2(604, 8)
 	add_child(timer_lbl)
+	# Compact top-center utility strip (Pause, Turbo Speed, Auto/Manual) tucked neatly under the timer
+	var util_bar := HBoxContainer.new()
+	util_bar.position = Vector2(516, 40)
+	util_bar.size = Vector2(248, 24)
+	util_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	util_bar.add_theme_constant_override("separation", 5)
+	add_child(util_bar)
+	btns.pause = _btn(util_bar, _toggle_pause, Color("#e8b648"), true)
+	btns.speed = _btn(util_bar, _speed, Color("#48c6d8"), true)
+	btns.mode = _btn(util_bar, _toggle_mode, Color("#9a8cff"), true)
+
+	# Sleek frosted-obsidian bottom action tray (only essential combat & capture actions!)
+	var bar_bg := PanelContainer.new()
+	var bsb := StyleBoxFlat.new()
+	bsb.bg_color = Color(0.045, 0.058, 0.105, 0.88)
+	bsb.border_color = Color(0.85, 0.68, 0.30, 0.45)
+	bsb.set_border_width_all(1)
+	bsb.border_width_top = 2
+	bsb.set_corner_radius_all(11)
+	bsb.content_margin_left = 12
+	bsb.content_margin_right = 12
+	bsb.content_margin_top = 4
+	bsb.content_margin_bottom = 4
+	bar_bg.add_theme_stylebox_override("panel", bsb)
+	bar_bg.position = Vector2(10, 676)
+	bar_bg.size = Vector2(1260, 40)
+	add_child(bar_bg)
+
 	var bar := HBoxContainer.new()
-	bar.position = Vector2(10, 682)
-	bar.size = Vector2(1260, 32)
-	bar.add_theme_constant_override("separation", 4)
-	add_child(bar)
-	var i := 1
-	for st in DB.COMBAT.styles.order:
-		style_btns[st] = _btn(bar, func(): _style(st))
-		style_btns[st].text = "%d %s" % [i + 4, DB.COMBAT.styles[st].name]
-		i += 1
-	var sep := Control.new()
-	sep.custom_minimum_size = Vector2(12, 0)
-	bar.add_child(sep)
-	for k in ["guard", "fall_back", "item", "switch"]:
-		btns[k] = _btn(bar, func(): _call(k))
+	bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	bar.add_theme_constant_override("separation", 10)
+	bar_bg.add_child(bar)
+	btns.style = _btn(bar, _cycle_style, Color("#7c94c4"))
+	btns.dodge = _btn(bar, func(): sim.player_dash(_steer()), Color("#48c6d8"))
+	btns.guard = _btn(bar, func(): _call("guard"), Color("#4aa8ff"))
+	btns.item = _btn(bar, func(): _call("item"), Color("#52d68a"))
+	btns["switch"] = _btn(bar, func(): _call("switch"), Color("#f0be4a"))
 	if sim.wild:
-		btns.hold = _btn(bar, _toggle_hold)
-		btns.throw = _btn(bar, _throw)
-		btns.charm = _btn(bar, _cycle_charm)
-		btns.run = _btn(bar, _run)
-	btns.dodge = _btn(bar, func(): sim.player_dash(_steer()))
-	btns.pause = _btn(bar, _toggle_pause)
-	btns.speed = _btn(bar, _speed)
-	btns.mode = _btn(bar, _toggle_mode)
+		var div := ColorRect.new()
+		div.custom_minimum_size = Vector2(2, 22)
+		div.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		div.color = Color(1, 1, 1, 0.18)
+		bar.add_child(div)
+		btns.throw = _btn(bar, _throw, Color("#ff6b6b"))
+		btns.charm = _btn(bar, _cycle_charm, Color("#d896ff"))
+		btns.hold = _btn(bar, _toggle_hold, Color("#69f0ae"))
+		btns.run = _btn(bar, _run, Color("#e06c75"))
 	tip_label = Label.new()
 	tip_label.add_theme_font_override("font", Data.font_display)
 	tip_label.add_theme_font_size_override("font_size", 18)
@@ -643,16 +666,44 @@ func _live_hp(c: Critter) -> int:
 	return maxi(0, c.cur_hp)
 
 
-func _btn(parent: Node, cb: Callable) -> Button:
+func _btn(parent: Node, cb: Callable, accent := Color("#6b82a8"), compact := false) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 30)
-	b.add_theme_font_size_override("font_size", 13)
+	b.custom_minimum_size = Vector2(0, 24 if compact else 30)
+	b.add_theme_font_size_override("font_size", 11 if compact else 13)
+	b.add_theme_color_override("font_color", Color("#f2f6ff"))
+	b.add_theme_color_override("font_disabled_color", Color(0.55, 0.6, 0.7, 0.6))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.085, 0.105, 0.175, 0.94)
+	sb.border_color = Color(accent.r, accent.g, accent.b, 0.75)
+	sb.set_border_width_all(1)
+	sb.border_width_bottom = 2
+	sb.set_corner_radius_all(7)
+	sb.content_margin_left = 8 if compact else 12
+	sb.content_margin_right = 8 if compact else 12
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	var sh := sb.duplicate()
+	sh.bg_color = Color(accent.r * 0.28 + 0.08, accent.g * 0.28 + 0.10, accent.b * 0.28 + 0.16, 0.98)
+	sh.border_color = accent.lightened(0.25)
+	var sd := sb.duplicate()
+	sd.bg_color = Color(0.055, 0.065, 0.105, 0.7)
+	sd.border_color = Color(0.25, 0.3, 0.4, 0.45)
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", sh)
+	b.add_theme_stylebox_override("pressed", sh)
+	b.add_theme_stylebox_override("disabled", sd)
 	b.pressed.connect(func():
 		Sfx.play("click")
 		cb.call())
 	parent.add_child(b)
 	return b
+
+
+func _cycle_style() -> void:
+	var order: Array = DB.COMBAT.styles.order
+	var idx := order.find(sim.side_style[0])
+	_style(String(order[(idx + 1) % order.size()]))
 
 
 func _process(_delta: float) -> void:
@@ -692,11 +743,13 @@ func _process(_delta: float) -> void:
 
 
 func _refresh() -> void:
-	for st in style_btns:
-		var b: Button = style_btns[st]
-		b.disabled = sim.style_cd > 0 or sim.over
-		b.modulate = Color(DB.COMBAT.styles[st].color) if sim.side_style[0] == st else Color(1, 1, 1, 0.85)
-	var names := {"guard": "Guard up [G]", "fall_back": "Fall back [B]", "item": "Potion x%d [I]" % int(gs.bag.get("berry_tonic", 0)), "switch": "Switch [S]"}
+	var cur_st := String(sim.side_style[0])
+	var st_d: Dictionary = DB.COMBAT.styles.get(cur_st, {"name": "Balanced", "color": "#8aa4d0"})
+	btns.style.visible = not sim.manual
+	btns.style.text = "◈ %s" % String(st_d.name)
+	btns.style.disabled = sim.style_cd > 0 or sim.over
+	btns.style.modulate = Color(String(st_d.color)).lightened(0.15)
+	var names := {"guard": "🛡 Guard [G]", "item": "🧪 Potion x%d [I]" % int(gs.bag.get("berry_tonic", 0)), "switch": "⇄ Switch [S]"}
 	for k in names:
 		var left := sim.call_left(k)
 		btns[k].text = names[k] if left <= 0 else "%s %ds" % [names[k].get_slice(" [", 0), int(ceil(left))]
@@ -704,14 +757,16 @@ func _refresh() -> void:
 	btns.item.disabled = btns.item.disabled or int(gs.bag.get("berry_tonic", 0)) <= 0
 	btns["switch"].disabled = btns["switch"].disabled or sim._bench_healthy(0) == 0
 	if sim.wild:
-		btns.hold.text = "Hold Back %s [H]" % ("ON" if sim.hold_back else "off")
+		btns.hold.text = "♥ Hold Back %s [H]" % ("ON" if sim.hold_back else "OFF")
+		btns.hold.modulate = Color("#69f0ae") if sim.hold_back else Color(0.75, 0.8, 0.88)
 		var cid: String = charm_ids[charm_i] if charm_ids.size() > 0 else ""
 		var n := int(gs.bag.get(cid, 0)) if cid != "" else 0
 		var is_no_catch := bool(info.get("no_catch", false))
-		btns.throw.text = "Can't Catch" if is_no_catch else (("Timing! [Space]" if not sim.tether.is_empty() else "Throw x%d [T]" % n) if cid != "" else "No Balls")
+		var bshort := (String(Rpg.CAP.charms[cid].name).get_slice(" ", 0) + " Ball") if cid != "" else "Ball"
+		btns.throw.text = "✕ Can't Catch" if is_no_catch else (("◎ Timing! [Space]" if not sim.tether.is_empty() else "● %s x%d [T]" % [bshort, n]) if cid != "" else "● No Balls")
 		btns.throw.disabled = sim.over or (not is_no_catch and sim.tether.is_empty() and (n <= 0 or not sim.charm.is_empty()))
-		btns.charm.text = (Rpg.CAP.charms[cid].name.get_slice(" ", 0) + " [C]") if cid != "" else "Ball"
-		btns.charm.disabled = charm_ids.size() < 2
+		btns.charm.visible = charm_ids.size() >= 2 and not is_no_catch
+		btns.charm.text = "⇄ Ball [C]"
 		btns.run.text = "Run [R]"
 		btns.run.disabled = sim.over or info.get("catch_tutorial", false)
 		view.odds_charm = cid if n > 0 else ""
@@ -719,21 +774,21 @@ func _refresh() -> void:
 			sim.hold_back = false
 			view.banner = {"text": "OUT OF POKE BALLS: HOLD BACK OFF", "life": 2.0}
 	var ts_i := maxi(1, int(round(Engine.time_scale)))
-	btns.pause.text = "▶ Resume [P]" if battle_paused else "⏸ Pause [P]"
+	btns.pause.text = "▶ [P]" if battle_paused else "⏸ [P]"
 	btns.pause.modulate = Color("#69f0ae") if battle_paused else Color("#ffe082")
 	btns.pause.disabled = sim.over
-	btns.speed.text = ("Turbo %dx [F]" % ts_i) if ts_i > 1 else "1x [F]"
+	btns.speed.text = ("%dx [F]" % ts_i)
 	btns.speed.modulate = Color("#ffd166") if ts_i > 1 else Color.WHITE
 	btns.mode.text = ("MANUAL [Tab]" if sim.manual else "AUTO [Tab]")
-	var gn := "Brace [G]" if sim.manual else "Guard up [G]"
+	var gn := "🛡 Brace [G]" if sim.manual else "🛡 Guard [G]"
 	if sim.manual:
 		var lead := sim.alive_units(0)
 		var bcd: float = lead[0].brace_cd if lead.size() > 0 else 0.0
-		btns.guard.text = gn if bcd <= 0 else "Brace %ds" % int(ceil(bcd))
+		btns.guard.text = gn if bcd <= 0 else "🛡 Brace %ds" % int(ceil(bcd))
 		btns.guard.disabled = bcd > 0 or sim.over
 		btns["switch"].text = btns["switch"].text.replace("[S]", "[Q]")
 		var dcd: float = lead[0].dodge_cd if lead.size() > 0 else 0.0
-		btns.dodge.text = "Dodge [Space]" if dcd <= 0 else "Dodge %.1fs" % dcd
+		btns.dodge.text = "💨 Dodge [Space]" if dcd <= 0 else "💨 Dodge %.1fs" % dcd
 		btns.dodge.disabled = dcd > 0 or sim.over
 	btns.dodge.visible = sim.manual
 
@@ -1255,7 +1310,9 @@ func _unhandled_input(e: InputEvent) -> void:
 					Sfx.play("guard")
 			else:
 				_press("guard")
-		KEY_B: _press("fall_back")
+		KEY_B:
+			if sim.call_left("fall_back") <= 0:
+				_call("fall_back")
 		KEY_I: _press("item")
 		KEY_Q:
 			if sim.manual:
