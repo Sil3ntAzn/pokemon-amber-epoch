@@ -1420,12 +1420,12 @@ func _grass_over(p: Vector2i, sway_x := 0.0, frac := 0.5) -> void:
 
 ## Exact painted door center (in native sprite px from left edge) so the player walks dead-center into every door.
 const DOOR_ANCHOR_X := {
-	"farmhouse": 34.5,
-	"city_house": 32.0,
-	"house": 29.5,
-	"barn_lab": 54.0,
+	"farmhouse": 20.5,
+	"city_house": 30.0,
+	"house": 20.5,
+	"barn_lab": 37.0,
 	"heal_lodge": 44.5,
-	"outfitter": 41.0,
+	"outfitter": 40.5,
 	"stilt_house": 25.0,
 	"fossil_museum": 52.5,
 }
