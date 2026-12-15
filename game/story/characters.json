@@ -81,31 +81,31 @@
  },
  "merchant": {
   "name": "Market Keeper",
-  "portrait": "",
+  "portrait": "merchant",
   "sprite": "merchant",
   "color": "#ffd08a"
  },
  "scout": {
   "name": "Scout",
-  "portrait": "",
+  "portrait": "youngster",
   "sprite": "youngster",
   "color": "#b7e36b"
  },
  "villager": {
   "name": "Villager",
-  "portrait": "",
+  "portrait": "villager",
   "sprite": "villager",
   "color": "#d8c8a8"
  },
  "lass": {
   "name": "Lass",
-  "portrait": "",
+  "portrait": "lass",
   "sprite": "lass",
   "color": "#ffb6d9"
  },
  "youngster": {
   "name": "Youngster",
-  "portrait": "",
+  "portrait": "youngster",
   "sprite": "youngster",
   "color": "#a8d0ff"
  },
@@ -174,79 +174,79 @@
  },
  "ines": {
   "name": "Dr. Ines",
-  "portrait": "",
+  "portrait": "npc_sprout",
   "sprite": "npc_sprout",
   "color": "#ffc46b"
  },
  "tailor": {
   "name": "Tailor",
-  "portrait": "",
+  "portrait": "npc_mystic",
   "sprite": "npc_mystic",
   "color": "#e6a8ff"
  },
  "granny": {
   "name": "Granny Tilde",
-  "portrait": "",
+  "portrait": "villager",
   "sprite": "villager",
   "color": "#e8d2b0"
  },
  "fisher": {
   "name": "Fisher Nell",
-  "portrait": "",
+  "portrait": "npc_tide",
   "sprite": "npc_tide",
   "color": "#8fd3ff"
  },
  "twins": {
   "name": "Twins Pip & Pod",
-  "portrait": "",
+  "portrait": "npc_kid",
   "sprite": "npc_kid",
   "color": "#ffd36b"
  },
  "twins_ae": {
   "name": "Twins Ada & Eli",
-  "portrait": "",
+  "portrait": "npc_kid",
   "sprite": "npc_kid",
   "color": "#ffe16b"
  },
  "kid": {
   "name": "Schoolkid",
-  "portrait": "",
+  "portrait": "npc_kid",
   "sprite": "npc_kid",
   "color": "#b7e36b"
  },
  "ferry": {
   "name": "Ferry Hand",
-  "portrait": "",
+  "portrait": "npc_sunny",
   "sprite": "npc_sunny",
   "color": "#ffcf7a"
  },
  "hiker": {
   "name": "Hiker",
-  "portrait": "",
+  "portrait": "npc_camper",
   "sprite": "npc_camper",
   "color": "#c9a26b"
  },
  "ranger": {
   "name": "Ranger",
-  "portrait": "",
+  "portrait": "npc_blaze",
   "sprite": "npc_blaze",
   "color": "#ff9d6b"
  },
  "miner": {
   "name": "Miner",
-  "portrait": "",
+  "portrait": "npc_blaze",
   "sprite": "npc_blaze",
   "color": "#d88a4a"
  },
  "local": {
   "name": "Local",
-  "portrait": "",
+  "portrait": "villager",
   "sprite": "villager",
   "color": "#d8c8a8"
  },
  "sailor": {
   "name": "Sailor",
-  "portrait": "",
+  "portrait": "npc_tide",
   "sprite": "npc_tide",
   "color": "#7ab8e8"
  },
@@ -552,8 +552,8 @@
  },
  "rook": {
   "name": "Warden Rook",
-  "portrait": "",
-  "sprite": "npc_blaze",
+  "portrait": "rook",
+  "sprite": "rook",
   "color": "#c8c8d8"
  },
  "r10_veteran": {
@@ -627,5 +627,17 @@
   "portrait": "",
   "sprite": "npc_mystic",
   "color": "#e8d8a8"
+ },
+ "steven": {
+  "name": "Champion Steven",
+  "portrait": "steven",
+  "sprite": "steven",
+  "color": "#9ed0ff"
+ },
+ "brendan": {
+  "name": "Hoenn Ace Brendan",
+  "portrait": "brendan",
+  "sprite": "brendan",
+  "color": "#ff7868"
  }
 }

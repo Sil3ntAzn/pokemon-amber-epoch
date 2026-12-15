@@ -1,6 +1,6 @@
 {
  "id": "talon_hideout",
- "name": "Ambervein Quarry \u00b7 Talon Vault",
+ "name": "Ambervein Quarry · Talon Vault",
  "w": 34,
  "h": 22,
  "objects": [
@@ -244,7 +244,8 @@
    "intro": "th_grunt_a_intro",
    "defeat": "th_grunt_a_defeat",
    "money": 950,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   },
   {
    "id": "th_grunt_b",
@@ -273,7 +274,8 @@
    "intro": "th_grunt_b_intro",
    "defeat": "th_grunt_b_defeat",
    "money": 960,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   },
   {
    "id": "th_scientist",

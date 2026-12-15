@@ -337,7 +337,8 @@
    "intro": "r4_grunt_intro",
    "defeat": "r4_grunt_defeat",
    "money": 520,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   }
  ],
  "triggers": [],

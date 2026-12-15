@@ -1,6 +1,6 @@
 {
  "id": "crown_village",
- "name": "Wallstone Village \u00b7 Amber Bastion",
+ "name": "Wallstone Village · Amber Bastion",
  "w": 34,
  "h": 32,
  "objects": [
@@ -335,7 +335,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "WALLSTONE BASTION GATE \u2014 Built generations ago to shelter villagers from the frozen astral comet sleeping inside Rimecrater Chasm."
+    "text": "WALLSTONE BASTION GATE — Built generations ago to shelter villagers from the frozen astral comet sleeping inside Rimecrater Chasm."
    }
   },
   {
@@ -348,7 +348,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Victory Summit Ascent \u2014 Beyond this gate lie Victory Road, Primal Aurelith's altar, and the Primova Pok\u00e9mon League!"
+    "text": "Victory Summit Ascent — Beyond this gate lie Victory Road, Primal Aurelith's altar, and the Primova Pokémon League!"
    }
   },
   {
@@ -361,7 +361,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Wallstone Hearth Shrine \u2014 Rest at the Lodge before challenging Mirefrost Wyrmspire Hall and the Elite Four."
+    "text": "Wallstone Hearth Shrine — Rest at the Lodge before challenging Mirefrost Wyrmspire Hall and the Elite Four."
    }
   }
  ],
@@ -467,7 +467,7 @@
  "npcs": [
   {
    "id": "rook_gate",
-   "sprite": "npc_blaze",
+   "sprite": "rook",
    "at": [
     16,
     3

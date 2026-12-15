@@ -181,10 +181,10 @@
    "name": "Hex Maniac Vexi",
    "sprite": "lass",
    "at": [
-    13,
+    12,
     12
    ],
-   "facing": "down",
+   "facing": "left",
    "sight": 0,
    "team": [
     [

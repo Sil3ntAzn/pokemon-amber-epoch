@@ -1,6 +1,6 @@
 {
  "id": "hearthmoor",
- "name": "Ambercrest City \u00b7 Amber Lookout",
+ "name": "Ambercrest City · Amber Lookout",
  "w": 30,
  "h": 22,
  "objects": [
@@ -61,7 +61,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "North: Route 19 \u00b7 Cycad Trail & Ambercrest Lookout Gym."
+    "text": "North: Route 19 · Cycad Trail & Ambercrest Lookout Gym."
    }
   },
   {
@@ -73,7 +73,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Aunt Wren's farm. Fresh eggs, warm beds, no Pok\u00e9mon left behind."
+    "text": "Aunt Wren's farm. Fresh eggs, warm beds, no Pokémon left behind."
    }
   },
   {
@@ -268,7 +268,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "The Ambercrest City Amber Monolith \u2014 warm golden light hums inside it. Ancient fossils and Pok\u00e9mon energies across the Primova resonate with these crystals."
+    "text": "The Ambercrest City Amber Monolith — warm golden light hums inside it. Ancient fossils and Pokémon energies across the Primova resonate with these crystals."
    }
   },
   {
@@ -296,7 +296,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "AMBERCREST LOOKOUT \u2014 From this cliff you can see the glittering skyline of Strataholm Bay, the fossil arches of Wyrmspine Citadel, and the distant spires of Primova League!"
+    "text": "AMBERCREST LOOKOUT — From this cliff you can see the glittering skyline of Strataholm Bay, the fossil arches of Wyrmspine Citadel, and the distant spires of Primova League!"
    }
   },
   {
@@ -322,7 +322,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "Ambercrest Pond Marker \u2014 Prof. Valencius says ancient Water-type fossils still swim deep beneath these sunlit waters."
+    "text": "Ambercrest Pond Marker — Prof. Valencius says ancient Water-type fossils still swim deep beneath these sunlit waters."
    }
   }
  ],
@@ -435,10 +435,10 @@
    "id": "tailor",
    "sprite": "npc_mystic",
    "at": [
-    24,
+    23,
     14
    ],
-   "facing": "down",
+   "facing": "left",
    "script": "tailor_talk"
   },
   {
@@ -447,7 +447,7 @@
    "sprite": "npc_sprout",
    "at": [
     6,
-    14
+    13
    ],
    "facing": "down",
    "script": "ines_talk"

@@ -512,7 +512,8 @@
    "intro": "r7_grunt_a_intro",
    "defeat": "r7_grunt_a_defeat",
    "money": 900,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   },
   {
    "id": "r7_kid",

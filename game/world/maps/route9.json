@@ -1,6 +1,6 @@
 {
  "id": "route9",
- "name": "Route 13 \u00b7 Tideglass Cliffs",
+ "name": "Route 13 · Tideglass Cliffs",
  "w": 22,
  "h": 38,
  "objects": [
@@ -58,7 +58,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 9 \u00b7 Glacial Coast. North: Coralspire City. The ice is thin. Stay on the trail."
+    "text": "Route 9 · Glacial Coast. North: Coralspire City. The ice is thin. Stay on the trail."
    }
   },
   {
@@ -291,7 +291,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Route 9 \u00b7 Glacial Coast. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Route 9 · Glacial Coast. Its golden glow pulses steadily."
    }
   },
   {
@@ -462,7 +462,8 @@
    "intro": "r9_grunt_intro",
    "defeat": "r9_grunt_defeat",
    "money": 1400,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   }
  ],
  "triggers": [],

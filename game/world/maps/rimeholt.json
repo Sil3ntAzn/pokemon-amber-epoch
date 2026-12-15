@@ -382,7 +382,8 @@
    ],
    "facing": "right",
    "script": "w_ezra_talk",
-   "unless": "ch6_done"
+   "unless": "ch6_done",
+   "if": "w_arrived"
   },
   {
    "id": "w_bram",
@@ -393,7 +394,8 @@
    ],
    "facing": "down",
    "script": "w_bram_talk",
-   "unless": "ch6_done"
+   "unless": "ch6_done",
+   "if": "w_arrived"
   },
   {
    "id": "w_lys",
@@ -404,7 +406,8 @@
    ],
    "facing": "down",
    "script": "w_lys_talk",
-   "unless": "ch6_done"
+   "unless": "ch6_done",
+   "if": "w_arrived"
   },
   {
    "id": "w_tobi",
@@ -415,7 +418,8 @@
    ],
    "facing": "down",
    "script": "w_tobi_talk",
-   "unless": "ch6_done"
+   "unless": "ch6_done",
+   "if": "w_arrived"
   },
   {
    "id": "w_mika",
@@ -426,7 +430,8 @@
    ],
    "facing": "left",
    "script": "w_mika_talk",
-   "unless": "ch6_done"
+   "unless": "ch6_done",
+   "if": "w_arrived"
   },
   {
    "id": "w_odessa",
@@ -437,7 +442,8 @@
    ],
    "facing": "up",
    "script": "w_odessa_talk",
-   "unless": "ch6_done"
+   "unless": "ch6_done",
+   "if": "w_arrived"
   },
   {
    "id": "juno_town",

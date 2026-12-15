@@ -1,6 +1,6 @@
 {
  "id": "glacier",
- "name": "Rimecrater Chasm \u00b7 Frozen Core",
+ "name": "Rimecrater Chasm · Frozen Core",
  "w": 30,
  "h": 20,
  "objects": [
@@ -38,7 +38,7 @@
    "h": 1,
    "_b2w2_landmark": true,
    "interact": {
-    "text": "RIMECRATER METEOR SLATE: 'Locked inside the crater's ancient frost lies METEORATH, the Astral Comet \u2014 awakening before seven Badges.'"
+    "text": "RIMECRATER METEOR SLATE: 'Locked inside the crater's ancient frost lies METEORATH, the Astral Comet — awakening before seven Badges.'"
    }
   },
   {
@@ -118,7 +118,8 @@
    "intro": "gl_grunt_a_intro",
    "defeat": "gl_grunt_a_defeat",
    "money": 1500,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   },
   {
    "id": "gl_grunt_b",
@@ -143,7 +144,8 @@
    "intro": "gl_grunt_b_intro",
    "defeat": "gl_grunt_b_defeat",
    "money": 1500,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   }
  ],
  "triggers": [

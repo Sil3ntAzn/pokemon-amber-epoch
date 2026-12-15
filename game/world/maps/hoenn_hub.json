@@ -1,6 +1,6 @@
 {
  "id": "hoenn_hub",
- "name": "Slateport Harbor \u00b7 Hoenn (IF2)",
+ "name": "Slateport Harbor · Hoenn (IF2)",
  "w": 26,
  "h": 18,
  "outdoor": true,
@@ -51,7 +51,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Slateport Harbor (Hoenn Region). NW: Hoenn Wild Meadow \u00b7 N: Healing Camp & Pok\u00e9 Mart \u00b7 NE: Hoenn Champion Steven \u00b7 S Pier: S.S. Tidal Ferry back to Kindle Isles."
+    "text": "Slateport Harbor (Hoenn Region). NW: Hoenn Wild Meadow · N: Healing Camp & Poké Mart · NE: Hoenn Champion Steven · S Pier: S.S. Tidal Ferry back to Kindle Isles."
    }
   },
   {
@@ -117,7 +117,7 @@
   },
   {
    "id": "hoenn_steven",
-   "sprite": "ezra",
+   "sprite": "steven",
    "at": [
     22,
     5
@@ -130,7 +130,7 @@
   {
    "id": "hoenn_brendan",
    "name": "Hoenn Ace Brendan",
-   "sprite": "youngster",
+   "sprite": "brendan",
    "at": [
     6,
     9

@@ -306,67 +306,76 @@ func _draw_villain() -> void:
 	var W := 1280.0
 	var H := 720.0
 	var c := Vector2(W / 2, H / 2)
-	draw_rect(Rect2(0, 0, W, H), Color(0, 0, 0, 0.25 * clampf(t / 0.3, 0, 1)))
-	# 1) the Talon emblem spins like a coin and grows
-	if t < 1.55:
-		var grow := lerpf(0.55, 1.0, 1.0 - pow(1.0 - clampf(t / 0.6, 0, 1), 3))
-		var sx := cos(t * 7.5)
-		var fade := clampf((1.55 - t) / 0.25, 0, 1)
-		draw_set_transform(c + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake, 0.0, Vector2(sx, 1.0) * grow * 1.5)
+	var dim_a := 0.42 * clampf(t / 0.28, 0, 1)
+	draw_rect(Rect2(0, 0, W, H), Color(0.06, 0.02, 0.04, dim_a))
+	# 1) Dramatic crimson-amber shock rings & remodeled Team Talon Crest spinning like a gleaming coin
+	if t < 1.58:
+		var grow := lerpf(0.45, 1.08, 1.0 - pow(1.0 - clampf(t / 0.55, 0, 1), 3))
+		var sx := cos(t * 7.8)
+		var fade := clampf((1.58 - t) / 0.25, 0, 1)
+		# Pulsing molten-crimson energy halo behind emblem
+		var pulse := 0.72 + 0.28 * sin(t * 14.0)
+		draw_circle(c, 165.0 * grow * pulse, Color(0.86, 0.14, 0.22, 0.26 * fade))
+		draw_arc(c, 185.0 * grow, 0, TAU, 48, Color(1.0, 0.74, 0.22, 0.78 * fade), 4.0)
+		draw_arc(c, 210.0 * grow * (0.9 + 0.12 * pulse), 0, TAU, 48, Color(0.92, 0.18, 0.28, 0.55 * fade), 2.5)
+		# Spinning metallic coin emblem (with subtle gold edge thickness when near 90 deg!)
+		var jitter := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake
+		if absf(sx) < 0.18:
+			draw_rect(Rect2(c.x + jitter.x - 10.0 * grow, c.y + jitter.y - 135.0 * grow, 20.0 * grow, 270.0 * grow), Color(0.95, 0.76, 0.24, fade))
+		draw_set_transform(c + jitter, 0.0, Vector2(sx, 1.0) * grow * 1.38)
 		_talon_emblem(sx >= 0.0, fade)
 		draw_set_transform(Vector2.ZERO)
-	# 2) black shards burst out from the centre until the screen is black
+		# Three dramatic diagonal claw-slash light streaks tearing across at t=0.62..1.25!
+		if t >= 0.58 and t < 1.32:
+			var sk := clampf((t - 0.58) / 0.28, 0, 1)
+			var sf := clampf((1.32 - t) / 0.25, 0, 1)
+			for ci in 3:
+				var off := Vector2((ci - 1) * 58.0, (ci - 1) * -28.0)
+				var p0 := c + off + Vector2(-210.0, -140.0)
+				var p1 := p0.lerp(c + off + Vector2(210.0, 140.0), sk)
+				draw_line(p0, p1, Color(1.0, 0.84, 0.34, 0.85 * sf), 9.0 - ci * 1.0)
+				draw_line(p0, p1, Color(1.0, 0.98, 0.92, 0.95 * sf), 3.5)
+	# 2) Obsidian & molten-amber shards burst out from the centre until the screen goes black
 	var bk := clampf((t - 1.25) / 0.45, 0, 1)
 	if bk > 0 and t < 2.0:
 		var n := 14
 		for i in n:
-			var a0 := TAU * i / n + t * 0.6
+			var a0 := TAU * i / n + t * 0.65
 			var half := (TAU / n) * 0.5 * (0.15 + 0.9 * bk)
 			var r := 1600.0 * minf(1.0, bk * 1.6)
-			draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a0 - half) * r, c + Vector2.from_angle(a0 + half) * r]), Color.BLACK)
+			var tri := PackedVector2Array([c, c + Vector2.from_angle(a0 - half) * r, c + Vector2.from_angle(a0 + half) * r])
+			draw_colored_polygon(tri, Color("#12060a") if i % 2 == 0 else Color.BLACK)
+			draw_line(c, c + Vector2.from_angle(a0) * r, Color(0.95, 0.32, 0.18, 0.55 * (1.0 - bk)), 3.0)
 		if bk >= 1.0:
 			draw_rect(Rect2(0, 0, W, H), Color.BLACK)
-	# 3) white snap with radial speed lines
+	# 3) Crimson-gold flash snap with sharp speed lines
 	if t >= 2.0:
 		draw_rect(Rect2(0, 0, W, H), Color.WHITE)
 		var lk := t - 2.0
 		for i in 40:
 			var a := TAU * i / 40.0 + float(i % 3) * 0.05
 			var r0 := 140.0 + fmod(lk * 1400.0 + i * 97.0, 700.0)
-			draw_line(c + Vector2.from_angle(a) * r0, c + Vector2.from_angle(a) * (r0 + 160.0), Color(0.55, 0.55, 0.6, 0.55), 4.0 + (i % 4))
+			var lcol := Color(0.86, 0.20, 0.28, 0.65) if i % 3 == 0 else Color(0.95, 0.72, 0.22, 0.50)
+			draw_line(c + Vector2.from_angle(a) * r0, c + Vector2.from_angle(a) * (r0 + 165.0), lcol, 4.0 + (i % 4))
 
 
 func _talon_emblem(front: bool, alpha: float) -> void:
-	# Team Talon's own mark: a crimson shield with a gold rim and three silver claw slashes (drawn around 0,0, ~200 px tall)
+	# Remodeled AAA Team Talon Heraldic Crest (obsidian-crimson armor shield, fractured amber core, 3 raptor talons)
+	var tex := Data.world_tex("talon_emblem")
+	if tex != null:
+		var mod := Color(1.0, 1.0, 1.0, alpha) if front else Color(0.55, 0.32, 0.36, alpha)
+		draw_texture_rect(tex, Rect2(-128, -128, 256, 256), false, mod)
+		return
+	# Fallback procedural crest
 	var gold := Color("#e8b830", alpha)
 	var dark := Color("#3a1418", alpha)
-	var shield := PackedVector2Array()
-	for p in [Vector2(0, -110), Vector2(90, -72), Vector2(84, 20), Vector2(0, 112), Vector2(-84, 20), Vector2(-90, -72)]:
-		shield.append(p)
+	var shield := PackedVector2Array([Vector2(0, -110), Vector2(90, -72), Vector2(84, 20), Vector2(0, 112), Vector2(-84, 20), Vector2(-90, -72)])
 	var rim := PackedVector2Array()
 	for p in shield:
 		rim.append(p * 1.14)
 	draw_colored_polygon(rim, dark)
 	draw_colored_polygon(PackedVector2Array(Array(rim).map(func(p): return p * 0.97)), gold)
 	draw_colored_polygon(shield, Color("#8e1c2c", alpha) if front else Color("#5a1220", alpha))
-	draw_colored_polygon(PackedVector2Array(Array(shield).map(func(p): return p * 0.86 + Vector2(0, -6))), Color("#a8243a", alpha) if front else Color("#6a1626", alpha))
-	if not front:
-		return
-	for k in 3:   # three curved claw slashes, sharp at both ends
-		var x0 := -46.0 + k * 40.0
-		var pts := PackedVector2Array()
-		var back := PackedVector2Array()
-		for j in 9:
-			var u := j / 8.0
-			var p := Vector2(x0 + 34.0 * u - 22.0 * u * u, -70.0 + 140.0 * u)
-			var w := 9.0 * sin(u * PI)
-			pts.append(p + Vector2(w, 0))
-			back.insert(0, p - Vector2(w * 0.6, 0))
-		pts.append_array(back)
-		draw_colored_polygon(pts, Color("#1a0a0e", alpha))
-		var inner := PackedVector2Array(Array(pts).map(func(p): return p + Vector2(-3, -2)))
-		draw_colored_polygon(inner, Color("#dfe6f0", alpha))
-	draw_line(Vector2(-70, -86), Vector2(-20, -100), Color(1, 1, 1, 0.5 * alpha), 4.0)
 
 
 func _text(f: Font, p: Vector2, s: String, size: int, c: Color) -> void:

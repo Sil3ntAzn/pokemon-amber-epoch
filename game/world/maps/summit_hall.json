@@ -126,7 +126,7 @@
  "npcs": [
   {
    "id": "rook_gym",
-   "sprite": "npc_blaze",
+   "sprite": "rook",
    "at": [
     7,
     2

@@ -473,7 +473,8 @@
    "intro": "r10_grunt_a_intro",
    "defeat": "r10_grunt_a_defeat",
    "money": 1700,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   },
   {
    "id": "r10_ace",
@@ -526,7 +527,8 @@
    "intro": "r10_grunt_b_intro",
    "defeat": "r10_grunt_b_defeat",
    "money": 1750,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   }
  ],
  "triggers": [],

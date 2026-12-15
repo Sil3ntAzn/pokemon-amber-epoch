@@ -945,8 +945,8 @@
  },
  "rook": {
   "name": "Warden Rook",
-  "sprite": "npc_blaze",
-  "portrait": "",
+  "sprite": "rook",
+  "portrait": "rook",
   "team": [
    [
     "ferrix",
@@ -991,7 +991,9 @@
    },
    "rockfall": true
   },
-  "ace_held": "heavy_carapace"
+  "ace_held": "heavy_carapace",
+  "boss": true,
+  "title": "Iron Crucible Gym Leader"
  },
  "rowan_final": {
   "name": "{rival}",
@@ -1294,16 +1296,34 @@
  },
  "hoenn_champion_steven": {
   "name": "Hoenn Champion Steven",
-  "sprite": "ezra",
-  "portrait": "ezra",
+  "sprite": "steven",
+  "portrait": "steven",
   "title": "Hoenn Champion",
   "team": [
-   ["aerodactyl", 68],
-   ["cradily", 68],
-   ["armaldo", 69],
-   ["tyranitar", 70],
-   ["garchomp", 70],
-   ["aeonyx.rayquaza", 72]
+   [
+    "aerodactyl",
+    68
+   ],
+   [
+    "cradily",
+    68
+   ],
+   [
+    "armaldo",
+    69
+   ],
+   [
+    "tyranitar",
+    70
+   ],
+   [
+    "garchomp",
+    70
+   ],
+   [
+    "aeonyx.rayquaza",
+    72
+   ]
   ],
   "arena_kind": "champion",
   "money": 5000,

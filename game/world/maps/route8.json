@@ -394,7 +394,8 @@
    "intro": "r8_grunt_a_intro",
    "defeat": "r8_grunt_a_defeat",
    "money": 1200,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   },
   {
    "id": "r8_grunt_b",
@@ -419,7 +420,8 @@
    "intro": "r8_grunt_b_intro",
    "defeat": "r8_grunt_b_defeat",
    "money": 1250,
-   "forced": true
+   "forced": true,
+   "unless": "ch7_done"
   },
   {
    "id": "r8_birder",

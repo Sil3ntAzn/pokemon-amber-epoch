@@ -182,7 +182,8 @@
    ],
    "intro": "r3_grunt_a_intro",
    "defeat": "r3_grunt_a_defeat",
-   "money": 390
+   "money": 390,
+   "unless": "ch7_done"
   },
   {
    "id": "r3_grunt_b",
@@ -206,7 +207,8 @@
    ],
    "intro": "r3_grunt_b_intro",
    "defeat": "r3_grunt_b_defeat",
-   "money": 420
+   "money": 420,
+   "unless": "ch7_done"
   },
   {
    "id": "r3_sailor",

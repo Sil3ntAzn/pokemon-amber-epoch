@@ -468,7 +468,8 @@
    ],
    "intro": "r6_grunt_intro",
    "defeat": "r6_grunt_defeat",
-   "money": 700
+   "money": 700,
+   "unless": "ch7_done"
   }
  ],
  "triggers": [],

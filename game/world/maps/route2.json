@@ -430,7 +430,8 @@
    ],
    "intro": "r2_grunt_intro",
    "defeat": "r2_grunt_defeat",
-   "money": 360
+   "money": 360,
+   "unless": "ch7_done"
   }
  ],
  "triggers": [],
