@@ -106,7 +106,15 @@
     8,
     7
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "voltspire",
+    "pos": [
+     8,
+     7
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
@@ -118,7 +126,15 @@
     9,
     7
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "voltspire",
+    "pos": [
+     9,
+     7
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

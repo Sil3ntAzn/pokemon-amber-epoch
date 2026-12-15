@@ -1,6 +1,6 @@
 {
  "id": "tunnel6_1",
- "name": "Strataholm Undervaults \u00b7 Upper",
+ "name": "Strataholm Undervaults · Upper",
  "w": 30,
  "h": 22,
  "objects": [
@@ -42,7 +42,15 @@
     4,
     6
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "cinderreach",
+    "pos": [
+     4,
+     6
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
@@ -54,7 +62,15 @@
     4,
     6
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "cinderreach",
+    "pos": [
+     4,
+     6
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
@@ -66,7 +82,15 @@
     12,
     16
    ],
-   "facing": "up"
+   "facing": "up",
+   "connection_target": {
+    "map": "tunnel6_2",
+    "pos": [
+     12,
+     16
+    ],
+    "facing": "up"
+   }
   }
  ],
  "npcs": [],

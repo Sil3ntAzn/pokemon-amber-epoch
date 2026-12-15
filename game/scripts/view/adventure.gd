@@ -3813,7 +3813,7 @@ func run_cmd(c: Dictionary) -> bool:
 				world.queue_redraw()
 		"take":
 			gs.take(c.item, int(c.get("n", 1)))
-		"revive_fossils":   # the Sparkcrag museum machine: wakes every small fossil in the bag (not the three legends)
+		"revive_fossils":   # the Fossil Museum machine: wakes every small fossil in the bag (not the three legends)
 			var any := false
 			for iid in gs.bag.keys():
 				var it: Dictionary = Rpg.ITEMS.get(iid, {})
@@ -3852,7 +3852,7 @@ func run_cmd(c: Dictionary) -> bool:
 				gs.heal_point = [String(world.M.id), world.player.x, world.player.y]
 				gs.travel_points[String(world.M.id)] = [world.player.x, world.player.y]
 			Sfx.play("buff")
-		"strata_tower":   # the Battle Tower desk in Sparkcrag
+		"strata_tower":   # the Battle Tower desk in Strataholm
 			await strata_tower()
 		"save":
 			gs.save()
@@ -4143,7 +4143,7 @@ func _do_fly_to(mid: String) -> void:
 	busy = false
 
 
-## Authentic Pokémon Hoenn/Sinnoh-style Interactive Region Map of the Kindle Isles (accessible via [M], Poké Gear, or Fly).
+## Authentic Pokémon B2W2-style Interactive Region Map of Primova (accessible via [M], Poké Gear, or Fly).
 func _region_map_menu(fly_mode := false) -> void:
 	busy = true
 	var root := Control.new()
@@ -5225,7 +5225,7 @@ func _run_battle(sim: BattleSim, info: Dictionary) -> Dictionary:
 
 
 ## Career feats for every critter of yours that fought (battles, wins, knockouts, beam clashes won, perfect braces),
-## the species' battle record in the Critterdex, then any trophies that just unlocked.
+## the species' battle record in the Pokédex, then any trophies that just unlocked.
 func _record_career(sim: BattleSim, res: Dictionary) -> void:
 	var won := int(res.get("winner", 1)) == 0
 	var counted := {}
@@ -6309,7 +6309,7 @@ func _hatch_egg(egg: Dictionary) -> void:
 var _breed_p1 := -1
 
 
-## Egg Incubator & Fernhollow Breeding Nursery menu (carry up to 6 Eggs, breed pairs, or adopt Mystery Amber Eggs).
+## Egg Incubator & Primova Breeding Nursery menu (carry up to 6 Eggs, breed pairs, or adopt Mystery Amber Eggs).
 func _eggs_menu(note := "", note_col := Color("#ffe082")) -> void:
 	var roster: Array = []
 	for c in gs.team + gs.box:
@@ -9520,7 +9520,7 @@ func _tower_best() -> int:
 
 
 ## Battle Tower run: draft rentals, climb floors, a reward after each win, one loss ends it.
-## Works from the title (Extras) and from the Sparkcrag tower (script command "strata_tower").
+## Works from the title (Extras) and from the Strataholm Battle Tower (script command "strata_tower").
 func strata_tower() -> void:
 	var T: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/tower.json"))
 	var made_gs := gs == null

@@ -29,7 +29,15 @@
     22,
     35
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "route8",
+    "pos": [
+     22,
+     35
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
@@ -41,7 +49,15 @@
     23,
     35
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "route8",
+    "pos": [
+     23,
+     35
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [],

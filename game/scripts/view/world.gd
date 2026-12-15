@@ -82,12 +82,55 @@ var _grass_grace := 0           # short post-battle grace steps so you aren't am
 var bubble := {}                # "!" over a trainer
 var battle_mode := false        # drawn as the battle ground: no player, NPCs or wild critters
 var _has_tall_grass := false    # true when this map has tall grass patches (wilds spawn & roam inside them)
+# Unova B2W2 4-layer 32x32 crisp pixel tilemap renderer
+var b2w2_tex: Texture2D = null
+var b2w2_tiles: Dictionary = {}
+var b2w2_anim: Dictionary = {}
+var b2w2_solid: Dictionary = {}
+var b2w2_cols := 12
+var b2w2_ts := 32
+var b2w2_layers: Dictionary = {}
+var _has_b2w2_layers := false
+
+
+func _load_map_json(mid: String) -> Dictionary:
+	for p in [
+		"res://world/maps/cities/%s.json" % mid,
+		"res://world/maps/routes/%s.json" % mid,
+		"res://world/maps/%s.json" % mid,
+	]:
+		if FileAccess.file_exists(p):
+			return DB._read(p)
+	return DB._read("res://world/maps/%s.json" % mid)
+
+
+func _ensure_b2w2_tileset() -> void:
+	if b2w2_tex != null:
+		return
+	if ResourceLoader.exists("res://art/world/b2w2_tileset_32.png"):
+		b2w2_tex = load("res://art/world/b2w2_tileset_32.png")
+	if FileAccess.file_exists("res://art/world/b2w2_tileset_32.json"):
+		var meta := DB._read("res://art/world/b2w2_tileset_32.json")
+		b2w2_tiles = meta.get("tiles", {})
+		b2w2_anim = meta.get("animated", {})
+		b2w2_cols = int(meta.get("cols", 12))
+		b2w2_ts = int(meta.get("tile_size", 32))
+		b2w2_solid = {}
+		for st in meta.get("solid_collision_tiles", []):
+			b2w2_solid[String(st)] = true
 
 
 func load_map(mid: String, game: GameState) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	gs = game
-	M = DB._read("res://world/maps/%s.json" % mid)
+	M = _load_map_json(mid)
+	_has_b2w2_layers = false
+	b2w2_layers = {}
+	if M.has("layers") and M.layers is Dictionary and M.layers.has("ground"):
+		_ensure_b2w2_tileset()
+		if b2w2_tex != null and not b2w2_tiles.is_empty():
+			b2w2_layers = M.layers
+			_has_b2w2_layers = true
 	var td := DB._read("res://world/tiles.json")
 	legend = td.legend
 	animated = td.animated
@@ -116,6 +159,19 @@ func load_map(mid: String, game: GameState) -> void:
 			trow.append(lg[2] if lg.size() > 2 else "")
 		solid.append(srow)
 		terrain.append(trow)
+	if _has_b2w2_layers and b2w2_layers.has("collision_objects"):
+		var col_grid: Array = b2w2_layers.collision_objects
+		for y in mini(int(M.h), col_grid.size()):
+			var crow: Array = col_grid[y]
+			for x in mini(int(M.w), crow.size()):
+				var cv = crow[x]
+				if cv is String and cv != "" and b2w2_solid.has(cv):
+					solid[y][x] = true
+				elif cv is Array:
+					for cn in cv:
+						if b2w2_solid.has(String(cn)):
+							solid[y][x] = true
+							break
 	_base_solid = []
 	_base_terrain = []
 	_base_cell = []
@@ -838,7 +894,14 @@ func _arrived() -> void:
 		if Vector2i(int(w.at[0]), int(w.at[1])) == player:
 			walking = false
 			locked = true
-			warp.emit(w)
+			var w_emit: Dictionary = w
+			if w.has("connection_target") and not w.has("to"):
+				w_emit = w.duplicate(true)
+				var ct: Dictionary = w.connection_target
+				w_emit["to"] = String(ct.get("map", ""))
+				w_emit["pos"] = ct.get("pos", [0, 0])
+				w_emit["facing"] = String(ct.get("facing", facing))
+			warp.emit(w_emit)
 			return
 	for tr in M.triggers:
 		var r := Rect2i(int(tr.rect[0]), int(tr.rect[1]), int(tr.rect[2]), int(tr.rect[3]))
@@ -1124,6 +1187,46 @@ func _draw_overlay(x: int, y: int) -> void:
 			draw_texture_rect_region(edges_tex, Rect2(x * TS, y * TS, TS, TS), Rect2(int(edge_order[n]) * TS, 0, TS, TS), tint)
 
 
+func _draw_b2w2_tile(tname: String, x: int, y: int) -> void:
+	if tname == "" or b2w2_tex == null:
+		return
+	var eff := tname
+	if b2w2_anim.has(tname):
+		var frames: Array = b2w2_anim[tname]
+		if not frames.is_empty():
+			eff = String(frames[int(t * 2.1) % frames.size()])
+	if not b2w2_tiles.has(eff):
+		return
+	var idx := int(b2w2_tiles[eff])
+	var col := idx % b2w2_cols
+	var row := idx / b2w2_cols
+	draw_texture_rect_region(
+		b2w2_tex,
+		Rect2(x * TS, y * TS, TS, TS),
+		Rect2(col * b2w2_ts, row * b2w2_ts, b2w2_ts, b2w2_ts),
+		tint
+	)
+
+
+func _draw_b2w2_cell(grid: Array, x: int, y: int) -> bool:
+	if y < 0 or y >= grid.size():
+		return false
+	var row: Array = grid[y]
+	if x < 0 or x >= row.size():
+		return false
+	var v = row[x]
+	if v is String:
+		if v == "":
+			return false
+		_draw_b2w2_tile(v, x, y)
+		return true
+	if v is Array and not v.is_empty():
+		for item in v:
+			_draw_b2w2_tile(String(item), x, y)
+		return true
+	return false
+
+
 func _draw() -> void:
 	if M.is_empty():
 		return
@@ -1133,14 +1236,31 @@ func _draw() -> void:
 	var y0 := maxi(0, int(-position.y / (TS * sc_now)) - 1)
 	var x1 := mini(int(M.w), x0 + int(vp.x / (TS * sc_now)) + 3)
 	var y1 := mini(int(M.h), y0 + int(vp.y / (TS * sc_now)) + 3)
-	for y in range(y0, y1):
-		var row: String = M.tiles[y]
-		for x in range(x0, x1):
-			var tn: String = cell_tile[y][x] if y < cell_tile.size() else String(legend.get(row[x], ["grass"])[0])
-			draw_texture_rect_region(tiles_tex, Rect2(x * TS, y * TS, TS, TS), _tile(tn), tint)
-			_draw_overlay(x, y)
-			if y < terrain.size() and terrain[y][x] == "ledge_s":
-				_draw_ledge(x, y)
+	if _has_b2w2_layers:
+		var g_grid: Array = b2w2_layers.get("ground", [])
+		var d_grid: Array = b2w2_layers.get("terrain_detail", [])
+		# Layer 1: ground (32x32 crisp Unova terrain, water, paths, plazas, cliffs)
+		for y in range(y0, y1):
+			var row: String = M.tiles[y]
+			for x in range(x0, x1):
+				if not _draw_b2w2_cell(g_grid, x, y):
+					var tn: String = cell_tile[y][x] if y < cell_tile.size() else String(legend.get(row[x], ["grass"])[0])
+					draw_texture_rect_region(tiles_tex, Rect2(x * TS, y * TS, TS, TS), _tile(tn), tint)
+		# Layer 2: terrain_detail (tall grass, flowers, ledges, stairs, 45-deg drop shadows, curbs, amber runes)
+		for y in range(y0, y1):
+			for x in range(x0, x1):
+				var drew_det := _draw_b2w2_cell(d_grid, x, y)
+				if not drew_det and y < terrain.size() and terrain[y][x] == "ledge_s":
+					_draw_ledge(x, y)
+	else:
+		for y in range(y0, y1):
+			var row: String = M.tiles[y]
+			for x in range(x0, x1):
+				var tn: String = cell_tile[y][x] if y < cell_tile.size() else String(legend.get(row[x], ["grass"])[0])
+				draw_texture_rect_region(tiles_tex, Rect2(x * TS, y * TS, TS, TS), _tile(tn), tint)
+				_draw_overlay(x, y)
+				if y < terrain.size() and terrain[y][x] == "ledge_s":
+					_draw_ledge(x, y)
 	# Floor Gym mechanisms: directional sand conveyors (Gym 5) & electric warp pads (Gym 4)
 	for pt in M.get("push_tiles", []):
 		_draw_push_tile(int(pt.at[0]), int(pt.at[1]), String(pt.get("dir", "down")))
@@ -1152,8 +1272,16 @@ func _draw() -> void:
 		var gc: Color = gf.col
 		draw_rect(Rect2(gpos.x * TS, gpos.y * TS, TS, TS), Color(gc.r, gc.g, gc.b, ga * 0.72))
 		draw_rect(Rect2(gpos.x * TS + 2, gpos.y * TS + 2, TS - 4, TS - 4), Color(1, 1, 1, ga * 0.85))
-	# y-sorted drawables
+	# Layer 3: collision_objects + y-sorted buildings, NPCs, wilds, follower, player
 	var items := []
+	if _has_b2w2_layers and b2w2_layers.has("collision_objects"):
+		var c_grid: Array = b2w2_layers.collision_objects
+		for y in range(y0, mini(y1, c_grid.size())):
+			var crow: Array = c_grid[y]
+			for x in range(x0, mini(x1, crow.size())):
+				var cv = crow[x]
+				if (cv is String and cv != "") or (cv is Array and not cv.is_empty()):
+					items.append({"y": (float(y) + 0.96) * TS, "kind": "col_tile", "x": x, "ty": y, "v": cv})
 	for o in M.objects:
 		if not _obj_visible(o):
 			continue
@@ -1171,6 +1299,13 @@ func _draw() -> void:
 	items.sort_custom(func(a, b): return a.y < b.y)
 	for it in items:
 		match it.kind:
+			"col_tile":
+				var cv = it.v
+				if cv is String:
+					_draw_b2w2_tile(cv, int(it.x), int(it.ty))
+				elif cv is Array:
+					for cn in cv:
+						_draw_b2w2_tile(String(cn), int(it.x), int(it.ty))
 			"obj":
 				_draw_obj(it.o)
 			"npc":
@@ -1193,6 +1328,12 @@ func _draw() -> void:
 				if not jumping:
 					_grass_over(Vector2i(round(p_to.x), round(p_to.y)))
 					_draw_rustle()
+	# Layer 4: overhead_fringe (tree canopies, building eaves, bridge arches, lamp tops rendered ABOVE player Y-index!)
+	if _has_b2w2_layers and b2w2_layers.has("overhead_fringe"):
+		var f_grid: Array = b2w2_layers.overhead_fringe
+		for y in range(y0, mini(y1, f_grid.size())):
+			for x in range(x0, x1):
+				_draw_b2w2_cell(f_grid, x, y)
 	if not battle_mode:
 		_draw_shaking_grass()
 		_draw_wild_rustles()
@@ -1234,10 +1375,33 @@ func _draw() -> void:
 				draw_circle(Vector2(sx, sy), 1.0 + float(i % 2) * 0.45, mcol)
 
 
-func _grass_over(p: Vector2i) -> void:
+func _grass_over(p: Vector2i, sway_x := 0.0, frac := 0.5) -> void:
 	if _in(p) and terrain[p.y][p.x] == "grass":
+		if _has_b2w2_layers and b2w2_tex != null and b2w2_layers.has("terrain_detail"):
+			var d_grid: Array = b2w2_layers.terrain_detail
+			if p.y < d_grid.size() and p.x < d_grid[p.y].size():
+				var dv = d_grid[p.y][p.x]
+				var gname := ""
+				if dv is String:
+					gname = dv
+				elif dv is Array:
+					for cn in dv:
+						if "grass" in String(cn):
+							gname = String(cn)
+							break
+				if gname != "" and b2w2_tiles.has(gname):
+					var idx := int(b2w2_tiles[gname])
+					var col := idx % b2w2_cols
+					var row := idx / b2w2_cols
+					draw_texture_rect_region(
+						b2w2_tex,
+						Rect2(p.x * TS + sway_x, p.y * TS + TS * (1.0 - frac), TS, TS * frac),
+						Rect2(col * b2w2_ts, row * b2w2_ts + b2w2_ts * (1.0 - frac), b2w2_ts, b2w2_ts * frac),
+						tint
+					)
+					return
 		var r := _tile(String(legend.get(M.tiles[p.y][p.x], ["tallgrass0"])[0]))   # reeds, ash grass and snow grass too
-		draw_texture_rect_region(tiles_tex, Rect2(p.x * TS, p.y * TS + TS * 0.5, TS, TS * 0.5), Rect2(r.position + Vector2(0, TS * 0.5), Vector2(TS, TS * 0.5)), tint)
+		draw_texture_rect_region(tiles_tex, Rect2(p.x * TS + sway_x, p.y * TS + TS * (1.0 - frac), TS, TS * frac), Rect2(r.position + Vector2(0, TS * (1.0 - frac)), Vector2(TS, TS * frac)), tint)
 
 
 ## Exact painted door center (in native sprite px from left edge) so the player walks dead-center into every door.
@@ -1363,6 +1527,21 @@ func _draw_obj(o: Dictionary) -> void:
 		if o.has("door") and DOOR_ANCHOR_X.has(String(o.sprite)):
 			var door_cx := (float(o.door[0]) + 0.5) * TS
 			draw_x = door_cx - float(DOOR_ANCHOR_X[String(o.sprite)])
+		# 45-degree directional drop shadow cast by 2.5D buildings & large props (rgba(15, 20, 40, 0.35))
+		if _has_b2w2_layers and (o.has("door") or int(o.get("w", 1)) >= 3):
+			var sh_col := Color(15.0 / 255.0, 20.0 / 255.0, 40.0 / 255.0, 0.35)
+			var bx := float(o.at[0]) * TS
+			var by := float(o.at[1]) * TS
+			var bw := float(o.w) * TS
+			var bh := float(o.h) * TS
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(bx + bw, by + 4.0),
+				Vector2(bx + bw + 7.0, by + 11.0),
+				Vector2(bx + bw + 7.0, by + bh + 6.0),
+				Vector2(bx + 7.0, by + bh + 6.0),
+				Vector2(bx + 2.0, by + bh),
+				Vector2(bx + bw, by + bh),
+			]), sh_col)
 		draw_texture_rect(tex, Rect2(draw_x, bottom - sz.y, sz.x, sz.y), false, tint)
 	else:
 		draw_rect(Rect2(cx - foot_w / 2.0, bottom - float(o.h) * TS, foot_w, float(o.h) * TS), Color(0.4, 0.3, 0.2) * tint)
@@ -1678,9 +1857,8 @@ func _draw_wild(w: Dictionary, p: Vector2) -> void:
 	draw_set_transform(Vector2.ZERO)
 	# Foreground tall-grass overlap tucked across the lower body so Pokémon truly sit INSIDE the grass
 	if in_grass:
-		var r_g := _tile(String(legend.get(M.tiles[gp.y][gp.x], ["tallgrass0"])[0]))
 		var sway_x := sin(t * 14.0 + float(gp.x)) * 0.9 if (moving_w or float(w.get("hop_t", 0.0)) > 0.0 or pop_v < 0.98) else 0.0
-		draw_texture_rect_region(tiles_tex, Rect2(gp.x * TS + sway_x, gp.y * TS + TS * 0.44, TS, TS * 0.56), Rect2(r_g.position + Vector2(0, TS * 0.44), Vector2(TS, TS * 0.56)), tint)
+		_grass_over(gp, sway_x, 0.56)
 	if not w.get("emote", {}).is_empty():
 		var ech := String(w.emote.ch)
 		var et := float(w.emote.t)

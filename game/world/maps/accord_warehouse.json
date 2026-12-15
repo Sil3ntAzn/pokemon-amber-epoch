@@ -160,7 +160,15 @@
     32,
     9
    ],
-   "facing": "left"
+   "facing": "left",
+   "connection_target": {
+    "map": "lanternmire",
+    "pos": [
+     32,
+     9
+    ],
+    "facing": "left"
+   }
   },
   {
    "at": [
@@ -172,7 +180,15 @@
     32,
     10
    ],
-   "facing": "left"
+   "facing": "left",
+   "connection_target": {
+    "map": "lanternmire",
+    "pos": [
+     32,
+     10
+    ],
+    "facing": "left"
+   }
   }
  ],
  "npcs": [

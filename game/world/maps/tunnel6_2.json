@@ -1,6 +1,6 @@
 {
  "id": "tunnel6_2",
- "name": "Strataholm Undervaults \u00b7 Magma Passage",
+ "name": "Strataholm Undervaults · Magma Passage",
  "w": 24,
  "h": 18,
  "objects": [
@@ -65,7 +65,15 @@
     26,
     3
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "tunnel6_1",
+    "pos": [
+     26,
+     3
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

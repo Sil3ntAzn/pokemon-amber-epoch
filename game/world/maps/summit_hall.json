@@ -108,7 +108,15 @@
     25,
     7
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "crown_village",
+    "pos": [
+     25,
+     7
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
@@ -120,7 +128,15 @@
     25,
     7
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "crown_village",
+    "pos": [
+     25,
+     7
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

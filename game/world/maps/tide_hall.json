@@ -78,7 +78,15 @@
     16,
     7
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "rimeholt",
+    "pos": [
+     16,
+     7
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
@@ -90,7 +98,15 @@
     16,
     7
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "rimeholt",
+    "pos": [
+     16,
+     7
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

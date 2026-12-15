@@ -70,7 +70,15 @@
     4,
     15
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "hearthmoor",
+    "pos": [
+     4,
+     15
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

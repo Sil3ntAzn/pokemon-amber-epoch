@@ -112,7 +112,15 @@
     23,
     7
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "hearthmoor",
+    "pos": [
+     23,
+     7
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
@@ -124,7 +132,15 @@
     23,
     7
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "hearthmoor",
+    "pos": [
+     23,
+     7
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

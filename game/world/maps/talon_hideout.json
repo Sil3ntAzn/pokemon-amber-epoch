@@ -158,7 +158,15 @@
     2,
     19
    ],
-   "script": "hideout_exit"
+   "script": "hideout_exit",
+   "connection_target": {
+    "map": "",
+    "pos": [
+     0,
+     0
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

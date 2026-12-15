@@ -1,6 +1,6 @@
 {
  "id": "council_hall",
- "name": "Primova League \u00b7 Elite Four",
+ "name": "Primova League · Elite Four",
  "w": 20,
  "h": 18,
  "objects": [
@@ -65,14 +65,30 @@
     9,
     2
    ],
-   "script": "champion_door"
+   "script": "champion_door",
+   "connection_target": {
+    "map": "",
+    "pos": [
+     0,
+     0
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
     10,
     2
    ],
-   "script": "champion_door"
+   "script": "champion_door",
+   "connection_target": {
+    "map": "",
+    "pos": [
+     0,
+     0
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

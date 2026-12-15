@@ -1,6 +1,6 @@
 {
  "id": "farmhouse_loft",
- "name": "Ambercrest Home \u00b7 Loft",
+ "name": "Ambercrest Home · Loft",
  "w": 10,
  "h": 8,
  "objects": [
@@ -70,7 +70,15 @@
     9,
     2
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "farmhouse_ground",
+    "pos": [
+     9,
+     2
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [],

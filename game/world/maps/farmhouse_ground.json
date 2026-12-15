@@ -1,6 +1,6 @@
 {
  "id": "farmhouse_ground",
- "name": "Ambercrest Home \u00b7 1F",
+ "name": "Ambercrest Home · 1F",
  "w": 12,
  "h": 9,
  "objects": [
@@ -88,7 +88,15 @@
     8,
     4
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "farmhouse_loft",
+    "pos": [
+     8,
+     4
+    ],
+    "facing": "down"
+   }
   },
   {
    "at": [
@@ -100,7 +108,15 @@
     4,
     21
    ],
-   "facing": "down"
+   "facing": "down",
+   "connection_target": {
+    "map": "hearthmoor",
+    "pos": [
+     4,
+     21
+    ],
+    "facing": "down"
+   }
   }
  ],
  "npcs": [

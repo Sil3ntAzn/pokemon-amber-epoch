@@ -1,6 +1,6 @@
 {
  "id": "spiral_cave",
- "name": "Resin Grove \u00b7 Fossil Hollow",
+ "name": "Resin Grove · Fossil Hollow",
  "w": 18,
  "h": 12,
  "objects": [
@@ -87,7 +87,15 @@
     18,
     10
    ],
-   "facing": "up"
+   "facing": "up",
+   "connection_target": {
+    "map": "route3",
+    "pos": [
+     18,
+     10
+    ],
+    "facing": "up"
+   }
   },
   {
    "at": [
@@ -99,7 +107,15 @@
     18,
     10
    ],
-   "facing": "up"
+   "facing": "up",
+   "connection_target": {
+    "map": "route3",
+    "pos": [
+     18,
+     10
+    ],
+    "facing": "up"
+   }
   }
  ],
  "npcs": [],
