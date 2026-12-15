@@ -145,12 +145,19 @@ func _on_hdr_input(e: InputEvent) -> void:
 		else:
 			dragging = false
 		accept_event()
-	elif e is InputEventMouseMotion and dragging:
+
+
+func _input(e: InputEvent) -> void:
+	if not dragging:
+		return
+	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
+		dragging = false
+		return
+	if e is InputEventMouseMotion:
 		var target := get_global_mouse_position() - drag_offset
 		var max_x := maxf(8.0, 1272.0 - size.x)
 		var max_y := maxf(8.0, 640.0 - size.y)
 		position = Vector2(clampf(target.x, 8.0, max_x), clampf(target.y, 8.0, max_y))
-		accept_event()
 
 
 func _window_ms() -> int:

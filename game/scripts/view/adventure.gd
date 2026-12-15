@@ -2948,6 +2948,22 @@ func run_cmd(c: Dictionary) -> bool:
 					_face_toward(n, world.player)
 					world.facing = "down" if dest.y > world.player.y else ("up" if dest.y < world.player.y else ("right" if dest.x > world.player.x else "left"))
 					world.queue_redraw()
+		"move":
+			if world and c.has("to"):
+				var n: Dictionary = world.npc(c.npc)
+				if not n.is_empty():
+					var dest := Vector2i(int(c.to[0]), int(c.to[1]))
+					await _walk_npc_smooth(n, Vector2(n.pos), dest, 0.14)
+					n.pos = dest
+					n.draw_pos = Vector2(dest)
+					n.erase("script_walk")
+					world.queue_redraw()
+		"face":
+			if world:
+				var n: Dictionary = world.npc(c.npc)
+				if not n.is_empty():
+					n.facing = String(c.get("dir", c.get("facing", "down")))
+					world.queue_redraw()
 		"push":
 			if world:
 				var p: Vector2i = world.player + Vector2i(0, 1)
