@@ -4061,6 +4061,7 @@ func _play_legendary_entrance(cid: String) -> void:
 		sp_tex = Data.sprite_tex(cid, "")
 
 	var cut := Control.new()
+	cut.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	cut.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cut.z_index = 240
 	layer.add_child(cut)

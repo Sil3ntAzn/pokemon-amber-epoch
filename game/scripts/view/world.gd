@@ -75,6 +75,7 @@ var _has_tall_grass := false    # true when this map has tall grass patches (wil
 
 
 func load_map(mid: String, game: GameState) -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	gs = game
 	M = DB._read("res://world/maps/%s.json" % mid)
 	var td := DB._read("res://world/tiles.json")
