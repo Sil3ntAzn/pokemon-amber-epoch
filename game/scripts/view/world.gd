@@ -1027,6 +1027,14 @@ func _try_interact() -> void:
 			n.facing = {"up": "down", "down": "up", "left": "right", "right": "left"}[facing]
 			interact.emit("npc", n)
 			return
+	# Classic Pokémon talk-across-counter (Nurse Joy / Poké Mart Clerk standing 1 tile behind a desk/counter)
+	if _in(front) and solid[front.y][front.x]:
+		var across := front + _dir_vec(facing)
+		for n in npcs:
+			if not n.hidden and n.pos == across:
+				n.facing = {"up": "down", "down": "up", "left": "right", "right": "left"}[facing]
+				interact.emit("npc", n)
+				return
 	for o in M.objects:
 		if not _obj_visible(o):
 			continue

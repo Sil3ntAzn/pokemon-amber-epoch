@@ -9034,86 +9034,145 @@
   }
  ],
  "r2_graffiti_sign": [
-  [
-   "if",
-   "graffiti_gazer_done",
-   [
-    [
-     "say",
-     "Signpost",
-     "Route 20 · Resin Grove Trail — North to Cinderport City.\n(On the back, scratched into the amber-stained wood: 'Nothing ventured, nothing gained. Primal Medals await the adventurous!')"
-    ]
+  {
+   "cmd": "if",
+   "flag": "graffiti_gazer_done",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Route 20 · Resin Grove Trail — North to Cinderport City. (Back of sign: 'Nothing ventured, nothing gained. Primal Medals await the adventurous!')"
+    }
    ],
-   [
-    [
-     "say",
-     "Signpost",
-     "Route 20 · Resin Grove Trail — North to Cinderport City.\nWait... there is secret graffiti carved into the back of the sign!"
-    ],
-    [
-     "say",
-     "Secret Graffiti",
-     "'Nothing ventured, nothing gained. Primal Medals await the adventurous!'\nYou found a hidden explorer's stash tucked behind the post!"
-    ],
-    [
-     "give",
-     "rare_candy",
-     1
-    ],
-    [
-     "flag",
-     "graffiti_gazer_done"
-    ],
-    [
-     "say",
-     "Signpost",
-     "Obtained a Rare Candy! (Graffiti Gazer secret discovered!)"
-    ]
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Route 20 · Resin Grove Trail — Wait... there is secret graffiti carved into the back of the sign!"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "'Nothing ventured, nothing gained. Primal Medals await the adventurous!' You found a hidden explorer's stash behind the post!"
+    },
+    {
+     "cmd": "give",
+     "item": "super_splicers",
+     "n": 1
+    },
+    {
+     "cmd": "flag",
+     "set": "graffiti_gazer_done"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Obtained Super Splicers! (Graffiti Gazer secret discovered!)"
+    }
    ]
-  ]
+  }
  ],
  "r2_ability_lady": [
-  [
-   "if",
-   "r2_ability_gift",
-   [
-    [
-     "say",
-     "Researcher Elena",
-     "Every Primal Pokémon's Ability shapes the whole battlefield—check them anytime by pausing in combat!"
-    ]
+  {
+   "cmd": "if",
+   "flag": "r2_ability_gift",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "Researcher Elena: \"Every Primal Pokémon's Ability shapes the whole battlefield—pause anytime in battle to inspect them!\""
+    }
    ],
-   [
-    [
-     "say",
-     "Researcher Elena",
-     "Oh! Are you raising a Pokémon from Ambercrest Lookout? Let me study its Primal Ability resonance..."
-    ],
-    [
-     "say",
-     "Researcher Elena",
-     "Fascinating! Its amber-era instincts are sharp and balanced. Take these field supplies for your journey to Cinderport City!"
-    ],
-    [
-     "give",
-     "greatball",
-     2
-    ],
-    [
-     "give",
-     "super_potion",
-     1
-    ],
-    [
-     "flag",
-     "r2_ability_gift"
-    ],
-    [
-     "say",
-     "Researcher Elena",
-     "You received 2 Great Balls and a Super Potion!"
-    ]
+   "else": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "Researcher Elena: \"Oh! Are you raising a Pokémon from Ambercrest Lookout? Let me study its Primal Ability resonance...\""
+    },
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "Researcher Elena: \"Fascinating! Its amber-era instincts are sharp and balanced. Take these field supplies for Cinderport City!\""
+    },
+    {
+     "cmd": "give",
+     "item": "keen_charm",
+     "n": 2
+    },
+    {
+     "cmd": "give",
+     "item": "super_tonic",
+     "n": 1
+    },
+    {
+     "cmd": "flag",
+     "set": "r2_ability_gift"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Received 2 Great Balls and a Super Potion!"
+    }
    ]
-  ]
+  }
+ ],
+ "pokecenter_nurse": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Nurse: \"Welcome to the Pokémon Center! Let me restore your tired Pokémon to full health.\""
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Ding-ding, ding-da-ding! Your Pokémon are fighting fit! We hope to see you again!"
+  }
+ ],
+ "pokecenter_pc": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Booted up Someone's PC! Accessing the Primova Pokémon Storage System..."
+  },
+  {
+   "cmd": "pc"
+  }
+ ],
+ "pokecenter_guest_1": [
+  {
+   "cmd": "say",
+   "who": "kid",
+   "text": "Whenever I catch a wild Pokémon and my party is full, I check the PC right over in the corner to build new DNA Fusion combos!"
+  }
+ ],
+ "pokecenter_guest_2": [
+  {
+   "cmd": "say",
+   "who": "local",
+   "text": "Tip from Unova: watch for Hidden Grottos tucked into forest walls on routes—rare Hidden Ability Pokémon hide inside them!"
+  }
+ ],
+ "pokemart_clerk": [
+  {
+   "cmd": "say",
+   "who": "merchant",
+   "text": "Welcome to the Poké Mart! Stock up on Poké Balls, Potions, TMs, and DNA Splicers!"
+  },
+  {
+   "cmd": "shop"
+  }
+ ],
+ "pokemart_guest": [
+  {
+   "cmd": "say",
+   "who": "local",
+   "text": "Every Gym Badge you earn unlocks stronger Poké Balls, Hyper Potions, and Evolution Stones at every Poké Mart in Primova!"
+  }
  ]
 }

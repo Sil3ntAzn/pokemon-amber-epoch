@@ -1,0 +1,213 @@
+{
+ "id": "pokecenter_in",
+ "name": "Pokémon Center",
+ "outdoor": false,
+ "music": "hearthmoor",
+ "w": 16,
+ "h": 12,
+ "tiles": [
+  "TTTTTTTTTTTTTTTT",
+  "################",
+  "#pppppppppppppp#",
+  "#pppppppppppppp#",
+  "#ppppprrrrppppp#",
+  "#pppprrrrrrpppp#",
+  "#pppprrrrrrpppp#",
+  "#ppppprrrrppppp#",
+  "#pppppppppppppp#",
+  "#pppppppppppppp#",
+  "#ppppppmmpppppp#",
+  "################"
+ ],
+ "warps": [
+  {
+   "at": [
+    7,
+    10
+   ],
+   "to": "hearthmoor",
+   "pos": [
+    14,
+    14
+   ],
+   "facing": "down",
+   "return_exit": true,
+   "connection_target": {
+    "map": "hearthmoor",
+    "pos": [
+     14,
+     14
+    ],
+    "facing": "down"
+   }
+  },
+  {
+   "at": [
+    8,
+    10
+   ],
+   "to": "hearthmoor",
+   "pos": [
+    14,
+    14
+   ],
+   "facing": "down",
+   "return_exit": true,
+   "connection_target": {
+    "map": "hearthmoor",
+    "pos": [
+     14,
+     14
+    ],
+    "facing": "down"
+   }
+  }
+ ],
+ "triggers": [],
+ "objects": [
+  {
+   "sprite": "if2_bookshelf",
+   "at": [
+    1,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "interact": {
+    "text": "Pokémon Center Care Guide: 'Status conditions like Burn and Paralysis are healed instantly at the Nurse Counter!'"
+   }
+  },
+  {
+   "sprite": "if2_chalkboard",
+   "at": [
+    3,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "interact": {
+    "text": "Trainer Tips! 'Visit the PC Terminal on the right to organize your Party & Box, or visit any Poké Mart for DNA Splicers!'"
+   }
+  },
+  {
+   "sprite": "if2_lab_desk",
+   "at": [
+    6,
+    4
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_lab_desk",
+   "at": [
+    8,
+    4
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    6,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "script": "pokecenter_nurse"
+   }
+  },
+  {
+   "sprite": "if2_lab_servers",
+   "at": [
+    11,
+    2
+   ],
+   "w": 3,
+   "h": 1,
+   "interact": {
+    "script": "pokecenter_pc"
+   }
+  },
+  {
+   "sprite": "if2_potted_plant",
+   "at": [
+    14,
+    2
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_wood_table",
+   "at": [
+    2,
+    6
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_wood_table",
+   "at": [
+    12,
+    6
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "if2_palm_plant",
+   "at": [
+    1,
+    9
+   ],
+   "w": 1,
+   "h": 1
+  },
+  {
+   "sprite": "if2_palm_plant",
+   "at": [
+    14,
+    9
+   ],
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "npcs": [
+  {
+   "id": "nurse_joy",
+   "sprite": "lass",
+   "at": [
+    7,
+    3
+   ],
+   "facing": "down",
+   "script": "pokecenter_nurse"
+  },
+  {
+   "id": "center_trainer",
+   "sprite": "npc_kid",
+   "at": [
+    3,
+    7
+   ],
+   "facing": "up",
+   "script": "pokecenter_guest_1"
+  },
+  {
+   "id": "center_researcher",
+   "sprite": "npc_mystic",
+   "at": [
+    12,
+    7
+   ],
+   "facing": "left",
+   "script": "pokecenter_guest_2"
+  }
+ ],
+ "trainers": []
+}

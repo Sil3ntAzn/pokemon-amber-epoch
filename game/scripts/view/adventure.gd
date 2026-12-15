@@ -3133,6 +3133,16 @@ func _on_warp(w: Dictionary) -> void:
 		_run_script_id(w.script)
 		return
 	Sfx.play("click")
+	if bool(w.get("return_exit", false)) or String(w.get("to", "")) == "__return__":
+		var rmap := String(gs.flags.get("_ret_map", String(w.get("to", "hearthmoor"))))
+		var rx := int(gs.flags.get("_ret_x", int(w.pos[0]) if w.has("pos") else 14))
+		var ry := int(gs.flags.get("_ret_y", int(w.pos[1]) if w.has("pos") else 14))
+		enter_map(rmap, Vector2i(rx, ry), "down")
+		return
+	if bool(w.get("save_return", false)) and world and not world.M.is_empty():
+		gs.flags["_ret_map"] = String(world.M.id)
+		gs.flags["_ret_x"] = int(w.at[0])
+		gs.flags["_ret_y"] = int(w.at[1]) + 1
 	enter_map(w.to, Vector2i(int(w.pos[0]), int(w.pos[1])), w.get("facing", "down"))
 
 
@@ -3849,9 +3859,18 @@ func run_cmd(c: Dictionary) -> bool:
 		"heal":
 			gs.heal_all()
 			if world and String(world.M.id) != "lab":
-				gs.heal_point = [String(world.M.id), world.player.x, world.player.y]
-				gs.travel_points[String(world.M.id)] = [world.player.x, world.player.y]
+				if String(world.M.id) == "pokecenter_in":
+					var hmap := String(gs.flags.get("_ret_map", "hearthmoor"))
+					var hx := int(gs.flags.get("_ret_x", 14))
+					var hy := int(gs.flags.get("_ret_y", 14))
+					gs.heal_point = [hmap, hx, hy]
+					gs.travel_points[hmap] = [hx, hy]
+				else:
+					gs.heal_point = [String(world.M.id), world.player.x, world.player.y]
+					gs.travel_points[String(world.M.id)] = [world.player.x, world.player.y]
 			Sfx.play("buff")
+		"pc":
+			await _box_menu()
 		"strata_tower":   # the Battle Tower desk in Strataholm
 			await strata_tower()
 		"save":
