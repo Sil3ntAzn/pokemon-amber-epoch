@@ -10,7 +10,7 @@ const PX := 4.0 / 3.0           # one sprite pixel in arena units (= 2 screen px
 var sim: BattleSim
 var speed := 1.0
 var acc := 0.0
-var intro := 1.6
+var intro := 0.85
 var paused := false
 var outro := 0.0
 var done_emitted := false
@@ -518,20 +518,24 @@ func _on_event(e: Dictionary) -> void:
 			rings.append({"pos": t.pos + Vector2(0, -16), "r0": 4.0, "r1": 38.0 if is_big else 24.0, "life": 0.28, "dur": 0.28, "col": Color.WHITE, "thick": 2.5})
 			rings.append({"pos": t.pos + Vector2(0, -16), "r0": 2.0, "r1": 52.0 if is_big else 32.0, "life": 0.4, "dur": 0.4, "col": col, "thick": 3.5})
 			if is_crit:
-				_text(t.pos + Vector2(0, -82), "CRITICAL!", Color("#ff7a3d"), true, 1.05)
-				_shake(E.super.shake * 1.15)
-				cam_punch = maxf(cam_punch, 0.085)
+				_text(t.pos + Vector2(0, -86), "CRITICAL!", Color("#ff7a3d"), true, 1.1)
+				_shake(E.super.shake * 1.2)
+				cam_punch = maxf(cam_punch, 0.09)
 				flash_screen = maxf(flash_screen, 0.24)
+				sim.hitstop = maxf(sim.hitstop, 0.055)
 			if e.se:
-				_text(t.pos + Vector2(0, -64), "SUPER EFFECTIVE!", Color(E.super.text_color), true, 1.2)
-				_shake(E.super.shake * 1.1)
-				cam_punch = maxf(cam_punch, 0.075)
+				_text(t.pos + Vector2(0, -68), "SUPER EFFECTIVE!", Color(E.super.text_color), true, 1.2)
+				_shake(E.super.shake * 1.15)
+				cam_punch = maxf(cam_punch, 0.08)
 				flash_screen = maxf(flash_screen, 0.20)
+				sim.hitstop = maxf(sim.hitstop, 0.05)
 				Sfx.play("hit_super")
 			else:
 				Sfx.play("hit_guarded" if e.guarded else "hit")
+				if is_big:
+					sim.hitstop = maxf(sim.hitstop, 0.025)
 				if e.get("weak", false):
-					_text(t.pos + Vector2(0, -62), "NOT VERY EFFECTIVE", Color("#ffd23f"), true, 1.0)
+					_text(t.pos + Vector2(0, -64), "NOT VERY EFFECTIVE", Color("#ffd23f"), true, 1.0)
 			if randf() < (0.45 if is_big else 0.25):
 				_text(t.pos + Vector2(randf_range(-30, 30), -30), HIT_WORDS[randi() % HIT_WORDS.size()], Color("#fff4c2") if is_big else Color("#ffffff"), false, 0.6)
 			if is_big and env:
@@ -1265,7 +1269,7 @@ func _draw() -> void:
 			# damage numbers pop in large, then settle (like the reference tournament video)
 			var age: float = float(t.max) - float(t.life)
 			var big_d := bool(t.get("big_dmg", false))
-			sz = int(lerpf(48.0 if big_d else 40.0, 32.0 if big_d else 28.0, clampf(age / 0.18, 0.0, 1.0)))
+			sz = int(lerpf(54.0 if big_d else 42.0, 34.0 if big_d else 29.0, clampf(age / 0.18, 0.0, 1.0)))
 		_outlined(t.pos, t.text, sz, Color(t.col, a), true)
 	if not impact.is_empty() and float(impact.t) < float(impact.dur):
 		_draw_impact()
@@ -1446,33 +1450,31 @@ func _draw_bg(W: float, H: float) -> void:
 		draw_line(Vector2(24, 0), Vector2(76, 0), Color(1, 1, 1, 0.24), 3.0)
 		draw_arc(Vector2.ZERO, 24, 0, TAU, 28, Color(rcol, 0.38), 2.5)
 		_xf(Vector2.ZERO)
-	# Crisp PB Ranked Arena Boundary Line (exact playable bounds from sim.play_rect())
+	# Subtle grounded stadium field markings (exact playable bounds from sim.play_rect())
 	var pr := sim.play_rect()
 	var br := Rect2(pr.position.x - 18.0, pr.position.y - 36.0, pr.size.x + 36.0, pr.size.y + 48.0)
 	var mid_x := br.get_center().x
-	draw_rect(br, Color(0.03, 0.04, 0.09, 0.42), false, 7.0)
-	# Side-split PB Ranked rim: cool blue left half (player), crimson right half (opponent)
-	draw_line(br.position, Vector2(mid_x, br.position.y), Color(0.35, 0.72, 1.0, 0.65), 2.5)
-	draw_line(Vector2(br.position.x, br.end.y), Vector2(mid_x, br.end.y), Color(0.35, 0.72, 1.0, 0.65), 2.5)
-	draw_line(br.position, Vector2(br.position.x, br.end.y), Color(0.35, 0.72, 1.0, 0.65), 2.5)
-	draw_line(Vector2(mid_x, br.position.y), Vector2(br.end.x, br.position.y), Color(1.0, 0.38, 0.48, 0.65), 2.5)
-	draw_line(Vector2(mid_x, br.end.y), br.end, Color(1.0, 0.38, 0.48, 0.65), 2.5)
-	draw_line(Vector2(br.end.x, br.position.y), br.end, Color(1.0, 0.38, 0.48, 0.65), 2.5)
-	# Bold glowing stadium corner brackets so the fighting ring edges pop cleanly
-	var cl := 28.0
-	var bcol := Color(1.0, 0.88, 0.42, 0.92)
+	# Soft side-split ground chalk lines: cool blue left half, crimson right half
+	draw_line(br.position, Vector2(mid_x, br.position.y), Color(0.45, 0.78, 1.0, 0.22), 2.0)
+	draw_line(Vector2(br.position.x, br.end.y), Vector2(mid_x, br.end.y), Color(0.45, 0.78, 1.0, 0.26), 2.0)
+	draw_line(br.position, Vector2(br.position.x, br.end.y), Color(0.45, 0.78, 1.0, 0.20), 2.0)
+	draw_line(Vector2(mid_x, br.position.y), Vector2(br.end.x, br.position.y), Color(1.0, 0.45, 0.55, 0.22), 2.0)
+	draw_line(Vector2(mid_x, br.end.y), br.end, Color(1.0, 0.45, 0.55, 0.26), 2.0)
+	draw_line(Vector2(br.end.x, br.position.y), br.end, Color(1.0, 0.45, 0.55, 0.20), 2.0)
+	# Subtle golden corner markers
+	var cl := 22.0
+	var bcol := Color(1.0, 0.90, 0.52, 0.45)
 	if env and env.arena_pulse > 0.12:
-		bcol = bcol.lerp(env.arena_pulse_col.lightened(0.25), env.arena_pulse * 0.65)
+		bcol = bcol.lerp(env.arena_pulse_col.lightened(0.25), env.arena_pulse * 0.75)
 	for corner in [
 		[br.position, Vector2(cl, 0), Vector2(0, cl)],
 		[Vector2(br.end.x, br.position.y), Vector2(-cl, 0), Vector2(0, cl)],
 		[Vector2(br.position.x, br.end.y), Vector2(cl, 0), Vector2(0, -cl)],
 		[br.end, Vector2(-cl, 0), Vector2(0, -cl)],
 	]:
-		draw_line(corner[0], corner[0] + corner[1], bcol, 4.2)
-		draw_line(corner[0], corner[0] + corner[2], bcol, 4.2)
-		draw_circle(corner[0], 3.5, Color(1, 1, 1, 0.9))
-	draw_line(Vector2(mid_x, br.position.y + 4.0), Vector2(mid_x, br.end.y - 4.0), Color(1, 1, 1, 0.20), 2.0)
+		draw_line(corner[0], corner[0] + corner[1], bcol, 2.8)
+		draw_line(corner[0], corner[0] + corner[2], bcol, 2.8)
+	draw_line(Vector2(mid_x, br.position.y + 6.0), Vector2(mid_x, br.end.y - 6.0), Color(1, 1, 1, 0.14), 1.5)
 	if not ring and String(sim.arena.get("markings", "")) != "coliseum":
 		_xf(br.get_center(), 0, Vector2(1, 0.52))
 		draw_arc(Vector2.ZERO, 64, 0, TAU, 40, Color(1, 1, 1, 0.18), 2.5)
@@ -1747,7 +1749,8 @@ func _size_k(id: String) -> float:
 func _size_k_u(u: BattleUnit) -> float:
 	var sz := u.size if u.size > 0.0 else float(DB.DEFS[u.id].get("size", 1.0))
 	var spread := float(FX.unit_anim.get("size_spread", 0.92))
-	return lerpf(1.0, sz, spread) * float(FX.unit_anim.get("adventure_size_mult" if adventure_hud else "size_mult", 1.0))
+	var base := lerpf(1.0, sz, spread) * float(FX.unit_anim.get("adventure_size_mult" if adventure_hud else "size_mult", 1.0))
+	return maxf(0.88, base * (1.38 if adventure_hud else 1.15))
 
 
 func _draw_frame(id: String, state: String, idx: int, variant: String, feet: Vector2, scale: Vector2, alpha := 1.0, rot := 0.0, tintc := Color.WHITE) -> void:
@@ -1903,7 +1906,7 @@ func _draw_unit(u: BattleUnit, o: Dictionary) -> void:
 		return
 	if v.flash > 0:
 		_draw_frame(Data.sprite_key(u), an[0], an[1], "white", feet, sc, clampf(v.flash / 0.16, 0, 1) * 0.85, rot, v.get("flash_col", Color.WHITE))
-	var top := feet.y - cell * absf(sc.y) * 0.9
+	var top := feet.y - cell * 0.98
 	# guard shield
 	if u.state == "guard" or v.shield > 0:
 		var sa: float = 0.7 if u.state == "guard" else v.shield / 0.3 * 0.7
@@ -1915,7 +1918,7 @@ func _draw_unit(u: BattleUnit, o: Dictionary) -> void:
 	if u.barrier:
 		draw_circle(feet + Vector2(0, -cell * 0.45), cell * 0.55, Color(1, 0.96, 0.64, 0.12))
 		draw_arc(feet + Vector2(0, -cell * 0.45), cell * 0.55, 0, TAU, 32, Color(1, 0.96, 0.64, 0.85), 2.0)
-	if o.get("intro", 0.0) != 0.0:
+	if o.get("intro", 0.0) != 0.0 or spawn_k < 0.85:
 		return
 	# bars: HP, energy, guard
 	var bw := 40.0

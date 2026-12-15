@@ -198,12 +198,16 @@ class Hud:
 					ab_hits.append({"rect": hr, "data": p[2]})
 				x += tw + 5
 			var pct := "%d%%" % int(ceil(100.0 * maxi(0, u.hp) / maxf(1, u.max_hp)))
-			_str(fd, pct, X.call(w - 60), 30, 22, Color.WHITE, not right)
-			_hp_bar(u, Rect2((w - 230.0) if not right else 40.0, 54, 190, 7))
-			var ef: float = u.energy / DB.COMBAT.energy.max
-			var er := Rect2((w - 230.0) if not right else 40.0, 63, 190, 3)
-			draw_rect(er, Color(0, 0, 0, 0.6))
-			draw_rect(Rect2(er.position, Vector2(er.size.x * ef, er.size.y)), Color("#ffe14a") if ef >= 1.0 else Color("#6fb6ff"))
+			_str(fd, pct, X.call(w - 50), 31, 22, Color("#ffe082") if (float(u.hp) / maxf(1, u.max_hp) <= 0.25) else Color.WHITE, not right)
+			var bar_x := (w - 246.0) if not right else 46.0
+			_hp_bar(u, Rect2(bar_x, 44, 200, 14))
+			var ef: float = clampf(u.energy / maxf(1.0, float(DB.COMBAT.energy.max)), 0.0, 1.0)
+			var er := Rect2(bar_x, 61, 200, 5)
+			draw_rect(er.grow(1), Color(0.04, 0.05, 0.09, 0.9))
+			draw_rect(er, Color(0.08, 0.11, 0.18, 0.9))
+			var ecol := Color("#ffe14a") if ef >= 1.0 else Color("#5cc8ff")
+			draw_rect(Rect2(er.position, Vector2(er.size.x * ef, er.size.y)), ecol)
+			draw_rect(Rect2(er.position, Vector2(er.size.x * ef, er.size.y * 0.4)), Color(1, 1, 1, 0.35))
 		# party balls + trainer name under the panel
 		var party: Array = b.party_of(s)
 		for i in 6:
@@ -317,23 +321,36 @@ class Dock:
 		var foes := sim.alive_units(1)
 		var fd: Font = Data.font_display
 		var fb: Font = Data.font_body
+		var mp := get_local_mouse_position()
 		if mine.size() > 0:
 			var u: BattleUnit = mine[0]
 			var x := 0.0
-			for mv in _moves(u):
+			var mlist := _moves(u)
+			for mi in mlist.size():
+				var mv: Dictionary = mlist[mi]
 				var tcol := Color(DB.TYPES.get(String(mv.get("type", "Normal")), DB.TYPES.Normal).color)
 				var cw := 214.0
-				var poly := PackedVector2Array([Vector2(x + 10, 0), Vector2(x + cw, 0), Vector2(x + cw - 10, 50), Vector2(x, 50)])
+				var hovered := Rect2(x, 0, cw, 50).has_point(mp)
+				var y_off := -2.0 if hovered else 0.0
+				var poly := PackedVector2Array([Vector2(x + 10, y_off), Vector2(x + cw, y_off), Vector2(x + cw - 10, 50 + y_off), Vector2(x, 50 + y_off)])
 				var cdl: float = float(u.call_cd.get(mv.name, 0.0))
 				var called: bool = not u.called.is_empty() and u.called.name == mv.name
-				draw_colored_polygon(poly, Color("#c8f03c") if called else tcol.darkened(0.35))
+				var base_c := Color("#c8f03c") if called else (tcol.darkened(0.22) if hovered else tcol.darkened(0.36))
+				draw_colored_polygon(poly, base_c)
+				# Top specular bevel sheen
+				var sheen := PackedVector2Array([Vector2(x + 10, y_off), Vector2(x + cw, y_off), Vector2(x + cw - 3, 14 + y_off), Vector2(x + 7, 14 + y_off)])
+				draw_colored_polygon(sheen, Color(1, 1, 1, 0.14 if hovered else 0.09))
+				var sig: bool = mv == u.signature
+				var ef: float = clampf(u.energy / maxf(1.0, float(DB.COMBAT.energy.max)), 0.0, 1.0)
+				if sig:
+					draw_colored_polygon(PackedVector2Array([Vector2(x + 10, y_off), Vector2(x + 10 + (cw - 10) * ef, y_off), Vector2(x + (cw - 10) * ef, 50 + y_off), Vector2(x, 50 + y_off)]), Color(tcol, 0.45))
 				if cdl > 0 and not called:
-					var cf: float = 1.0 - cdl / maxf(0.1, b.sim.call_cooldown(mv))
-					draw_colored_polygon(poly, Color(0, 0, 0, 0.45))
-					draw_colored_polygon(PackedVector2Array([Vector2(x + 10, 0), Vector2(x + 10 + (cw - 10) * cf, 0), Vector2(x + (cw - 10) * cf, 50), Vector2(x, 50)]), Color(tcol, 0.35))
+					var cf: float = clampf(1.0 - cdl / maxf(0.1, b.sim.call_cooldown(mv)), 0.0, 1.0)
+					draw_colored_polygon(poly, Color(0, 0, 0, 0.48))
+					draw_colored_polygon(PackedVector2Array([Vector2(x + 10, y_off), Vector2(x + 10 + (cw - 10) * cf, y_off), Vector2(x + (cw - 10) * cf, 50 + y_off), Vector2(x, 50 + y_off)]), Color(tcol, 0.35))
 				var locked: bool = sim.move_locked(u, mv)
 				if locked:
-					draw_colored_polygon(poly, Color(0, 0, 0, 0.55))
+					draw_colored_polygon(poly, Color(0, 0, 0, 0.58))
 				if was_cd.get(mv.name, false) and cdl <= 0:
 					ready_t[mv.name] = Time.get_ticks_msec()
 				was_cd[mv.name] = cdl > 0
@@ -341,55 +358,73 @@ class Dock:
 				if rf > 0.0:   # just came off cooldown: a bright pop in the move's colour
 					draw_colored_polygon(poly, Color(tcol.lightened(0.5), rf * 0.3))
 					draw_polyline(PackedVector2Array([poly[0], poly[1], poly[2], poly[3], poly[0]]), Color(tcol.lerp(Color.WHITE, rf * 0.65), rf), 4.0)
+				# Crisp dark outer frame
+				draw_polyline(PackedVector2Array([poly[0], poly[1], poly[2], poly[3], poly[0]]), Color(0.05, 0.06, 0.11, 0.92), 2.0)
 				if cdl <= 0 and not called and not locked and sim.in_range(u, mv) and (not mv.has("energy") or u.energy >= float(mv.energy)):
-					var glow := 0.6 + 0.4 * sin(Time.get_ticks_msec() / 160.0)
-					draw_polyline(PackedVector2Array([poly[0], poly[1], poly[2], poly[3], poly[0]]), Color(1, 1, 0.75, glow), 3.0)
-				draw_string(fb, Vector2(x + cw - 24, 12), str(_moves(u).find(mv) + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
-				var sig: bool = mv == u.signature
-				if sig:
-					var ef: float = u.energy / DB.COMBAT.energy.max
-					draw_colored_polygon(PackedVector2Array([Vector2(x + 10, 0), Vector2(x + 10 + (cw - 10) * ef, 0), Vector2(x + (cw - 10) * ef, 50), Vector2(x, 50)]), Color(tcol, 0.55))
-				draw_circle(Vector2(x + 26, 25), 15, Color(0, 0, 0, 0.35))
+					var glow := 0.65 + 0.35 * sin(Time.get_ticks_msec() / 160.0)
+					draw_polyline(PackedVector2Array([poly[0], poly[1], poly[2], poly[3], poly[0]]), Color(1, 0.96, 0.62, glow), 2.8)
+				elif hovered:
+					draw_polyline(PackedVector2Array([poly[0], poly[1], poly[2], poly[3], poly[0]]), Color(1, 1, 1, 0.7), 2.0)
+				# Type emblem circle + keycap badge [1]-[4]
+				draw_circle(Vector2(x + 25, 26 + y_off), 15, Color(0.06, 0.07, 0.12, 0.55))
+				draw_arc(Vector2(x + 25, 26 + y_off), 15, 0, TAU, 24, tcol.lightened(0.25), 1.6)
 				var ab := String(mv.get("type", "Normal")).substr(0, 3).to_upper()
-				draw_string(fb, Vector2(x + 26 - fb.get_string_size(ab, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x / 2, 29), ab, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+				draw_string(fb, Vector2(x + 25 - fb.get_string_size(ab, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x / 2, 30 + y_off), ab, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+				var kr := Rect2(x + 7, 2 + y_off, 14, 13)
+				draw_rect(kr, Color(0.05, 0.06, 0.11, 0.92))
+				draw_rect(kr, Color(1, 1, 1, 0.45), false, 1.0)
+				draw_string(fb, Vector2(x + 11, 12 + y_off), str(mi + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#ffe680"))
+				# Move name
 				var nm := String(mv.name).to_upper()
-				draw_string_outline(fd, Vector2(x + 48, 22), nm, HORIZONTAL_ALIGNMENT_LEFT, 120, 15, 4, Color.BLACK)
-				draw_string(fd, Vector2(x + 48, 22), nm, HORIZONTAL_ALIGNMENT_LEFT, 120, 15, Color.WHITE)
+				draw_string_outline(fd, Vector2(x + 46, 21 + y_off), nm, HORIZONTAL_ALIGNMENT_LEFT, 108, 14, 4, Color.BLACK)
+				draw_string(fd, Vector2(x + 46, 21 + y_off), nm, HORIZONTAL_ALIGNMENT_LEFT, 108, 14, Color.WHITE)
+				# Compact, non-overlapping effectiveness / status pill + range tag
 				var tag := ""
-				var tagc := Color(0, 0, 0, 0.4)
+				var tagc := Color(0, 0, 0, 0.45)
 				if foes.size() > 0 and mv.has("type"):
 					var e := DB.effect(String(mv.type), foes[0].types)
 					if e == 0.0:
-						tag = "No effect"
+						tag = "0x IMMUNE"
+						tagc = Color("#464a58")
+					elif e >= 2.0:
+						tag = "2x SUPER"
+						tagc = Color("#20944c")
 					elif e > 1.0:
-						tag = "Super effective"
-						tagc = Color("#2e8a4e")
+						tag = "SUPER"
+						tagc = Color("#20944c")
 					elif e < 1.0:
-						tag = "Not very effective"
+						tag = "½x RESIST"
+						tagc = Color("#8f432b")
 				if sig:
-					tag = "READY!" if u.energy >= DB.COMBAT.energy.max else "Charging..."
-					tagc = Color("#b8901c") if u.energy >= DB.COMBAT.energy.max else tagc
+					tag = "★ READY!" if ef >= 1.0 else "⚡ %d%%" % int(round(ef * 100.0))
+					tagc = Color("#c49218") if ef >= 1.0 else Color("#28466e")
 				if cdl > 0 and not called:
 					tag = "%.1fs" % cdl
-					tagc = Color(0, 0, 0, 0.55)
+					tagc = Color(0.08, 0.09, 0.14, 0.78)
 				if locked:
 					tag = "LOCKED"
 					tagc = Color("#7a2c2c")
 				var tw := 0.0
 				if tag != "":
-					tw = fb.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x + 10
-					draw_rect(Rect2(x + 48, 29, tw, 14), tagc)
-					draw_string(fb, Vector2(x + 53, 40), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#ffe082") if cdl > 0 and not called else Color.WHITE)
+					tw = fb.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 9
+					draw_rect(Rect2(x + 46, 29 + y_off, tw, 14), tagc)
+					draw_rect(Rect2(x + 46, 29 + y_off, tw, 14), Color(1, 1, 1, 0.22), false, 1.0)
+					draw_string(fb, Vector2(x + 50, 39 + y_off), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#ffe082") if cdl > 0 and not called else Color.WHITE)
 				var rt := range_tag(mv)
 				var ul: int = sim.uses_left(u, mv)
 				if ul >= 0:
-					rt += " · %d LEFT" % ul
-				draw_string_outline(fb, Vector2(x + 52 + tw, 40), rt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, 3, Color(0, 0, 0, 0.85))
-				draw_string(fb, Vector2(x + 52 + tw, 40), rt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(0.92, 0.94, 1.0))
-				var pw := str(int(round(float(mv.get("power", 0)) * 80))) if float(mv.get("power", 0)) > 0 else "-"
-				draw_colored_polygon(PackedVector2Array([Vector2(x + cw - 50, 8), Vector2(x + cw - 10, 8), Vector2(x + cw - 16, 42), Vector2(x + cw - 56, 42)]), Color(0, 0, 0, 0.35))
-				draw_string_outline(fd, Vector2(x + cw - 50, 33), pw, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 4, Color.BLACK)
-				draw_string(fd, Vector2(x + cw - 50, 33), pw, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("#ffe680"))
+					rt += "·%d" % ul
+				var rt_x := x + 49 + tw
+				if rt_x + fb.get_string_size(rt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x < x + cw - 55:
+					draw_string_outline(fb, Vector2(rt_x, 39 + y_off), rt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, 3, Color(0, 0, 0, 0.85))
+					draw_string(fb, Vector2(rt_x, 39 + y_off), rt, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(0.92, 0.94, 1.0))
+				# Power badge (cleanly right-aligned inside angled box)
+				var pw := str(int(round(float(mv.get("power", 0)) * 80))) if float(mv.get("power", 0)) > 0 else "—"
+				draw_colored_polygon(PackedVector2Array([Vector2(x + cw - 48, 7 + y_off), Vector2(x + cw - 9, 7 + y_off), Vector2(x + cw - 15, 43 + y_off), Vector2(x + cw - 54, 43 + y_off)]), Color(0.04, 0.05, 0.09, 0.55))
+				var ptw := fd.get_string_size(pw, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x
+				var ptx := x + cw - 31.5 - ptw * 0.5
+				draw_string_outline(fd, Vector2(ptx, 33 + y_off), pw, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, 4, Color.BLACK)
+				draw_string(fd, Vector2(ptx, 33 + y_off), pw, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("#ffe680"))
 				x += cw + 4
 		# Ascend button (rainbow border, key M) while a critter holding its ascension item is out
 		var asc: BattleUnit = null
