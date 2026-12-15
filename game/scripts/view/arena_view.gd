@@ -10,7 +10,7 @@ const PX := 4.0 / 3.0           # one sprite pixel in arena units (= 2 screen px
 var sim: BattleSim
 var speed := 1.0
 var acc := 0.0
-var intro := 1.3
+var intro := 1.6
 var outro := 0.0
 var done_emitted := false
 var FX: Dictionary
@@ -136,6 +136,7 @@ func _process(delta: float) -> void:
 	if sim == null:
 		return
 	var dt := minf(delta, 0.05)
+	var real_dt := dt / maxf(1.0, Engine.time_scale)
 	if not impact.is_empty():   # the impact clock keeps running through the freeze and the camera's punch-in
 		impact.t = float(impact.t) + dt
 		if float(impact.t) > float(impact.dur) + 3.0:
@@ -144,7 +145,7 @@ func _process(delta: float) -> void:
 	if env:
 		env.step(dt)
 	if intro > 0:
-		intro = maxf(0.0, intro - dt)
+		intro = maxf(0.0, intro - real_dt)
 		if intro <= 0:
 			Sfx.play("fight")
 	elif not impact.is_empty() and float(impact.t) < float(impact.dur):
@@ -168,7 +169,7 @@ func _process(delta: float) -> void:
 	var fdt := dt * minf(speed, 2.0)
 	if sim.hitstop > 0:
 		fdt *= 0.15
-	_update_fx(fdt, dt)
+	_update_fx(fdt, real_dt)
 	queue_redraw()
 	if glow:
 		glow.queue_redraw()
@@ -1310,7 +1311,8 @@ func _draw() -> void:
 	if intro > 0:
 		draw_rect(Rect2(0, 0, W, H), Color(0, 0, 0, minf(0.5, intro * 0.5)))
 		var txt: String = (intro_text if intro_text != "" else sim.arena.name) if intro > 0.45 else "FIGHT!"
-		_outlined(Vector2(W / 2, H / 2 + 12), txt, 40, Color.WHITE if intro > 0.45 else Color("#ffcf3f"), true)
+		var fsz := 30 if txt.length() > 38 else (34 if txt.length() > 26 else 40)
+		_outlined(Vector2(W / 2, H / 2 + 12), txt, fsz, Color.WHITE if intro > 0.45 else Color("#ffcf3f"), true)
 		if intro > 0.45:
 			_outlined(Vector2(W / 2, H / 2 + 40), weather_name, 16, Color("#cfd3ff"), true)
 	_xf(Vector2.ZERO)

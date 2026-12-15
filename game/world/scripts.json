@@ -8,6 +8,9 @@
   {
    "cmd": "scene",
    "id": "wake"
+  },
+  {
+   "cmd": "beginner_guide"
   }
  ],
  "wren_talk": [
@@ -211,14 +214,6 @@
       },
       {
        "cmd": "give",
-       "item": "old_rod"
-      },
-      {
-       "cmd": "flag",
-       "set": "got_old_rod"
-      },
-      {
-       "cmd": "give",
        "item": "dna_splicers",
        "n": 3
       },
@@ -234,7 +229,7 @@
       {
        "cmd": "say",
        "who": "professor",
-       "text": "Before you head out, take this Starter Kit: 5 Poké Balls, 2 Berry Tonics, an Old Rod for fishing by any water, and 3 DNA Splicers (plus a DNA Reverser) — just use them right from your Bag whenever you want to fuse Pokémon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
+       "text": "Before you head out, take this Starter Kit: 5 Poké Balls, 2 Berry Tonics, and 3 DNA Splicers (plus a DNA Reverser) — just use them right from your Bag whenever you want to fuse Pokémon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
       },
       {
        "cmd": "scene",
@@ -603,6 +598,60 @@
    "cmd": "say",
    "who": "narrator",
    "text": "The Meadow Ring. Camper Ezra is waiting at the gate."
+  }
+ ],
+ "fisher_stop": [
+  {
+   "cmd": "if",
+   "flag": "got_old_rod",
+   "then": [],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "fisher",
+     "text": "Hey! Hold up there, new trainer! Don't leave town without this!"
+    },
+    {
+     "cmd": "approach",
+     "npc": "fisher"
+    },
+    {
+     "cmd": "say",
+     "who": "fisher",
+     "text": "I'm the angler down by Fernhollow's pond. Saw you just got your first partner Pokémon! Ever fished for Water-types?"
+    },
+    {
+     "cmd": "say",
+     "who": "fisher",
+     "text": "Here — take my spare Old Rod! Face any water, press the action key (Space/E) to cast, and press again fast when the '!' pops up!"
+    },
+    {
+     "cmd": "give",
+     "item": "old_rod"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "You got the Old Rod from the Fisher! (Face any pond, river, or coast and press Space/E to fish.)"
+    },
+    {
+     "cmd": "flag",
+     "set": "got_old_rod"
+    },
+    {
+     "cmd": "move",
+     "npc": "fisher",
+     "to": [
+      14,
+      18
+     ]
+    },
+    {
+     "cmd": "face",
+     "npc": "fisher",
+     "dir": "right"
+    }
+   ]
   }
  ],
  "fisher_talk": [

@@ -262,10 +262,13 @@ func trophy_stat(stat: String, tower_best := 0) -> int:
 			return 1 if bool(flags.get("champion_beaten", false) or flags.get("champion_done", false) or flags.get("champion", false)) else 0
 		"legends":
 			var ln := 0
-			for cid in ["aeonyx", "cryodon", "voltaptera", "amberquaza", "ambervoir"]:
-				if String(dex.get(cid, "")) == "caught":
+			for cid in dex:
+				if String(dex[cid]) == "caught" and Rpg.is_legend(String(cid)):
 					ln += 1
 			return ln
+	if stat.begins_with("catch_"):
+		var target_id := stat.substr(6)
+		return 1 if String(dex.get(target_id, "")) == "caught" else 0
 	var key: String = {"kos": "kos", "wins": "wins", "battles": "battles", "clashes": "beam_wins", "parries": "parries"}.get(stat, stat)
 	var n := 0
 	for c in team + box:

@@ -32,6 +32,8 @@ var picker_t := 0.0
 var reveal_t := 0.0
 var swap_idx := 0
 var dock: Control
+var no_catch_reason := ""
+var no_catch_banner_shown := false
 
 
 class Hud:
@@ -513,8 +515,10 @@ func start(s: BattleSim, game: GameState, inf: Dictionary) -> void:
 	for id in Rpg.CAP.charms:
 		if int(gs.bag.get(id, 0)) > 0:
 			charm_ids.append(id)
-	if info.get("no_catch", false):   # One-Life Run: already met this map's critter
+	if info.get("no_catch", false):   # One-Life Run or Rare Starter lock
 		charm_ids.clear()
+		no_catch_reason = String(info.get("no_catch_reason", "This Pokémon cannot be caught right now."))
+		no_catch_banner_shown = false
 	tips = info.get("tips", [])
 	sim.hold_back = sim.wild and (info.get("catch_tutorial", false) or (gs.options.get("auto_hold_back", true) and gs.dex.get(info.get("wild_id", ""), "") != "caught"))
 	if charm_ids.is_empty():
@@ -621,6 +625,9 @@ func _process(_delta: float) -> void:
 		var sd0 := sim.match_time * (1.0 - float(DB.COMBAT.match_timer.sudden_death_frac))
 		Sfx.music_rush(0.0 if sim.over else (sim.t - sd0) / maxf(1.0, sim.match_time - sd0))
 	timer_lbl.text = "%d:%02d" % [sec / 60, sec % 60]
+	if info.get("no_catch", false) and not no_catch_banner_shown and view.intro <= 0.0:
+		no_catch_banner_shown = true
+		view.banner = {"text": "CAN'T CATCH — %s" % no_catch_reason, "life": 4.5}
 	if tips.size() > 0 and view.intro <= 0:
 		tip_label.text = tips[mini(tips.size() - 1, int(sim.t / 6.0))]
 	else:
@@ -643,8 +650,9 @@ func _refresh() -> void:
 		btns.hold.text = "Hold Back %s [H]" % ("ON" if sim.hold_back else "off")
 		var cid: String = charm_ids[charm_i] if charm_ids.size() > 0 else ""
 		var n := int(gs.bag.get(cid, 0)) if cid != "" else 0
-		btns.throw.text = ("Timing! [Space]" if not sim.tether.is_empty() else "Throw x%d [T]" % n) if cid != "" else "No Balls"
-		btns.throw.disabled = sim.over or (sim.tether.is_empty() and (n <= 0 or not sim.charm.is_empty()))
+		var is_no_catch := bool(info.get("no_catch", false))
+		btns.throw.text = "Can't Catch" if is_no_catch else (("Timing! [Space]" if not sim.tether.is_empty() else "Throw x%d [T]" % n) if cid != "" else "No Balls")
+		btns.throw.disabled = sim.over or (not is_no_catch and sim.tether.is_empty() and (n <= 0 or not sim.charm.is_empty()))
 		btns.charm.text = (Rpg.CAP.charms[cid].name.get_slice(" ", 0) + " [C]") if cid != "" else "Ball"
 		btns.charm.disabled = charm_ids.size() < 2
 		btns.run.text = "Run [R]"
@@ -886,10 +894,16 @@ func _cycle_charm() -> void:
 
 
 func _throw() -> void:
+	if info.get("no_catch", false):
+		view.banner = {"text": "CAN'T CATCH — %s" % (no_catch_reason if no_catch_reason != "" else "This Pokémon cannot be caught!"), "life": 4.0}
+		Sfx.play("block")
+		return
 	if not sim.tether.is_empty():
 		sim.timing_press()
 		return
 	if charm_ids.is_empty():
+		view.banner = {"text": "OUT OF POKé BALLS!", "life": 2.6}
+		Sfx.play("block")
 		return
 	var cid: String = charm_ids[charm_i]
 	if int(gs.bag.get(cid, 0)) > 0 and sim.throw_charm(cid):

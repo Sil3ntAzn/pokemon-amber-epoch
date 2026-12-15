@@ -123,9 +123,198 @@
     {
       "id": "legend_seeker",
       "title": "Mythic Collector",
-      "desc": "Catch a Legendary Pokémon of the Amber Epoch.",
+      "desc": "Catch your first Legendary Pokémon of the Amber Epoch.",
       "stat": "legends",
       "need": 1
+    },
+    {
+      "id": "catch_amberquaza",
+      "title": "Solar Sovereign",
+      "desc": "Catch Solaryx, the Golden Sky Serpent of the Amber Epoch.",
+      "stat": "catch_amberquaza",
+      "need": 1,
+      "category": "legendary",
+      "species": "amberquaza"
+    },
+    {
+      "id": "catch_ambervoir",
+      "title": "Primal Empath",
+      "desc": "Catch Sylveris, the Ancient Crystal Guardian.",
+      "stat": "catch_ambervoir",
+      "need": 1,
+      "category": "legendary",
+      "species": "ambervoir"
+    },
+    {
+      "id": "catch_aeonyx",
+      "title": "Dawn Fang Monarch",
+      "desc": "Catch Aeonyx, the Primordial Apex Fossil.",
+      "stat": "catch_aeonyx",
+      "need": 1,
+      "category": "legendary",
+      "species": "aeonyx"
+    },
+    {
+      "id": "catch_cryodon",
+      "title": "Glacial Leviathan",
+      "desc": "Catch Cryodon, the Frostbound Titan.",
+      "stat": "catch_cryodon",
+      "need": 1,
+      "category": "legendary",
+      "species": "cryodon"
+    },
+    {
+      "id": "catch_voltaptera",
+      "title": "Tempest Wing",
+      "desc": "Catch Voltaptera, the Thunder Sovereign of the Skies.",
+      "stat": "catch_voltaptera",
+      "need": 1,
+      "category": "legendary",
+      "species": "voltaptera"
+    },
+    {
+      "id": "catch_pyrrhosk",
+      "title": "Cinder Epoch Lord",
+      "desc": "Catch Pyrrhosk, the Molten Primal Guardian.",
+      "stat": "catch_pyrrhosk",
+      "need": 1,
+      "category": "legendary",
+      "species": "pyrrhosk"
+    },
+    {
+      "id": "catch_morrowisp",
+      "title": "Lantern of Yesterday",
+      "desc": "Catch Morrowisp, the Spectral Primal Wisp.",
+      "stat": "catch_morrowisp",
+      "need": 1,
+      "category": "legendary",
+      "species": "morrowisp"
+    },
+    {
+      "id": "catch_fulgaron",
+      "title": "Stormspire Warden",
+      "desc": "Catch Fulgaron, the Living Lightning Colossus.",
+      "stat": "catch_fulgaron",
+      "need": 1,
+      "category": "legendary",
+      "species": "fulgaron"
+    },
+    {
+      "id": "catch_sarcolith",
+      "title": "Dynasty Monolith",
+      "desc": "Catch Sarcolith, the Ancient Stone Sovereign.",
+      "stat": "catch_sarcolith",
+      "need": 1,
+      "category": "legendary",
+      "species": "sarcolith"
+    },
+    {
+      "id": "catch_thalassyr",
+      "title": "Abyssal Trench King",
+      "desc": "Catch Thalassyr, the Deep-Sea Primal Leviathan.",
+      "stat": "catch_thalassyr",
+      "need": 1,
+      "category": "legendary",
+      "species": "thalassyr"
+    },
+    {
+      "id": "catch_aurelith",
+      "title": "Crown of Amber",
+      "desc": "Catch Aurelith, the Radiant Relic Guardian.",
+      "stat": "catch_aurelith",
+      "need": 1,
+      "category": "legendary",
+      "species": "aurelith"
+    },
+    {
+      "id": "catch_elderbough",
+      "title": "Heart of the Grove",
+      "desc": "Catch Elder Bough, the Ancient Forest Sentinel.",
+      "stat": "catch_elderbough",
+      "need": 1,
+      "category": "legendary",
+      "species": "elderbough"
+    },
+    {
+      "id": "catch_echo",
+      "title": "Voice of Resonance",
+      "desc": "Catch Echo, the Mythical Spirit of Sound.",
+      "stat": "catch_echo",
+      "need": 1,
+      "category": "legendary",
+      "species": "echo"
+    },
+    {
+      "id": "catch_nyxaurel",
+      "title": "Veil of Twilight",
+      "desc": "Catch Nyxaurel, the Mythical Weaver of Dusk.",
+      "stat": "catch_nyxaurel",
+      "need": 1,
+      "category": "legendary",
+      "species": "nyxaurel"
+    },
+    {
+      "id": "catch_zenithar",
+      "title": "Apex of the Heavens",
+      "desc": "Catch Zenithar, the Legendary Sky Arbiter.",
+      "stat": "catch_zenithar",
+      "need": 1,
+      "category": "legendary",
+      "species": "zenithar"
+    },
+    {
+      "id": "catch_meteorath",
+      "title": "Starfall Herald",
+      "desc": "Catch Meteorath, the Mythical Starborn Drifter.",
+      "stat": "catch_meteorath",
+      "need": 1,
+      "category": "legendary",
+      "species": "meteorath"
+    },
+    {
+      "id": "catch_origenix",
+      "title": "Genesis Helix",
+      "desc": "Catch Origenix, the Mythical Origin of Evolution.",
+      "stat": "catch_origenix",
+      "need": 1,
+      "category": "legendary",
+      "species": "origenix"
+    },
+    {
+      "id": "catch_nacrelle",
+      "title": "Pearl of the Tides",
+      "desc": "Catch Nacrelle, the Legendary Nacreous Guardian.",
+      "stat": "catch_nacrelle",
+      "need": 1,
+      "category": "legendary",
+      "species": "nacrelle"
+    },
+    {
+      "id": "catch_rayquaza",
+      "title": "Emerald Sky Emperor",
+      "desc": "Catch Rayquaza, Ruler of the Ozone Layer.",
+      "stat": "catch_rayquaza",
+      "need": 1,
+      "category": "legendary",
+      "species": "rayquaza"
+    },
+    {
+      "id": "catch_groudon",
+      "title": "Continent Shaper",
+      "desc": "Catch Groudon, Titan of the Earth.",
+      "stat": "catch_groudon",
+      "need": 1,
+      "category": "legendary",
+      "species": "groudon"
+    },
+    {
+      "id": "catch_kyogre",
+      "title": "Oceanic Sovereign",
+      "desc": "Catch Kyogre, Titan of the Sea.",
+      "stat": "catch_kyogre",
+      "need": 1,
+      "category": "legendary",
+      "species": "kyogre"
     }
   ]
 }

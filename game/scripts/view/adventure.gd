@@ -1950,6 +1950,157 @@ func _character_creation() -> void:
 	await choice_done
 
 
+## New-player-friendly 3-page Quick-Start Handbook (waits for the player to read and click Next/Start — never auto-skips).
+func _beginner_guide() -> void:
+	var pages := [
+		{
+			"tag": "PAGE 1 OF 3  ·  EXPLORING THE KINDLE ISLES",
+			"title": "Welcome to Pokémon: Amber Epoch!",
+			"accent": Color("#ffd86b"),
+			"rows": [
+				["WASD / Arrows", "Walk around town, routes, caves, and tall grass."],
+				["Space / Enter / E", "Talk to people, read signs, pick up items, and fish by water."],
+				["Shift (hold)", "Sprint once Aunt Wren gives you your Running Boots."],
+				["Esc", "Open the Pause Menu (Party, Bag, Pokédex, Save, Achievements)."],
+				["Tab / F", "Toggle Turbo Speed (1x / 2x / 3x) on the overworld (F or Shift+Tab in battle)."],
+			],
+			"tip": "Your first goal: head down the stairs (right side of the room) to talk to Aunt Wren, then visit Prof. Von Valencius's Lab east of town to pick your starter Pokémon!",
+		},
+		{
+			"tag": "PAGE 2 OF 3  ·  REAL-TIME BATTLES & CATCHING",
+			"title": "How Battles & Catching Work",
+			"accent": Color("#48c6d8"),
+			"rows": [
+				["AUTO Mode (Default)", "Your Pokémon fights automatically! Pick Styles (1-5), Guard (G), Potion (I), or Switch (S)."],
+				["MANUAL Mode (Tab)", "Take direct control! Move with WASD, Dash (Space), Brace (G), and fire Moves (1-4)."],
+				["Hold Back (H)", "Keeps wild Pokémon at 1 HP so you won't accidentally knock out one you want to catch!"],
+				["Throw Poké Ball (T)", "Weaken a wild Pokémon, press T to throw a Ball, then press Space on the white ring!"],
+				["Cycle Ball (C)", "Switch between Poké Ball, Great Ball, Quick Ball, Dusk Ball, Repeat Ball, and more."],
+			],
+			"tip": "You can switch between AUTO and MANUAL anytime mid-battle by pressing Tab!",
+		},
+		{
+			"tag": "PAGE 3 OF 3  ·  DNA FUSION & TIPS",
+			"title": "DNA Splicing, Fishing & Healing",
+			"accent": Color("#69f0ae"),
+			"rows": [
+				["DNA Splicers", "Open your Bag (Esc → Bag → Key/Splicers) and use a DNA Splicer to fuse ANY two Pokémon!"],
+				["Custom Fusions", "Fused Pokémon combine stats, types, moves, and custom sprites (use ⇄ Sprite in Party UI!)."],
+				["Fishing (Old Rod)", "Stand facing any pond, river, or ocean and press Space/E — press again fast when '!' appears!"],
+				["Free Healing", "Rest anytime at Aunt Wren's house, the Lab Recovery Station, or any Campfire / Healing Center."],
+				["Save Anytime", "Press Esc → Save (or F9 to Load a Save Slot) whenever you want!"],
+			],
+			"tip": "Take your time exploring Fernhollow — talk to neighbors, check your Trainer Card, and enjoy the Amber Epoch!",
+		},
+	]
+	var state := {"idx": 0}
+	var root := Control.new()
+	root.set_meta("box", true)
+	root.set_meta("no_esc", true)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color(0.025, 0.032, 0.058, 0.88)
+	root.add_child(bg)
+
+	var host := Control.new()
+	host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(host)
+
+	var render_page: Callable
+	render_page = func():
+		for ch in host.get_children():
+			ch.queue_free()
+		var p: Dictionary = pages[state.idx]
+		var accent: Color = p.accent
+		var card := PanelContainer.new()
+		var csb := StyleBoxFlat.new()
+		csb.bg_color = Color(0.06, 0.075, 0.12, 0.98)
+		csb.border_color = accent
+		csb.set_border_width_all(3)
+		csb.set_corner_radius_all(18)
+		csb.set_content_margin_all(24)
+		csb.shadow_color = Color(0, 0, 0, 0.65)
+		csb.shadow_size = 28
+		card.add_theme_stylebox_override("panel", csb)
+		card.position = Vector2(210, 82)
+		card.size = Vector2(860, 556)
+		host.add_child(card)
+
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", 12)
+		card.add_child(v)
+		v.add_child(_label(String(p.tag), 12, accent, false))
+		v.add_child(_label(String(p.title), 26, Color("#fff8e0")))
+
+		var list_v := VBoxContainer.new()
+		list_v.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		list_v.add_theme_constant_override("separation", 8)
+		v.add_child(list_v)
+		for row in p.rows:
+			var rp := PanelContainer.new()
+			var rsb := StyleBoxFlat.new()
+			rsb.bg_color = Color(0.095, 0.115, 0.185, 0.96)
+			rsb.border_color = Color(accent.r, accent.g, accent.b, 0.45)
+			rsb.set_border_width_all(1)
+			rsb.border_width_left = 4
+			rsb.set_corner_radius_all(9)
+			rsb.content_margin_left = 14
+			rsb.content_margin_right = 14
+			rsb.content_margin_top = 8
+			rsb.content_margin_bottom = 8
+			rp.add_theme_stylebox_override("panel", rsb)
+			list_v.add_child(rp)
+			var rh := HBoxContainer.new()
+			rh.add_theme_constant_override("separation", 14)
+			rp.add_child(rh)
+			var kl := _label(String(row[0]), 14, accent)
+			kl.custom_minimum_size = Vector2(185, 0)
+			rh.add_child(kl)
+			var dl := _label(String(row[1]), 14, Color("#e4eefc"), false)
+			dl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			rh.add_child(dl)
+
+		var tip_p := PanelContainer.new()
+		var tsb := StyleBoxFlat.new()
+		tsb.bg_color = Color(0.14, 0.11, 0.05, 0.92)
+		tsb.border_color = Color("#e0ad48")
+		tsb.set_border_width_all(1)
+		tsb.set_corner_radius_all(10)
+		tsb.set_content_margin_all(12)
+		tip_p.add_theme_stylebox_override("panel", tsb)
+		v.add_child(tip_p)
+		var tip_l := _label("★  %s" % String(p.tip), 13, Color("#ffe8a0"), false)
+		tip_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tip_p.add_child(tip_l)
+
+		var nav := HBoxContainer.new()
+		nav.add_theme_constant_override("separation", 12)
+		v.add_child(nav)
+		if state.idx > 0:
+			_button("← Back", nav, func():
+				state.idx -= 1
+				render_page.call())
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nav.add_child(spacer)
+		var is_last: bool = state.idx >= pages.size() - 1
+		var nxt := _button("Start Adventure! ★" if is_last else "Next Page →", nav, func():
+			if is_last:
+				root.queue_free()
+				choice_done.emit(true)
+			else:
+				state.idx += 1
+				render_page.call(), true)
+		nxt.grab_focus.call_deferred()
+
+	render_page.call()
+	await choice_done
+
+
 func _yes_no(prompt: String) -> bool:
 	var out := {"v": false}
 	_modal(func(v: VBoxContainer, mm: Control):
@@ -2030,9 +2181,6 @@ func enter_map(mid: String, pos: Vector2i, facing: String) -> void:
 	gs.pos = pos
 	gs.facing = facing
 	if gs.flags.get("has_starter", false):
-		if not gs.flags.get("got_old_rod", false) and not gs.bag.has("old_rod"):
-			gs.give("old_rod", 1)
-			gs.flags["got_old_rod"] = true
 		if not gs.flags.get("got_starter_splicers", false):
 			gs.give("dna_splicers", 3)
 			gs.give("dna_reverser", 1)
@@ -2621,6 +2769,8 @@ func run_cmd(c: Dictionary) -> bool:
 	match c.cmd:
 		"scene":
 			await scene(c.id)
+		"beginner_guide":
+			await _beginner_guide()
 		"say":
 			await say([{"s": c.get("who", "narrator"), "t": c.text}])
 		"flag":
@@ -3313,8 +3463,8 @@ func battle_wild(c: Critter, opts := {}) -> Dictionary:
 		if not (c.id in my_starter_ids):
 			starter_locked = true
 	var no_catch: bool = starter_locked or (gs.options.get("one_life", false) and zone != "" and gs.life_zones.has(zone) and not c.shiny and not opts.get("catch_tutorial", false))
-	var lock_note := "  (Rare Starter — catchable in Post-Game sanctuaries!)" if starter_locked else ("  (Extinction Mode: you already met this area's Pokémon)" if no_catch else "")
-	var res := await _run_battle(sim, {"kind": "wild", "no_catch": no_catch, "enemy_name": "Wild %s Lv%d" % [c.name, c.level], "intro_text": "A wild %s appeared!%s%s" % [c.name, "  ✦ Shiny!" if c.shiny else "", lock_note],
+	var no_catch_reason := "Rare Starter — catchable in Post-Game sanctuaries!" if starter_locked else ("Extinction Mode: already met this area's Pokémon" if no_catch else "")
+	var res := await _run_battle(sim, {"kind": "wild", "no_catch": no_catch, "no_catch_reason": no_catch_reason, "enemy_name": "Wild %s Lv%d" % [c.name, c.level], "intro_text": "A wild %s appeared!%s" % [c.name, "  ✦ Shiny!" if c.shiny else ""],
 		"wild_id": c.id, "tint": _tint_for(ar) if not ar.has("epic") else "#ffffff", "epic": ar.get("epic", {}), "music": _legend_music(c.id, ar, true), "ring": ar.ring, "tips": tips, "catch_tutorial": opts.get("catch_tutorial", false)})
 	if gs.options.get("one_life", false) and zone != "" and not gs.life_zones.has(zone):
 		gs.life_zones[zone] = {"species": c.id, "outcome": "caught" if res.caught else ("fled" if res.get("fled", false) else ("defeated" if res.winner == 0 else "lost"))}
@@ -4808,62 +4958,226 @@ func _poke_gear_menu() -> void:
 			_records_menu()))
 
 
-## Dedicated Achievements Showcase screen (accessible from the Pause Menu) showing unlocked & locked achievements with progress bars.
-func _achievements_menu() -> void:
+## Dedicated Achievements Showcase screen (accessible from the Pause Menu) with filter tabs, progress bars, and Legendary Titles.
+func _achievements_menu(tab := "all") -> void:
 	_trophy_check()
+	busy = true
 	var tlist: Array = DB._read("res://data/trophies.json").list
 	var tb := _tower_best()
 	var unlocked := 0
+	var leg_total := 0
+	var leg_unlocked := 0
 	for t in tlist:
+		var is_leg := String(t.get("category", "")) == "legendary"
+		if is_leg:
+			leg_total += 1
 		if gs.trophies.has(t.id):
 			unlocked += 1
+			if is_leg:
+				leg_unlocked += 1
 	var pct := int(round(100.0 * float(unlocked) / maxf(1.0, float(tlist.size()))))
-	_modal(func(v: VBoxContainer, m: Control):
-		var head := HBoxContainer.new()
-		v.add_child(head)
-		var title := _label("🏆 ACHIEVEMENTS  ·  %d / %d (%d%%)" % [unlocked, tlist.size(), pct], 22, Color("#ffd54f"))
-		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		head.add_child(title)
-		_button("Close", head, func():
-			m.queue_free()
-			busy = false, true)
-		var sc := ScrollContainer.new()
-		sc.custom_minimum_size = Vector2(620, 380)
-		v.add_child(sc)
-		var lv := VBoxContainer.new()
-		lv.add_theme_constant_override("separation", 7)
-		lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		sc.add_child(lv)
-		for t in tlist:
-			var got := gs.trophies.has(t.id)
-			var cur := gs.trophy_stat(String(t.stat), tb)
-			var need := maxi(1, int(t.need))
-			var shown_cur := mini(cur, need)
-			var rp := PanelContainer.new()
-			var rsb := StyleBoxFlat.new()
-			rsb.bg_color = Color(0.14, 0.12, 0.08, 0.96) if got else Color(0.09, 0.11, 0.17, 0.94)
-			rsb.border_color = Color("#f0c458") if got else Color("#303a50")
-			rsb.set_border_width_all(2 if got else 1)
-			rsb.set_corner_radius_all(8)
-			rsb.content_margin_left = 12
-			rsb.content_margin_right = 12
-			rsb.content_margin_top = 7
-			rsb.content_margin_bottom = 7
-			rp.add_theme_stylebox_override("panel", rsb)
-			lv.add_child(rp)
-			var rh := HBoxContainer.new()
-			rh.add_theme_constant_override("separation", 12)
-			rp.add_child(rh)
-			rh.add_child(_label("🏆" if got else "🔒", 20, Color("#ffd54f") if got else Color("#68748a"), false))
-			var col_v := VBoxContainer.new()
-			col_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			col_v.add_theme_constant_override("separation", 2)
-			rh.add_child(col_v)
-			col_v.add_child(_label(String(t.title), 16, Color("#ffe082") if got else Color("#cfd8e8")))
-			col_v.add_child(_label(String(t.desc), 12, Color("#d8e0f0") if got else Color("#8f9cb4"), false))
-			var prog_lbl := _label("UNLOCKED ★" if got else "%d / %d" % [shown_cur, need], 13, Color("#69f0ae") if got else Color("#9ab0cc"), false)
-			prog_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			rh.add_child(prog_lbl))
+
+	var root := Control.new()
+	root.set_meta("box", true)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+	var close_fn := func():
+		if is_instance_valid(root):
+			root.queue_free()
+		busy = false
+	root.set_meta("esc_close", close_fn)
+	var reopen := func(new_tab: String):
+		if is_instance_valid(root):
+			root.queue_free()
+		_achievements_menu(new_tab)
+
+	# Deep obsidian-amber backdrop
+	var bg := ColorRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.color = Color(0.035, 0.042, 0.072, 0.96)
+	root.add_child(bg)
+	var glow_top := ColorRect.new()
+	glow_top.position = Vector2(0, 0)
+	glow_top.size = Vector2(1280, 140)
+	glow_top.color = Color(0.88, 0.62, 0.16, 0.08)
+	glow_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(glow_top)
+
+	# Main frosted-glass frame
+	var frame := PanelContainer.new()
+	var fsb := StyleBoxFlat.new()
+	fsb.bg_color = Color(0.06, 0.072, 0.115, 0.96)
+	fsb.border_color = Color("#e0ad48")
+	fsb.set_border_width_all(2)
+	fsb.set_corner_radius_all(16)
+	fsb.set_content_margin_all(18)
+	fsb.shadow_color = Color(0, 0, 0, 0.55)
+	fsb.shadow_size = 22
+	frame.add_theme_stylebox_override("panel", fsb)
+	frame.position = Vector2(70, 32)
+	frame.size = Vector2(1140, 656)
+	root.add_child(frame)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	frame.add_child(v)
+
+	# Top Header Bar
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
+	v.add_child(head)
+	var title_box := VBoxContainer.new()
+	title_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_box.add_theme_constant_override("separation", 2)
+	head.add_child(title_box)
+	title_box.add_child(_label("🏆  HALL OF ACHIEVEMENTS", 24, Color("#ffd86b")))
+	title_box.add_child(_label("Unlocked %d / %d (%d%%)   ·   Legendary Titles: %d / %d" % [unlocked, tlist.size(), pct, leg_unlocked, leg_total], 13, Color("#a8bcd8"), false))
+	_button("Close [Esc]", head, close_fn, true)
+
+	# Overall Amber-Gold Progress Bar
+	var pbar_bg := ColorRect.new()
+	pbar_bg.custom_minimum_size = Vector2(0, 10)
+	pbar_bg.color = Color(0.12, 0.14, 0.22, 1.0)
+	v.add_child(pbar_bg)
+	var pbar_fill := ColorRect.new()
+	pbar_fill.color = Color("#f0be4a")
+	pbar_fill.anchor_left = 0.0
+	pbar_fill.anchor_top = 0.0
+	pbar_fill.anchor_bottom = 1.0
+	pbar_fill.anchor_right = clampf(float(unlocked) / maxf(1.0, float(tlist.size())), 0.0, 1.0)
+	pbar_bg.add_child(pbar_fill)
+
+	# Filter Tabs Row
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 10)
+	v.add_child(tabs)
+	for td in [["all", "★ All (%d)" % tlist.size()], ["milestone", "◈ Milestones (%d)" % (tlist.size() - leg_total)], ["legendary", "👑 Legendary Titles (%d)" % leg_total]]:
+		var is_on: bool = (tab == td[0])
+		var tb_btn := Button.new()
+		tb_btn.text = td[1]
+		tb_btn.focus_mode = Control.FOCUS_NONE
+		tb_btn.custom_minimum_size = Vector2(180, 34)
+		tb_btn.add_theme_font_size_override("font_size", 13)
+		tb_btn.add_theme_color_override("font_color", Color("#14120c") if is_on else Color("#d2deee"))
+		var bsb := StyleBoxFlat.new()
+		bsb.bg_color = Color("#f0be4a") if is_on else Color(0.11, 0.13, 0.21, 0.95)
+		bsb.border_color = Color("#fff0a8") if is_on else Color("#384868")
+		bsb.set_border_width_all(2 if is_on else 1)
+		bsb.set_corner_radius_all(8)
+		tb_btn.add_theme_stylebox_override("normal", bsb)
+		var bsb_h := bsb.duplicate()
+		bsb_h.bg_color = bsb.bg_color.lightened(0.1)
+		tb_btn.add_theme_stylebox_override("hover", bsb_h)
+		var target_tab: String = td[0]
+		tb_btn.pressed.connect(func():
+			Sfx.play("click")
+			reopen.call(target_tab))
+		tabs.add_child(tb_btn)
+
+	# Filtered 2-Column Achievement Grid
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 10)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(grid)
+
+	for t in tlist:
+		var is_leg := String(t.get("category", "")) == "legendary"
+		if tab == "milestone" and is_leg:
+			continue
+		if tab == "legendary" and not is_leg:
+			continue
+		var got := gs.trophies.has(t.id)
+		var cur := gs.trophy_stat(String(t.stat), tb)
+		var need := maxi(1, int(t.need))
+		var shown_cur := mini(cur, need)
+		var rp := PanelContainer.new()
+		rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var rsb := StyleBoxFlat.new()
+		if got:
+			rsb.bg_color = Color(0.16, 0.13, 0.07, 0.96) if is_leg else Color(0.11, 0.15, 0.13, 0.96)
+			rsb.border_color = Color("#ffd54f") if is_leg else Color("#69f0ae")
+			rsb.set_border_width_all(2)
+		else:
+			rsb.bg_color = Color(0.085, 0.10, 0.155, 0.94)
+			rsb.border_color = Color("#3a3248") if is_leg else Color("#28344c")
+			rsb.set_border_width_all(1)
+		rsb.set_corner_radius_all(10)
+		rsb.content_margin_left = 12
+		rsb.content_margin_right = 12
+		rsb.content_margin_top = 8
+		rsb.content_margin_bottom = 8
+		rp.add_theme_stylebox_override("panel", rsb)
+		grid.add_child(rp)
+
+		var rh := HBoxContainer.new()
+		rh.add_theme_constant_override("separation", 12)
+		rp.add_child(rh)
+
+		# Left Badge / Legendary Species Sprite
+		var icon_box := PanelContainer.new()
+		var isb := StyleBoxFlat.new()
+		isb.bg_color = Color(0.22, 0.17, 0.07, 0.9) if (got and is_leg) else (Color(0.09, 0.18, 0.14, 0.9) if got else Color(0.06, 0.075, 0.12, 0.9))
+		isb.border_color = Color("#ffd54f") if (got and is_leg) else (Color("#69f0ae") if got else Color("#2c3852"))
+		isb.set_border_width_all(1)
+		isb.set_corner_radius_all(8)
+		icon_box.add_theme_stylebox_override("panel", isb)
+		icon_box.custom_minimum_size = Vector2(54, 54)
+		rh.add_child(icon_box)
+		var sp_id := String(t.get("species", ""))
+		if sp_id != "" and DB.DEFS.has(sp_id):
+			var sp_tr := TextureRect.new()
+			sp_tr.texture = _frame_tex(sp_id, "")
+			sp_tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			sp_tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			sp_tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp_tr.modulate = Color.WHITE if got else Color(0.18, 0.2, 0.28, 0.85)
+			icon_box.add_child(sp_tr)
+		else:
+			var ic := _label("🏆" if got else "🔒", 22, Color("#ffd54f") if got else Color("#5c6b86"), false)
+			ic.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			ic.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			icon_box.add_child(ic)
+
+		# Middle: Title + Tag + Desc + Mini Progress Bar
+		var col_v := VBoxContainer.new()
+		col_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col_v.add_theme_constant_override("separation", 3)
+		rh.add_child(col_v)
+		var top_r := HBoxContainer.new()
+		top_r.add_theme_constant_override("separation", 8)
+		col_v.add_child(top_r)
+		var ttl_lbl := _label(String(t.title), 15, Color("#ffe082") if got else Color("#d2dceb"))
+		ttl_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		top_r.add_child(ttl_lbl)
+		if is_leg:
+			top_r.add_child(_label("LEGENDARY TITLE" if got else "LEGENDARY", 10, Color("#ffcf56") if got else Color("#8a74a8"), false))
+		var desc_l := _label(String(t.desc), 11, Color("#d4dfee") if got else Color("#8898b2"), false)
+		desc_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col_v.add_child(desc_l)
+
+		var bot_r := HBoxContainer.new()
+		bot_r.add_theme_constant_override("separation", 8)
+		col_v.add_child(bot_r)
+		var bar_bg := ColorRect.new()
+		bar_bg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bar_bg.custom_minimum_size = Vector2(0, 6)
+		bar_bg.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		bar_bg.color = Color(0.14, 0.17, 0.26, 1.0)
+		bot_r.add_child(bar_bg)
+		var bar_f := ColorRect.new()
+		bar_f.color = Color("#ffd54f") if (got and is_leg) else (Color("#69f0ae") if got else Color("#5294e2"))
+		bar_f.anchor_left = 0.0
+		bar_f.anchor_top = 0.0
+		bar_f.anchor_bottom = 1.0
+		bar_f.anchor_right = 1.0 if got else clampf(float(shown_cur) / float(need), 0.0, 1.0)
+		bar_bg.add_child(bar_f)
+		bot_r.add_child(_label("★ UNLOCKED" if got else "%d / %d" % [shown_cur, need], 11, Color("#ffd54f") if (got and is_leg) else (Color("#69f0ae") if got else Color("#9ab0cc")), false))
 
 
 ## Pokemon Unbound / Infinite Fusion style Area DexNav — shows wild species native to the current route/map!
@@ -5502,9 +5816,9 @@ var box_type := "All"
 var box_release := -1                     # uid asked to release once (asks twice)
 
 
-## The Box: team on the left, stored critters in the middle (search + type filter), details and actions on the right.
-## Open it from the pause menu or a campfire. Saves when you close it.
-func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
+## The Box: Infinite Fusion 2 / Obsidian-Teal Storage System — team on the left, stored critters in the middle (search + type filter), live animated inspector and actions on the right.
+## Open it from the pause menu, Party screen, or a campfire. Saves when you close it.
+func _box_menu(note := "", note_col := Color("#69f0ae")) -> void:
 	var tmax := int(Rpg.CAP.party.team_max)
 	var lst: Array = gs.team if box_sel.src == "team" else gs.box
 	if lst.is_empty():
@@ -5519,30 +5833,30 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	root.set_meta("save_on_esc", true)
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
-	var reopen := func(msg := "", col := Color("#1c6e58")):
+	var reopen := func(msg := "", col := Color("#69f0ae")):
 		if is_instance_valid(root):
 			root.queue_free()
 		_box_menu(msg, col)
 
-	# Classic Bill's PC Sky-Blue Backdrop
+	# Deep Obsidian-Teal Backdrop
 	var bg := ColorRect.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color("#2a5e8c")
+	bg.color = Color(0.035, 0.052, 0.082, 0.98)
 	root.add_child(bg)
-	for sy in range(0, 720, 24):
+	for sy in range(0, 720, 28):
 		var stripe := ColorRect.new()
 		stripe.position = Vector2(0, sy)
 		stripe.size = Vector2(1280, 10)
-		stripe.color = Color(1.0, 1.0, 1.0, 0.04)
+		stripe.color = Color(0.28, 0.72, 0.85, 0.025)
 		stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(stripe)
 
 	# Top PC Storage System Bar
 	var topbar := PanelContainer.new()
 	var tsb := StyleBoxFlat.new()
-	tsb.bg_color = Color("#1b3f62")
-	tsb.border_color = Color("#7ec4f4")
-	tsb.border_width_bottom = 3
+	tsb.bg_color = Color(0.055, 0.078, 0.125, 0.98)
+	tsb.border_color = Color("#48c6d8")
+	tsb.border_width_bottom = 2
 	tsb.content_margin_left = 20
 	tsb.content_margin_right = 20
 	tsb.content_margin_top = 8
@@ -5554,15 +5868,19 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
 	topbar.add_child(head)
-	var t := _label("▦  POKéMON STORAGE SYSTEM  ·  PC BOX", 20, Color("#ffffff"))
+	var t := _label("▦  AMBER STORAGE SYSTEM  ·  PC BOX", 20, Color("#ffd86b"))
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
-	head.add_child(_label("Party %d/%d  ·  Stored %d" % [gs.team.size(), tmax, gs.box.size()], 13, Color("#c8e8ff"), false))
+	head.add_child(_label("Party %d/%d   ·   Stored %d" % [gs.team.size(), tmax, gs.box.size()], 13, Color("#9ad8e8"), false))
+	_button("⚡ Party UI", head, func():
+		root.queue_free()
+		gs.save()
+		_team_menu())
 	_button("Save & Close [Esc]", head, func():
 		root.queue_free()
 		gs.save()
 		toast("Saved.")
-		busy = false)
+		busy = false, true)
 
 	var cols := HBoxContainer.new()
 	cols.position = Vector2(20, 70)
@@ -5570,50 +5888,50 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	cols.add_theme_constant_override("separation", 14)
 	root.add_child(cols)
 
-	# --- Left Panel: Teal Party Tray
+	# --- Left Panel: Obsidian-Teal Party Dock
 	var pt_panel := PanelContainer.new()
 	var ptsb := StyleBoxFlat.new()
-	ptsb.bg_color = Color("#246874")
-	ptsb.border_color = Color("#88d4dc")
-	ptsb.set_border_width_all(3)
+	ptsb.bg_color = Color(0.055, 0.088, 0.115, 0.96)
+	ptsb.border_color = Color("#48c6d8")
+	ptsb.set_border_width_all(2)
 	ptsb.set_corner_radius_all(12)
 	ptsb.set_content_margin_all(10)
 	pt_panel.add_theme_stylebox_override("panel", ptsb)
-	pt_panel.custom_minimum_size = Vector2(280, 0)
+	pt_panel.custom_minimum_size = Vector2(284, 0)
 	cols.add_child(pt_panel)
 	var ct := VBoxContainer.new()
 	ct.add_theme_constant_override("separation", 6)
 	pt_panel.add_child(ct)
-	ct.add_child(_label("PARTY  %d / %d%s" % [gs.team.size(), tmax, "  · click to swap" if box_swap >= 0 else ""], 14, Color("#ffe878"), false))
+	ct.add_child(_label("ACTIVE PARTY  %d / %d%s" % [gs.team.size(), tmax, "  · click to swap" if box_swap >= 0 else ""], 13, Color("#ffd86b"), false))
 	for i in gs.team.size():
 		var c: Critter = gs.team[i]
 		var on: bool = box_sel.src == "team" and box_sel.i == i
-		var b := _critter_card(c, "%s%s" % ["  [LEAD]" if i == 0 else "", "  ⇄" if box_swap >= 0 else ""], on, Color("#ffd54f") if box_swap >= 0 else Color("#ffe066"), Vector2(254, 62))
+		var b := _critter_card(c, "%s%s" % ["  ★" if i == 0 else "", "  ⇄" if box_swap >= 0 else ""], on, Color("#ffd54f") if (box_swap >= 0 or i == 0) else Color("#48c6d8"), Vector2(258, 66))
 		b.pressed.connect(func():
 			Sfx.play("click")
 			if box_swap >= 0:
 				var inc: Critter = gs.box[box_swap]
 				if c.cur_hp > 0 and inc.cur_hp <= 0 and conscious <= 1:
 					box_swap = -1
-					reopen.call("You need at least one Pokémon that can still fight on your team.", Color("#c63434"))
+					reopen.call("You need at least one Pokémon that can still fight on your team.", Color("#ff7b7b"))
 					return
 				gs.team[i] = inc
 				gs.box[box_swap] = c
 				box_swap = -1
 				box_sel = {"src": "team", "i": i}
-				reopen.call("%s joined the party; %s went to the Box." % [inc.display_name(), c.display_name()], Color("#1c6e58"))
+				reopen.call("%s joined the party; %s went to the Box." % [inc.display_name(), c.display_name()], Color("#69f0ae"))
 				return
 			box_sel = {"src": "team", "i": i}
 			box_release = -1
 			reopen.call())
 		ct.add_child(b)
 
-	# --- Middle Panel: Classic Meadow Wallpaper Box Grid
+	# --- Middle Panel: Frosted Obsidian Box Grid
 	var bx_panel := PanelContainer.new()
 	var bxsb := StyleBoxFlat.new()
-	bxsb.bg_color = Color("#cbe8b6")
-	bxsb.border_color = Color("#4a7e3e")
-	bxsb.set_border_width_all(3)
+	bxsb.bg_color = Color(0.055, 0.068, 0.105, 0.96)
+	bxsb.border_color = Color("#344868")
+	bxsb.set_border_width_all(2)
 	bxsb.set_corner_radius_all(12)
 	bxsb.set_content_margin_all(12)
 	bx_panel.add_theme_stylebox_override("panel", bxsb)
@@ -5624,14 +5942,14 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	bx_panel.add_child(cb)
 	var box_hdr := PanelContainer.new()
 	var bhsb := StyleBoxFlat.new()
-	bhsb.bg_color = Color("#4a8440")
-	bhsb.border_color = Color("#2f5a28")
-	bhsb.set_border_width_all(2)
+	bhsb.bg_color = Color(0.09, 0.13, 0.19, 0.96)
+	bhsb.border_color = Color("#d8a642")
+	bhsb.set_border_width_all(1)
 	bhsb.set_corner_radius_all(8)
-	bhsb.set_content_margin_all(6)
+	bhsb.set_content_margin_all(7)
 	box_hdr.add_theme_stylebox_override("panel", bhsb)
 	cb.add_child(box_hdr)
-	var bh_lbl := _label("◀     BOX 1 : MEADOW WALLPAPER     ▶", 15, Color("#ffffff"))
+	var bh_lbl := _label("◈   BOX 1  ·  AMBER SANCTUARY   ◈", 14, Color("#ffe082"))
 	bh_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box_hdr.add_child(bh_lbl)
 	var fr := HBoxContainer.new()
@@ -5677,7 +5995,7 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 			continue
 		shown += 1
 		var on: bool = box_sel.src == "box" and box_sel.i == i
-		var b := _critter_card(c, "", on or box_swap == i, Color("#e8a020") if box_swap == i else Color("#2878b8"), Vector2(132, 60))
+		var b := _critter_card(c, "", on or box_swap == i, Color("#ffd54f") if box_swap == i else Color("#48c6d8"), Vector2(132, 62))
 		b.pressed.connect(func():
 			Sfx.play("click")
 			box_swap = -1
@@ -5685,29 +6003,32 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 			box_sel = {"src": "box", "i": i}
 			reopen.call())
 		grid.add_child(b)
-	cb.add_child(_label("Showing %d of %d stored Pokémon" % [shown, gs.box.size()] if gs.box.size() > 0 else "This PC Box is empty. Pokémon caught with a full party are stored here.", 12, Color("#244820"), false))
+	cb.add_child(_label("Showing %d of %d stored Pokémon" % [shown, gs.box.size()] if gs.box.size() > 0 else "This PC Box is empty. Pokémon caught with a full party are stored here.", 12, Color("#8aa4c4"), false))
 
-	# --- Right Panel: Bright Ivory Pokémon PC Inspector
+	# --- Right Panel: Dark-Glass Live Pokémon Inspector
 	var det := PanelContainer.new()
 	var dsb := StyleBoxFlat.new()
-	dsb.bg_color = Color("#f8f7f0")
-	dsb.border_color = Color("#244668")
-	dsb.set_border_width_all(3)
+	dsb.bg_color = Color(0.06, 0.075, 0.118, 0.97)
+	dsb.border_color = Color("#e0ad48")
+	dsb.set_border_width_all(2)
 	dsb.set_corner_radius_all(12)
 	dsb.set_content_margin_all(14)
 	det.add_theme_stylebox_override("panel", dsb)
-	det.custom_minimum_size = Vector2(348, 0)
+	det.custom_minimum_size = Vector2(354, 0)
 	cols.add_child(det)
 	var dv := VBoxContainer.new()
 	dv.add_theme_constant_override("separation", 7)
 	det.add_child(dv)
 	if sel == null:
-		dv.add_child(_label("Select a Pokémon to inspect.", 15, Color("#56687e"), false))
+		dv.add_child(_label("Select a Pokémon to inspect.", 15, Color("#8aa4c4"), false))
 		return
+	var type_col := Data.type_color(sel.types[0])
 	var hdr_p := PanelContainer.new()
 	var hpsb := StyleBoxFlat.new()
-	hpsb.bg_color = Data.type_color(sel.types[0]).darkened(0.2)
-	hpsb.set_corner_radius_all(8)
+	hpsb.bg_color = type_col.darkened(0.55)
+	hpsb.border_color = type_col.lightened(0.15)
+	hpsb.set_border_width_all(1)
+	hpsb.set_corner_radius_all(10)
 	hpsb.set_content_margin_all(8)
 	hdr_p.add_theme_stylebox_override("panel", hpsb)
 	dv.add_child(hdr_p)
@@ -5716,39 +6037,69 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 	hdr_p.add_child(top)
 	var spr_bg := PanelContainer.new()
 	var sbsb := StyleBoxFlat.new()
-	sbsb.bg_color = Color("#eef6fc")
+	sbsb.bg_color = Color(0.06, 0.075, 0.12, 0.85)
+	sbsb.border_color = Color("#ffd86b") if sel.shiny else type_col
+	sbsb.set_border_width_all(1)
 	sbsb.set_corner_radius_all(8)
 	spr_bg.add_theme_stylebox_override("panel", sbsb)
-	spr_bg.custom_minimum_size = Vector2(76, 76)
+	spr_bg.custom_minimum_size = Vector2(78, 78)
 	top.add_child(spr_bg)
-	var tr := TextureRect.new()
-	tr.texture = _frame_tex(Data.sprite_key(sel), Data.variant_of(sel))
-	tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var tr := _title_anim(Data.sprite_key(sel), Data.variant_of(sel), Vector2(70, 70))
 	spr_bg.add_child(tr)
 	var nv := VBoxContainer.new()
 	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nv.alignment = BoxContainer.ALIGNMENT_CENTER
+	nv.add_theme_constant_override("separation", 2)
 	top.add_child(nv)
-	nv.add_child(_label("%s  Lv.%d" % [sel.display_name(), sel.level], 18, Color.WHITE))
-	nv.add_child(_label("[%s] %s · %s" % ["PARTY" if box_sel.src == "team" else "BOX", DB.DEFS[sel.id].name, "/".join(sel.types)], 12, Color("#eef6ff"), false))
+	nv.add_child(_label("%s%s  Lv.%d" % ["✦ " if sel.shiny else "", sel.display_name(), sel.level], 17, Color("#ffe082") if sel.shiny else Color.WHITE))
+	nv.add_child(_label("[%s] %s" % ["PARTY" if box_sel.src == "team" else "BOX", DB.DEFS[sel.id].name], 11, Color("#c8ddf4"), false))
+	var type_row := HBoxContainer.new()
+	type_row.add_theme_constant_override("separation", 5)
+	nv.add_child(type_row)
+	for ty in sel.types:
+		var pill := _label(" %s " % String(ty).to_upper(), 10, Color.WHITE, false)
+		var psb := StyleBoxFlat.new()
+		psb.bg_color = Data.type_color(String(ty)).darkened(0.12)
+		psb.set_corner_radius_all(4)
+		psb.content_margin_left = 5
+		psb.content_margin_right = 5
+		pill.add_theme_stylebox_override("normal", psb)
+		type_row.add_child(pill)
 	var f := float(sel.cur_hp) / float(maxi(1, sel.hp))
-	dv.add_child(_label("HP  %d / %d" % [sel.cur_hp, sel.hp], 13, Color("#1e2c3a"), false))
-	dv.add_child(_bar(f, Color("#2ecc71") if f > 0.5 else (Color("#e8b824") if f > 0.22 else Color("#e04444")), 12))
+	dv.add_child(_label("HP  %d / %d" % [sel.cur_hp, sel.hp], 12, Color("#d8e6f8"), false))
+	dv.add_child(_bar(f, Color("#4ce088") if f > 0.5 else (Color("#f0c038") if f > 0.22 else Color("#ff5c5c")), 10))
 	var need := Rpg.xp_to_next(sel.level, sel.id)
-	dv.add_child(_label("EXP  %d / %d" % [sel.xp, need], 12, Color("#28648c"), false))
-	dv.add_child(_bar(float(sel.xp) / float(maxi(1, need)), Color("#38a8e8"), 8))
-	dv.add_child(_label("Attack: %d   ·   Bond: %d" % [sel.atk, sel.bond], 13, Color("#283848"), false))
+	dv.add_child(_label("EXP  %d / %d   ·   Bond %d" % [sel.xp, need, sel.bond], 11, Color("#7ec8f4"), false))
+	dv.add_child(_bar(float(sel.xp) / float(maxi(1, need)), Color("#38a8e8"), 7))
+	# Compact 6-Stat Readout Grid
+	var st6: Dictionary = sel.stats6()
+	var sg := GridContainer.new()
+	sg.columns = 3
+	sg.add_theme_constant_override("h_separation", 6)
+	sg.add_theme_constant_override("v_separation", 4)
+	dv.add_child(sg)
+	for sd in [["HP", st6.hp, Color("#56e088")], ["ATK", st6.atk, Color("#ff8a65")], ["DEF", st6.def, Color("#ffd54f")], ["SpA", st6.spa, Color("#64b5f6")], ["SpD", st6.spd, Color("#ba68c8")], ["SPE", st6.spe, Color("#4dd0e1")]]:
+		var sl := _label(" %s %d " % [sd[0], int(sd[1])], 11, sd[2], false)
+		var ssb := StyleBoxFlat.new()
+		ssb.bg_color = Color(0.09, 0.11, 0.17, 0.95)
+		ssb.border_color = Color(0.2, 0.25, 0.36, 0.8)
+		ssb.set_border_width_all(1)
+		ssb.set_corner_radius_all(5)
+		ssb.content_margin_top = 2
+		ssb.content_margin_bottom = 2
+		sl.add_theme_stylebox_override("normal", ssb)
+		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sg.add_child(sl)
 	var mg := GridContainer.new()
 	mg.columns = 2
 	mg.add_theme_constant_override("h_separation", 6)
 	mg.add_theme_constant_override("v_separation", 5)
 	dv.add_child(mg)
 	for mid in [DB.TYPES[sel.type].basic] + sel.moves:
-		var ml := _label(" %s " % DB.MOVES[mid].name, 12, Color("#1e2a38"), false)
+		var ml := _label(" %s " % DB.MOVES[mid].name, 11, Color("#e8f0fc"), false)
 		var ms := StyleBoxFlat.new()
-		ms.bg_color = Color("#ffffff")
+		ms.bg_color = Color(0.10, 0.125, 0.19, 0.96)
 		ms.border_color = Data.type_color(String(DB.MOVES[mid].get("type", sel.type)))
 		ms.set_border_width_all(1)
 		ms.border_width_left = 4
@@ -5760,9 +6111,9 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 		ml.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		mg.add_child(ml)
 	if note != "":
-		var nl := _label(note, 13, note_col, false)
+		var nl := _label(note, 12, note_col, false)
 		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		nl.custom_minimum_size = Vector2(310, 0)
+		nl.custom_minimum_size = Vector2(316, 0)
 		dv.add_child(nl)
 	var i: int = box_sel.i
 	if box_sel.src == "team":
@@ -5776,29 +6127,29 @@ func _box_menu(note := "", note_col := Color("#1c6e58")) -> void:
 			gs.team.remove_at(i)
 			gs.team.insert(0, sel)
 			box_sel = {"src": "team", "i": 0}
-			reopen.call("%s now walks with you!" % sel.display_name(), Color("#1c6e58")))
+			reopen.call("%s now walks with you!" % sel.display_name(), Color("#69f0ae")))
 		ld.disabled = i == 0 or sel.cur_hp <= 0
 	else:
 		var full := gs.team.size() >= tmax
 		_button("Swap with a Party Pokémon..." if full else "Withdraw to Party", dv, func():
 			if full:
 				box_swap = i
-				reopen.call("Party full: click a party Pokémon on the left to swap with %s." % sel.display_name(), Color("#a86414"))
+				reopen.call("Party full: click a party Pokémon on the left to swap with %s." % sel.display_name(), Color("#ffd54f"))
 				return
 			gs.box.remove_at(i)
 			gs.team.append(sel)
 			box_sel = {"src": "team", "i": gs.team.size() - 1}
-			reopen.call("%s joined your party!" % sel.display_name(), Color("#1c6e58")), true)
+			reopen.call("%s joined your party!" % sel.display_name(), Color("#69f0ae")), true)
 	var asking: bool = box_release == sel.uid
 	var rel := _button("Confirm Release" if asking else "Release Pokémon", dv, func():
 		if box_release != sel.uid:
 			box_release = sel.uid
-			reopen.call("Release %s into the wild? It can't be undone. Press Confirm Release." % sel.display_name(), Color("#c63434"))
+			reopen.call("Release %s into the wild? It can't be undone. Press Confirm Release." % sel.display_name(), Color("#ff7b7b"))
 			return
 		box_release = -1
 		(gs.team if box_sel.src == "team" else gs.box).remove_at(i)
 		box_sel.i = maxi(0, i - 1)
-		reopen.call("%s went back to the wild. Bye!" % sel.display_name(), Color("#285888")))
+		reopen.call("%s went back to the wild. Bye!" % sel.display_name(), Color("#80d8ff")))
 	rel.disabled = sel.keep or (box_sel.src == "team" and (gs.team.size() <= 1 or (sel.cur_hp > 0 and conscious <= 1)))
 	if sel.keep:
 		rel.tooltip_text = "%s will never leave you." % sel.display_name()
@@ -6243,8 +6594,9 @@ func _bag_menu(pocket_override := -1) -> void:
 			first_row.grab_focus.call_deferred()
 
 
-## Classic Pokémon Infinite Fusion / Gen 4-5 Trainer Card with 8-Slot Badge Case & Party Preview.
+## Stylized Luxury Obsidian & Metallic-Tier Trainer Card with Legendary Title, Party Strip, and 8-Slot Badge Case.
 func _trainer_card_menu() -> void:
+	_trophy_check()
 	busy = true
 	var root := Control.new()
 	root.set_meta("box", true)
@@ -6254,45 +6606,52 @@ func _trainer_card_menu() -> void:
 
 	var nb := gs.badges.size()
 	var is_champ := bool(gs.flags.get("champion_beaten", false) or gs.flags.get("champion", false) or gs.flags.get("postgame", false))
-	var tier_name := "MASTER CARD ★" if is_champ else ("GOLD CARD" if nb >= 8 else ("SILVER CARD" if nb >= 4 else "BRONZE CARD"))
-	var card_bg := Color("#232734") if is_champ else (Color("#d4a438") if nb >= 8 else (Color("#7088a4") if nb >= 4 else Color("#346898")))
-	var card_border := Color("#ffd86b") if is_champ else (Color("#fff0a8") if nb >= 8 else (Color("#dce8f6") if nb >= 4 else Color("#8cc4f0")))
-	var inner_bg := Color("#1c202c") if is_champ else Color("#f8f6ee")
-	var txt_main := Color("#f6f2e4") if is_champ else Color("#1e2a3c")
-	var txt_sub := Color("#b8c4da") if is_champ else Color("#4a5c74")
+	var tier_name := "MASTER CARD ★" if is_champ else ("GOLD CARD" if nb >= 8 else ("SILVER CARD" if nb >= 4 else "AMBER TRAINER CARD"))
+	var card_border := Color("#ffd86b") if is_champ else (Color("#f0be4a") if nb >= 8 else (Color("#c8d8ec") if nb >= 4 else Color("#d69a4a")))
+	var card_rim := Color(0.18, 0.14, 0.06, 0.98) if is_champ else (Color(0.15, 0.12, 0.06, 0.98) if nb >= 8 else (Color(0.09, 0.12, 0.17, 0.98) if nb >= 4 else Color(0.08, 0.09, 0.14, 0.98)))
 
+	# Determine highest earned Legendary Title (if any)
+	var earned_title := "Kindle Isles Champion" if is_champ else "Amber Epoch Trainer"
+	var tlist: Array = DB._read("res://data/trophies.json").list
+	for t in tlist:
+		if String(t.get("category", "")) == "legendary" and gs.trophies.has(t.id):
+			earned_title = String(t.title)
+
+	# Deep Obsidian Backdrop with subtle metallic sheen
 	var bg := ColorRect.new()
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color("#1e3852")
+	bg.color = Color(0.032, 0.04, 0.068, 0.97)
 	root.add_child(bg)
-	for sy in range(0, 720, 24):
+	for sy in range(0, 720, 26):
 		var st := ColorRect.new()
 		st.position = Vector2(0, sy)
 		st.size = Vector2(1280, 10)
-		st.color = Color(1.0, 1.0, 1.0, 0.04)
+		st.color = Color(card_border.r, card_border.g, card_border.b, 0.03)
 		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(st)
 
+	# Outer Metallic Card Frame
 	var card := PanelContainer.new()
 	var csb := StyleBoxFlat.new()
-	csb.bg_color = card_bg
+	csb.bg_color = card_rim
 	csb.border_color = card_border
-	csb.set_border_width_all(4)
-	csb.set_corner_radius_all(18)
-	csb.set_content_margin_all(14)
-	csb.shadow_color = Color(0, 0, 0, 0.5)
-	csb.shadow_size = 24
+	csb.set_border_width_all(3)
+	csb.set_corner_radius_all(20)
+	csb.set_content_margin_all(12)
+	csb.shadow_color = Color(0, 0, 0, 0.65)
+	csb.shadow_size = 28
 	card.add_theme_stylebox_override("panel", csb)
-	card.position = Vector2(140, 48)
-	card.size = Vector2(1000, 624)
+	card.position = Vector2(110, 34)
+	card.size = Vector2(1060, 652)
 	root.add_child(card)
 
+	# Inner Frosted Glass Surface
 	var inner := PanelContainer.new()
 	var isb := StyleBoxFlat.new()
-	isb.bg_color = inner_bg
-	isb.border_color = card_border
-	isb.set_border_width_all(2)
-	isb.set_corner_radius_all(12)
+	isb.bg_color = Color(0.058, 0.07, 0.112, 0.97)
+	isb.border_color = Color(card_border.r, card_border.g, card_border.b, 0.45)
+	isb.set_border_width_all(1)
+	isb.set_corner_radius_all(14)
 	isb.set_content_margin_all(18)
 	inner.add_theme_stylebox_override("panel", isb)
 	card.add_child(inner)
@@ -6303,18 +6662,25 @@ func _trainer_card_menu() -> void:
 
 	# Header Row
 	var hdr := HBoxContainer.new()
+	hdr.add_theme_constant_override("separation", 12)
 	v.add_child(hdr)
 	var id_no := posmod(String(gs.player_name + "_" + gs.look).hash(), 65535)
-	var ttl := _label("TRAINER CARD   ·   %s   ·   IDNo. %05d" % [tier_name, id_no], 22, Color("#ffd86b") if is_champ else Color("#244c78"))
-	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hdr.add_child(ttl)
+	var hdr_v := VBoxContainer.new()
+	hdr_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr_v.add_theme_constant_override("separation", 2)
+	hdr.add_child(hdr_v)
+	hdr_v.add_child(_label("◈  %s   ·   IDNo. %05d" % [tier_name, id_no], 22, card_border))
+	hdr_v.add_child(_label("★  TITLE: %s" % earned_title.to_upper(), 12, Color("#69f0ae") if earned_title != "Amber Epoch Trainer" else Color("#9ab4d4"), false))
+	_button("🏆 Achievements", hdr, func():
+		root.queue_free()
+		_achievements_menu())
 	_button("Close [Esc]", hdr, func():
 		root.queue_free()
-		busy = false)
+		busy = false, true)
 
-	# Middle Row: Trainer Stats on Left + Portrait on Right
+	# Middle Row: Sleek Stat Cards on Left + Framed Portrait on Right
 	var mid := HBoxContainer.new()
-	mid.add_theme_constant_override("separation", 20)
+	mid.add_theme_constant_override("separation", 18)
 	v.add_child(mid)
 	var stats_v := VBoxContainer.new()
 	stats_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -6322,20 +6688,21 @@ func _trainer_card_menu() -> void:
 	mid.add_child(stats_v)
 	var secs := int(gs.play_seconds)
 	var caught := gs.dex.values().filter(func(x): return x == "caught").size()
-	var tot_trophies: int = DB._read("res://data/trophies.json").list.size()
+	var tot_trophies: int = tlist.size()
 	var stat_rows := [
-		["NAME", gs.player_name],
-		["MONEY", "₽ %d" % gs.money],
-		["POKéDEX", "%d Caught  ·  %d Seen  ·  %d Fusions" % [caught, gs.dex.size(), gs.fusion_dex.size()]],
-		["PLAY TIME", "%d:%02d  ·  Level Cap Lv.%d" % [secs / 3600, (secs / 60) % 60, gs.level_cap()]],
-		["ACHIEVEMENTS", "%d / %d Unlocked  ·  Battle Tower Best: Floor %d" % [gs.trophies.size(), tot_trophies, _tower_best()]],
+		["TRAINER", gs.player_name, Color("#ffe082")],
+		["MONEY", "₽ %d" % gs.money, Color("#69f0ae")],
+		["POKéDEX", "%d Caught  ·  %d Seen  ·  %d Fusions" % [caught, gs.dex.size(), gs.fusion_dex.size()], Color("#80d8ff")],
+		["PLAY TIME", "%d:%02d  ·  Level Cap Lv.%d" % [secs / 3600, (secs / 60) % 60, gs.level_cap()], Color("#dce6f6")],
+		["ACHIEVEMENTS", "%d / %d Unlocked  ·  Strata Tower Best: Floor %d" % [gs.trophies.size(), tot_trophies, _tower_best()], Color("#ffd54f")],
 	]
 	for sr in stat_rows:
 		var rp := PanelContainer.new()
 		var rsb := StyleBoxFlat.new()
-		rsb.bg_color = Color("#282e3e") if is_champ else Color("#ffffff")
-		rsb.border_color = Color("#4a546e") if is_champ else Color("#d2dae4")
+		rsb.bg_color = Color(0.09, 0.11, 0.175, 0.96)
+		rsb.border_color = Color("#2c3852")
 		rsb.set_border_width_all(1)
+		rsb.border_width_left = 4
 		rsb.set_corner_radius_all(8)
 		rsb.content_margin_left = 12
 		rsb.content_margin_right = 12
@@ -6345,22 +6712,22 @@ func _trainer_card_menu() -> void:
 		stats_v.add_child(rp)
 		var rh := HBoxContainer.new()
 		rp.add_child(rh)
-		var kl := _label(sr[0], 13, txt_sub, false)
-		kl.custom_minimum_size = Vector2(140, 0)
+		var kl := _label(sr[0], 12, Color("#8aa4c4"), false)
+		kl.custom_minimum_size = Vector2(138, 0)
 		rh.add_child(kl)
-		var vl := _label(sr[1], 15, txt_main, false)
+		var vl := _label(sr[1], 14, sr[2], false)
 		vl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		rh.add_child(vl)
 
 	var pframe := PanelContainer.new()
 	var pfsb := StyleBoxFlat.new()
-	pfsb.bg_color = Color("#2a3448") if is_champ else Color("#dcecf8")
+	pfsb.bg_color = Color(0.085, 0.105, 0.165, 0.98)
 	pfsb.border_color = card_border
-	pfsb.set_border_width_all(3)
-	pfsb.set_corner_radius_all(12)
-	pfsb.set_content_margin_all(8)
+	pfsb.set_border_width_all(2)
+	pfsb.set_corner_radius_all(14)
+	pfsb.set_content_margin_all(10)
 	pframe.add_theme_stylebox_override("panel", pfsb)
-	pframe.custom_minimum_size = Vector2(190, 198)
+	pframe.custom_minimum_size = Vector2(196, 200)
 	mid.add_child(pframe)
 	var pt := TextureRect.new()
 	pt.texture = Data.portrait_tex(gs.look)
@@ -6369,25 +6736,27 @@ func _trainer_card_menu() -> void:
 	pt.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	pframe.add_child(pt)
 
-	# Current Party Strip
+	# Current Party Strip with HP Micro-Bars
 	var pstrip := HBoxContainer.new()
 	pstrip.add_theme_constant_override("separation", 8)
 	v.add_child(pstrip)
-	pstrip.add_child(_label("PARTY:", 13, txt_sub, false))
+	pstrip.add_child(_label("PARTY", 12, Color("#8aa4c4"), false))
 	for i in 6:
 		var slot := PanelContainer.new()
 		var ssb := StyleBoxFlat.new()
-		ssb.bg_color = Color("#282e3e") if is_champ else Color("#eef3fa")
-		ssb.border_color = Color("#586884") if is_champ else Color("#98b2cc")
-		ssb.set_border_width_all(1)
-		ssb.set_corner_radius_all(8)
+		ssb.bg_color = Color(0.09, 0.11, 0.175, 0.96) if i < gs.team.size() else Color(0.055, 0.068, 0.105, 0.8)
+		ssb.border_color = card_border if (i == 0 and i < gs.team.size()) else Color("#2e3c56")
+		ssb.set_border_width_all(2 if (i == 0 and i < gs.team.size()) else 1)
+		ssb.set_corner_radius_all(9)
+		ssb.set_content_margin_all(5)
 		slot.add_theme_stylebox_override("panel", ssb)
-		slot.custom_minimum_size = Vector2(130, 56)
+		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slot.custom_minimum_size = Vector2(0, 62)
 		pstrip.add_child(slot)
 		if i < gs.team.size():
 			var tc: Critter = gs.team[i]
 			var sh := HBoxContainer.new()
-			sh.add_theme_constant_override("separation", 4)
+			sh.add_theme_constant_override("separation", 5)
 			slot.add_child(sh)
 			var ti := TextureRect.new()
 			ti.texture = _frame_tex(Data.sprite_key(tc), Data.variant_of(tc))
@@ -6396,17 +6765,23 @@ func _trainer_card_menu() -> void:
 			ti.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			ti.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			sh.add_child(ti)
-			var tl := _label("%s\nLv.%d" % [tc.display_name().left(9), tc.level], 11, txt_main, false)
-			tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			sh.add_child(tl)
+			var sv := VBoxContainer.new()
+			sv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			sv.alignment = BoxContainer.ALIGNMENT_CENTER
+			sv.add_theme_constant_override("separation", 2)
+			sh.add_child(sv)
+			sv.add_child(_label(tc.display_name().left(9), 11, Color("#ffe082") if tc.shiny else Color("#eef4ff"), false))
+			sv.add_child(_label("Lv.%d" % tc.level, 10, Color("#8ec4e8"), false))
+			var hf := float(tc.cur_hp) / float(maxi(1, tc.hp))
+			sv.add_child(_bar(hf, Color("#4ce088") if hf > 0.5 else (Color("#f0c038") if hf > 0.22 else Color("#ff5c5c")), 4))
 		else:
-			var el := _label("—", 13, txt_sub, false)
+			var el := _label("—", 13, Color("#4c5a74"), false)
 			el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			el.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			slot.add_child(el)
 
 	# 8-Slot Kindle Isles Badge Case
-	v.add_child(_label("KINDLE ISLES BADGE CASE  (%d / 8)" % nb, 14, Color("#ffd86b") if is_champ else Color("#244c78"), false))
+	v.add_child(_label("KINDLE ISLES BADGE CASE   (%d / 8)" % nb, 13, card_border, false))
 	var bgrid := GridContainer.new()
 	bgrid.columns = 4
 	bgrid.add_theme_constant_override("h_separation", 10)
@@ -6427,8 +6802,8 @@ func _trainer_card_menu() -> void:
 		var bcol: Color = bdef[2]
 		var bp := PanelContainer.new()
 		var bsb := StyleBoxFlat.new()
-		bsb.bg_color = bcol.darkened(0.15) if earned else (Color("#242a38") if is_champ else Color("#e4e8ee"))
-		bsb.border_color = Color("#ffe878") if earned else (Color("#3e4658") if is_champ else Color("#bcc6d4"))
+		bsb.bg_color = bcol.darkened(0.45) if earned else Color(0.075, 0.09, 0.14, 0.9)
+		bsb.border_color = Color("#ffe878") if earned else Color("#28344c")
 		bsb.set_border_width_all(2 if earned else 1)
 		bsb.set_corner_radius_all(10)
 		bsb.set_content_margin_all(8)
@@ -6439,15 +6814,15 @@ func _trainer_card_menu() -> void:
 		var bh := HBoxContainer.new()
 		bh.add_theme_constant_override("separation", 10)
 		bp.add_child(bh)
-		var em := _label(bdef[3] if earned else "◇", 24, Color.WHITE if earned else Color("#8894a8"), false)
+		var em := _label(bdef[3] if earned else "◇", 24, Color.WHITE if earned else Color("#4c5a74"), false)
 		em.custom_minimum_size = Vector2(36, 0)
 		em.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		bh.add_child(em)
 		var bv := VBoxContainer.new()
 		bv.alignment = BoxContainer.ALIGNMENT_CENTER
 		bh.add_child(bv)
-		bv.add_child(_label(bdef[0] if earned else "Locked Badge", 14, Color.WHITE if earned else txt_sub, false))
-		bv.add_child(_label(bdef[1], 11, Color("#eef6ff") if earned else Color("#8894a8"), false))
+		bv.add_child(_label(bdef[0] if earned else "Locked Badge", 13, Color("#fff6d6") if earned else Color("#7c8ca8"), false))
+		bv.add_child(_label(bdef[1], 11, bcol.lightened(0.35) if earned else Color("#52607a"), false))
 
 
 ## Records: trophies (data/trophies.json) and every owned critter's career, sortable.

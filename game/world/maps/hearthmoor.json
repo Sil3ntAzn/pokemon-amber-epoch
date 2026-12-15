@@ -320,6 +320,17 @@
    ],
    "script": "professor_stop",
    "unless": "has_starter"
+  },
+  {
+   "rect": [
+    14,
+    1,
+    2,
+    1
+   ],
+   "script": "fisher_stop",
+   "if": "has_starter",
+   "unless": "got_old_rod"
   }
  ],
  "signs": [],

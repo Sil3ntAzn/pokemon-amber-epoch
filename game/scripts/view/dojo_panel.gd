@@ -36,6 +36,11 @@ var combo_lbl: Label
 var guard_lbl: Label
 var streak_lbl: Label
 var meter: Control
+var body_box: VBoxContainer
+var fold_btn: Button
+var folded := false
+var dragging := false
+var drag_offset := Vector2.ZERO
 
 
 func setup(s: BattleSim, a: Node) -> void:
@@ -43,40 +48,48 @@ func setup(s: BattleSim, a: Node) -> void:
 	adv = a
 	D = DB.COMBAT.dojo
 	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.06, 0.07, 0.1, 0.9)
-	st.border_color = Color("ff9e1b")
+	st.bg_color = Color(0.055, 0.068, 0.105, 0.88)
+	st.border_color = Color("#e8ad44")
 	st.set_border_width_all(2)
-	st.set_corner_radius_all(10)
-	st.set_content_margin_all(10)
+	st.set_corner_radius_all(11)
+	st.set_content_margin_all(9)
 	add_theme_stylebox_override("panel", st)
-	position = Vector2(1280 - 336, 150)
-	custom_minimum_size = Vector2(320, 0)
+	position = Vector2(478, 86)   # Top-center: never blocks your Pokémon or the target dummy!
+	custom_minimum_size = Vector2(324, 0)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	add_child(v)
 	var hdr := HBoxContainer.new()
+	hdr.mouse_default_cursor_shape = Control.CURSOR_MOVE
+	hdr.gui_input.connect(_on_hdr_input)
 	v.add_child(hdr)
-	var t := _lbl("TRAINING DOJO", 16, Color("ffd54f"))
+	var t := _lbl("⣿ TRAINING DOJO  (drag)", 14, Color("ffd54f"))
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.mouse_filter = Control.MOUSE_FILTER_PASS
 	hdr.add_child(t)
-	hdr.add_child(_btn("Leave", Color(0.3, 0.12, 0.14), func(): sim.fled = true))
+	fold_btn = _btn("▾ Hide", Color(0.14, 0.18, 0.28), _toggle_fold)
+	hdr.add_child(fold_btn)
+	hdr.add_child(_btn("Leave", Color(0.32, 0.12, 0.14), func(): sim.fled = true))
+	body_box = VBoxContainer.new()
+	body_box.add_theme_constant_override("separation", 6)
+	v.add_child(body_box)
 	var row := HBoxContainer.new()
-	v.add_child(row)
+	body_box.add_child(row)
 	for m in [["still", "Still [F1]"], ["repeat", "Repeat [F2]"], ["fight", "Fight [F3]"]]:
 		var b := _btn(m[1], Color(0.14, 0.16, 0.22), func(): set_mode(m[0]))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(b)
 		mode_btns[m[0]] = b
 	rep_box = HBoxContainer.new()
-	v.add_child(rep_box)
+	body_box.add_child(rep_box)
 	move_btn = _btn("", Color(0.14, 0.2, 0.26), _next_move)
 	move_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rep_box.add_child(move_btn)
 	int_btn = _btn("", Color(0.14, 0.2, 0.26), _next_interval)
 	rep_box.add_child(int_btn)
-	v.add_child(_btn("Reset HP and cooldowns [F5]", Color("244a34"), reset))
+	body_box.add_child(_btn("Reset HP and cooldowns [F5]", Color("244a34"), reset))
 	var tr := HBoxContainer.new()
-	v.add_child(tr)
+	body_box.add_child(tr)
 	zcd_btn = _btn("", Color(0.14, 0.16, 0.22), func():
 		sim.dojo_zero_cd = not sim.dojo_zero_cd
 		_labels())
@@ -87,14 +100,14 @@ func setup(s: BattleSim, a: Node) -> void:
 		_labels())
 	heal_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tr.add_child(heal_btn)
-	v.add_child(HSeparator.new())
+	body_box.add_child(HSeparator.new())
 	dps_lbl = _lbl("", 14, Color("ffe082"))
-	v.add_child(dps_lbl)
+	body_box.add_child(dps_lbl)
 	combo_lbl = _lbl("", 12, Color(0.84, 0.87, 0.92))
-	v.add_child(combo_lbl)
-	v.add_child(HSeparator.new())
+	body_box.add_child(combo_lbl)
+	body_box.add_child(HSeparator.new())
 	var gh := HBoxContainer.new()
-	v.add_child(gh)
+	body_box.add_child(gh)
 	var gt := _lbl("BRACE TIMING (%d ms)" % _window_ms(), 11, Color(0.65, 0.7, 0.78))
 	gt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gh.add_child(gt)
@@ -103,11 +116,11 @@ func setup(s: BattleSim, a: Node) -> void:
 	meter = Control.new()
 	meter.custom_minimum_size = Vector2(0, 18)
 	meter.draw.connect(_draw_meter)
-	v.add_child(meter)
+	body_box.add_child(meter)
 	guard_lbl = _lbl("Brace with G (or E) just before a hit lands.", 12, Color("80deea"))
 	guard_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	guard_lbl.custom_minimum_size = Vector2(300, 0)
-	v.add_child(guard_lbl)
+	body_box.add_child(guard_lbl)
 	var dm := _dummy()
 	if dm:
 		for k in ["basic", "coverage", "signature"]:
@@ -115,6 +128,29 @@ func setup(s: BattleSim, a: Node) -> void:
 			if not mv.is_empty() and not mv in moves:
 				moves.append(mv)
 	set_mode("still")
+
+
+func _toggle_fold() -> void:
+	folded = not folded
+	body_box.visible = not folded
+	fold_btn.text = "▸ Show" if folded else "▾ Hide"
+	reset_size()
+
+
+func _on_hdr_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+		if e.pressed:
+			dragging = true
+			drag_offset = get_global_mouse_position() - global_position
+		else:
+			dragging = false
+		accept_event()
+	elif e is InputEventMouseMotion and dragging:
+		var target := get_global_mouse_position() - drag_offset
+		var max_x := maxf(8.0, 1272.0 - size.x)
+		var max_y := maxf(8.0, 640.0 - size.y)
+		position = Vector2(clampf(target.x, 8.0, max_x), clampf(target.y, 8.0, max_y))
+		accept_event()
 
 
 func _window_ms() -> int:
