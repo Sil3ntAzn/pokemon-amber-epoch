@@ -916,11 +916,12 @@ func _arrived() -> void:
 			locked = true
 			trigger.emit(tr.script)
 			return
-	# trainers' line of sight
+	# trainers' line of sight (classic Pokémon: full corridor span + elbow-bump detection)
 	for n in npcs:
-		if n.get("trainer", false) and not n.defeated and not n.hidden:
+		if n.get("trainer", false) and not n.defeated and not n.hidden and int(n.get("sight", 0)) > 0:
 			var dv := _dir_vec(n.facing)
-			for k in range(1, int(n.sight) + 1):
+			var reach := maxi(5, int(n.sight))
+			for k in range(1, reach + 1):
 				var p: Vector2i = n.pos + dv * k
 				if blocked(p) and p != player:
 					break
@@ -929,6 +930,14 @@ func _arrived() -> void:
 					locked = true
 					trainer_spotted.emit(n)
 					return
+			# Also spot if player sneaks right next to the trainer's side (1 tile away, not directly behind)
+			var delta_p: Vector2i = player - n.pos
+			if absi(delta_p.x) + absi(delta_p.y) == 1 and delta_p != -dv:
+				n.facing = "down" if delta_p.y > 0 else ("up" if delta_p.y < 0 else ("right" if delta_p.x > 0 else "left"))
+				walking = false
+				locked = true
+				trainer_spotted.emit(n)
+				return
 	# Gym electric warp pads (Gym 4 Tobi's Geyserwind Hall)
 	if not _just_warped:
 		for gw in M.get("gym_warps", []):
