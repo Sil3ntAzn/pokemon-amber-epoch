@@ -2397,7 +2397,12 @@ func enter_map(mid: String, pos: Vector2i, facing: String) -> void:
 	world.wild_bump.connect(_on_wild)
 	world.grass_encounter.connect(_on_grass)
 	world.fish.connect(_on_fish)
-	world.shiny_seen.connect(func(w): if Vector2(w.pos).distance_to(Vector2(world.player)) < 12.0: Sfx.play("shiny_sparkle"))
+	world.shiny_seen.connect(func(ent):
+		if Vector2(ent.pos).distance_to(Vector2(world.player)) <= 12.0:
+			Sfx.play("shiny_sparkle", 2.0, 0.0)
+			var sid := String(ent.get("sprite", ent.get("id", "")))
+			var sname := String(DB.DEFS.get(sid, {}).get("name", ent.get("name", "Pokémon")))
+			toast("★ A Shiny %s is sparkling nearby!" % sname))
 	world.trainer_spotted.connect(_on_trainer_spotted)
 	world.menu_requested.connect(_menu)
 	world.step_done.connect(func(_p): _on_step())

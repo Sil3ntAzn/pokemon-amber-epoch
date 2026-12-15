@@ -439,7 +439,14 @@ func _spawn_wild(audible := true) -> void:
 	wilds.append(w)
 	_add_wild_rustle(p, 0.48, c.shiny)
 	if c.shiny:
-		shiny_seen.emit(w)
+		w["shiny_heard"] = false
+		w["shiny_ping_t"] = 4.5
+		w["shiny_burst_t"] = 0.90
+		if Vector2(p).distance_to(Vector2(player)) <= 11.5:
+			w["shiny_heard"] = true
+			if not battle_mode:
+				Sfx.play("shiny_sparkle", 2.0, 0.0)
+			shiny_seen.emit(w)
 	elif audible and not battle_mode and Vector2(p).distance_to(Vector2(player)) <= 9.0:
 		Sfx.play("cry_" + String(pick.id), -14.0)
 
@@ -598,6 +605,8 @@ func _process(delta: float) -> void:
 	for n in npcs:
 		if n.hidden:
 			continue
+		if bool(n.get("shiny", false)):
+			_tick_shiny_cue(n, n.pos, delta)
 		if not n.get("script_walk", false):
 			n.draw_pos = n.draw_pos.move_toward(Vector2(n.pos), delta * 3.8)
 		if int(n.get("wander", 0)) > 0 and not locked and n.draw_pos.distance_to(Vector2(n.pos)) < 0.02:
@@ -642,6 +651,8 @@ func _process(delta: float) -> void:
 	var to_remove := []
 	for w in wilds:
 		var is_sh := bool(w.critter.shiny)
+		if is_sh:
+			_tick_shiny_cue(w, w.pos, delta)
 		if bool(w.get("despawning", false)):
 			w.pop = maxf(0.0, float(w.get("pop", 1.0)) - delta * 2.8)
 			if float(w.pop) <= 0.02:
@@ -1520,11 +1531,7 @@ func _draw_char(sprite: String, f: String, feet: Vector2, moving: bool, frame :=
 			var face_x := -1.0 if f == "left" else 1.0
 			var bob := -absf(sin(t * 3.8 + feet.x * 0.05)) * 1.15
 			draw_set_transform(feet + Vector2(0, -1.0), 0.0, Vector2(1.0, 0.38))
-			if is_shiny:
-				var spulse := 0.55 + 0.45 * sin(t * 5.2)
-				draw_circle(Vector2.ZERO, clampf(want * 0.42, 7.5, 16.0), Color(1.0, 0.88, 0.30, 0.28 * spulse))
-				draw_arc(Vector2.ZERO, clampf(want * 0.42, 7.5, 16.0), 0, TAU, 24, Color(1.0, 0.92, 0.42, 0.82 * spulse), 1.8)
-			elif is_ha:
+			if is_ha:
 				var hpulse := 0.55 + 0.45 * sin(t * 4.4)
 				draw_circle(Vector2.ZERO, clampf(want * 0.40, 7.0, 15.0), Color(0.28, 0.92, 0.96, 0.24 * hpulse))
 				draw_arc(Vector2.ZERO, clampf(want * 0.40, 7.0, 15.0), 0, TAU, 24, Color(0.42, 0.96, 0.92, 0.78 * hpulse), 1.6)
@@ -1533,14 +1540,7 @@ func _draw_char(sprite: String, f: String, feet: Vector2, moving: bool, frame :=
 			draw_texture_rect_region(tex_p, Rect2(-cell / 2.0, -cell, cell, cell), Rect2(fi * cell, 0, cell, cell), tint)
 			draw_set_transform(Vector2.ZERO)
 			if is_shiny:
-				for i in 5:
-					var ph := fmod(t * 1.45 + i * 0.20, 1.0)
-					var sp := feet + Vector2(sin(i * 2.1 + t * 2.1) * 11.0, -4.0 - ph * 20.0)
-					var r := 4.4 * sin(ph * PI)
-					var col := Color(1.0, 0.95, 0.45, sin(ph * PI))
-					draw_line(sp - Vector2(r, 0), sp + Vector2(r, 0), col, 1.6)
-					draw_line(sp - Vector2(0, r), sp + Vector2(0, r), col, 1.6)
-					draw_circle(sp, r * 0.26, Color(1.0, 1.0, 1.0, sin(ph * PI)))
+				_draw_shiny_fx(feet, want, feet.x * 0.03, float(extra.get("shiny_burst_t", 0.0)))
 			elif is_ha:
 				for i in 4:
 					var ph := fmod(t * 1.15 + i * 0.25, 1.0)
@@ -1630,13 +1630,7 @@ func _draw_follower() -> void:
 	draw_set_transform(Vector2.ZERO)
 	_grass_over(Vector2i(p.round()))
 	if follow_shiny:
-		for i in 4:
-			var ph := fmod(t * 1.4 + i * 0.25, 1.0)
-			var sp := feet + Vector2(cos(t * 2.2 + i * 1.6) * 9.0, -4.0 - ph * 16.0)
-			var r := 4.0 * sin(ph * PI)
-			var col := Color(1.0, 0.95, 0.48, sin(ph * PI))
-			draw_line(sp - Vector2(r, 0), sp + Vector2(r, 0), col, 1.5)
-			draw_line(sp - Vector2(0, r), sp + Vector2(0, r), col, 1.5)
+		_draw_shiny_fx(feet, want, 1.7, 0.0)
 	if not f_emote.is_empty():
 		var et: float = f_emote.t
 		var a := clampf(1.0 - (et - 0.9) / 0.35, 0.0, 1.0)
@@ -1687,19 +1681,106 @@ func _draw_wild(w: Dictionary, p: Vector2) -> void:
 		var float_y := -sin(clampf(et, 0.0, 0.7) * 2.2) * 2.5 if ech == "zZ" else -minf(0.25, maxf(0.0, 0.75 - et)) * 10.0
 		var ep := feet + Vector2(0.0, -want - 7.5 + float_y)
 		_draw_emote_bubble(ep, ech, clampf(et / 0.18, 0.0, 1.0))
-	if w.critter.shiny:   # unmistakable shiny sparkle aura & golden 4-point star glints!
-		var pulse_w := 0.55 + 0.45 * sin(t * 5.5 + float(w.wt))
-		draw_set_transform(feet, 0.0, Vector2(1.0, 0.35))
-		draw_arc(Vector2.ZERO, clampf(want * 0.42, 7.0, 13.0), 0, TAU, 24, Color(1.0, 0.90, 0.35, 0.74 * pulse_w), 1.6)
-		draw_set_transform(Vector2.ZERO)
-		for i in 5:
-			var ph := fmod(t * 1.5 + i * 0.20 + float(w.wt), 1.0)
-			var sp := feet + Vector2(sin(i * 2.1 + t * 2.0 + float(w.wt)) * 9.5, -4.0 - ph * 16.0)
-			var r := 4.0 * sin(ph * PI)
-			var col := Color(1.0, 0.95, 0.48, sin(ph * PI))
-			draw_line(sp - Vector2(r, 0), sp + Vector2(r, 0), col, 1.5)
-			draw_line(sp - Vector2(0, r), sp + Vector2(0, r), col, 1.5)
-			draw_circle(sp, r * 0.25, Color(1, 1, 1, sin(ph * PI)))
+	if w.critter.shiny:   # Let's Go Pikachu/Eevee style overworld Shiny sparkle, orbiting stars & shine bursts!
+		_draw_shiny_fx(feet, want, float(w.wt), float(w.get("shiny_burst_t", 0.0)))
+
+
+## Let's Go Pikachu/Eevee style overworld Shiny sound cue:
+## Full-volume crystal chime + burst on first spotting, plus gentle periodic twinkle chimes while in view!
+func _tick_shiny_cue(ent: Dictionary, pos: Vector2i, delta: float) -> void:
+	if float(ent.get("shiny_burst_t", 0.0)) > 0.0:
+		ent["shiny_burst_t"] = maxf(0.0, float(ent["shiny_burst_t"]) - delta)
+	if locked or battle_mode:
+		return
+	var dist: float = Vector2(pos).distance_to(Vector2(player))
+	if dist <= 11.5:
+		if not bool(ent.get("shiny_heard", false)):
+			ent["shiny_heard"] = true
+			ent["shiny_burst_t"] = 0.90
+			ent["shiny_ping_t"] = 4.6
+			Sfx.play("shiny_sparkle", 2.0, 0.0)
+			shiny_seen.emit(ent)
+		elif dist <= 9.5:
+			var pt := float(ent.get("shiny_ping_t", 4.6)) - delta
+			if pt <= 0.0:
+				ent["shiny_ping_t"] = 4.6
+				ent["shiny_burst_t"] = 0.85
+				Sfx.play("shiny_sparkle", -5.5, 0.02)
+			else:
+				ent["shiny_ping_t"] = pt
+	elif dist > 18.0:
+		ent["shiny_heard"] = false
+
+
+## Crisp 4-point pixel-art diamond sparkle star (golden ray tips + radiant white core).
+func _draw_four_star(c: Vector2, r: float, col: Color, core_a := 1.0) -> void:
+	if r <= 0.35 or col.a <= 0.02:
+		return
+	var w_in := r * 0.28
+	var pts := PackedVector2Array([
+		c + Vector2(0.0, -r), c + Vector2(w_in, -w_in),
+		c + Vector2(r, 0.0), c + Vector2(w_in, w_in),
+		c + Vector2(0.0, r), c + Vector2(-w_in, w_in),
+		c + Vector2(-r, 0.0), c + Vector2(-w_in, -w_in),
+	])
+	draw_colored_polygon(pts, col)
+	var cr := r * 0.52
+	var cw := cr * 0.32
+	var core_pts := PackedVector2Array([
+		c + Vector2(0.0, -cr), c + Vector2(cw, -cw),
+		c + Vector2(cr, 0.0), c + Vector2(cw, cw),
+		c + Vector2(0.0, cr), c + Vector2(-cw, cw),
+		c + Vector2(-cr, 0.0), c + Vector2(-cw, -cw),
+	])
+	draw_colored_polygon(core_pts, Color(1.0, 1.0, 1.0, clampf(col.a * core_a, 0.0, 1.0)))
+
+
+## Pokémon Let's Go Pikachu/Eevee overworld Shiny sparkle & shine effect:
+## glowing golden aura + 6 orbiting 4-point diamond stars + periodic radiant starburst shine wave!
+func _draw_shiny_fx(feet: Vector2, want: float, seed_v: float, burst_t: float) -> void:
+	var pulse := 0.58 + 0.42 * sin(t * 5.2 + seed_v)
+	var center := feet + Vector2(0.0, -want * 0.48)
+	# 1. Warm pulsing golden ground aura (visible even through tall grass!)
+	draw_set_transform(feet + Vector2(0.0, -1.0), 0.0, Vector2(1.0, 0.36))
+	draw_circle(Vector2.ZERO, clampf(want * 0.46, 7.5, 14.5), Color(1.0, 0.90, 0.36, 0.22 * pulse))
+	draw_arc(Vector2.ZERO, clampf(want * 0.46, 7.5, 14.5), 0, TAU, 24, Color(1.0, 0.94, 0.46, 0.78 * pulse), 1.5)
+	draw_set_transform(Vector2.ZERO)
+	# 2. Continuous orbiting Let's Go 4-point diamond stars circling the Pokémon's body
+	var rx := clampf(want * 0.56, 8.5, 14.5)
+	var ry := clampf(want * 0.44, 6.5, 12.0)
+	for i in 6:
+		var ang := t * 2.1 + seed_v + float(i) * (TAU / 6.0)
+		var ph := fmod(t * 1.15 + float(i) * 0.17 + seed_v, 1.0)
+		var sx := cos(ang) * rx
+		var sy := sin(ang) * (ry * 0.45) - (ph - 0.5) * ry * 1.15
+		var twinkle := sin(ph * PI)
+		var sz_s := (2.4 + 2.6 * twinkle) * (0.78 + 0.22 * sin(ang))
+		var col := Color(1.0, 0.94, 0.42, twinkle * 0.96) if i % 2 == 0 else Color(1.0, 0.98, 0.74, twinkle * 0.92)
+		_draw_four_star(center + Vector2(sx, sy), sz_s, col, 1.0)
+	# 3. Periodic Let's Go radiant shine burst (every 2.4s OR full-power burst on sound cue!)
+	var auto_cyc := fmod(t + seed_v * 0.7, 2.4)
+	var bk := -1.0
+	var strong := false
+	if burst_t > 0.0:
+		bk = clampf(1.0 - burst_t / 0.90, 0.0, 1.0)
+		strong = true
+	elif auto_cyc < 0.72:
+		bk = auto_cyc / 0.72
+	if bk >= 0.0:
+		var env := sin(bk * PI)
+		var rad := lerpf(3.0, clampf(want * (1.05 if strong else 0.78), 13.0, 24.0), bk)
+		draw_arc(center, rad, 0, TAU, 24, Color(1.0, 0.96, 0.62, env * (0.85 if strong else 0.52)), 2.0 if strong else 1.4)
+		# Specular golden-white shine cross gleaming right over the Pokémon!
+		if bk < 0.55:
+			var gleam_a := sin((bk / 0.55) * PI) * (0.95 if strong else 0.65)
+			_draw_four_star(center + Vector2(-want * 0.16, -want * 0.18), (6.5 if strong else 4.8) * gleam_a, Color(1.0, 0.98, 0.76, gleam_a), 1.0)
+		# 6 radial starburst diamond stars popping outward like Let's Go!
+		for j in 6:
+			var a2 := float(j) * (TAU / 6.0) + (0.35 if strong else 0.0) + bk * 0.45
+			var dist_s := lerpf(3.0, rad * 1.12, bk)
+			var bp := center + Vector2(cos(a2) * dist_s, sin(a2) * dist_s * 0.82)
+			var sr := (5.2 if strong else 3.6) * env
+			_draw_four_star(bp, sr, Color(1.0, 0.92, 0.36, env * 0.98), 1.0)
 
 
 ## Classic Gen 4/5 / Essentials white pixel-art speech-bubble emote (!, ?, ♪, zZ, ~).
