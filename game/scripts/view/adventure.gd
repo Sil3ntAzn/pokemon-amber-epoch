@@ -3358,28 +3358,35 @@ func _region_map_menu(fly_mode := false) -> void:
 		{"name": "WORLDHEARTH CALDERA", "col": Color("#5c4448"), "rim": Color("#c86840"), "pts": PackedVector2Array([Vector2(422, 34), Vector2(632, 34), Vector2(668, 126), Vector2(592, 168), Vector2(436, 156), Vector2(398, 92)])},
 	]
 	var nodes := [
-		{"id": "hearthmoor", "name": "Fernhollow", "kind": "town", "pos": Vector2(112, 484), "badge": "", "desc": "Peaceful starting village. Home to Aunt Wren, Prof. Von Valencius's Lab, and the Pond Fisher."},
-		{"id": "route1", "name": "Route 1 · Meadow Ring", "kind": "gym", "pos": Vector2(146, 434), "badge": "Sprout Badge", "leader": "Camper Ezra (Grass)", "desc": "Sunlit Cycad Trail leading north to the Meadow Ring."},
-		{"id": "cinderreach", "name": "Ashcradle", "kind": "gym", "pos": Vector2(228, 444), "badge": "Ember Badge", "leader": "Warden Bram (Fire)", "desc": "Volcanic foothill town built around the fiery Ember Ring Gym."},
-		{"id": "lanternmire", "name": "Bogstilt", "kind": "gym", "pos": Vector2(146, 260), "badge": "Lantern Badge", "leader": "Warden Lys (Ghost)", "desc": "Mist-wrapped stilt village above the glowing Lantern Hall."},
-		{"id": "lantern_ruins", "name": "Sunken Mirestones", "kind": "poi", "pos": Vector2(102, 224), "badge": "", "desc": "Ancient mossy monoliths steeped in spectral resonance."},
-		{"id": "voltspire", "name": "Sparkcrag", "kind": "gym", "pos": Vector2(404, 286), "badge": "Turbine Badge", "leader": "Warden Tobi (Electric)", "desc": "Bustling wind-turbine city with the Fossil Museum, Strata Tower & Turbine Hall."},
-		{"id": "lightning_grove", "name": "Fulgerite Woods", "kind": "poi", "pos": Vector2(466, 244), "badge": "", "desc": "Storm-charged forest crackling with Electric Pokémon."},
-		{"id": "sandhollow", "name": "Ochrebasin", "kind": "gym", "pos": Vector2(664, 276), "badge": "Dynasty Badge", "leader": "Warden Mika (Rock)", "desc": "Sun-baked oasis city guarding the Sandstone Desert Palace."},
-		{"id": "wyrmrest", "name": "Drakeperch", "kind": "gym", "pos": Vector2(638, 464), "badge": "Wyrm Badge", "leader": "Warden Odessa (Dragon)", "desc": "Highland dragon sanctuary home to the ancient Relic Hall."},
-		{"id": "rimeholt", "name": "Frosthearth", "kind": "gym", "pos": Vector2(214, 108), "badge": "Tide Badge", "leader": "Warden Juno (Water)", "desc": "Glacial harbor town overlooking Frostbite Sound and Tide Hall."},
-		{"id": "glacier", "name": "The White Shelf", "kind": "poi", "pos": Vector2(144, 88), "badge": "", "desc": "Frozen ice shelf inhabited by rare Ice-type Pokémon."},
-		{"id": "crown_village", "name": "Rimwatch Camp", "kind": "gym", "pos": Vector2(492, 118), "badge": "Summit Badge", "leader": "Warden Rook (Fighting)", "desc": "High-altitude basecamp below the final Summit Hall."},
-		{"id": "crown_summit", "name": "The Worldhearth", "kind": "league", "pos": Vector2(576, 78), "badge": "", "leader": "Kindle Isles League", "desc": "The volcanic crown of the Kindle Isles: Elite Council, Champion Aurora & Post-Game Sanctums!"},
+		{"id": "hearthmoor", "name": "Fernhollow", "kind": "town", "pos": Vector2(106, 490), "badge": "", "desc": "Peaceful starting village. Home to Aunt Wren, Prof. Von Valencius's Lab, and the Pond Fisher."},
+		{"id": "route1", "name": "Route 1 · Meadow Ring", "kind": "gym", "pos": Vector2(142, 434), "badge": "Sprout Badge", "leader": "Camper Ezra (Grass)", "desc": "Sunlit Cycad Trail leading north to the Meadow Ring Gym."},
+		{"id": "cinderreach", "name": "Ashcradle", "kind": "gym", "pos": Vector2(218, 446), "badge": "Ember Badge", "leader": "Hiker Bram (Fire)", "desc": "Volcanic foothill town built around the fiery Ember Ring Gym."},
+		{"id": "tunnel6_2", "name": "Deepseam Cavern", "kind": "legend", "pos": Vector2(256, 492), "badge": "", "legends": ["pyrrhosk"], "desc": "Deep volcanic magma fissure beneath Fern & Ember Isle where Primal Pyrrhosk slumbers."},
+		{"id": "lanternmire", "name": "Bogstilt", "kind": "gym", "pos": Vector2(156, 272), "badge": "Lantern Badge", "leader": "Mystic Lys (Ghost)", "desc": "Mist-wrapped stilt village above the haunted Lantern Hall Gym."},
+		{"id": "lantern_ruins", "name": "Sunken Mirestones", "kind": "legend", "pos": Vector2(104, 224), "badge": "", "legends": ["morrowisp"], "desc": "Ancient mossy monoliths steeped in spectral resonance — shrine of Primal Morrowisp."},
+		{"id": "voltspire", "name": "Sparkcrag", "kind": "gym", "pos": Vector2(394, 294), "badge": "Turbine Badge", "leader": "Ranger Tobi (Electric)", "desc": "Bustling wind-turbine city with the Fossil Museum, Strata Tower & Turbine Hall Gym."},
+		{"id": "lightning_grove", "name": "Fulgerite Woods", "kind": "legend", "pos": Vector2(464, 246), "badge": "", "legends": ["fulgaron", "voltaptera"], "desc": "Storm-charged forest crackling with lightning — domain of Fulgaron & Fossil Legend Voltaptera."},
+		{"id": "sandhollow", "name": "Ochrebasin", "kind": "gym", "pos": Vector2(658, 276), "badge": "Dynasty Badge", "leader": "Breeder Mika (Rock)", "desc": "Sun-baked oasis city guarding the Sandstone Desert Palace & Sarcolith's ancient seal.", "legends": ["sarcolith"]},
+		{"id": "wyrmrest", "name": "Drakeperch", "kind": "gym", "pos": Vector2(616, 462), "badge": "Wyrm Badge", "leader": "Warden Odessa (Dragon)", "desc": "Highland dragon sanctuary home to the ancient Relic Hall Gym."},
+		{"id": "wyrm_cave", "name": "Scalebone Grotto", "kind": "legend", "pos": Vector2(704, 488), "badge": "", "legends": ["aeonyx"], "desc": "Primordial fossil cavern beneath Wyrm Isle — post-game lair of Apex Fossil Aeonyx."},
+		{"id": "rimeholt", "name": "Frosthearth", "kind": "gym", "pos": Vector2(218, 114), "badge": "Tide Badge", "leader": "Swimmer Juno (Water)", "desc": "Glacial harbor town overlooking Frostbite Sound and the icy Tide Hall Gym."},
+		{"id": "rime_bay", "name": "Frostbite Sound", "kind": "legend", "pos": Vector2(138, 86), "badge": "", "legends": ["thalassyr", "cryodon"], "desc": "Frozen polar trench & ice shelf — domain of Primal Thalassyr & Fossil Titan Cryodon."},
+		{"id": "crown_village", "name": "Rimwatch Camp", "kind": "gym", "pos": Vector2(480, 124), "badge": "Summit Badge", "leader": "Warden Rook (Fighting)", "desc": "High-altitude basecamp below the final Summit Hall Gym."},
+		{"id": "crown_summit", "name": "The Worldhearth", "kind": "league", "pos": Vector2(548, 82), "badge": "", "leader": "Kindle Isles League", "legends": ["aurelith"], "desc": "Volcanic crown of the Kindle Isles: Elite Council, Champion Aurora & Primal Aurelith."},
+		{"id": "sanctum_solaryx", "name": "Sky Pillar Sanctum", "kind": "legend", "pos": Vector2(618, 56), "badge": "", "legends": ["amberquaza"], "desc": "Post-game golden sky pillar above the caldera — sacred throne of Solaryx!"},
+		{"id": "sanctum_sylveris", "name": "Astral Canopy Sanctum", "kind": "legend", "pos": Vector2(626, 114), "badge": "", "legends": ["ambervoir"], "desc": "Post-game crystalline primal grove — hidden sanctuary of Mythical Sylveris!"},
+		{"id": "hoenn_hub", "name": "Slateport (Hoenn Ferry)", "kind": "legend", "pos": Vector2(404, 496), "badge": "", "legends": ["rayquaza", "groudon", "kyogre"], "desc": "Post-game ferry to the Hoenn / Infinite Fusion Region — home to Rayquaza, Groudon & Kyogre!"},
 	]
 	var land_links := [
-		["hearthmoor", "route1"], ["route1", "cinderreach"],
+		["hearthmoor", "route1"], ["route1", "cinderreach"], ["cinderreach", "tunnel6_2"],
 		["lanternmire", "lantern_ruins"], ["voltspire", "lightning_grove"],
-		["rimeholt", "glacier"], ["crown_village", "crown_summit"],
+		["wyrmrest", "wyrm_cave"], ["rimeholt", "rime_bay"],
+		["crown_village", "crown_summit"], ["crown_summit", "sanctum_solaryx"], ["crown_summit", "sanctum_sylveris"],
 	]
 	var sea_links := [
 		["cinderreach", "lanternmire"], ["lanternmire", "voltspire"], ["voltspire", "sandhollow"],
 		["sandhollow", "wyrmrest"], ["voltspire", "rimeholt"], ["rimeholt", "crown_village"], ["sandhollow", "crown_village"],
+		["cinderreach", "hoenn_hub"], ["wyrmrest", "hoenn_hub"],
 	]
 	var by_id := {}
 	for nd in nodes:
@@ -3389,15 +3396,14 @@ func _region_map_menu(fly_mode := false) -> void:
 	var cur_map := String(world.M.id) if (world and not world.M.is_empty()) else String(gs.map)
 	var alias_map := {
 		"farmhouse_loft": "hearthmoor", "farmhouse_ground": "hearthmoor", "lab": "hearthmoor", "cottage": "hearthmoor",
-		"route2": "cinderreach", "route3": "cinderreach", "cinder_pier": "cinderreach", "ember_ring": "cinderreach",
-		"mire_landing": "lanternmire", "route4": "lanternmire", "lantern_hall": "lanternmire", "accord_warehouse": "lanternmire",
+		"route2": "cinderreach", "route3": "cinderreach", "cinder_pier": "cinderreach", "ember_ring": "cinderreach", "tunnel6_1": "tunnel6_2",
+		"mire_landing": "lanternmire", "route4": "lanternmire", "lantern_hall": "lanternmire", "accord_warehouse": "lantern_ruins",
 		"route5": "voltspire", "route6": "voltspire", "turbine_hall_in": "voltspire", "turbine_roof": "voltspire", "accord_archive": "voltspire",
 		"dune_landing": "sandhollow", "route7": "sandhollow", "desert_palace": "sandhollow", "talon_hideout": "sandhollow",
-		"wyrm_landing": "wyrmrest", "route8": "wyrmrest", "relic_hall": "wyrmrest",
-		"rime_landing": "rimeholt", "route9": "rimeholt", "tide_hall": "rimeholt", "rime_bay": "rimeholt",
+		"wyrm_landing": "wyrmrest", "route8": "wyrmrest", "relic_hall": "wyrmrest", "basalt_caverns": "wyrm_cave",
+		"rime_landing": "rimeholt", "route9": "rimeholt", "tide_hall": "rimeholt", "glacier": "rime_bay",
 		"crown_landing": "crown_village", "route10": "crown_village", "summit_hall": "crown_village",
 		"route11": "crown_summit", "summit_path": "crown_summit", "council_hall": "crown_summit", "champion_room": "crown_summit",
-		"sanctum_solaryx": "crown_summit", "sanctum_sylveris": "crown_summit",
 	}
 	var player_node_id := String(alias_map.get(cur_map, cur_map))
 	if not by_id.has(player_node_id):
@@ -3455,7 +3461,7 @@ func _region_map_menu(fly_mode := false) -> void:
 		if is_instance_valid(root):
 			root.queue_free()
 		_do_fly_to(target_id), true)
-	var legend_l := _label("■ Gold = Gym City   ■ Teal = Town/Landmark\n★ Star = League   ◎ White Ring = You Are Here\nClick any island town to inspect" + (" or Fly!" if fly_mode else "."), 11, Color("#8aa4c4"), false)
+	var legend_l := _label("■ Red/Green = Gym   ◆ Purple = Legendary Shrine\n■ Gold = League   ◎ White Ring = You Are Here\nClick any town or shrine to inspect" + (" or Fly!" if fly_mode else "."), 11, Color("#8aa4c4"), false)
 	iv.add_child(legend_l)
 
 	var update_info := func():
@@ -3463,18 +3469,25 @@ func _region_map_menu(fly_mode := false) -> void:
 		loc_name.text = String(nd.name)
 		var is_here: bool = (state.sel == player_node_id)
 		var visited: bool = gs.travel_points.has(state.sel)
-		loc_tag.text = ("◎ CURRENT LOCATION" if is_here else ("✈ FLY POINT UNLOCKED" if visited else "◈ EXPLORE TO UNLOCK FLY"))
+		loc_tag.text = ("◎ CURRENT LOCATION" if is_here else ("👑 LEGENDARY SANCTUM" if nd.kind == "legend" else ("✈ FLY POINT UNLOCKED" if visited else "◈ EXPLORE TO UNLOCK FLY")))
 		loc_desc.text = String(nd.desc)
+		var extra_lines := []
 		var bname := String(nd.get("badge", ""))
 		if bname != "":
 			var got_b: bool = bname in gs.badges
-			loc_gym.text = "GYM: %s\nBadge: %s (%s)" % [String(nd.get("leader", "")), bname, "★ EARNED" if got_b else "Not yet earned"]
-			loc_gym.add_theme_color_override("font_color", Color("#69f0ae") if got_b else Color("#ffd54f"))
+			extra_lines.append("GYM: %s\nBadge: %s (%s)" % [String(nd.get("leader", "")), bname, "★ EARNED" if got_b else "Not yet earned"])
 		elif nd.kind == "league":
-			loc_gym.text = "FINAL CHALLENGE: Kindle Isles Council & Champion Aurora"
-			loc_gym.add_theme_color_override("font_color", Color("#ff8a65"))
-		else:
-			loc_gym.text = ""
+			extra_lines.append("FINAL CHALLENGE: Kindle Isles Council & Champion Aurora")
+		var legs: Array = nd.get("legends", [])
+		if not legs.is_empty():
+			var lp := []
+			for lid in legs:
+				var lname := String(DB.DEFS.get(String(lid), {}).get("name", String(lid)))
+				var caught_l := String(gs.dex.get(String(lid), "")) == "caught"
+				lp.append("%s (%s)" % [lname, "★ CAUGHT" if caught_l else "Uncaught"])
+			extra_lines.append("👑 LEGENDARY: " + " · ".join(lp))
+		loc_gym.text = "\n\n".join(extra_lines)
+		loc_gym.add_theme_color_override("font_color", Color("#e2b4ff") if nd.kind == "legend" else Color("#69f0ae"))
 		var can_fly: bool = visited and (fly_mode or gs.bag.get("skyreed_whistle", 0) > 0) and world != null and world.M.get("outdoor", true)
 		fly_btn.visible = fly_mode or gs.bag.get("skyreed_whistle", 0) > 0
 		fly_btn.disabled = not can_fly
@@ -3528,15 +3541,21 @@ func _region_map_menu(fly_mode := false) -> void:
 			var visited: bool = gs.travel_points.has(nd.id)
 			var bname := String(nd.get("badge", ""))
 			var earned := bname != "" and (bname in gs.badges)
-			var n_col := Color("#ffd86b") if nd.kind == "league" else (Color("#ff6b52") if nd.kind == "gym" else Color("#48c6d8"))
+			var n_col := Color("#ffd86b") if nd.kind == "league" else (Color("#c470ff") if nd.kind == "legend" else (Color("#ff6b52") if nd.kind == "gym" else Color("#48c6d8")))
 			if earned:
 				n_col = Color("#69f0ae")
 			if is_sel:
 				canvas.draw_circle(p, 16.0, Color(1.0, 0.88, 0.42, 0.32))
 				canvas.draw_arc(p, 15.0, 0, TAU, 24, Color("#ffe878"), 2.2)
-			var r := 9.5 if nd.kind in ["gym", "league"] else 7.0
-			canvas.draw_rect(Rect2(p - Vector2(r + 2, r + 2), Vector2((r + 2) * 2, (r + 2) * 2)), Color(0.06, 0.08, 0.14, 0.95))
-			canvas.draw_rect(Rect2(p - Vector2(r, r), Vector2(r * 2, r * 2)), n_col)
+			var r := 9.5 if nd.kind in ["gym", "league"] else 7.5
+			if nd.kind == "legend":
+				var dia_out := PackedVector2Array([p + Vector2(0, -r - 3), p + Vector2(r + 3, 0), p + Vector2(0, r + 3), p + Vector2(-r - 3, 0)])
+				var dia_in := PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)])
+				canvas.draw_colored_polygon(dia_out, Color("#ffe878"))
+				canvas.draw_colored_polygon(dia_in, n_col)
+			else:
+				canvas.draw_rect(Rect2(p - Vector2(r + 2, r + 2), Vector2((r + 2) * 2, (r + 2) * 2)), Color(0.06, 0.08, 0.14, 0.95))
+				canvas.draw_rect(Rect2(p - Vector2(r, r), Vector2(r * 2, r * 2)), n_col)
 			if visited:
 				canvas.draw_circle(p, 3.0, Color.WHITE)
 			if is_here:
@@ -7249,8 +7268,8 @@ func _trainer_card_menu() -> void:
 	bgrid.add_theme_constant_override("v_separation", 10)
 	v.add_child(bgrid)
 	var all_badges := [
-		["Sprout Badge", "Bram · Grass", Color("#44b45c"), "🌿"],
-		["Ember Badge", "Ezra · Fire", Color("#e05a32"), "🔥"],
+		["Sprout Badge", "Ezra · Grass", Color("#44b45c"), "🌿"],
+		["Ember Badge", "Bram · Fire", Color("#e05a32"), "🔥"],
 		["Lantern Badge", "Lys · Ghost", Color("#8a54c8"), "🕯"],
 		["Turbine Badge", "Tobi · Electric", Color("#e2b422"), "⚡"],
 		["Dynasty Badge", "Mika · Rock", Color("#b48244"), "⛰"],
