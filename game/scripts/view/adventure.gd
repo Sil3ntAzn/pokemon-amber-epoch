@@ -159,9 +159,10 @@ func toast(msg: String) -> void:
 	if stack == null:
 		stack = VBoxContainer.new()
 		stack.name = "toast_stack"
-		stack.position = Vector2(440, 56)   # cleanly below the top-left hud_pill & top-right hud_quick bar!
-		stack.custom_minimum_size = Vector2(400, 0)
-		stack.add_theme_constant_override("separation", 6)
+		stack.position = Vector2(360, 62)   # cleanly centered below top-left hud_pill & top-right hud_quick bar!
+		stack.custom_minimum_size = Vector2(560, 0)
+		stack.add_theme_constant_override("separation", 8)
+		stack.z_index = 100
 		stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		layer.add_child(stack)
 	# Deduplicate rapid identical or double-save toasts ("Saved." / "Game saved.")
@@ -171,21 +172,30 @@ func toast(msg: String) -> void:
 		if prev == low or (low.contains("saved") and prev.contains("saved")):
 			stack.remove_child(ch)
 			ch.queue_free()
-	while stack.get_child_count() >= 3:
+	while stack.get_child_count() >= 5:
 		var old := stack.get_child(0)
 		stack.remove_child(old)
 		old.queue_free()
-	var p := _panel(Color(0.05, 0.06, 0.11, 0.90), Color("#ffcf3f"))
+	var is_important := low.begins_with("got ") or low.begins_with("trophy:") or low.contains("badge") or low.contains("quest") or low.contains("joined") or low.contains("new game+")
+	var border_col := Color("#ffd86b") if low.begins_with("trophy:") else (Color("#69f0ae") if low.begins_with("got ") else Color("#e8b648"))
+	var p := _panel(Color(0.05, 0.065, 0.115, 0.94), border_col)
 	p.set_meta("msg", msg)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var lbl := _label(msg, 15, Color.WHITE, false)
+	p.custom_minimum_size = Vector2(560, 0)
+	var lbl := _label(msg, 15, Color("#fff8e0") if is_important else Color.WHITE, false)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.custom_minimum_size = Vector2(520, 0)
 	p.add_child(lbl)
 	stack.add_child(p)
-	var tw := p.create_tween()
-	tw.tween_interval(2.2)
-	tw.tween_property(p, "modulate:a", 0.0, 0.4)
-	tw.tween_callback(p.queue_free)
+	# Real wall-clock duration (unaffected by 2x/3x Turbo speed!) so players always have time to read
+	var hold_sec := 4.6 if is_important else 3.2
+	get_tree().create_timer(hold_sec, true, false, true).timeout.connect(func():
+		if not is_instance_valid(p):
+			return
+		var tw := p.create_tween()
+		tw.tween_property(p, "modulate:a", 0.0, 0.5)
+		tw.tween_callback(p.queue_free))
 
 
 func _tok(s: String) -> String:
@@ -2866,9 +2876,11 @@ func run_cmd(c: Dictionary) -> bool:
 				if picked >= 0 and picked < branches.size():
 					await run_cmds(branches[picked])
 		"give":
-			gs.give(c.item, int(c.get("n", 1)))
+			var give_n := int(c.get("n", 1))
+			gs.give(c.item, give_n)
 			Sfx.play("buy")
-			toast("Got %s!" % Rpg.ITEMS.get(c.item, {}).get("name", c.item))
+			var iname := String(Rpg.ITEMS.get(c.item, {}).get("name", c.item))
+			toast("Got %dx %s!" % [give_n, iname] if give_n > 1 else "Got %s!" % iname)
 		"money":
 			gs.money += int(c.n)
 			Sfx.play("buy")
