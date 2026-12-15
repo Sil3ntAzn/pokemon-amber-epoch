@@ -10514,8 +10514,8 @@
    "hidden_trait": "Swift Swim",
    "moves": [
     "tackle",
-    "rock_throw",
-    "dragon_breath"
+    "rock_tomb",
+    "dragon_pulse"
    ],
    "learnset": [
     [
@@ -10524,15 +10524,15 @@
     ],
     [
      5,
-     "rock_throw"
+     "rock_tomb"
     ],
     [
      12,
-     "dragon_breath"
+     "dragon_pulse"
     ],
     [
      18,
-     "bite"
+     "fossil_fang"
     ],
     [
      24,
@@ -10578,11 +10578,11 @@
    "learnset": [
     [
      1,
-     "rock_throw"
+     "rock_tomb"
     ],
     [
      12,
-     "dragon_breath"
+     "dragon_pulse"
     ],
     [
      24,
@@ -10684,8 +10684,8 @@
    "hidden_trait": "Rock Head",
    "moves": [
     "tackle",
-    "rock_throw",
-    "metal_claw"
+    "rock_tomb",
+    "iron_bash"
    ],
    "learnset": [
     [
@@ -10694,11 +10694,11 @@
     ],
     [
      6,
-     "rock_throw"
+     "rock_tomb"
     ],
     [
      14,
-     "metal_claw"
+     "iron_bash"
     ],
     [
      22,
@@ -10744,11 +10744,11 @@
    "learnset": [
     [
      1,
-     "rock_throw"
+     "rock_tomb"
     ],
     [
      14,
-     "metal_claw"
+     "iron_bash"
     ],
     [
      28,
