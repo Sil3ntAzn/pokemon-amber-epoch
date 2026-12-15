@@ -720,6 +720,9 @@ func _on_event(e: Dictionary) -> void:
 			_shake(14)
 			Sfx.play("evolve")
 			Sfx.play("cry_" + u.id)
+			var asc_m := "music_legend_" + String(u.id)
+			if ResourceLoader.exists("res://audio/%s.ogg" % asc_m):
+				Sfx.music(asc_m)
 		"projectile":
 			pass
 		"mark_warn":

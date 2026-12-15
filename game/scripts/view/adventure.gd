@@ -4503,9 +4503,11 @@ func battle_trainer(tr: Dictionary, lose_ok: bool, opts := {}) -> Dictionary:
 		intro = "Warden battle! %s" % tr.name
 	if tr.has("intro"):
 		intro = _tok(String(tr.intro))
+	var primal_lid := String(tr.team[0][0]).trim_suffix("*") if tr.get("team", []).size() > 0 else ""
+	var b_music := _legend_music(primal_lid, ar, false) if kind == "primal" else _boss_music(String(tr.name), ar, kind)
 	var res := await _run_battle(sim, {"switch_iq": float(tr.get("switch_iq", 0.6 if kind == "warden" else 0.25)), "kind": kind, "enemy_name": tr.name, "enemy_sprite": tr.get("sprite", ""), "intro_text": intro, "tint": _tint_for(ar) if kind != "warden" and not ar.has("epic") else "#ffffff", "epic": ar.get("epic", {}),
 		"unique": kind != "trainer" or tr.has("title"), "showdown": tr.get("boss", false), "enemy_title": tr.get("title", {"warden": "Warden", "rival": "Your rival", "talon": "Team Talon", "champion": "Champion", "elite": "Circuit Council"}.get(kind, "Trainer")),
-		"ring": ar.ring, "tips": tips + tr.get("tips", []), "music": _boss_music(String(tr.name), ar, kind), "wild_id": String(tr.team[0][0]).trim_suffix("*") if kind == "primal" else ""})
+		"ring": ar.ring, "tips": tips + tr.get("tips", []), "music": b_music, "wild_id": primal_lid if kind == "primal" else ""})
 	if res.winner == 0:
 		gs.money += int(tr.get("money", 0))
 		autosave_due = bool(gs.options.get("autosave", true))
@@ -9076,11 +9078,17 @@ func _charm_icon(item_id: String) -> Control:
 	return c
 
 
-## A legend's own theme (music_legend_<id>), else wild or arena music.
+## A legend's own theme (music_legend_<id>, supporting fused legendaries too), else wild or arena music.
 func _legend_music(cid: String, ar: Dictionary, wild_default := false) -> String:
-	var m := "music_legend_" + cid
-	if ResourceLoader.exists("res://audio/%s.ogg" % m) or ResourceLoader.exists("res://audio/%s.wav" % m):
-		return m
+	var clean := cid.get_slice("#", 0)
+	var try_ids: Array[String] = [clean]
+	if "." in clean:
+		try_ids.append(clean.get_slice(".", 0))
+		try_ids.append(clean.get_slice(".", 1))
+	for tid in try_ids:
+		var m := "music_legend_" + tid
+		if ResourceLoader.exists("res://audio/%s.ogg" % m) or ResourceLoader.exists("res://audio/%s.wav" % m):
+			return m
 	var am := String(ar.get("music", "music_battle"))
 	if wild_default and am == "music_battle" and ResourceLoader.exists("res://audio/music_wild.ogg"):
 		return "music_wild"
