@@ -48,6 +48,32 @@
    "interact": {
     "script": "legend_elderbough"
    }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    12,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "ANCIENT RESIN TABLET: 'When three Primova Badges shine, the Primeval World-Tree Guardian ELDER BOUGH stirs within Resin Grove.'"
+   }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    14,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ancient First-Age Amber pulses warmly beside the Mythical altar."
+   }
   }
  ],
  "warps": [

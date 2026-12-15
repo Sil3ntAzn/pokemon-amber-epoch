@@ -324,6 +324,45 @@
     "n": 1,
     "flag": "pickup_crown_village_ball"
    }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    14,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "WALLSTONE BASTION GATE \u2014 Built generations ago to shelter villagers from the frozen astral comet sleeping inside Rimecrater Chasm."
+   }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    18,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Victory Summit Ascent \u2014 Beyond this gate lie Victory Road, Primal Aurelith's altar, and the Primova Pok\u00e9mon League!"
+   }
+  },
+  {
+   "sprite": "fossil_shrine_amber",
+   "at": [
+    14,
+    16
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Wallstone Hearth Shrine \u2014 Rest at the Lodge before challenging Mirefrost Wyrmspire Hall and the Elite Four."
+   }
   }
  ],
  "warps": [

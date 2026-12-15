@@ -43,6 +43,32 @@
    "interact": {
     "script": "legend_origenix"
    }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    21,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "FIRST-AGE CALDERA TABLET: 'Deep inside Caldera Maw glows ORIGENIX, Progenitor of the First Amber \u2014 testing Trainers of seven Primova Badges.'"
+   }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    26,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ancient First-Age Amber pulses warmly beside the Mythical altar."
+   }
   }
  ],
  "warps": [

@@ -187,6 +187,58 @@
     "n": 2,
     "flag": "pickup_lanternmire_ball"
    }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    13,
+    16
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "STRATAHOLM CENTRAL PARK \u2014 Five harbor piers meet here beneath towers anchored directly into glowing First-Age amber bedrock."
+   }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    18,
+    16
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Strataholm Memorial Pillar \u2014 Dr. Vesper once lectured here alongside Professor Von Valencius on the mysteries of DNA Splicers."
+   }
+  },
+  {
+   "sprite": "market_stall",
+   "at": [
+    8,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Strataholm Pier Bazaar! Famous for Strata-Cones, rare fossil curios, and sailors' tales of Sunbone Ruins to the west."
+   }
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    3,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Western Gate to Sunbone Ruins \u2014 Sand from Fossil Basin drifts through here whenever Primal Morrowisp stirs."
+   }
   }
  ],
  "warps": [

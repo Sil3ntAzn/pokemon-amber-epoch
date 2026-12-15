@@ -66,6 +66,32 @@
    "interact": {
     "script": "legend_nacrelle"
    }
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    17,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "ABYSSAL PEARL INSCRIPTION: 'Off Tideglass Bay's deep trench, the Sunken Pearl Oracle NACRELLE responds to Trainers bearing six Primova Badges.'"
+   }
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    18,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ancient First-Age Amber pulses warmly beside the Mythical altar."
+   }
   }
  ],
  "warps": [

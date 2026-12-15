@@ -241,6 +241,45 @@
     "n": 2,
     "flag": "pickup_cinderreach_ball"
    }
+  },
+  {
+   "sprite": "drill_rig",
+   "at": [
+    25,
+    11
+   ],
+   "w": 2,
+   "h": 2,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Cinderport Amber-Steam Refinery Rig \u2014 Team Talon grunts were spotted siphoning First-Age resin from these conduits before fleeing east!"
+   }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    11,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Cinderport Crucible Pillar \u2014 Heat from the refinery keeps Hiker Bram's Magma Crucible roaring day and night."
+   }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    19,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Cinderport Harbor Beacon \u2014 Ferries depart from Cinderport Pier straight across Strataholm Bay."
+   }
   }
  ],
  "warps": [

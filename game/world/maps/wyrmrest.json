@@ -227,6 +227,58 @@
     "n": 2,
     "flag": "pickup_wyrmrest_ball"
    }
+  },
+  {
+   "sprite": "solaryx_statue",
+   "at": [
+    11,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "WYRMSPINE DRAGON PLAZA \u2014 Colossal stone likeness of Solaryx, Sovereign of the Primordial Sky, standing watch over Wyrmspine Citadel."
+   }
+  },
+  {
+   "sprite": "sylveris_statue",
+   "at": [
+    20,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Twin Guardian Statue of Sylveris, Oracle of the Primeval Canopy \u2014 legend says Solaryx and Sylveris together sealed the First Age."
+   }
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    14,
+    15
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "SCORCHED SIEGE SHARD \u2014 Director Hale's flying Amber Frigate blasted this plaza to shatter the Dragon-Rib Seal and steal the Amber Chain Core!"
+   }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    20,
+    15
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ancient Dragon-Rib Arch \u2014 Warden Odessa's ancestors raised these pillars when Wyrmspine Citadel was founded."
+   }
   }
  ],
  "warps": [

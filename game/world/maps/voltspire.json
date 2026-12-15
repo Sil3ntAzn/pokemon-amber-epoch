@@ -403,6 +403,45 @@
     "n": 2,
     "flag": "pickup_voltspire_ball"
    }
+  },
+  {
+   "sprite": "storm_obelisk",
+   "at": [
+    12,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "SOLFLARE STADIUM PYLON \u2014 Twin amber-trimmed battle domes illuminate Solflare City's skyline every night."
+   }
+  },
+  {
+   "sprite": "fossil_shrine_storm",
+   "at": [
+    24,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Solflare Fossil Museum Courtyard \u2014 Ancient Amber DNA recovered from Fossil Basin and Voltstone Cavern is studied inside."
+   }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    34,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "North Avenue to Dawnfern Amber Woods \u2014 Electric resonance crackles from the canopy where Fulgaron & Voltaptera dwell."
+   }
   }
  ],
  "warps": [

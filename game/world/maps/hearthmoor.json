@@ -285,6 +285,45 @@
     "n": 3,
     "flag": "pickup_hearthmoor_balls"
    }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    6,
+    4
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "AMBERCREST LOOKOUT \u2014 From this cliff you can see the glittering skyline of Strataholm Bay, the fossil arches of Wyrmspine Citadel, and the distant spires of Primova League!"
+   }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    8,
+    4
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "A warm Lookout Amber Crystal where Rowan swore to rescue his sister's stolen Ambrix from Team Talon."
+   }
+  },
+  {
+   "sprite": "fossil_shrine_amber",
+   "at": [
+    17,
+    15
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ambercrest Pond Marker \u2014 Prof. Valencius says ancient Water-type fossils still swim deep beneath these sunlit waters."
+   }
   }
  ],
  "warps": [

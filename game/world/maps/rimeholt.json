@@ -263,6 +263,45 @@
     "n": 2,
     "flag": "pickup_rimeholt_ball"
    }
+  },
+  {
+   "sprite": "fossil_shrine_ice",
+   "at": [
+    11,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "CORALSPIRE LAGOON \u2014 Stilt walkways span shimmering coral-amber reefs linked southward by the glass Reef Tube to Tideglass Bay."
+   }
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    21,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Coralspire Beacon \u2014 Swimmer Juno and Primova's Gym Leaders rallied here to track Director Hale's Amber Frigate toward Rimecrater Chasm!"
+   }
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    32,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "East Gate to Rimecrater Chasm \u2014 An unnatural deep freeze radiates from the meteor crater ahead."
+   }
   }
  ],
  "warps": [

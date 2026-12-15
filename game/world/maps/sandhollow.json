@@ -319,6 +319,45 @@
     "n": 1,
     "flag": "pickup_sandhollow_ball"
    }
+  },
+  {
+   "sprite": "drill_rig",
+   "at": [
+    10,
+    6
+   ],
+   "w": 2,
+   "h": 2,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Quarrymaw Amber-Vein Drill \u2014 Deep shafts beneath Quarrymaw City connect straight into Ambervein Quarry and Team Talon's hidden vault!"
+   }
+  },
+  {
+   "sprite": "fossil_shrine_amber",
+   "at": [
+    10,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "QUARRYMAW BAZAAR \u2014 Trainers gather here from across Primova to trade fossils, herbs, and prepare for Sunbone Citadel Gym."
+   }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    21,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Sunbone Citadel Gate \u2014 Breeder Mika guards the ancient sandstone seal of Primal Sarcolith inside."
+   }
   }
  ],
  "warps": [

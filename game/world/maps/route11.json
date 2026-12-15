@@ -106,6 +106,32 @@
    "interact": {
     "script": "legend_zenithar"
    }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    29,
+    15
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "APEX SUMMIT MONOLITH: 'At Victory Road's highest ridge waits ZENITHAR, Celestial Crown of Victory Peak \u2014 bowing only to holders of all eight Badges.'"
+   }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    32,
+    15
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ancient First-Age Amber pulses warmly beside the Mythical altar."
+   }
   }
  ],
  "warps": [

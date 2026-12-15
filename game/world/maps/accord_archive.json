@@ -143,6 +143,32 @@
    "interact": {
     "script": "legend_echo"
    }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    9,
+    4
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "RESONANCE ARCHIVE LOG: 'Dr. Vesper noted a harmonic phantom \u2014 ECHO \u2014 singing inside Solflare's resonance conduits when four Badges resonate.'"
+   }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    13,
+    4
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ancient First-Age Amber pulses warmly beside the Mythical altar."
+   }
   }
  ],
  "warps": [

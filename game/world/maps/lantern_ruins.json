@@ -47,6 +47,32 @@
    "interact": {
     "script": "legend_nyxaurel"
    }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    2,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "SUNBONE ECLIPSE TABLET: 'Beneath Fossil Basin's pyramids sleeps NYXAUREL, Weaver of the Golden Eclipse \u2014 answering Trainers of five Badges.'"
+   }
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    4,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ancient First-Age Amber pulses warmly beside the Mythical altar."
+   }
   }
  ],
  "warps": [
