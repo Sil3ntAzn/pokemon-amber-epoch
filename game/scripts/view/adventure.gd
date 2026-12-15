@@ -8031,11 +8031,21 @@ func _bag_menu(pocket_override := -1) -> void:
 		desc_body.text = String(it.get("text", ""))
 		for ch in icon_holder.get_children():
 			ch.queue_free()
+		var itex := Data.item_tex(item_id)
 		if Rpg.CAP.charms.has(item_id):
 			var c := Control.new()
 			c.custom_minimum_size = Vector2(56, 56)
+			c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			c.draw.connect(func(): CharmArt.draw(c, item_id, Vector2(28, 28), 22.0, 0.0, 0.0))
 			icon_holder.add_child(c)
+		elif itex != null:
+			var tr := TextureRect.new()
+			tr.texture = itex
+			tr.custom_minimum_size = Vector2(56, 56)
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			icon_holder.add_child(tr)
 		else:
 			var badge := _label(pk.tag, 20, pk.bar)
 			icon_holder.add_child(badge)
@@ -9746,6 +9756,7 @@ func strata_tower() -> void:
 func _charm_icon(item_id: String) -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(34, 34)
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if Rpg.CAP.charms.has(item_id):
 		c.draw.connect(func(): CharmArt.draw(c, item_id, Vector2(17, 17), 12.0, sin(Time.get_ticks_msec() / 700.0) * 0.25, Time.get_ticks_msec() / 1000.0))
 		var tm := Timer.new()
@@ -9753,6 +9764,16 @@ func _charm_icon(item_id: String) -> Control:
 		tm.autostart = true
 		tm.timeout.connect(c.queue_redraw)
 		c.add_child(tm)
+	else:
+		var itex := Data.item_tex(item_id)
+		if itex != null:
+			var tr := TextureRect.new()
+			tr.texture = itex
+			tr.custom_minimum_size = Vector2(34, 34)
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			return tr
 	return c
 
 
