@@ -1,6 +1,6 @@
 {
  "id": "rime_landing",
- "name": "Undella Bay \u00b7 Marine Tube Pier",
+ "name": "Tideglass Bay \u00b7 Reef Tube Pier",
  "w": 20,
  "h": 14,
  "objects": [
@@ -40,7 +40,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Driftice Quay. North: Route 9 and Humilau City."
+    "text": "Driftice Quay. North: Route 9 and Coralspire City."
    }
   }
  ],

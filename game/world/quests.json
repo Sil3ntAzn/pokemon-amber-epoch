@@ -2,10 +2,10 @@
  "_comment": "Side quests. steps: text per step (the Quest log shows the current one; {forms} = Ambrix forms registered). Scripts move quests on with the 'quest' command and check them with 'if' + 'quest'/'step'.",
  "ambrix": {
   "name": "The Amber Egg",
-  "giver": "Dr. Ines, Aspertia City",
+  "giver": "Dr. Ines, Ambercrest City",
   "steps": [
-   "Dr. Ines lost an amber egg somewhere on Route 19 \u00b7 Floccesy Trail. Find it.",
-   "Bring the amber egg back to Dr. Ines in Aspertia City.",
+   "Dr. Ines lost an amber egg somewhere on Route 19 \u00b7 Cycad Trail. Find it.",
+   "Bring the amber egg back to Dr. Ines in Ambercrest City.",
    "Register Ambrix forms in your Pok\u00e9dex, then report to Dr. Ines. Forms: {forms}/17. Rewards at 3, 6, 10 and all 17.",
    "Done! Every form registered. Dr. Ines gave you her rarest find."
   ]
@@ -14,17 +14,17 @@
   "name": "The Three Legendary Fossils",
   "giver": "Professor Von Valencius, Field Lab",
   "steps": [
-   "Stop Team Talon from plundering the Three Legendary Fossils across Primal Unova: Aeonyx (Chargestone Cavern), Cryodon (Giant Chasm), and Voltaptera (Lostlorn Amber Forest).",
+   "Stop Team Talon from plundering the Three Legendary Fossils across Primova: Aeonyx (Voltstone Cavern), Cryodon (Rimecrater Chasm), and Voltaptera (Dawnfern Amber Woods).",
    "Bring each recovered Legendary Fossil to Professor Von Valencius at the Field Lab to revive Aeonyx, Cryodon, and Voltaptera.",
-   "All three Legendary Fossils awakened! Their combined Resonance guards Primal Unova."
+   "All three Legendary Fossils awakened! Their combined Resonance guards Primova."
   ]
  },
  "first_age_myths": {
   "name": "Myths of the First Age",
-  "giver": "Ancient Amber Tablets, Unova Shrines",
+  "giver": "Ancient Amber Tablets, Primova Shrines",
   "steps": [
-   "Seek all 7 First-Age Mythical Shrines across Primal Unova: Elder Bough (Pledge Grove), Echo (Nimbasa Vault), Nyxaurel (Relic Castle), Nacrelle (Undella Abyssal Ruins), Meteorath (Giant Chasm), Origenix (Reversal Mountain), and Zenithar (Victory Peak).",
-   "Awaken Solaryx at Entralink's Primal World-Tree and Sylveris at the Nature Preserve.",
+   "Seek all 7 First-Age Mythical Shrines across Primova: Elder Bough (Resin Grove), Echo (Solflare Vault), Nyxaurel (Sunbone Ruins), Nacrelle (Tideglass Abyssal Ruins), Meteorath (Rimecrater Chasm), Origenix (Caldera Maw), and Zenithar (Victory Peak).",
+   "Awaken Solaryx at Heartgrove's Primal World-Tree and Sylveris at the Canopy Atoll.",
    "Solaryx, Sylveris, and the First Age Mythicals acknowledge you as Sovereign of the Amber Epoch."
   ]
  },
@@ -32,10 +32,10 @@
   "name": "The Amber Chain \u2014 Genesis Reset",
   "giver": "Rowan & Professor Von Valencius",
   "steps": [
-   "Investigate Team Talon, Director Solenne Hale & mysterious Dr. Vesper as they raid Primal Unova's Amber Monoliths \u2014 and help Rival Rowan recover his sister's stolen partner.",
-   "Survive the Amber Frigate siege on Opelucid Dragon Citadel and uncover Dr. Vesper's shocking secret behind the Amber Chain.",
+   "Investigate Team Talon, Director Solenne Hale & mysterious Dr. Vesper as they raid Primova's Amber Monoliths \u2014 and help Rival Rowan recover his sister's stolen partner.",
+   "Survive the Amber Frigate siege on Wyrmspine Citadel and uncover Dr. Vesper's shocking secret behind the Amber Chain.",
    "Storm Victory Summit before Hale forces Primal Aurelith to trigger the Genesis Reset!",
-   "Shattered the Amber Chain, saved Primal Unova alongside Rowan & Sylveris, and calmed Primal Aurelith!"
+   "Shattered the Amber Chain, saved Primova alongside Rowan & Sylveris, and calmed Primal Aurelith!"
   ]
  },
  "amberquaza_plot": {
@@ -60,33 +60,33 @@
   "name": "Post-Game: Voyage to Hoenn (Infinite Fusion)",
   "giver": "Professor Von Valencius, Field Lab",
   "steps": [
-   "Defeat Sovereign Director Hale, calm Primal Aurelith, and defeat Champion Aurora at the Unova Pok\u00e9mon League.",
-   "Sail from Primal Unova to the separate Hoenn Region (Infinite Fusion 2) to challenge Groudon, Kyogre, and Rayquaza!",
+   "Defeat Sovereign Director Hale, calm Primal Aurelith, and defeat Champion Aurora at the Primova Pok\u00e9mon League.",
+   "Sail from Primova to the separate Hoenn Region (Infinite Fusion 2) to challenge Groudon, Kyogre, and Rayquaza!",
    "Conquer the Hoenn League and master DNA Fusion across both regions."
   ]
  },
  "floccesy_rescue": {
-  "name": "Trouble at Floccesy Ranch",
+  "name": "Trouble at Fernstead Ranch",
   "giver": "Ranch Hand, Route 19",
   "steps": [
-   "Hooded Team Talon scouts spooked the herd along Route 19. Earn the Sprout Badge at Aspertia Lookout Gym and check back with the Ranch Hand!",
-   "Done! Floccesy Ranch is peaceful again and you earned Great Balls & Super Potions."
+   "Hooded Team Talon scouts spooked the herd along Route 19. Earn the Sprout Badge at Ambercrest Lookout Gym and check back with the Ranch Hand!",
+   "Done! Fernstead Ranch is peaceful again and you earned Great Balls & Super Potions."
   ]
  },
  "castelia_blackout": {
-  "name": "Castelia Harbor Power Surge",
-  "giver": "Harbor Engineer, Castelia City",
+  "name": "Strataholm Harbor Power Surge",
+  "giver": "Harbor Engineer, Strataholm City",
   "steps": [
-   "Team Talon's amber siphons are disrupting Castelia Harbor. Earn the Lantern Badge and report back to the Harbor Engineer!",
-   "Done! Castelia's grid is restored and you received DNA Splicers & Quick Balls."
+   "Team Talon's amber siphons are disrupting Strataholm Harbor. Earn the Lantern Badge and report back to the Harbor Engineer!",
+   "Done! Strataholm's grid is restored and you received DNA Splicers & Quick Balls."
   ]
  },
  "fusion_critic": {
   "name": "The Art of DNA Fusion",
-  "giver": "Fusion Connoisseur, Nimbasa City",
+  "giver": "Fusion Connoisseur, Solflare City",
   "steps": [
-   "Use DNA Splicers from your Bag to fuse any two Pok\u00e9mon, then speak with the Fusion Connoisseur in Nimbasa City!",
-   "Done! Your fusion amazed Nimbasa and earned Super Splicers & TM28 Flamethrower!"
+   "Use DNA Splicers from your Bag to fuse any two Pok\u00e9mon, then speak with the Fusion Connoisseur in Solflare City!",
+   "Done! Your fusion amazed Solflare and earned Super Splicers & TM28 Flamethrower!"
   ]
  }
 }

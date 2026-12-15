@@ -904,7 +904,7 @@ func title_screen() -> void:
 	var glow := logo.create_tween().set_loops()
 	glow.tween_property(logo, "modulate", Color(1.08, 1.03, 0.92), 2.2).set_trans(Tween.TRANS_SINE)
 	glow.tween_property(logo, "modulate", Color.WHITE, 2.2).set_trans(Tween.TRANS_SINE)
-	var sub := _label("PRIMAL UNOVA (B2W2)  ·  HOENN (IF2)  ·  INFINITE FUSION RPG", 12, Color("#d8c8a2"), false)
+	var sub := _label("PRIMOVA  ·  HOENN (IF2)  ·  INFINITE FUSION RPG", 12, Color("#d8c8a2"), false)
 	sub.position = Vector2(70, 154)
 	sub.size = Vector2(468, 22)
 	root.add_child(sub)
@@ -975,7 +975,7 @@ func title_screen() -> void:
 			pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			bpips.add_child(pip)
 	else:
-		hero = _title_card(root, Rect2(68, 206, 464, 134), "NEW ADVENTURE", ["Explore Primal Unova & separate Hoenn, fuse 168 species & stop Team Talon."], Color("#ffcf3f"), _new_game_confirm, "PRIMAL UNOVA", "amberquaza.rayquaza")
+		hero = _title_card(root, Rect2(68, 206, 464, 134), "NEW ADVENTURE", ["Explore Primova & separate Hoenn, fuse 168 species & stop Team Talon."], Color("#ffcf3f"), _new_game_confirm, "PRIMOVA", "amberquaza.rayquaza")
 	var open_battle_modes := func():
 		_modal(func(mv: VBoxContainer, mm: Control):
 			mv.add_child(_label("BATTLE MODES", 28, Color("#ffcf3f")))
@@ -1812,7 +1812,7 @@ func new_game(ng_src_slot := 0) -> void:
 		"icon": "✦",
 		"accent": Color("#60d884"),
 		"bullets": [
-			"Explore Primal Unova & separate Hoenn",
+			"Explore Primova & separate Hoenn",
 			"Catch & fuse freely in every area",
 			"Heal & retry after any defeat"
 		],
@@ -2022,7 +2022,7 @@ func _open_help_guide() -> void:
 func _beginner_guide(allow_esc := false) -> void:
 	var pages := [
 		{
-			"tag": "PAGE 1 OF 3  ·  EXPLORING PRIMAL UNOVA",
+			"tag": "PAGE 1 OF 3  ·  EXPLORING PRIMOVA",
 			"title": "Welcome to Pokémon: Amber Epoch!",
 			"accent": Color("#ffd86b"),
 			"rows": [
@@ -2490,28 +2490,28 @@ func _next_objective() -> String:
 	if gs == null:
 		return ""
 	if gs.region == "hoenn":
-		return "Hoenn (IF2): Challenge Rayquaza, Groudon & Kyogre or sail back to Primal Unova"
+		return "Hoenn (IF2): Challenge Rayquaza, Groudon & Kyogre or sail back to Primova"
 	if not gs.flags.get("has_starter", false):
-		return "Visit Prof. Valencius's Amber Lab in Aspertia City for your first partner"
+		return "Visit Prof. Valencius's Amber Lab in Ambercrest City for your first partner"
 	var nb := gs.badges.size()
 	if nb == 0:
-		return "Head north up Route 19 · Floccesy Trail & challenge Aspertia Lookout Gym"
+		return "Head north up Route 19 · Cycad Trail & challenge Ambercrest Lookout Gym"
 	if nb == 1:
-		return "Follow Rowan to Virbank City's Amber Refinery & challenge Virbank Gym (Badge 2)"
+		return "Follow Rowan to Cinderport City's Amber Refinery & challenge Cinderport Gym (Badge 2)"
 	if nb == 2:
-		return "Cross Castelia Bay, stop Team Talon in Castelia Sewers & earn Badge 3"
+		return "Cross Strataholm Bay, stop Team Talon in Strataholm Undervaults & earn Badge 3"
 	if nb == 3:
-		return "Cross Desert Resort to Nimbasa City & challenge Neon Stadium (Badge 4)"
+		return "Cross Fossil Basin to Solflare City & challenge Neon Stadium (Badge 4)"
 	if nb == 4:
-		return "Cross Driftveil Drawbridge, expose Talon's Clay Vault & earn Badge 5"
+		return "Cross Quarrymaw Drawbridge, expose Talon's Ambervein Vault & earn Badge 5"
 	if nb == 5:
-		return "Ascend to Opelucid Dragon Citadel — survive the Amber Frigate Siege (Badge 6)"
+		return "Ascend to Wyrmspine Citadel — survive the Amber Frigate Siege (Badge 6)"
 	if nb == 6:
-		return "Track the Amber Frigate east to Humilau Coral Lagoon & Undella Bay (Badge 7)"
+		return "Track the Amber Frigate east to Coralspire Lagoon & Tideglass Bay (Badge 7)"
 	if nb == 7:
-		return "Reach Lacunosa Town, clear Dragonspiral Hall (Badge 8) & climb Victory Summit"
+		return "Reach Wallstone Village, clear Wyrmspire Hall (Badge 8) & climb Victory Summit"
 	if not gs.flags.get("champion_beaten", false):
-		return "Stop Hale & Primal Aurelith at Victory Summit, then conquer the Unova League!"
+		return "Stop Hale & Primal Aurelith at Victory Summit, then conquer the Primova League!"
 	return "Post-Game: Awaken Solaryx, Sylveris & 7 Mythical Shrines — or sail to Hoenn!"
 
 
@@ -3450,12 +3450,12 @@ func _region_map_menu(fly_mode := false) -> void:
 	var hdr := HBoxContainer.new()
 	hdr.add_theme_constant_override("separation", 10)
 	v.add_child(hdr)
-	var ttl := _label("🗺  PRIMAL UNOVA REGION MAP" + ("  ·  SELECT DESTINATION TO FLY" if fly_mode else "  ·  TOWN MAP [M]"), 21, Color("#ffd86b"))
+	var ttl := _label("🗺  PRIMOVA REGION MAP" + ("  ·  SELECT DESTINATION TO FLY" if fly_mode else "  ·  TOWN MAP [M]"), 21, Color("#ffd86b"))
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(ttl)
 	var tab_unova: Button
 	var tab_hoenn: Button
-	tab_unova = _button("🗺 Primal Unova", hdr, func(): pass, true)
+	tab_unova = _button("🗺 Primova", hdr, func(): pass, true)
 	tab_hoenn = _button("🌊 Hoenn (IF2 · Separate)", hdr, func(): pass, true)
 	hdr.add_child(_label("Badges: %d / 8" % gs.badges.size(), 14, Color("#69f0ae"), false))
 	_button("Close [Esc]", hdr, close_fn, true)
@@ -3465,29 +3465,29 @@ func _region_map_menu(fly_mode := false) -> void:
 	body.add_theme_constant_override("separation", 14)
 	v.add_child(body)
 
-	# Full B2W2 Primal Unova interactive landmark nodes (exact normalized coordinates onto 812x542 borderless unova_primal_map.png)
+	# Full B2W2 Primova interactive landmark nodes (exact normalized coordinates onto 812x542 borderless unova_primal_map.png)
 	var unova_nodes := [
-		{"id": "hearthmoor", "name": "Aspertia City · Amber Lookout", "kind": "town", "pos": Vector2(46, 464), "badge": "", "desc": "B2W2 southwest starter hillside town crowned by the glowing Amber Lookout Monolith, Aunt Wren's Home & Prof. Valencius's Amber Field Lab."},
-		{"id": "route1", "name": "Route 19 · Floccesy Trail", "kind": "gym", "pos": Vector2(96, 382), "badge": "Sprout Badge", "leader": "Camper Ezra (Grass)", "legends": ["elderbough"], "desc": "Autumn-gold trails, jumpable ledges, Floccesy Ranch, Pledge Grove's Elder Bough shrine, and the Aspertia Lookout Gym."},
-		{"id": "cinderreach", "name": "Virbank City · Amber Refinery", "kind": "gym", "pos": Vector2(182, 392), "badge": "Ember Badge", "leader": "Hiker Bram (Fire)", "desc": "Industrial brick harbor & amber-steam refinery with ferries across Castelia Bay and the fiery Virbank Gym."},
-		{"id": "tunnel6_2", "name": "Castelia Sewers · Relic Passage", "kind": "legend", "pos": Vector2(372, 488), "badge": "", "legends": ["pyrrhosk"], "desc": "Ancient volcanic magma fissure deep below Castelia's amber bedrock where Primal Pyrrhosk slumbers."},
-		{"id": "lanternmire", "name": "Castelia City · Amber Quarter", "kind": "gym", "pos": Vector2(406, 470), "badge": "Lantern Badge", "leader": "Mystic Lys (Ghost)", "desc": "Towering five-pier harbor metropolis rising on amber-veined stone, home to the Amberwisp Hall Gym & Skyarrow Bridge."},
-		{"id": "lantern_ruins", "name": "Relic Castle · Desert Resort", "kind": "legend", "pos": Vector2(358, 394), "badge": "", "legends": ["morrowisp", "nyxaurel"], "desc": "Half-buried sandstone pyramids & colossal dinosaur rib-cage fossils in the Desert Resort — shrine of Primal Morrowisp & Mythical Nyxaurel."},
-		{"id": "voltspire", "name": "Nimbasa City · Neon Stadium", "kind": "gym", "pos": Vector2(402, 336), "badge": "Turbine Badge", "leader": "Ranger Tobi (Electric)", "legends": ["echo"], "desc": "Vibrant metropolis with its glowing Ferris wheel, twin amber battle stadiums, Fusion Connoisseur & Nimbasa Gear Vault (home of Mythical Echo)."},
-		{"id": "lightning_grove", "name": "Lostlorn Amber Forest", "kind": "legend", "pos": Vector2(452, 294), "badge": "", "legends": ["fulgaron", "voltaptera"], "desc": "Bioluminescent prehistoric fern woods northeast of Nimbasa — domain of Fulgaron & Fossil Legend Voltaptera."},
-		{"id": "sandhollow", "name": "Driftveil City · Amber Quarry", "kind": "gym", "pos": Vector2(178, 224), "badge": "Dynasty Badge", "leader": "Breeder Mika (Rock)", "desc": "Terraced mining port & PWT colosseum peninsula guarding Clay Tunnel, Sunbone Citadel & Sarcolith's seal.", "legends": ["sarcolith"]},
-		{"id": "wyrm_cave", "name": "Chargestone & Reversal Caldera", "kind": "legend", "pos": Vector2(82, 154), "badge": "", "legends": ["aeonyx", "origenix"], "desc": "Glowing magnetic blue-and-amber crystal caverns & volcanic amber caldera — domain of Apex Fossil Aeonyx & First-Amber Mythical Origenix."},
-		{"id": "wyrmrest", "name": "Opelucid City · Dragon Citadel", "kind": "gym", "pos": Vector2(406, 142), "badge": "Wyrm Badge", "leader": "Warden Odessa (Dragon)", "desc": "Iconic Dragon Citadel framed by colossal fossilized dragon-rib arches & amber obelisks — home to the Hall of First Bones."},
-		{"id": "rimeholt", "name": "Humilau City · Coral Lagoon", "kind": "gym", "pos": Vector2(742, 102), "badge": "Tide Badge", "leader": "Swimmer Juno (Water)", "desc": "Tropical stilt-house boardwalk city built over glowing coral-amber reefs, linked southward by the glass Marine Tube."},
-		{"id": "rime_bay", "name": "Undella Abyss & Giant Chasm", "kind": "legend", "pos": Vector2(748, 206), "badge": "", "legends": ["thalassyr", "cryodon", "nacrelle", "meteorath"], "desc": "Sunken Abyssal Ruins off Undella Bay & the frozen Giant Chasm crater — domain of Thalassyr, Cryodon, Nacrelle & Meteorath."},
-		{"id": "crown_village", "name": "Lacunosa Town · Walled Village", "kind": "gym", "pos": Vector2(634, 120), "badge": "Summit Badge", "leader": "Warden Rook (Fighting)", "desc": "Historic circular stone-walled village nestled beside Giant Chasm & the mountain ascent to Victory Road."},
-		{"id": "crown_summit", "name": "Unova League · Victory Summit", "kind": "league", "pos": Vector2(406, 38), "badge": "", "leader": "Unova League Council", "legends": ["aurelith", "zenithar"], "desc": "Dark-stone-and-gold castle crowning Victory Road: Elite Four, Champion Aurora, Primal Aurelith & Victory Peak's Celestial Zenithar."},
-		{"id": "sanctum_solaryx", "name": "Entralink · Solaryx World-Tree", "kind": "legend", "pos": Vector2(406, 218), "badge": "", "legends": ["amberquaza"], "desc": "Post-game mystical primeval World-Tree ringed by 4 amber monoliths at Unova's heart — sacred throne of Solaryx!"},
-		{"id": "sanctum_sylveris", "name": "Nature Preserve · Sylveris Islet", "kind": "legend", "pos": Vector2(780, 34), "badge": "", "legends": ["ambervoir"], "desc": "Remote northeastern emerald sanctuary islet crowned by a glowing amber spire — hidden sanctuary of Mythical Sylveris!"},
+		{"id": "hearthmoor", "name": "Ambercrest City · Amber Lookout", "kind": "town", "pos": Vector2(46, 464), "badge": "", "desc": "B2W2 southwest starter hillside town crowned by the glowing Amber Lookout Monolith, Aunt Wren's Home & Prof. Valencius's Amber Field Lab."},
+		{"id": "route1", "name": "Route 19 · Cycad Trail", "kind": "gym", "pos": Vector2(96, 382), "badge": "Sprout Badge", "leader": "Camper Ezra (Grass)", "legends": ["elderbough"], "desc": "Autumn-gold trails, jumpable ledges, Fernstead Ranch, Resin Grove's Elder Bough shrine, and the Ambercrest Lookout Gym."},
+		{"id": "cinderreach", "name": "Cinderport City · Amber Refinery", "kind": "gym", "pos": Vector2(182, 392), "badge": "Ember Badge", "leader": "Hiker Bram (Fire)", "desc": "Industrial brick harbor & amber-steam refinery with ferries across Strataholm Bay and the fiery Cinderport Gym."},
+		{"id": "tunnel6_2", "name": "Strataholm Undervaults · Magma Passage", "kind": "legend", "pos": Vector2(372, 488), "badge": "", "legends": ["pyrrhosk"], "desc": "Ancient volcanic magma fissure deep below Strataholm's amber bedrock where Primal Pyrrhosk slumbers."},
+		{"id": "lanternmire", "name": "Strataholm City · Amber Quarter", "kind": "gym", "pos": Vector2(406, 470), "badge": "Lantern Badge", "leader": "Mystic Lys (Ghost)", "desc": "Towering five-pier harbor metropolis rising on amber-veined stone, home to the Amberwisp Hall Gym & Skycrest Bridge."},
+		{"id": "lantern_ruins", "name": "Sunbone Ruins · Fossil Basin", "kind": "legend", "pos": Vector2(358, 394), "badge": "", "legends": ["morrowisp", "nyxaurel"], "desc": "Half-buried sandstone pyramids & colossal dinosaur rib-cage fossils in the Fossil Basin — shrine of Primal Morrowisp & Mythical Nyxaurel."},
+		{"id": "voltspire", "name": "Solflare City · Amber Stadium", "kind": "gym", "pos": Vector2(402, 336), "badge": "Turbine Badge", "leader": "Ranger Tobi (Electric)", "legends": ["echo"], "desc": "Vibrant metropolis with its glowing Ferris wheel, twin amber battle stadiums, Fusion Connoisseur & Solflare Resonance Vault (home of Mythical Echo)."},
+		{"id": "lightning_grove", "name": "Dawnfern Amber Woods", "kind": "legend", "pos": Vector2(452, 294), "badge": "", "legends": ["fulgaron", "voltaptera"], "desc": "Bioluminescent prehistoric fern woods northeast of Solflare — domain of Fulgaron & Fossil Legend Voltaptera."},
+		{"id": "sandhollow", "name": "Quarrymaw City · Amber Quarry", "kind": "gym", "pos": Vector2(178, 224), "badge": "Dynasty Badge", "leader": "Breeder Mika (Rock)", "desc": "Terraced mining port & PWT colosseum peninsula guarding Ambervein Quarry, Sunbone Citadel & Sarcolith's seal.", "legends": ["sarcolith"]},
+		{"id": "wyrm_cave", "name": "Voltstone & Caldera Maw", "kind": "legend", "pos": Vector2(82, 154), "badge": "", "legends": ["aeonyx", "origenix"], "desc": "Glowing magnetic blue-and-amber crystal caverns & volcanic amber caldera — domain of Apex Fossil Aeonyx & First-Amber Mythical Origenix."},
+		{"id": "wyrmrest", "name": "Wyrmspine Citadel · Dragon Plaza", "kind": "gym", "pos": Vector2(406, 142), "badge": "Wyrm Badge", "leader": "Warden Odessa (Dragon)", "desc": "Iconic Dragon Citadel framed by colossal fossilized dragon-rib arches & amber obelisks — home to the Hall of First Bones."},
+		{"id": "rimeholt", "name": "Coralspire City · Amber Lagoon", "kind": "gym", "pos": Vector2(742, 102), "badge": "Tide Badge", "leader": "Swimmer Juno (Water)", "desc": "Tropical stilt-house boardwalk city built over glowing coral-amber reefs, linked southward by the glass Reef Tube."},
+		{"id": "rime_bay", "name": "Tideglass Abyss & Rimecrater", "kind": "legend", "pos": Vector2(748, 206), "badge": "", "legends": ["thalassyr", "cryodon", "nacrelle", "meteorath"], "desc": "Sunken Abyssal Ruins off Tideglass Bay & the frozen Rimecrater Chasm crater — domain of Thalassyr, Cryodon, Nacrelle & Meteorath."},
+		{"id": "crown_village", "name": "Wallstone Village · Amber Bastion", "kind": "gym", "pos": Vector2(634, 120), "badge": "Summit Badge", "leader": "Warden Rook (Fighting)", "desc": "Historic circular stone-walled village nestled beside Rimecrater Chasm & the mountain ascent to Victory Road."},
+		{"id": "crown_summit", "name": "Primova League · Victory Summit", "kind": "league", "pos": Vector2(406, 38), "badge": "", "leader": "Primova League Council", "legends": ["aurelith", "zenithar"], "desc": "Dark-stone-and-gold castle crowning Victory Road: Elite Four, Champion Aurora, Primal Aurelith & Victory Peak's Celestial Zenithar."},
+		{"id": "sanctum_solaryx", "name": "Heartgrove · Solaryx World-Tree", "kind": "legend", "pos": Vector2(406, 218), "badge": "", "legends": ["amberquaza"], "desc": "Post-game mystical primeval World-Tree ringed by 4 amber monoliths at Primova's heart — sacred throne of Solaryx!"},
+		{"id": "sanctum_sylveris", "name": "Canopy Atoll · Sylveris Islet", "kind": "legend", "pos": Vector2(780, 34), "badge": "", "legends": ["ambervoir"], "desc": "Remote northeastern emerald sanctuary islet crowned by a glowing amber spire — hidden sanctuary of Mythical Sylveris!"},
 	]
 	# Completely separate Hoenn (Infinite Fusion 2) region map nodes!
 	var hoenn_nodes := [
-		{"id": "hoenn_hub", "name": "Slateport Harbor · Hoenn (IF2)", "kind": "legend", "pos": Vector2(406, 316), "badge": "", "legends": ["rayquaza", "groudon", "kyogre"], "desc": "Separate Infinite Fusion 2 Post-Game Region! Sail from Unova after becoming Champion to explore Slateport Harbor and challenge Hoenn's Weather Trio (Rayquaza, Groudon & Kyogre)!"},
+		{"id": "hoenn_hub", "name": "Slateport Harbor · Hoenn (IF2)", "kind": "legend", "pos": Vector2(406, 316), "badge": "", "legends": ["rayquaza", "groudon", "kyogre"], "desc": "Separate Infinite Fusion 2 Post-Game Region! Sail from Primova after becoming Champion to explore Slateport Harbor and challenge Hoenn's Weather Trio (Rayquaza, Groudon & Kyogre)!"},
 	]
 
 	var unova_by_id := {}
@@ -3517,7 +3517,7 @@ func _region_map_menu(fly_mode := false) -> void:
 	var state := {"tab": start_tab, "sel": player_node_id}
 	var unova_tex: Texture2D = Data.world_tex("unova_primal_map")
 
-	# Left: High-Detail Borderless Map Canvas (exact 3:2 aspect for Primal Unova art!)
+	# Left: High-Detail Borderless Map Canvas (exact 3:2 aspect for Primova art!)
 	var map_frame := PanelContainer.new()
 	var mfsb := StyleBoxFlat.new()
 	mfsb.bg_color = Color("#0c2440")
@@ -3582,7 +3582,7 @@ func _region_map_menu(fly_mode := false) -> void:
 		var active_by_id: Dictionary = hoenn_by_id if is_hoenn else unova_by_id
 		if not active_by_id.has(state.sel):
 			state.sel = active_nodes[0].id
-		ttl.text = ("🌊  HOENN REGION (INFINITE FUSION 2 · SEPARATE)" if is_hoenn else "🗺  PRIMAL UNOVA REGION MAP (B2W2)") + ("  ·  FLY" if fly_mode else "  ·  TOWN MAP [M]")
+		ttl.text = ("🌊  HOENN REGION (INFINITE FUSION 2 · SEPARATE)" if is_hoenn else "🗺  PRIMOVA REGION MAP") + ("  ·  FLY" if fly_mode else "  ·  TOWN MAP [M]")
 		tab_unova.modulate = Color("#ffd86b") if not is_hoenn else Color(0.68, 0.74, 0.84)
 		tab_hoenn.modulate = Color("#6ee7ff") if is_hoenn else Color(0.68, 0.74, 0.84)
 
@@ -3614,7 +3614,7 @@ func _region_map_menu(fly_mode := false) -> void:
 			var got_b: bool = bname in gs.badges
 			extra_lines.append("GYM: %s\nBadge: %s (%s)" % [String(nd.get("leader", "")), bname, "★ EARNED" if got_b else "Not yet earned"])
 		elif nd.kind == "league":
-			extra_lines.append("FINAL CHALLENGE: Unova League Council & Champion Aurora")
+			extra_lines.append("FINAL CHALLENGE: Primova League Council & Champion Aurora")
 		var legs: Array = nd.get("legends", [])
 		if not legs.is_empty():
 			var lp := []
@@ -3647,7 +3647,7 @@ func _region_map_menu(fly_mode := false) -> void:
 		var H := canvas.size.y
 		var is_hoenn: bool = (state.tab == "hoenn")
 		if not is_hoenn and unova_tex != null:
-			# Crisp, zero-text B2W2 Primal Unova pixel-art regional map!
+			# Crisp, zero-text B2W2 Primova pixel-art regional map!
 			canvas.draw_texture_rect(unova_tex, Rect2(0, 0, W, H), false)
 		else:
 			# Completely separate Hoenn (Infinite Fusion 2) Ocean & Archipelago view
@@ -4024,19 +4024,19 @@ const LEGEND_CINEMATICS := {
 	"amberquaza": {"name": "SOLARYX", "title": "SOVEREIGN OF THE PRIMORDIAL SKY", "style": "solar", "c1": "#ffbe30", "c2": "#fff088"},
 	"ambervoir": {"name": "SYLVERIS", "title": "ORACLE OF THE PRIMEVAL CANOPY", "style": "astral", "c1": "#5cf0a8", "c2": "#d88cff"},
 	"aurelith": {"name": "AURELITH", "title": "CROWN SOVEREIGN OF THE AMBER EPOCH", "style": "primal", "c1": "#ffd040", "c2": "#ff6e30"},
-	"pyrrhosk": {"name": "PYRRHOSK", "title": "MOLTEN HEART OF CASTELIA BEDROCK", "style": "magma", "c1": "#ff5824", "c2": "#ffcf4a"},
-	"morrowisp": {"name": "MORROWISP", "title": "SPECTRAL WARDEN OF RELIC CASTLE", "style": "spectral", "c1": "#6e7bff", "c2": "#62f0ff"},
-	"fulgaron": {"name": "FULGARON", "title": "STORM SOVEREIGN OF LOSTLORN", "style": "storm", "c1": "#ffde38", "c2": "#76d8ff"},
+	"pyrrhosk": {"name": "PYRRHOSK", "title": "MOLTEN HEART OF STRATAHOLM BEDROCK", "style": "magma", "c1": "#ff5824", "c2": "#ffcf4a"},
+	"morrowisp": {"name": "MORROWISP", "title": "SPECTRAL WARDEN OF SUNBONE RUINS", "style": "spectral", "c1": "#6e7bff", "c2": "#62f0ff"},
+	"fulgaron": {"name": "FULGARON", "title": "STORM SOVEREIGN OF DAWNFERN", "style": "storm", "c1": "#ffde38", "c2": "#76d8ff"},
 	"sarcolith": {"name": "SARCOLITH", "title": "COLOSSAL TITAN OF THE FOSSIL DUNES", "style": "tectonic", "c1": "#e2a048", "c2": "#ffe28a"},
-	"thalassyr": {"name": "THALASSYR", "title": "ABYSSAL LEVIATHAN OF UNDELLA", "style": "abyss", "c1": "#2ec4ff", "c2": "#78ffe6"},
+	"thalassyr": {"name": "THALASSYR", "title": "ABYSSAL LEVIATHAN OF TIDEGLASS", "style": "abyss", "c1": "#2ec4ff", "c2": "#78ffe6"},
 	"aeonyx": {"name": "AEONYX", "title": "APEX FOSSIL OF THE DRAGON RIDGE", "style": "tectonic", "c1": "#ff8438", "c2": "#ffd264"},
-	"cryodon": {"name": "CRYODON", "title": "GLACIAL FOSSIL TITAN OF GIANT CHASM", "style": "glacial", "c1": "#7be4ff", "c2": "#e6faff"},
+	"cryodon": {"name": "CRYODON", "title": "GLACIAL FOSSIL TITAN OF RIMECRATER CHASM", "style": "glacial", "c1": "#7be4ff", "c2": "#e6faff"},
 	"voltaptera": {"name": "VOLTAPTERA", "title": "THUNDER-WING FOSSIL LEGEND", "style": "storm", "c1": "#ffe44a", "c2": "#4cc9ff"},
 	"elderbough": {"name": "ELDER BOUGH", "title": "PRIMEVAL WORLD-TREE GUARDIAN", "style": "astral", "c1": "#5be870", "c2": "#ffd452"},
 	"echo": {"name": "ECHO", "title": "PHANTOM OF THE RESONANCE VAULT", "style": "spectral", "c1": "#b482ff", "c2": "#76f6ff"},
 	"nyxaurel": {"name": "NYXAUREL", "title": "WEAVER OF THE GOLDEN ECLIPSE", "style": "astral", "c1": "#c06cff", "c2": "#ffd24c"},
 	"zenithar": {"name": "ZENITHAR", "title": "CELESTIAL CROWN OF VICTORY PEAK", "style": "solar", "c1": "#ffe26a", "c2": "#8ce6ff"},
-	"meteorath": {"name": "METEORATH", "title": "ASTRAL COMET OF GIANT CHASM", "style": "glacial", "c1": "#a092ff", "c2": "#ff9c54"},
+	"meteorath": {"name": "METEORATH", "title": "ASTRAL COMET OF RIMECRATER CHASM", "style": "glacial", "c1": "#a092ff", "c2": "#ff9c54"},
 	"origenix": {"name": "ORIGENIX", "title": "PROGENITOR OF THE FIRST AMBER", "style": "magma", "c1": "#ff9a2e", "c2": "#fff078"},
 	"nacrelle": {"name": "NACRELLE", "title": "SUNKEN PEARL ORACLE OF THE DEEP", "style": "abyss", "c1": "#ff9ed2", "c2": "#6cf0ff"},
 	"rayquaza": {"name": "RAYQUAZA", "title": "EMPEROR OF THE OZONE SKY", "style": "solar", "c1": "#38e27c", "c2": "#ffe04c"},
@@ -7548,8 +7548,8 @@ func _trainer_card_menu() -> void:
 			el.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			slot.add_child(el)
 
-	# 8-Slot Primal Unova Badge Case
-	v.add_child(_label("PRIMAL UNOVA BADGE CASE   (%d / 8)" % nb, 13, card_border, false))
+	# 8-Slot Primova Badge Case
+	v.add_child(_label("PRIMOVA BADGE CASE   (%d / 8)" % nb, 13, card_border, false))
 	var bgrid := GridContainer.new()
 	bgrid.columns = 4
 	bgrid.add_theme_constant_override("h_separation", 10)
@@ -8553,18 +8553,18 @@ func _pokenav_menu() -> void:
 			busy = false
 		m.set_meta("esc_close", close_nav)
 		v.add_child(_label("PokeNav · Mesozoic & Hoenn Navigator", 20, Color("#5ec47a")))
-		v.add_child(_label("Region: %s  ·  Time: %s  ·  Badges: %d/8" % ["Hoenn Region (IF2)" if in_hoenn else "Primal Unova", gs.time_of_day().capitalize(), gs.badges.size()], 14, Color.WHITE, false))
+		v.add_child(_label("Region: %s  ·  Time: %s  ·  Badges: %d/8" % ["Hoenn Region (IF2)" if in_hoenn else "Primova", gs.time_of_day().capitalize(), gs.badges.size()], 14, Color.WHITE, false))
 		v.add_child(_label("Pokedex Caught: %d  ·  Fusions Logged: %d  ·  Poke Radar Chain: %d" % [gs.dex.values().count("caught"), gs.fusion_dex.size(), gs.radar_chain], 13, Color("#a8e6cf"), false))
 		v.add_child(_label("Hoenn Region (Post-Game): %s" % ("UNLOCKED — Ready to Explore!" if champ_done else "Defeat Champion Aurora to unlock!"), 14, Color("#ffe680") if champ_done else Color("#ffab91"), false))
 		if champ_done:
 			if in_hoenn:
-				_button("⛵ Return to Primal Unova (Aspertia City)", v, func():
+				_button("⛵ Return to Primova (Ambercrest City)", v, func():
 					m.queue_free()
 					gs.region = "kindle"
 					gs.save()
 					enter_map("hearthmoor", Vector2i(14, 12), "down")
 					busy = false
-					toast("Returned safely to Aspertia City in Primal Unova!"), true)
+					toast("Returned safely to Ambercrest City in Primova!"), true)
 			else:
 				_button("⛵ Sail to Hoenn Region — Slateport Harbor!", v, func():
 					m.queue_free()

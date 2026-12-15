@@ -1,6 +1,6 @@
 {
  "id": "relic_hall",
- "name": "Opelucid Gym \u00b7 Hall of First Bones",
+ "name": "Wyrmspine Gym \u00b7 Hall of First Bones",
  "w": 16,
  "h": 18,
  "objects": [
@@ -49,7 +49,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "A skeleton of a long-necked dragon, bigger than a house. The label: 'Ancestral Wyrm. Donated by the Opelucid City flock, who were done with it.'"
+    "text": "A skeleton of a long-necked dragon, bigger than a house. The label: 'Ancestral Wyrm. Donated by the Wyrmspine Citadel flock, who were done with it.'"
    }
   },
   {

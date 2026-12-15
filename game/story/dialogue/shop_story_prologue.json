@@ -3,7 +3,7 @@
  "pro_arrive": [
   {
    "s": "narrator",
-   "t": "The supply raft bumps against the Aspertia City dock. Wind-wheels turn slowly over the fields. Somewhere, a Pok\u00e9mon is snoring."
+   "t": "The supply raft bumps against the Ambercrest City dock. Wind-wheels turn slowly over the fields. Somewhere, a Pok\u00e9mon is snoring."
   },
   {
    "s": "narrator",
@@ -29,7 +29,7 @@
   },
   {
    "s": "professor",
-   "t": "That hum is Resonance: the bond that forms when a Pok\u00e9mon fights in sync with its trainer. Every trainer in Primal Unova chases it."
+   "t": "That hum is Resonance: the bond that forms when a Pok\u00e9mon fights in sync with its trainer. Every trainer in Primova chases it."
   },
   {
    "s": "ezra",
@@ -77,7 +77,7 @@
  "pro_rowan": [
   {
    "s": "rowan",
-   "t": "Aspertia City. Smaller than the brochure. Gilded Accord collection: the island's Circuit entry fee."
+   "t": "Ambercrest City. Smaller than the brochure. Gilded Accord collection: the island's Circuit entry fee."
   },
   {
    "s": "ezra",
@@ -107,7 +107,7 @@
   },
   {
    "s": "professor",
-   "t": "Never mind. Get some sleep. Tomorrow, the boat to Virbank City. Their Warden has been writing to me about the mountain. He says it's breathing."
+   "t": "Never mind. Get some sleep. Tomorrow, the boat to Cinderport City. Their Warden has been writing to me about the mountain. He says it's breathing."
   }
  ]
 }

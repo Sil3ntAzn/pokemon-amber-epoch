@@ -1,6 +1,6 @@
 {
  "id": "route4",
- "name": "Skyarrow & Pinwheel Causeway",
+ "name": "Skycrest & Giantfern Causeway",
  "w": 22,
  "h": 48,
  "objects": [
@@ -67,7 +67,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 4. Tarbog Walkways. North: Castelia City. Critters hide in the reed beds."
+    "text": "Route 4. Tarbog Walkways. North: Strataholm City. Critters hide in the reed beds."
    }
   },
   {

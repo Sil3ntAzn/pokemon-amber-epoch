@@ -1,6 +1,6 @@
 {
  "id": "cinderreach",
- "name": "Virbank City \u00b7 Amber Refinery",
+ "name": "Cinderport City \u00b7 Amber Refinery",
  "w": 32,
  "h": 26,
  "objects": [
@@ -104,7 +104,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Virbank City. Mining town of the red cliffs. Mines closed until the mountain calms down."
+    "text": "Cinderport City. Mining town of the red cliffs. Mines closed until the mountain calms down."
    }
   },
   {
@@ -128,7 +128,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Castelia Sewers. DANGER. Authorised miners only."
+    "text": "Strataholm Undervaults. DANGER. Authorised miners only."
    }
   },
   {
@@ -140,7 +140,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "East: the Virbank Complex."
+    "text": "East: the Cinderport Refinery."
    }
   },
   {
@@ -223,7 +223,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Virbank City. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Cinderport City. Its golden glow pulses steadily."
    }
   },
   {

@@ -1,6 +1,6 @@
 {
  "id": "mire_landing",
- "name": "Castelia Harbor \u00b7 Pier 5",
+ "name": "Strataholm Harbor \u00b7 Pier 5",
  "w": 20,
  "h": 14,
  "objects": [
@@ -31,7 +31,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Reedmarsh Pier. North: Route 4 boardwalks to Castelia City. Stay on the planks."
+    "text": "Reedmarsh Pier. North: Route 4 boardwalks to Strataholm City. Stay on the planks."
    }
   }
  ],

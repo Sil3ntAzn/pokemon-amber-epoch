@@ -30,7 +30,7 @@
   {
    "id": "prologue",
    "title": "Prologue \u2014 The Prof. Valencius's Research Lab",
-   "island": "Aspertia City",
+   "island": "Ambercrest City",
    "arena": "meadow",
    "tier": 1,
    "steps": [
@@ -98,7 +98,7 @@
   {
    "id": "ch1",
    "title": "Chapter 1 \u2014 The Burning Canyon",
-   "island": "Virbank City",
+   "island": "Cinderport City",
    "arena": "ember",
    "tier": 2,
    "steps": [
@@ -165,7 +165,7 @@
   {
    "id": "ch2",
    "title": "Chapter 2 \u2014 Lanterns in the Fog",
-   "island": "Castelia City",
+   "island": "Strataholm City",
    "arena": "swamp",
    "tier": 3,
    "steps": [
@@ -244,7 +244,7 @@
   {
    "id": "ch3",
    "title": "Chapter 3 \u2014 Wind-Wheels and Thunder",
-   "island": "Nimbasa City",
+   "island": "Solflare City",
    "arena": "storm",
    "tier": 4,
    "steps": [
@@ -323,7 +323,7 @@
   {
    "id": "ch4",
    "title": "Chapter 4 \u2014 The Buried Dynasty",
-   "island": "Driftveil City",
+   "island": "Quarrymaw City",
    "arena": "desert",
    "tier": 5,
    "steps": [
@@ -402,7 +402,7 @@
   {
    "id": "ch5",
    "title": "Chapter 5 \u2014 The First Circuit",
-   "island": "Humilau City",
+   "island": "Coralspire City",
    "arena": "frozen",
    "tier": 6,
    "steps": [

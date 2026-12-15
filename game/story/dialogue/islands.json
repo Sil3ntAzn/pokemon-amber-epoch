@@ -2,7 +2,7 @@
  "ferry_ready": [
   {
    "s": "ferry",
-   "t": "Sprout Badge, and the professor's say-so. The Virbank City boat's fired up and waiting."
+   "t": "Sprout Badge, and the professor's say-so. The Cinderport City boat's fired up and waiting."
   },
   {
    "s": "ferry",
@@ -12,13 +12,13 @@
  "ferry_sail_cinder": [
   {
    "s": "narrator",
-   "t": "The raft ferry pushes off. Aspertia City's wind-wheels shrink behind you, and a red island rises out of the haze ahead."
+   "t": "The raft ferry pushes off. Ambercrest City's wind-wheels shrink behind you, and a red island rises out of the haze ahead."
   }
  ],
  "ferry_back_home": [
   {
    "s": "narrator",
-   "t": "The ferry chugs back across the strait to Aspertia City."
+   "t": "The ferry chugs back across the strait to Ambercrest City."
   }
  ],
  "prologue_next": [
@@ -38,13 +38,13 @@
  "pier_ferry_wait": [
   {
    "s": "ferry",
-   "t": "Back to Aspertia City? Not today, kid. The professor paid for a one-way trip till you've seen Bram."
+   "t": "Back to Ambercrest City? Not today, kid. The professor paid for a one-way trip till you've seen Bram."
   }
  ],
  "pier_ferry_onward": [
   {
    "s": "ferry",
-   "t": "Castelia City's next. The fog over there's so thick the boat goes by bell. Hold on tight."
+   "t": "Strataholm City's next. The fog over there's so thick the boat goes by bell. Hold on tight."
   }
  ],
  "ferry_sail_mire": [
@@ -276,7 +276,7 @@
  "spiral_fossil_found": [
   {
    "s": "narrator",
-   "t": "A stone curled like a seashell sticks out of the cave wall. You work it loose. It's a fossil! Someone in Nimbasa City's museum could bring it back to life."
+   "t": "A stone curled like a seashell sticks out of the cave wall. You work it loose. It's a fossil! Someone in Solflare City's museum could bring it back to life."
   }
  ],
  "t6_miner_a_intro": [
@@ -324,7 +324,7 @@
  "c1_next": [
   {
    "s": "bram",
-   "t": "My Pok\u00e9mon are out. Every one of them. I owe you, kid. Virbank City owes you."
+   "t": "My Pok\u00e9mon are out. Every one of them. I owe you, kid. Cinderport City owes you."
   },
   {
    "s": "professor",
@@ -332,7 +332,7 @@
   },
   {
    "s": "professor",
-   "t": "Lys, the Warden on Castelia City, wrote to me this morning. The fog there won't lift, and she hears something calling in it every night."
+   "t": "Lys, the Warden on Strataholm City, wrote to me this morning. The fog there won't lift, and she hears something calling in it every night."
   },
   {
    "s": "professor",
@@ -342,7 +342,7 @@
  "mire_ferry": [
   {
    "s": "ferry",
-   "t": "I'll wait here for the bell. Castelia City's up the boardwalks. Don't step off them. The bog keeps what it takes."
+   "t": "I'll wait here for the bell. Strataholm City's up the boardwalks. Don't step off them. The bog keeps what it takes."
   }
  ],
  "mire_bell": [
@@ -394,7 +394,7 @@
  "r4_grunt_intro": [
   {
    "s": "talon_grunt",
-   "t": "Castelia City's off-limits tonight! Talon business! ...I mean, swamp gas. Very dangerous swamp gas."
+   "t": "Strataholm City's off-limits tonight! Talon business! ...I mean, swamp gas. Very dangerous swamp gas."
   }
  ],
  "r4_grunt_defeat": [
@@ -536,7 +536,7 @@
   },
   {
    "s": "professor",
-   "t": "That 'Accord business' your rival mentioned... I need to see it with my own eyes. Meet me in Nimbasa City."
+   "t": "That 'Accord business' your rival mentioned... I need to see it with my own eyes. Meet me in Solflare City."
   },
   {
    "s": "lys",
@@ -582,7 +582,7 @@
  "r5_painter": [
   {
    "s": "lass",
-   "t": "I paint the storm over Nimbasa City every day. It hasn't changed shape in a month. Storms are supposed to move."
+   "t": "I paint the storm over Solflare City every day. It hasn't changed shape in a month. Storms are supposed to move."
   }
  ],
  "r6_engineer_intro": [
@@ -612,7 +612,7 @@
  "r6_grunt_intro": [
   {
    "s": "talon_grunt",
-   "t": "Nimbasa City's busy tonight. Turn back! ...Please? The Commander scares me more than you."
+   "t": "Solflare City's busy tonight. Turn back! ...Please? The Commander scares me more than you."
   }
  ],
  "r6_grunt_defeat": [
@@ -678,7 +678,7 @@
  "volt_ferry_go": [
   {
    "s": "ferry",
-   "t": "Clear skies! First in a month! Driftveil City, is it? Hold on, the sandstorm over there is worse than this ever was."
+   "t": "Clear skies! First in a month! Quarrymaw City, is it? Hold on, the sandstorm over there is worse than this ever was."
   },
   {
    "s": "narrator",
@@ -694,7 +694,7 @@
  "museum_hello": [
   {
    "s": "local",
-   "t": "Welcome to the Nimbasa City Fossil Museum! Bring me a fossil and our revival machine will wake what's inside. Gently, of course."
+   "t": "Welcome to the Solflare City Fossil Museum! Bring me a fossil and our revival machine will wake what's inside. Gently, of course."
   }
  ],
  "tg_guitar_intro": [
@@ -752,7 +752,7 @@
  "c3_grove_after": [
   {
    "s": "narrator",
-   "t": "Thunder cracks over the town behind you. Every wind-wheel in Nimbasa City is spinning at once, faster and faster."
+   "t": "Thunder cracks over the town behind you. Every wind-wheel in Solflare City is spinning at once, faster and faster."
   },
   {
    "s": "professor",
@@ -768,7 +768,7 @@
  "c3_next": [
   {
    "s": "rowan",
-   "t": "The plan named three fossils. They've got the Storm Wing. The files said the next dig is in Driftveil City."
+   "t": "The plan named three fossils. They've got the Storm Wing. The files said the next dig is in Quarrymaw City."
   },
   {
    "s": "professor",
@@ -776,7 +776,7 @@
   },
   {
    "s": "professor",
-   "t": "The harbour will open now the storm's gone. Take the first ferry south-west. I'll go back to Aspertia City and read every note I ever made about Solenne."
+   "t": "The harbour will open now the storm's gone. Take the first ferry south-west. I'll go back to Ambercrest City and read every note I ever made about Solenne."
   }
  ],
  "dune_ferry_wait": [
@@ -788,7 +788,7 @@
  "dune_ferry_go": [
   {
    "s": "ferry",
-   "t": "Opelucid City? The dragon island? ...Fine. Keep your Pok\u00e9mon inside the boat. Dragons like shiny things."
+   "t": "Wyrmspine Citadel? The dragon island? ...Fine. Keep your Pok\u00e9mon inside the boat. Dragons like shiny things."
   },
   {
    "s": "narrator",
@@ -876,7 +876,7 @@
  "s_digger": [
   {
    "s": "miner",
-   "t": "The rocky ground on Route 7 hides fossils. Search the dark patches. The Nimbasa City museum will wake anything you dig up."
+   "t": "The rocky ground on Route 7 hides fossils. Search the dark patches. The Solflare City museum will wake anything you dig up."
   }
  ],
  "s_elder": [
@@ -916,7 +916,7 @@
   },
   {
    "s": "narrator",
-   "t": "You got the Talon Fossil! The Nimbasa City museum can wake it."
+   "t": "You got the Talon Fossil! The Solflare City museum can wake it."
   }
  ],
  "mika_gift": [
@@ -1002,15 +1002,15 @@
  "c4_next": [
   {
    "s": "professor",
-   "t": "(over the storm-glass) Humilau City's bay froze solid overnight. No raft ferry can get in. Not from Driftveil City, not from anywhere."
+   "t": "(over the storm-glass) Coralspire City's bay froze solid overnight. No raft ferry can get in. Not from Quarrymaw City, not from anywhere."
   },
   {
    "s": "professor",
-   "t": "Except one way: the old dragon routes. Opelucid City's ice-breakers sail north every spring. If Odessa lends you a boat, you can reach the glacier."
+   "t": "Except one way: the old dragon routes. Wyrmspine Citadel's ice-breakers sail north every spring. If Odessa lends you a boat, you can reach the glacier."
   },
   {
    "s": "rowan",
-   "t": "Opelucid City. Mum used to say the dragons there won't let anyone with a forced Pok\u00e9mon land."
+   "t": "Wyrmspine Citadel. Mum used to say the dragons there won't let anyone with a forced Pok\u00e9mon land."
   },
   {
    "s": "rowan",
@@ -1018,13 +1018,13 @@
   },
   {
    "s": "narrator",
-   "t": "The ferry at Saltflat Slipway can take you east to Opelucid City."
+   "t": "The ferry at Saltflat Slipway can take you east to Wyrmspine Citadel."
   }
  ],
  "w_arrive": [
   {
    "s": "narrator",
-   "t": "Opelucid City is a village of black stone built into the side of a mountain. Dragons circle the peaks above it, far too many, and far too low."
+   "t": "Wyrmspine Citadel is a village of black stone built into the side of a mountain. Dragons circle the peaks above it, far too many, and far too low."
   },
   {
    "s": "narrator",
@@ -1036,7 +1036,7 @@
   },
   {
    "s": "odessa",
-   "t": "Odessa. Warden of Opelucid City, curator of the Hall of First Bones, and this morning, apparently, a nurse."
+   "t": "Odessa. Warden of Wyrmspine Citadel, curator of the Hall of First Bones, and this morning, apparently, a nurse."
   },
   {
    "s": "odessa",
@@ -1120,7 +1120,7 @@
   },
   {
    "s": "odessa",
-   "t": "Old Opelucid City wisdom: the three fossil beasts weren't monsters. They were keepers. They held the Crown's weather steady, until the first trainers sang them to sleep."
+   "t": "Old Wyrmspine Citadel wisdom: the three fossil beasts weren't monsters. They were keepers. They held the Crown's weather steady, until the first trainers sang them to sleep."
   },
   {
    "s": "odessa",
@@ -1130,7 +1130,7 @@
  "w_next": [
   {
    "s": "odessa",
-   "t": "Humilau City's bay is frozen shut. My ice-breaker, the Old Wyrm, sails from the harbour at the foot of the village. Tell the captain I sent you."
+   "t": "Coralspire City's bay is frozen shut. My ice-breaker, the Old Wyrm, sails from the harbour at the foot of the village. Tell the captain I sent you."
   },
   {
    "s": "rowan",
@@ -1144,7 +1144,7 @@
  "wyrm_house_a": [
   {
    "s": "villager",
-   "t": "Every child in Opelucid City gets a dragon egg to watch over. Not to keep. Just to watch. Mine hatched when I was nine. It still visits."
+   "t": "Every child in Wyrmspine Citadel gets a dragon egg to watch over. Not to keep. Just to watch. Mine hatched when I was nine. It still visits."
   }
  ],
  "wyrm_house_b": [
@@ -1180,7 +1180,7 @@
  "w_captain_go": [
   {
    "s": "sailor",
-   "t": "Odessa's word is good enough for me. North to Humilau City! Hold on, the ice bites."
+   "t": "Odessa's word is good enough for me. North to Coralspire City! Hold on, the ice bites."
   },
   {
    "s": "narrator",
@@ -1292,7 +1292,7 @@
  "c5_arrive_adv": [
   {
    "s": "narrator",
-   "t": "Humilau City is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
+   "t": "Coralspire City is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
   },
   {
    "s": "juno",
@@ -1420,7 +1420,7 @@
  "c6_message": [
   {
    "s": "narrator",
-   "t": "Your storm-glass hums. A message with no sender, and a pass for the morning sky-raft to Nimbasa City."
+   "t": "Your storm-glass hums. A message with no sender, and a pass for the morning sky-raft to Solflare City."
   },
   {
    "s": "rowan",
@@ -1434,7 +1434,7 @@
   },
   {
    "s": "professor",
-   "t": "There's one way up: the old pilgrims' road from Caldera Mooring. The Nimbasa City ferry will take you. Rowan's already aboard."
+   "t": "There's one way up: the old pilgrims' road from Caldera Mooring. The Solflare City ferry will take you. Rowan's already aboard."
   }
  ],
  "volt_ferry_crown": [
@@ -1694,7 +1694,7 @@
   },
   {
    "s": "rowan",
-   "t": "Aspertia City. The lab. 'Keep up.' I said it like I was the one in front. I wasn't, not once."
+   "t": "Ambercrest City. The lab. 'Keep up.' I said it like I was the one in front. I wasn't, not once."
   },
   {
    "s": "rowan",
@@ -1724,7 +1724,7 @@
  "council_lost": [
   {
    "s": "narrator",
-   "t": "You black out... and wake at Lacunosa Town. The Council doors are closed again, but the Councillors you beat will remember."
+   "t": "You black out... and wake at Wallstone Village. The Council doors are closed again, but the Councillors you beat will remember."
   }
  ],
  "c_ash_pre": [
@@ -1814,7 +1814,7 @@
   },
   {
    "s": "aurora",
-   "t": "Aurora. Champion of Primal Unova. I walked the pilgrims' road when the professor was still learning to tie her boots."
+   "t": "Aurora. Champion of Primova. I walked the pilgrims' road when the professor was still learning to tie her boots."
   },
   {
    "s": "aurora",
@@ -1904,7 +1904,7 @@
  "hoenn_brendan_pre": [
   {
    "s": "youngster",
-   "t": "Hey! You're the new Champion from Primal Unova, right? Let's test your squad against Hoenn's finest!"
+   "t": "Hey! You're the new Champion from Primova, right? Let's test your squad against Hoenn's finest!"
   }
  ],
  "hoenn_brendan_post": [

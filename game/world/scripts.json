@@ -4659,7 +4659,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "The Entralink Sky Altar trembles with solar fire! Ancient amber rings ignite above Primal Unova!"
+   "text": "The Heartgrove Sky Altar trembles with solar fire! Ancient amber rings ignite above Primova!"
   },
   {
    "cmd": "say",
@@ -4683,7 +4683,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Solaryx roars across the heavens and acknowledges your bond! The skies over Primal Unova clear in a golden dawn."
+     "text": "Solaryx roars across the heavens and acknowledges your bond! The skies over Primova clear in a golden dawn."
     },
     {
      "cmd": "save"
@@ -4945,7 +4945,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Pledge Grove's ancient amber roots pulse with emerald light! ELDER BOUGH \u2014 Primeval World-Tree Guardian \u2014 awakens to test your bond!"
+     "text": "Resin Grove's ancient amber roots pulse with emerald light! ELDER BOUGH \u2014 Primeval World-Tree Guardian \u2014 awakens to test your bond!"
     },
     {
      "cmd": "battle",
@@ -4976,7 +4976,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "An ancient Primal Shrine resonates faintly with Elder Bough's aura... Return once you hold at least 3 Primal Unova Badges to awaken it!"
+     "text": "An ancient Primal Shrine resonates faintly with Elder Bough's aura... Return once you hold at least 3 Primova Badges to awaken it!"
     }
    ]
   }
@@ -4989,7 +4989,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "A crystalline chime ripples through the Nimbasa Gear Vault! ECHO \u2014 Phantom of the Resonance Vault \u2014 materializes from the soundwaves!"
+     "text": "A crystalline chime ripples through the Solflare Resonance Vault! ECHO \u2014 Phantom of the Resonance Vault \u2014 materializes from the soundwaves!"
     },
     {
      "cmd": "battle",
@@ -5020,7 +5020,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "An ancient Primal Shrine resonates faintly with Echo's aura... Return once you hold at least 4 Primal Unova Badges to awaken it!"
+     "text": "An ancient Primal Shrine resonates faintly with Echo's aura... Return once you hold at least 4 Primova Badges to awaken it!"
     }
    ]
   }
@@ -5033,7 +5033,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Golden eclipse shadows spiral across Relic Castle's chamber! NYXAUREL \u2014 Weaver of the Golden Eclipse \u2014 descends from the twilight!"
+     "text": "Golden eclipse shadows spiral across Sunbone Ruins's chamber! NYXAUREL \u2014 Weaver of the Golden Eclipse \u2014 descends from the twilight!"
     },
     {
      "cmd": "battle",
@@ -5064,7 +5064,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "An ancient Primal Shrine resonates faintly with Nyxaurel's aura... Return once you hold at least 5 Primal Unova Badges to awaken it!"
+     "text": "An ancient Primal Shrine resonates faintly with Nyxaurel's aura... Return once you hold at least 5 Primova Badges to awaken it!"
     }
    ]
   }
@@ -5077,7 +5077,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Iridescent pearl currents swirl across Undella Bay's sunken altar! NACRELLE \u2014 Sunken Pearl Oracle \u2014 rises from the abyss!"
+     "text": "Iridescent pearl currents swirl across Tideglass Bay's sunken altar! NACRELLE \u2014 Sunken Pearl Oracle \u2014 rises from the abyss!"
     },
     {
      "cmd": "battle",
@@ -5108,7 +5108,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "An ancient Primal Shrine resonates faintly with Nacrelle's aura... Return once you hold at least 6 Primal Unova Badges to awaken it!"
+     "text": "An ancient Primal Shrine resonates faintly with Nacrelle's aura... Return once you hold at least 6 Primova Badges to awaken it!"
     }
    ]
   }
@@ -5121,7 +5121,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The frost-locked crater of Giant Chasm cracks with starfire! METEORATH \u2014 Astral Comet of the Chasm \u2014 blazes to life!"
+     "text": "The frost-locked crater of Rimecrater Chasm cracks with starfire! METEORATH \u2014 Astral Comet of the Chasm \u2014 blazes to life!"
     },
     {
      "cmd": "battle",
@@ -5152,7 +5152,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "An ancient Primal Shrine resonates faintly with Meteorath's aura... Return once you hold at least 7 Primal Unova Badges to awaken it!"
+     "text": "An ancient Primal Shrine resonates faintly with Meteorath's aura... Return once you hold at least 7 Primova Badges to awaken it!"
     }
    ]
   }
@@ -5165,7 +5165,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Molten First-Age amber wells up from Reversal Mountain's caldera! ORIGENIX \u2014 Progenitor of the First Amber \u2014 emerges from deep time!"
+     "text": "Molten First-Age amber wells up from Caldera Maw's caldera! ORIGENIX \u2014 Progenitor of the First Amber \u2014 emerges from deep time!"
     },
     {
      "cmd": "battle",
@@ -5196,7 +5196,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "An ancient Primal Shrine resonates faintly with Origenix's aura... Return once you hold at least 7 Primal Unova Badges to awaken it!"
+     "text": "An ancient Primal Shrine resonates faintly with Origenix's aura... Return once you hold at least 7 Primova Badges to awaken it!"
     }
    ]
   }
@@ -5228,7 +5228,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "Zenithar crowns you worthy of the Primal Unova League!"
+       "text": "Zenithar crowns you worthy of the Primova League!"
       },
       {
        "cmd": "save"
@@ -5240,7 +5240,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "An ancient Primal Shrine resonates faintly with Zenithar's aura... Return once you hold at least 8 Primal Unova Badges to awaken it!"
+     "text": "An ancient Primal Shrine resonates faintly with Zenithar's aura... Return once you hold at least 8 Primova Badges to awaken it!"
     }
    ]
   }
@@ -5253,7 +5253,7 @@
     {
      "cmd": "say",
      "who": "hiker",
-     "text": "Thanks again for stepping up! Our Floccesy Ranch herd is calm again\u2014and word is Rowan's heading toward Virbank looking for Team Talon!"
+     "text": "Thanks again for stepping up! Our Fernstead Ranch herd is calm again\u2014and word is Rowan's heading toward Cinderport looking for Team Talon!"
     }
    ],
    "else": [
@@ -5264,12 +5264,12 @@
       {
        "cmd": "say",
        "who": "hiker",
-       "text": "Whoa\u2014you already beat Camper Ezra at Aspertia Lookout Gym and drove off those suspicious hooded scouts near Floccesy Ranch!"
+       "text": "Whoa\u2014you already beat Camper Ezra at Ambercrest Lookout Gym and drove off those suspicious hooded scouts near Fernstead Ranch!"
       },
       {
        "cmd": "say",
        "who": "hiker",
-       "text": "Our little Ambrix came straight home safe and sound! Here\u2014take our ranch supplies for the road to Virbank City!"
+       "text": "Our little Ambrix came straight home safe and sound! Here\u2014take our ranch supplies for the road to Cinderport City!"
       },
       {
        "cmd": "give",
@@ -5323,7 +5323,7 @@
     {
      "cmd": "say",
      "who": "villager",
-     "text": "Castelia Harbor's amber power grid is humming smoothly again! Those DNA Splicers should serve you well in Nimbasa!"
+     "text": "Strataholm Harbor's amber power grid is humming smoothly again! Those DNA Splicers should serve you well in Solflare!"
     }
    ],
    "else": [
@@ -5334,12 +5334,12 @@
       {
        "cmd": "say",
        "who": "villager",
-       "text": "You took on Mystic Lys AND disrupted Team Talon's amber siphons in Castelia?! The whole harbor grid just stabilized!"
+       "text": "You took on Mystic Lys AND disrupted Team Talon's amber siphons in Strataholm?! The whole harbor grid just stabilized!"
       },
       {
        "cmd": "say",
        "who": "villager",
-       "text": "As thanks from Castelia Pier Engineering, take these spare DNA Splicers and Quick Balls!"
+       "text": "As thanks from Strataholm Pier Engineering, take these spare DNA Splicers and Quick Balls!"
       },
       {
        "cmd": "give",
@@ -5373,12 +5373,12 @@
       {
        "cmd": "say",
        "who": "villager",
-       "text": "Half of Castelia's harbor lights are flickering! Someone's tapping into the ancient Amber Vein beneath the piers!"
+       "text": "Half of Strataholm's harbor lights are flickering! Someone's tapping into the ancient Amber Vein beneath the piers!"
       },
       {
        "cmd": "say",
        "who": "villager",
-       "text": "Clear out the disturbance and earn Castelia's Lantern Badge\u2014I'll reward you with genuine DNA Splicers!"
+       "text": "Clear out the disturbance and earn Strataholm's Lantern Badge\u2014I'll reward you with genuine DNA Splicers!"
       }
      ]
     }
@@ -5443,7 +5443,7 @@
       {
        "cmd": "say",
        "who": "tailor",
-       "text": "Greetings, trainer! I am Nimbasa's Fusion Connoisseur! Open your Bag and use DNA Splicers to fuse any two Pok\u00e9mon together!"
+       "text": "Greetings, trainer! I am Solflare's Fusion Connoisseur! Open your Bag and use DNA Splicers to fuse any two Pok\u00e9mon together!"
       },
       {
        "cmd": "say",

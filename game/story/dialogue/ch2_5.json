@@ -2,7 +2,7 @@
  "c2_arrive": [
   {
    "s": "narrator",
-   "t": "Castelia City stands on stilts above a swamp so foggy you can't see your own boots. The festival lanterns hang unlit."
+   "t": "Strataholm City stands on stilts above a swamp so foggy you can't see your own boots. The festival lanterns hang unlit."
   },
   {
    "s": "lys",
@@ -64,7 +64,7 @@
  "c3_arrive": [
   {
    "s": "narrator",
-   "t": "Nimbasa City: glowing amber lamps, spinning wind-wheels, and a storm that has not moved in a month. The cove is shut."
+   "t": "Solflare City: glowing amber lamps, spinning wind-wheels, and a storm that has not moved in a month. The cove is shut."
   },
   {
    "s": "tobi",
@@ -94,7 +94,7 @@
  "c3_tower": [
   {
    "s": "narrator",
-   "t": "Night in Nimbasa City. {rival} leads you up the Accord tower's service stairs with an employee pass that still has his face on it."
+   "t": "Night in Solflare City. {rival} leads you up the Accord tower's service stairs with an employee pass that still has his face on it."
   },
   {
    "s": "rowan",
@@ -154,7 +154,7 @@
  "c4_arrive": [
   {
    "s": "narrator",
-   "t": "The sandstorm over Driftveil City has blown a whole palace out of the dunes. Carvings cover every wall."
+   "t": "The sandstorm over Quarrymaw City has blown a whole palace out of the dunes. Carvings cover every wall."
   },
   {
    "s": "mika",
@@ -180,7 +180,7 @@
   },
   {
    "s": "hale",
-   "t": "Citizens of Primal Unova\u2014witness the dawn of a corrected world!"
+   "t": "Citizens of Primova\u2014witness the dawn of a corrected world!"
   },
   {
    "s": "hale",
@@ -196,7 +196,7 @@
   },
   {
    "s": "rowan",
-   "t": "No!! She just tore open the Dragon Seal! {player}\u2014the Frigate's heading east toward Undella Bay and Giant Chasm! We have to stop her!"
+   "t": "No!! She just tore open the Dragon Seal! {player}\u2014the Frigate's heading east toward Tideglass Bay and Rimecrater Chasm! We have to stop her!"
   }
  ],
  "c4_end": [
@@ -210,7 +210,7 @@
   },
   {
    "s": "professor",
-   "t": "The White Shelf Skull. Humilau City. And then she'll forge that key."
+   "t": "The White Shelf Skull. Coralspire City. And then she'll forge that key."
   },
   {
    "s": "narrator",
@@ -220,7 +220,7 @@
  "c5_arrive": [
   {
    "s": "narrator",
-   "t": "Humilau City is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
+   "t": "Coralspire City is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
   },
   {
    "s": "juno",
@@ -280,7 +280,7 @@
  "f_hale_post": [
   {
    "s": "hale",
-   "t": "No... NO! A decade of planning... undone by two kids from Aspertia and a rogue Mythical?!"
+   "t": "No... NO! A decade of planning... undone by two kids from Ambercrest and a rogue Mythical?!"
   },
   {
    "s": "vesper",
@@ -298,11 +298,11 @@
  "f_ending": [
   {
    "s": "narrator",
-   "t": "Aurelith's raging golden storm dissolves into warm, gentle sunrise over all six zones of Primal Unova!"
+   "t": "Aurelith's raging golden storm dissolves into warm, gentle sunrise over all six zones of Primova!"
   },
   {
    "s": "professor",
-   "t": "You did it, {player}!! From Aspertia's Amber Lookout to the peaks of Victory Summit\u2014you saved Primal Unova!"
+   "t": "You did it, {player}!! From Ambercrest's Amber Lookout to the peaks of Victory Summit\u2014you saved Primova!"
   },
   {
    "s": "rowan",
@@ -310,21 +310,21 @@
   },
   {
    "s": "vesper",
-   "t": "Thank you, {player}. I'm turning myself in to help Valencius restore every damaged shrine across Unova. You taught an old scientist how to look forward again."
+   "t": "Thank you, {player}. I'm turning myself in to help Valencius restore every damaged shrine across Primova. You taught an old scientist how to look forward again."
   }
  ],
  "f_epilogue": [
   {
    "s": "aurora",
-   "t": "What an unforgettable battle! As Champion of the Unova Pok\u00e9mon League, I invite you to challenge our Elite Four whenever you're ready!"
+   "t": "What an unforgettable battle! As Champion of the Primova Pok\u00e9mon League, I invite you to challenge our Elite Four whenever you're ready!"
   },
   {
    "s": "professor",
-   "t": "And your adventure is far from over! Now that the Amber Chain is broken, SOLARYX has appeared at Entralink's World-Tree, SYLVERIS awaits in the Nature Preserve, and all 7 First-Age Mythical Shrines across Unova are resonating!"
+   "t": "And your adventure is far from over! Now that the Amber Chain is broken, SOLARYX has appeared at Heartgrove's World-Tree, SYLVERIS awaits in the Canopy Atoll, and all 7 First-Age Mythical Shrines across Primova are resonating!"
   },
   {
    "s": "professor",
-   "t": "Even better\u2014once you conquer the Unova League, the southern ferry opens to a completely separate region: HOENN (Infinite Fusion 2), home to Rayquaza, Groudon, and Kyogre!"
+   "t": "Even better\u2014once you conquer the Primova League, the southern ferry opens to a completely separate region: HOENN (Infinite Fusion 2), home to Rayquaza, Groudon, and Kyogre!"
   }
  ],
  "c2_talon": [
@@ -348,7 +348,7 @@
  "c2_vesper": [
   {
    "s": "vesper",
-   "t": "Fascinating... Your partner's Resonance didn't waver once against the Castelia siphons."
+   "t": "Fascinating... Your partner's Resonance didn't waver once against the Strataholm siphons."
   },
   {
    "s": "vesper",
@@ -360,7 +360,7 @@
   },
   {
    "s": "vesper",
-   "t": "Think on that as you travel north through the Desert Resort toward Nimbasa. We will meet again when the sky splits open."
+   "t": "Think on that as you travel north through the Fossil Basin toward Solflare. We will meet again when the sky splits open."
   }
  ],
  "c3_stormwing": [
@@ -456,11 +456,11 @@
  "c4_vesper_pre": [
   {
    "s": "vesper",
-   "t": "You pursued Director Hale all the way into Clay Tunnel's Amber Vault? Impressive... and tragic."
+   "t": "You pursued Director Hale all the way into Ambervein Quarry's Amber Vault? Impressive... and tragic."
   },
   {
    "s": "vesper",
-   "t": "Don't look at me with accusation, {player}. I designed the Amber Resonance Matrix\u2014not to conquer Unova, but to heal a wound time refused to close."
+   "t": "Don't look at me with accusation, {player}. I designed the Amber Resonance Matrix\u2014not to conquer Primova, but to heal a wound time refused to close."
   },
   {
    "s": "vesper",
@@ -478,13 +478,13 @@
   },
   {
    "s": "vesper",
-   "t": "Run east to Humilau and Undella Bay, {player}! If Hale forces the Legendary Seals to shatter simultaneously, Primal Unova will tear itself apart!"
+   "t": "Run east to Coralspire and Tideglass Bay, {player}! If Hale forces the Legendary Seals to shatter simultaneously, Primova will tear itself apart!"
   }
  ],
  "c5_strikes": [
   {
    "s": "narrator",
-   "t": "Above Undella Bay and the Giant Chasm, the Amber Frigate hovers in a raging storm of golden lightning and frost!"
+   "t": "Above Tideglass Bay and the Rimecrater Chasm, the Amber Frigate hovers in a raging storm of golden lightning and frost!"
   },
   {
    "s": "rowan",
@@ -540,7 +540,7 @@
   },
   {
    "s": "narrator",
-   "t": "Nimbasa City's roof. The wind is wrong, warm and freezing by turns. Behind Hale, the broken weather rolls across every island at once."
+   "t": "Solflare City's roof. The wind is wrong, warm and freezing by turns. Behind Hale, the broken weather rolls across every island at once."
   },
   {
    "s": "hale",
@@ -608,7 +608,7 @@
  "f_vesper_pre": [
   {
    "s": "vesper",
-   "t": "Stop right there, {player}. Look out over Primal Unova from Victory Summit."
+   "t": "Stop right there, {player}. Look out over Primova from Victory Summit."
   },
   {
    "s": "vesper",
@@ -620,7 +620,7 @@
   },
   {
    "s": "vesper",
-   "t": "Solenne Hale funded my work\u2014then twisted it into a weapon to bind Primal Aurelith and rule a rewritten Unova!"
+   "t": "Solenne Hale funded my work\u2014then twisted it into a weapon to bind Primal Aurelith and rule a rewritten Primova!"
   },
   {
    "s": "vesper",
@@ -648,7 +648,7 @@
   },
   {
    "s": "hale",
-   "t": "Behold the completed AMBER CHAIN! With the Resonance of Unova's fossils and the Dragon Citadel Seal, I command PRIMAL AURELITH to awaken!"
+   "t": "Behold the completed AMBER CHAIN! With the Resonance of Primova's fossils and the Dragon Citadel Seal, I command PRIMAL AURELITH to awaken!"
   },
   {
    "s": "narrator",
@@ -670,11 +670,11 @@
  "c2_rowan_pre": [
   {
    "s": "rowan",
-   "t": "{player}! Glad you made it to Castelia City! The piers are crawling with Team Talon thugs sneaking into the Sewers."
+   "t": "{player}! Glad you made it to Strataholm City! The piers are crawling with Team Talon thugs sneaking into the Sewers."
   },
   {
    "s": "rowan",
-   "t": "I patched your team up so we're both at 100%. Before we dive into Relic Passage after them, let's test how much stronger we've gotten!"
+   "t": "I patched your team up so we're both at 100%. Before we dive into Magma Passage after them, let's test how much stronger we've gotten!"
   }
  ],
  "c2_rowan_post": [
@@ -684,7 +684,7 @@
   },
   {
    "s": "rowan",
-   "t": "They called themselves Dr. Vesper... Gave me the chills. Keep your guard up in Castelia, {player}."
+   "t": "They called themselves Dr. Vesper... Gave me the chills. Keep your guard up in Strataholm, {player}."
   }
  ],
  "c3_twins": [
@@ -708,7 +708,7 @@
   },
   {
    "s": "rowan",
-   "t": "{player}, I couldn't have made it here without you. My sister's finally getting her partner back\u2014and now I'm fighting beside you to save all of Unova!"
+   "t": "{player}, I couldn't have made it here without you. My sister's finally getting her partner back\u2014and now I'm fighting beside you to save all of Primova!"
   },
   {
    "s": "rowan",
@@ -722,7 +722,7 @@
   },
   {
    "s": "rowan",
-   "t": "I'll escort the rescued Pok\u00e9mon safely back to Lacunosa and hold off Talon's grunts at the gate. Climb Victory Summit, {player}\u2014finish this!"
+   "t": "I'll escort the rescued Pok\u00e9mon safely back to Wallstone and hold off Talon's grunts at the gate. Climb Victory Summit, {player}\u2014finish this!"
   }
  ]
 }

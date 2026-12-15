@@ -1,6 +1,6 @@
 {
  "id": "lanternmire",
- "name": "Castelia City \u00b7 Amber Quarter",
+ "name": "Strataholm City \u00b7 Amber Quarter",
  "w": 34,
  "h": 28,
  "objects": [
@@ -108,7 +108,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Castelia City. Village of lanterns. The festival is postponed until the fog lifts."
+    "text": "Strataholm City. Village of lanterns. The festival is postponed until the fog lifts."
    }
   },
   {
@@ -156,7 +156,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "North: the Highbough Spans to Nimbasa City."
+    "text": "North: the Highbough Spans to Solflare City."
    }
   },
   {
@@ -169,7 +169,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Castelia City. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Strataholm City. Its golden glow pulses steadily."
    }
   },
   {

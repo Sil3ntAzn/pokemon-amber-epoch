@@ -1,6 +1,6 @@
 {
  "id": "hearthmoor",
- "name": "Aspertia City \u00b7 Amber Lookout",
+ "name": "Ambercrest City \u00b7 Amber Lookout",
  "w": 30,
  "h": 22,
  "objects": [
@@ -61,7 +61,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "North: Route 19 \u00b7 Floccesy Trail & Aspertia Lookout Gym."
+    "text": "North: Route 19 \u00b7 Cycad Trail & Ambercrest Lookout Gym."
    }
   },
   {
@@ -85,7 +85,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Aspertia Amber Field Lab. Knock first. Mind the notebooks."
+    "text": "Ambercrest Field Lab. Knock first. Mind the notebooks."
    }
   },
   {
@@ -268,7 +268,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "The Aspertia City Amber Monolith \u2014 warm golden light hums inside it. Ancient fossils and Pok\u00e9mon energies across the Primal Unova resonate with these crystals."
+    "text": "The Ambercrest City Amber Monolith \u2014 warm golden light hums inside it. Ancient fossils and Pok\u00e9mon energies across the Primova resonate with these crystals."
    }
   },
   {

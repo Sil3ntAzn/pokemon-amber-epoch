@@ -1,6 +1,6 @@
 {
  "id": "route2",
- "name": "Route 20 \u00b7 Pledge Grove Trail",
+ "name": "Route 20 \u00b7 Resin Grove Trail",
  "w": 22,
  "h": 40,
  "objects": [
@@ -25,7 +25,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 2. North: Virbank City. The ash grass hides Pok\u00e9mon that love the heat."
+    "text": "Route 2. North: Cinderport City. The ash grass hides Pok\u00e9mon that love the heat."
    }
   },
   {

@@ -2,7 +2,7 @@
  "c1_arrive": [
   {
    "s": "narrator",
-   "t": "Virbank City. Red cliffs, mine carts and heat you can feel through your boots. Half the town is sitting in the shade with nothing to do."
+   "t": "Cinderport City. Red cliffs, mine carts and heat you can feel through your boots. Half the town is sitting in the shade with nothing to do."
   },
   {
    "s": "bram",
@@ -32,7 +32,7 @@
  "c1_tunnel": [
   {
    "s": "narrator",
-   "t": "Deep beneath the bedrock of Castelia Sewers, the ancient amber veins fracture with blinding volcanic heat!"
+   "t": "Deep beneath the bedrock of Strataholm Undervaults, the ancient amber veins fracture with blinding volcanic heat!"
   },
   {
    "s": "rowan",
@@ -40,7 +40,7 @@
   },
   {
    "s": "narrator",
-   "t": "From the molten fissure rises PYRRHOSK \u2014 the Molten Heart of Castelia Bedrock!"
+   "t": "From the molten fissure rises PYRRHOSK \u2014 the Molten Heart of Strataholm Bedrock!"
   }
  ],
  "c1_end": [
@@ -68,19 +68,19 @@
  "c1_talon": [
   {
    "s": "flint",
-   "t": "Out of the way, kids! Virbank's amber refinery belongs to Team Talon now!"
+   "t": "Out of the way, kids! Cinderport's amber refinery belongs to Team Talon now!"
   },
   {
    "s": "marla",
-   "t": "Director Solenne Hale needs every ounce of First-Age Resonance we can siphon before the Amber Frigate reaches Castelia."
+   "t": "Director Solenne Hale needs every ounce of First-Age Resonance we can siphon before the Amber Frigate reaches Strataholm."
   },
   {
    "s": "rowan",
-   "t": "You're the ones who hit Floccesy two years ago! Where's my sister's Ambrix?!"
+   "t": "You're the ones who hit Cycad Crossing two years ago! Where's my sister's Ambrix?!"
   },
   {
    "s": "flint",
-   "t": "Hahaha! Still chasing a stray fossil-mutt? Take your little friend and beat it\u2014or learn why Talon owns Primal Unova!"
+   "t": "Hahaha! Still chasing a stray fossil-mutt? Take your little friend and beat it\u2014or learn why Talon owns Primova!"
   }
  ],
  "c1_talon_post": [
@@ -90,11 +90,11 @@
   },
   {
    "s": "flint",
-   "t": "Laugh while you can, brats! Wait 'til you see what wakes up beneath Castelia's bedrock when the siphons hit full power!"
+   "t": "Laugh while you can, brats! Wait 'til you see what wakes up beneath Strataholm's bedrock when the siphons hit full power!"
   },
   {
    "s": "rowan",
-   "t": "They slipped onto the Castelia ferry... Don't worry, {player}. We beat Virbank's Gym, cross Castelia Bay, and corner them underground!"
+   "t": "They slipped onto the Strataholm ferry... Don't worry, {player}. We beat Cinderport's Gym, cross Strataholm Bay, and corner them underground!"
   }
  ]
 }

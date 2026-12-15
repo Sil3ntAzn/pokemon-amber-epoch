@@ -1,6 +1,6 @@
 {
  "id": "rimeholt",
- "name": "Humilau City \u00b7 Coral Lagoon",
+ "name": "Coralspire City \u00b7 Amber Lagoon",
  "w": 36,
  "h": 30,
  "objects": [
@@ -68,7 +68,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Humilau City. The first Circuit was fought here."
+    "text": "Coralspire City. The first Circuit was fought here."
    }
   },
   {
@@ -245,7 +245,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Humilau City. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Coralspire City. Its golden glow pulses steadily."
    }
   },
   {

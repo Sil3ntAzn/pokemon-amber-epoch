@@ -1,6 +1,6 @@
 {
  "id": "voltspire",
- "name": "Nimbasa City \u00b7 Neon Stadium",
+ "name": "Solflare City \u00b7 Amber Stadium",
  "w": 44,
  "h": 38,
  "objects": [
@@ -142,7 +142,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Nimbasa City. Town of wind-wheels. Harbor closed until the storm passes."
+    "text": "Solflare City. Town of wind-wheels. Harbor closed until the storm passes."
    }
   },
   {
@@ -166,7 +166,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "The Gilded Accord. Nimbasa City Headquarters. Visitors by appointment."
+    "text": "The Gilded Accord. Solflare City Headquarters. Visitors by appointment."
    }
   },
   {
@@ -178,7 +178,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Nimbasa City Fossil Museum. Bring us your fossils!"
+    "text": "Solflare City Fossil Museum. Bring us your fossils!"
    }
   },
   {
@@ -385,7 +385,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Nimbasa City. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Solflare City. Its golden glow pulses steadily."
    }
   },
   {

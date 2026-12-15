@@ -3,7 +3,7 @@
  "intro_welcome": [
   {
    "s": "professor",
-   "t": "Ah, there you are! Welcome to Aspertia City\u2014and welcome to Primal Unova!"
+   "t": "Ah, there you are! Welcome to Ambercrest City\u2014and welcome to Primova!"
   },
   {
    "s": "professor",
@@ -15,7 +15,7 @@
   },
   {
    "s": "professor",
-   "t": "Before your journey across Unova begins, tell me a little about yourself."
+   "t": "Before your journey across Primova begins, tell me a little about yourself."
   }
  ],
  "intro_confirm": [
@@ -43,17 +43,17 @@
  "intro_sendoff": [
   {
    "s": "professor",
-   "t": "Splendid! Your rival {rival} is already waiting down by Aspertia's Amber Lookout\u2014and trust me, {rival} has fire in their eyes."
+   "t": "Splendid! Your rival {rival} is already waiting down by Ambercrest's Amber Lookout\u2014and trust me, {rival} has fire in their eyes."
   },
   {
    "s": "professor",
-   "t": "Eight Primal Unova Badges, ancient Legendary Sanctums, DNA Fusion, and a storm brewing on the horizon... Your story starts right now!"
+   "t": "Eight Primova Badges, ancient Legendary Sanctums, DNA Fusion, and a storm brewing on the horizon... Your story starts right now!"
   }
  ],
  "wake": [
   {
    "s": "narrator",
-   "t": "Your first morning in Aspertia City. Sunlight slants across the loft. Somewhere outside, a Pok\u00e9mon is snoring."
+   "t": "Your first morning in Ambercrest City. Sunlight slants across the loft. Somewhere outside, a Pok\u00e9mon is snoring."
   },
   {
    "s": "narrator",
@@ -97,7 +97,7 @@
   },
   {
    "s": "wren",
-   "t": "Route 19 is past the north gate. Camper Ezra runs the Aspertia Lookout Gym at the end of it. Beat him and you'll earn your first badge!"
+   "t": "Route 19 is past the north gate. Camper Ezra runs the Ambercrest Lookout Gym at the end of it. Beat him and you'll earn your first badge!"
   },
   {
    "s": "wren",
@@ -169,11 +169,11 @@
   },
   {
    "s": "rowan",
-   "t": "Hey, {player}. Look\u2014I'm not doing this just to collect shiny badges or play tourist in Castelia."
+   "t": "Hey, {player}. Look\u2014I'm not doing this just to collect shiny badges or play tourist in Strataholm."
   },
   {
    "s": "rowan",
-   "t": "Two years ago, Team Talon raided my family's fossil cabin outside Floccesy Ranch. They stole my little sister's partner Ambrix right out of her arms."
+   "t": "Two years ago, Team Talon raided my family's fossil cabin outside Fernstead Ranch. They stole my little sister's partner Ambrix right out of her arms."
   },
   {
    "s": "rowan",
@@ -289,7 +289,7 @@
  "professor_hint": [
   {
    "s": "professor",
-   "t": "Camper Ezra runs the Aspertia Lookout Gym at the north end of Route 19. Catch a few friends for {pip} first!"
+   "t": "Camper Ezra runs the Ambercrest Lookout Gym at the north end of Route 19. Catch a few friends for {pip} first!"
   },
   {
    "s": "narrator",
@@ -299,7 +299,7 @@
  "scout_block": [
   {
    "s": "scout",
-   "t": "Hold up! The Aspertia Lookout Gym is for trainers with proper gear. Has your aunt given you your boots yet?"
+   "t": "Hold up! The Ambercrest Lookout Gym is for trainers with proper gear. Has your aunt given you your boots yet?"
   }
  ],
  "villager": [
@@ -335,7 +335,7 @@
  "bea_intro": [
   {
    "s": "lass",
-   "t": "You're new here, right? Let me show you how a Aspertia City girl battles!"
+   "t": "You're new here, right? Let me show you how a Ambercrest City girl battles!"
   }
  ],
  "bea_defeat": [
@@ -347,7 +347,7 @@
  "ezra_pre": [
   {
    "s": "ezra",
-   "t": "Welcome to the Aspertia Lookout Gym! I'm Camper Ezra, the Warden here."
+   "t": "Welcome to the Ambercrest Lookout Gym! I'm Camper Ezra, the Warden here."
   },
   {
    "s": "ezra",
@@ -373,17 +373,17 @@
  "ezra_after": [
   {
    "s": "ezra",
-   "t": "When the ferry to Virbank City runs again, the Ember Canyon Warden will be waiting. Tough one! Bring Fire-proof friends."
+   "t": "When the ferry to Cinderport City runs again, the Ember Canyon Warden will be waiting. Tough one! Bring Fire-proof friends."
   }
  ],
  "rowan_reveal": [
   {
    "s": "rowan",
-   "t": "Wait up, {player}! Look up toward the Virbank horizon\u2014see that dark smoke over the bay?"
+   "t": "Wait up, {player}! Look up toward the Cinderport horizon\u2014see that dark smoke over the bay?"
   },
   {
    "s": "rowan",
-   "t": "Those hooded grunts on Route 19 were Team Talon scouts! They're hauling crates of glowing Amber Shards out of Floccesy and straight to Virbank City's refinery!"
+   "t": "Those hooded grunts on Route 19 were Team Talon scouts! They're hauling crates of glowing Amber Shards out of Cycad Crossing and straight to Cinderport City's refinery!"
   },
   {
    "s": "rowan",
@@ -397,7 +397,7 @@
   },
   {
    "s": "rowan",
-   "t": "I'm heading straight for Virbank City's Amber Refinery to track down who's giving Talon their orders. Meet me there\u2014we're shutting them down together!"
+   "t": "I'm heading straight for Cinderport City's Amber Refinery to track down who's giving Talon their orders. Meet me there\u2014we're shutting them down together!"
   }
  ],
  "slice_end": [
@@ -477,7 +477,7 @@
  "ferry_talk": [
   {
    "s": "ferry",
-   "t": "The Virbank City ferry? Docked till further notice. Captain says the mountain over there is 'breathing'. Mountains don't breathe."
+   "t": "The Cinderport City ferry? Docked till further notice. Captain says the mountain over there is 'breathing'. Mountains don't breathe."
   },
   {
    "s": "ferry",
