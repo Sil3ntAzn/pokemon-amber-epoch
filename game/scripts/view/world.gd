@@ -483,11 +483,15 @@ func _arrived() -> void:
 	step_done.emit(player)
 	for w in M.warps:
 		if Vector2i(int(w.at[0]), int(w.at[1])) == player:
+			walking = false
+			locked = true
 			warp.emit(w)
 			return
 	for tr in M.triggers:
 		var r := Rect2i(int(tr.rect[0]), int(tr.rect[1]), int(tr.rect[2]), int(tr.rect[3]))
 		if r.has_point(player) and not (tr.has("unless") and gs.flags.get(tr.unless, false)) and (not tr.has("if") or gs.flags.get(tr["if"], false)):
+			walking = false
+			locked = true
 			trigger.emit(tr.script)
 			return
 	# trainers' line of sight
@@ -499,6 +503,8 @@ func _arrived() -> void:
 				if blocked(p) and p != player:
 					break
 				if p == player:
+					walking = false
+					locked = true
 					trainer_spotted.emit(n)
 					return
 	# tall grass: it rustles, and sometimes something jumps out (encounters.json grass_chance)
@@ -507,7 +513,10 @@ func _arrived() -> void:
 		if not enc.is_empty() and randf() < float(enc.get("cave_chance", 0.06)):
 			var ce := pick_entry(enc.get("cave", enc.get("grass", [])))
 			if not ce.is_empty():
+				walking = false
+				locked = true
 				grass_encounter.emit(ce)
+				return
 	if _in(player) and terrain[player.y][player.x] == "grass":
 		rustle = {"pos": player, "t": 0.35}
 		if not enc.is_empty():
@@ -524,6 +533,8 @@ func _arrived() -> void:
 						if not e.is_empty():
 							_grass_steps = 0
 							_grass_grace = 2
+							walking = false
+							locked = true
 							grass_encounter.emit(e)
 
 
