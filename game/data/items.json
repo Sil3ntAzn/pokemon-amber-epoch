@@ -369,7 +369,7 @@
  "amber_egg": {
   "name": "Amber Egg",
   "kind": "key",
-  "text": "A warm egg sealed in glowing amber. Dr. Ines in Fernhollow is looking for it."
+  "text": "A warm egg sealed in glowing amber. Dr. Ines in Ambercrest City is looking for it."
  },
  "_relic_comment": "Relics: hold items with a 'relic' block that work in battle (BattleUnit.rel). Keys: phys/spec (damage dealt by melee+dash moves / all other moves), taken (damage taken), knockback (knockback taken), speed, cooldown (time between moves), dash_cd (seconds added to the manual dash cooldown), crit (added crit chance), clash (beam clash push), regen (share of max HP every regen_every s), parry_heal (share of max HP when a brace catches a hit).",
  "amber_core": {

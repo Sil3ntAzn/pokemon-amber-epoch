@@ -1329,7 +1329,7 @@
   "money": 5000,
   "boss": true,
   "switch_iq": 0.75,
-  "intro": "Champion Steven: Welcome to Hoenn, {player}! Show me the bond you forged in the Kindle Isles!"
+  "intro": "Champion Steven: Welcome to Hoenn, {player}! Show me the bond you forged in Primova!"
  },
  "_ace_comment": "ace_phase: the trainer's last critter changes once at hp share 'at' (BattleSim.ace_phases): banner text, stage boost, optional weather, optional rockfall (telegraphed rocks on your side, combat.json rockfall). ace_held: a held relic for that ace (items.json)."
 }

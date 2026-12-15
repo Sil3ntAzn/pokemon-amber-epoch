@@ -1249,7 +1249,7 @@ const OBJECT_FLAVOR := {
 	"if2_bookshelf": [
 		"Crammed full of Pokémon books! One title reads: 'Fusions & DNA Splicers: A Field Guide.'",
 		"Rows of worn Trainer journals and type-matchup charts. Someone highlighted 'Water beats Fire' twice.",
-		"A thick encyclopedia on the Kindle Isles. A bookmark sticks out of the chapter on Ancient Amber.",
+		"A thick encyclopedia on Primova. A bookmark sticks out of the chapter on Ancient Amber.",
 		"Stack of illustrated Pokémon storybooks! There's a doodle of a tiny Cindrako in the margin.",
 	],
 	"if2_lab_shelf": [
@@ -1264,7 +1264,7 @@ const OBJECT_FLAVOR := {
 	],
 	"if2_lab_servers": [
 		"The lab's mainframes hum quietly, blinking with amber and cyan lights. Hundreds of Pokédex entries scroll past.",
-		"A research terminal displays real-time weather and Pokémon migration telemetry across the Kindle Isles.",
+		"A research terminal displays real-time weather and Pokémon migration telemetry across Primova.",
 	],
 	"if2_lab_desk": [
 		"Scattered field notes, a magnifying lens, and a lukewarm mug of herbal tea.",
@@ -1283,7 +1283,7 @@ const OBJECT_FLAVOR := {
 		"A polished wooden dresser with a small keepsake box on top.",
 	],
 	"if2_painting": [
-		"A vibrant landscape painting of Fernhollow's rolling hills and windmills at golden hour.",
+		"A vibrant landscape painting of Ambercrest's rolling hills and windmills at golden hour.",
 		"An oil painting depicting a legendary silhouette soaring over the Amber Peaks.",
 	],
 	"if2_potted_plant": [
@@ -1301,13 +1301,13 @@ const OBJECT_FLAVOR := {
 		"A warm glass terrarium lined with mossy stones and miniature ferns—perfect for studying tiny Pokémon habitats.",
 	],
 	"windmill": [
-		"The great timber sails creak rhythmically in the breeze, milling grain for all of Fernhollow.",
+		"The great timber sails creak rhythmically in the breeze, milling grain for all of Ambercrest City.",
 	],
 	"market_stall": [
 		"Crates of fresh berries, trail rations, and brightly painted Poké Ball cases line the stall.",
 	],
 	"crate": [
-		"Sturdy wooden supply crates stamped with the Kindle Isles trading seal.",
+		"Sturdy wooden supply crates stamped with the Primova trading seal.",
 	],
 	"barrel": [
 		"Oak barrels smelling faintly of sweet pressed berries and sea salt.",

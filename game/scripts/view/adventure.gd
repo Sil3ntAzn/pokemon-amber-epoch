@@ -2058,7 +2058,7 @@ func _beginner_guide(allow_esc := false) -> void:
 				["Free Healing", "Rest anytime at Aunt Wren's house, the Lab Recovery Station, or any Campfire / Healing Center."],
 				["Save & Help Anytime", "Press Esc → Save (F5), Load (F9), or open this Help Guide anytime with F1 or Esc → Help!"],
 			],
-			"tip": "Take your time exploring Fernhollow — talk to neighbors, check your Trainer Card, and enjoy the Amber Epoch!",
+			"tip": "Take your time exploring Ambercrest City — talk to neighbors, check your Trainer Card, and enjoy the Amber Epoch!",
 		},
 	]
 	var idx := 0
@@ -2390,6 +2390,8 @@ func enter_map(mid: String, pos: Vector2i, facing: String) -> void:
 	if gs.region == "hoenn":
 		gs.flags["hoenn_visited"] = true
 		_sync_story_quests()
+	if mid in ["sanctum_solaryx", "sanctum_sylveris", "hoenn_hub"] and not gs.travel_points.has(mid):
+		gs.travel_points[mid] = [pos.x, pos.y]
 	world.place_player(pos, facing)
 	world.warp.connect(_on_warp)
 	world.trigger.connect(func(sid): _run_script_id(sid))
@@ -3409,7 +3411,7 @@ func run_cmd(c: Dictionary) -> bool:
 			var hof: Array = gs.flags.get("hall_of_fame_teams", [])
 			hof.append(names)
 			gs.flags["hall_of_fame_teams"] = hof
-			await say([{"s": "narrator", "t": "HALL OF FAME. %s, Champion of the Kindle Isles, with %s." % [gs.player_name, ", ".join(PackedStringArray(names))]}])
+			await say([{"s": "narrator", "t": "HALL OF FAME. %s, Champion of Primova, with %s." % [gs.player_name, ", ".join(PackedStringArray(names))]}])
 	return false
 
 
@@ -3923,14 +3925,14 @@ func _quest_log() -> bool:
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.custom_minimum_size = Vector2(580, 0)
 			qv.add_child(l)
-			# Playable Story Climax Sanctum Biomes for Solaryx & Sylveris once unlocked!
-			if qid == "amberquaza_plot" and not done and st >= 1:
-				_button("Travel to Worldhearth Sky Pillar (Solaryx · Lv68)", qv, func():
+			# Playable Story Climax Sanctum Biomes for Solaryx & Sylveris once unlocked (always revisitable!)
+			if qid == "amberquaza_plot" and st >= 1:
+				_button("Travel to Heartgrove · Solaryx World-Tree (Lv68)", qv, func():
 					m.queue_free()
 					choice_done.emit(false)
 					enter_map("sanctum_solaryx", Vector2i(7, 18), "up"), true)
-			elif qid == "ambervoir_plot" and not done and st >= 1:
-				_button("Travel to Primeval Astral Canopy (Sylveris · Lv66)", qv, func():
+			elif qid == "ambervoir_plot" and st >= 1:
+				_button("Travel to Canopy Atoll · Sylveris Sanctuary (Lv66)", qv, func():
 					m.queue_free()
 					choice_done.emit(false)
 					enter_map("sanctum_sylveris", Vector2i(7, 18), "up"), true)
@@ -4795,7 +4797,7 @@ func _new_entry(c: Critter, where: String) -> void:
 	var s6_c := Fusion.stats6(c.fusion_head, c.fusion_body, maxi(1, c.level)) if c.is_fused() else Rpg.stats6(c.id, maxi(1, c.level))
 	info_v.add_child(_label("HP %d  ·  ATK %d  ·  DEF %d  ·  SpA %d  ·  SpD %d  ·  SPE %d" % [c.hp, int(s6_c.atk), int(s6_c.def), int(s6_c.spa), int(s6_c.spd), int(s6_c.spe)], 13, Color("#b8e6b8"), false))
 
-	var dex_txt := String(dd.get("dex", "A newly catalogued Pokémon of the Kindle Isles."))
+	var dex_txt := String(dd.get("dex", "A newly catalogued Pokémon of Primova."))
 	var dl := _label(dex_txt, 15, Color("#f2f0e6"), false)
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD
 	dl.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -5187,7 +5189,7 @@ func _menu() -> void:
 	iv.add_theme_constant_override("separation", 4)
 	ih.add_child(iv)
 	var secs := int(gs.play_seconds)
-	var loc := String(world.M.name) if world else "Kindle Isles"
+	var loc := String(world.M.name) if world else "Primova"
 	var top_r := HBoxContainer.new()
 	iv.add_child(top_r)
 	var nm_lbl := _label(gs.player_name.to_upper(), 17, Color.WHITE)
@@ -7494,7 +7496,7 @@ func _trainer_card_menu() -> void:
 	var card_rim := Color(0.18, 0.14, 0.06, 0.98) if is_champ else (Color(0.15, 0.12, 0.06, 0.98) if nb >= 8 else (Color(0.09, 0.12, 0.17, 0.98) if nb >= 4 else Color(0.08, 0.09, 0.14, 0.98)))
 
 	# Determine highest earned Legendary Title (if any)
-	var earned_title := "Kindle Isles Champion" if is_champ else "Amber Epoch Trainer"
+	var earned_title := "Primova Champion" if is_champ else "Amber Epoch Trainer"
 	var tlist: Array = DB._read("res://data/trophies.json").list
 	for t in tlist:
 		if String(t.get("category", "")) == "legendary" and gs.trophies.has(t.id):
@@ -7927,7 +7929,7 @@ func _dex_menu() -> void:
 		var htr_id := String(d.get("hidden_trait", ""))
 		var htr_name := String(DB.COMBAT.get("traits", {}).get(htr_id, {}).get("name", htr_id))
 		var sig_name := String(DB.MOVES.get(String(d.get("signature", "")), {}).get("name", ""))
-		var hab := String(d.get("habitat", "Kindle Isles"))
+		var hab := String(d.get("habitat", "Primova"))
 		var bs_d: Dictionary = d.get("base_stats", {})
 		var bs_txt := "Base: HP %d / Atk %d / Def %d / SpA %d / SpD %d / Spe %d" % [int(bs_d.get("hp", 70)), int(bs_d.get("atk", 70)), int(bs_d.get("def", 70)), int(bs_d.get("spa", 70)), int(bs_d.get("spd", 70)), int(bs_d.get("spe", 70))] if not bs_d.is_empty() else ("ATK %d / HP %d" % [int(d.atk), int(d.hp)])
 		dmeta.text = "HT: %.1f m (%d'%02d\")  ·  WT: %.1f kg (%.1f lbs)  ·  %s\nAbility: %s%s%s  ·  Habitat: %s" % [h_m, h_ft, h_in, w_kg, w_lbs, bs_txt, tr_name, " · ★ Hidden: " + htr_name if htr_name != "" else "", " · Sig: " + sig_name if sig_name != "" else "", hab]

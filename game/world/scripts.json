@@ -623,7 +623,7 @@
     {
      "cmd": "say",
      "who": "fisher",
-     "text": "I'm the angler down by Fernhollow's pond. Saw you just got your first partner Pokémon! Ever fished for Water-types?"
+     "text": "I'm the angler down by Ambercrest's pond. Saw you just got your first partner Pokémon! Ever fished for Water-types?"
     },
     {
      "cmd": "say",
@@ -1029,7 +1029,9 @@
      "prompt": "Where shall the ferry take you, Champion?",
      "options": [
       "Hoenn Region (Slateport Harbor)",
-      "Scorchrock Jetty (Kindle Isles)",
+      "Heartgrove · Solaryx World-Tree",
+      "Canopy Atoll · Sylveris Sanctuary",
+      "Scorchrock Jetty (Primova)",
       "Stay here"
      ],
      "branches": [
@@ -1045,6 +1047,38 @@
         "pos": [
          12,
          13
+        ],
+        "facing": "up"
+       }
+      ],
+      [
+       {
+        "cmd": "say",
+        "who": "ferry",
+        "text": "Setting sail for Heartgrove · Solaryx World-Tree! Feel the ancient amber resonance in the breeze!"
+       },
+       {
+        "cmd": "warp",
+        "map": "sanctum_solaryx",
+        "pos": [
+         7,
+         18
+        ],
+        "facing": "up"
+       }
+      ],
+      [
+       {
+        "cmd": "say",
+        "who": "ferry",
+        "text": "Charting course northeast to Canopy Atoll · Sylveris Sanctuary! Watch for rare golden sightings on the isle!"
+       },
+       {
+        "cmd": "warp",
+        "map": "sanctum_sylveris",
+        "pos": [
+         7,
+         18
         ],
         "facing": "up"
        }
@@ -1071,30 +1105,98 @@
    "else": [
     {
      "cmd": "if",
-     "flag": "badge1",
+     "badges_min": 6,
      "then": [
       {
-       "cmd": "scene",
-       "id": "ferry_ready"
-      },
-      {
-       "cmd": "scene",
-       "id": "ferry_sail_cinder"
-      },
-      {
-       "cmd": "warp",
-       "map": "cinder_pier",
-       "pos": [
-        9,
-        10
+       "cmd": "choice",
+       "prompt": "Where shall we sail today, Trainer?",
+       "options": [
+        "Heartgrove · Solaryx World-Tree",
+        "Canopy Atoll · Sylveris Sanctuary",
+        "Scorchrock Jetty (Primova)",
+        "Stay here"
        ],
-       "facing": "up"
+       "branches": [
+        [
+         {
+          "cmd": "say",
+          "who": "ferry",
+          "text": "Setting sail for Heartgrove · Solaryx World-Tree! Feel the ancient amber resonance in the breeze!"
+         },
+         {
+          "cmd": "warp",
+          "map": "sanctum_solaryx",
+          "pos": [
+           7,
+           18
+          ],
+          "facing": "up"
+         }
+        ],
+        [
+         {
+          "cmd": "say",
+          "who": "ferry",
+          "text": "Charting course northeast to Canopy Atoll · Sylveris Sanctuary! Watch for rare golden sightings on the isle!"
+         },
+         {
+          "cmd": "warp",
+          "map": "sanctum_sylveris",
+          "pos": [
+           7,
+           18
+          ],
+          "facing": "up"
+         }
+        ],
+        [
+         {
+          "cmd": "scene",
+          "id": "ferry_sail_cinder"
+         },
+         {
+          "cmd": "warp",
+          "map": "cinder_pier",
+          "pos": [
+           9,
+           10
+          ],
+          "facing": "up"
+         }
+        ],
+        []
+       ]
       }
      ],
      "else": [
       {
-       "cmd": "scene",
-       "id": "ferry_talk"
+       "cmd": "if",
+       "flag": "badge1",
+       "then": [
+        {
+         "cmd": "scene",
+         "id": "ferry_ready"
+        },
+        {
+         "cmd": "scene",
+         "id": "ferry_sail_cinder"
+        },
+        {
+         "cmd": "warp",
+         "map": "cinder_pier",
+         "pos": [
+          9,
+          10
+         ],
+         "facing": "up"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "scene",
+         "id": "ferry_talk"
+        }
+       ]
       }
      ]
     }
@@ -2009,7 +2111,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Sparkcrag Trading Post! Storm Shards, Potions, Poké Balls. Everything charged by lightning, prices set by the Accord."
+   "text": "Solflare City Trading Post! Storm Shards, Potions, Poké Balls. Everything charged by lightning, prices set by the Accord."
   },
   {
    "cmd": "shop"
@@ -3578,7 +3680,7 @@
      "prompt": "Champion! Where shall we sail?",
      "options": [
       "Hoenn Region (Slateport Harbor)",
-      "Sparkcrag (Kindle Isles)",
+      "Solflare City (Primova)",
       "Stay here"
      ],
      "branches": [
@@ -3602,7 +3704,7 @@
        {
         "cmd": "say",
         "who": "ferry",
-        "text": "Back to Sparkcrag? Say the word."
+        "text": "Back to Solflare City? Say the word."
        },
        {
         "cmd": "warp",
@@ -3622,7 +3724,7 @@
     {
      "cmd": "say",
      "who": "ferry",
-     "text": "Back to Sparkcrag? Say the word."
+     "text": "Back to Solflare City? Say the word."
     },
     {
      "cmd": "warp",
@@ -4769,10 +4871,10 @@
  "hoenn_ferry_talk": [
   {
    "cmd": "choice",
-   "prompt": "S.S. Tidal Ferry: Sail back to the Kindle Isles?",
+   "prompt": "S.S. Tidal Ferry: Sail back to Primova?",
    "options": [
-    "Fernhollow (Kindle Isles)",
-    "Crown Village (Kindle Isles)",
+    "Ambercrest City (Primova)",
+    "Crown Village (Primova)",
     "Stay in Hoenn"
    ],
    "branches": [
@@ -4780,7 +4882,7 @@
      {
       "cmd": "say",
       "who": "ferry",
-      "text": "Casting off for Fernhollow in the Kindle Isles! Welcome home, Champion."
+      "text": "Casting off for Ambercrest City in Primova! Welcome home, Champion."
      },
      {
       "cmd": "warp",
@@ -4796,7 +4898,7 @@
      {
       "cmd": "say",
       "who": "ferry",
-      "text": "Setting course for Crown Landing in the Kindle Isles!"
+      "text": "Setting course for Crown Landing in Primova!"
      },
      {
       "cmd": "warp",
@@ -4849,7 +4951,7 @@
   {
    "cmd": "say",
    "who": "professor",
-   "text": "Fascinating! DNA Fusion works seamlessly between Kindle Isles dinosaurs and classic Hoenn Pokémon. Want to open the Fusion Lab?"
+   "text": "Fascinating! DNA Fusion works seamlessly between Primova dinosaurs and classic Hoenn Pokémon. Want to open the Fusion Lab?"
   },
   {
    "cmd": "fusion_lab"
@@ -4897,7 +4999,7 @@
     {
      "cmd": "say",
      "who": "ezra",
-     "text": "I am Steven, Champion of the Hoenn Region. Word of your triumph over Champion Aurora reached Slateport Harbor! Show me the power of Kindle Isles and DNA Fusion!"
+     "text": "I am Steven, Champion of the Hoenn Region. Word of your triumph over Champion Aurora reached Slateport Harbor! Show me the power of Primova and DNA Fusion!"
     },
     {
      "cmd": "battle",
@@ -4920,7 +5022,7 @@
       {
        "cmd": "say",
        "who": "ezra",
-       "text": "Incredible! You have conquered both the Kindle Isles and Hoenn! Take these Infinite Splicers — fuse freely without limit across every region!"
+       "text": "Incredible! You have conquered both Primova and Hoenn! Take these Infinite Splicers — fuse freely without limit across every region!"
       },
       {
        "cmd": "save"

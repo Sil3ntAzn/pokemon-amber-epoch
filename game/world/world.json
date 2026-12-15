@@ -10,14 +10,14 @@
  },
  "regions": {
   "kindle": {
-   "name": "Kindle Isles",
+   "name": "Primova",
    "maps": "res://world/maps",
    "encounters": "res://world/encounters.json"
   },
   "hoenn": {
    "name": "Hoenn Region (Infinite Fusion)",
    "unlock_flag": "champion_beaten",
-   "unlock_note": "Unlocked after completing the Kindle Isles story and becoming Pokemon Master.",
+   "unlock_note": "Unlocked after completing Primova story and becoming Pokemon Master.",
    "storyline": "infinite_fusion_hoenn",
    "maps": "res://world/maps",
    "encounters": "res://world/hoenn_encounters.json"
