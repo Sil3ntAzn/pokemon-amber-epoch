@@ -26,7 +26,33 @@ static func _semi_poly(r: float, start_a: float, end_a: float, steps := 24) -> P
 	return pts
 
 
+static var _ball_cache := {}
+
+static func _ball_tex(id: String) -> Texture2D:
+	if _ball_cache.has(id):
+		return _ball_cache[id]
+	var p := "res://art/items/%s.png" % id
+	var t: Texture2D = load(p) if ResourceLoader.exists(p) else null
+	_ball_cache[id] = t
+	return t
+
+
 static func draw(ci: CanvasItem, id: String, pos: Vector2, r: float, rot := 0.0, t := 0.0) -> void:
+	if ci.has_method("_xf"):   # battle arena: go through its camera
+		ci._xf(pos, rot)
+	else:
+		ci.draw_set_transform(pos, rot, Vector2.ONE)
+
+	var btex := _ball_tex(id)
+	if btex != null:
+		var sz := r * 2.85
+		ci.draw_texture_rect(btex, Rect2(-sz * 0.5, -sz * 0.5, sz, sz), false)
+		if ci.has_method("_xf"):
+			ci._xf(Vector2.ZERO)
+		else:
+			ci.draw_set_transform(Vector2.ZERO)
+		return
+
 	var L := look(id)
 	var top_col := Color(String(L.get("top", L.get("shell", "#e03838"))))
 	var bot_col := Color(String(L.get("bot", "#f4f6fa")))
@@ -36,11 +62,6 @@ static func draw(ci: CanvasItem, id: String, pos: Vector2, r: float, rot := 0.0,
 	var gem: Color = Color.from_hsv(fmod(t * 0.6, 1.0), 0.72, 1.0) if gem_raw == "rainbow" else Color(gem_raw)
 	var style := String(L.get("style", "poke"))
 	var outline := Color("#161820")
-
-	if ci.has_method("_xf"):   # battle arena: go through its camera
-		ci._xf(pos, rot)
-	else:
-		ci.draw_set_transform(pos, rot, Vector2.ONE)
 
 	# Outer outline circle
 	var ol := maxf(1.4, r * 0.11)

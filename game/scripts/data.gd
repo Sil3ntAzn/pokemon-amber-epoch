@@ -585,3 +585,8 @@ func arena_tex(key: String) -> Texture2D:
 ## Animated multi-frame move VFX strip (64x64 cells, game/art/vfx/<key>.png).
 func vfx_tex(key: String) -> Texture2D:
 	return _load_png("res://art/vfx/%s.png" % key) if key != "" else null
+
+
+## Authentic B2W2 32x32 item icon (game/art/items/<id>.png).
+func item_tex(id: String) -> Texture2D:
+	return _load_png("res://art/items/%s.png" % id) if id != "" else null
