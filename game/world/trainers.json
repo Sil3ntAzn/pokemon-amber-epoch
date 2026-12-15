@@ -14,7 +14,7 @@
   "money": 0
  },
  "ezra": {
-  "name": "Warden Ezra",
+  "name": "Gym Leader Ezra",
   "sprite": "ezra",
   "portrait": "ezra",
   "team": [
@@ -72,7 +72,7 @@
   "money": 0
  },
  "bram": {
-  "name": "Warden Bram",
+  "name": "Gym Leader Bram",
   "sprite": "bram",
   "portrait": "bram",
   "team": [
@@ -168,7 +168,7 @@
   ]
  },
  "lys": {
-  "name": "Warden Lys",
+  "name": "Gym Leader Lys",
   "sprite": "lys",
   "portrait": "lys",
   "team": [
@@ -303,7 +303,7 @@
   ]
  },
  "tobi": {
-  "name": "Warden Tobi",
+  "name": "Gym Leader Tobi",
   "sprite": "tobi",
   "portrait": "tobi",
   "team": [
@@ -381,7 +381,7 @@
   "money": 3000
  },
  "fulgaron_adv": {
-  "name": "Accord Engineers & Fulgaron",
+  "name": "Team Talon Engineers & Fulgaron",
   "sprite": "",
   "team": [
    [
@@ -414,7 +414,7 @@
   ]
  },
  "mika": {
-  "name": "Warden Mika",
+  "name": "Gym Leader Mika",
   "sprite": "mika",
   "portrait": "mika",
   "team": [
@@ -603,7 +603,7 @@
   "money": 3000
  },
  "odessa": {
-  "name": "Warden Odessa",
+  "name": "Gym Leader Odessa",
   "sprite": "odessa",
   "portrait": "odessa",
   "team": [
@@ -684,7 +684,7 @@
   "arena": "frozen"
  },
  "juno": {
-  "name": "Warden Juno",
+  "name": "Gym Leader Juno",
   "sprite": "juno",
   "portrait": "juno",
   "team": [
@@ -876,10 +876,10 @@
   "money": 6000
  },
  "hale_f": {
-  "name": "Sovereign Director Hale",
+  "name": "Sovereign Talon Boss Hale",
   "sprite": "hale",
   "portrait": "hale",
-  "title": "Director of the Gilded Accord",
+  "title": "Talon Boss of the Gilded Accord",
   "boss": true,
   "team": [
    [
@@ -944,7 +944,7 @@
   ]
  },
  "rook": {
-  "name": "Warden Rook",
+  "name": "Gym Leader Rook",
   "sprite": "rook",
   "portrait": "rook",
   "team": [

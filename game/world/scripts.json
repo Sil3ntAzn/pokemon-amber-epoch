@@ -501,7 +501,7 @@
     {
      "cmd": "say",
      "who": "villager",
-     "text": "Good morning, dear! Hurry east to Professor Elmwood's lab to pick your first Pokémon—then come back anytime for warm fern tea!"
+     "text": "Good morning, dear! Hurry east to Prof. Von Valencius's lab to pick your first Pokémon—then come back anytime for warm fern tea!"
     }
    ]
   }
@@ -1324,7 +1324,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Welcome to the Ashcradle Poké Mart! Poké Balls, Potions, Repels. Everything but cold water."
+   "text": "Welcome to the Cinderport Poké Mart! Poké Balls, Potions, Repels. Everything but cold water."
   },
   {
    "cmd": "shop"
@@ -1711,7 +1711,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. — Bogstilt Council'"
+     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. — Strataholm Council'"
     },
     {
      "cmd": "push",
@@ -1741,7 +1741,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Bogstilt Supplies. Lantern oil's sold out, but the Poké Balls are fresh."
+   "text": "Strataholm Supplies. Lantern oil's sold out, but the Poké Balls are fresh."
   },
   {
    "cmd": "shop"
@@ -1820,7 +1820,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The hall is dark. A note says the Warden is down by the boardwalk."
+     "text": "The hall is dark. A note says the Gym Leader is down by the boardwalk."
     }
    ]
   }
@@ -2105,7 +2105,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Solflare City Trading Post! Storm Shards, Potions, Poké Balls. Everything charged by lightning, prices set by the Accord."
+   "text": "Solflare City Trading Post! Storm Shards, Potions, Poké Balls. Everything charged by lightning, prices set by Team Talon."
   },
   {
    "cmd": "shop"
@@ -2315,7 +2315,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "The tower doors are sealed. Accord security everywhere."
+       "text": "The tower doors are sealed. Team Talon security everywhere."
       }
      ],
      "else": [
@@ -2359,7 +2359,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The north gate is locked. A sign: 'Fulgerite Woods closed. Accord Research Zone.'"
+     "text": "The north gate is locked. A sign: 'Fulgerite Woods closed. Team Talon Research Zone.'"
     },
     {
      "cmd": "push",
@@ -3803,7 +3803,7 @@
   {
    "cmd": "say",
    "who": "villager",
-   "text": "Pilgrims used to sing on the way up. A different verse on every island. The Accord said singing was 'inefficient'."
+   "text": "Pilgrims used to sing on the way up. A different verse on every island. The Team Talon said singing was 'inefficient'."
   }
  ],
  "cv_kid_talk": [
@@ -4844,7 +4844,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Professor Elmwood's Recovery Station. Once you have a Pokémon, you can heal your team here anytime!"
+     "text": "Prof. Von Valencius's Recovery Station. Once you have a Pokémon, you can heal your team here anytime!"
     }
    ]
   }
@@ -5582,7 +5582,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Warden Ezra refuses to battle under a roof. To open the living hedge gate up to his hilltop ring, ring BOTH Meadow Signal Chimes tucked in the West and East flower groves!"
+       "text": "Gym Leader Ezra refuses to battle under a roof. To open the living hedge gate up to his hilltop ring, ring BOTH Meadow Signal Chimes tucked in the West and East flower groves!"
       },
       {
        "cmd": "say",
@@ -5730,7 +5730,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "A thick living hedge seals the way to Warden Ezra's hilltop ring. Ring BOTH Meadow Signal Chimes in the West and East groves to part it!"
+   "text": "A thick living hedge seals the way to Gym Leader Ezra's hilltop ring. Ring BOTH Meadow Signal Chimes in the West and East groves to part it!"
   }
  ],
  "guide_bram_talk": [
@@ -5764,7 +5764,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Warden Bram flooded the inner walkways with live lava! Turn all THREE Forge Coolant Valves on the outer rings — each valve quenches a molten channel into a solid obsidian bridge!"
+       "text": "Gym Leader Bram flooded the inner walkways with live lava! Turn all THREE Forge Coolant Valves on the outer rings — each valve quenches a molten channel into a solid obsidian bridge!"
       },
       {
        "cmd": "say",
@@ -5872,7 +5872,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "KSSSHHH!! Coolant surges through Valve #3! With a thunderous crack, the Grand Crucible Bridge solidifies straight up to Warden Bram's ring!"
+     "text": "KSSSHHH!! Coolant surges through Valve #3! With a thunderous crack, the Grand Crucible Bridge solidifies straight up to Gym Leader Bram's ring!"
     }
    ]
   }
@@ -5908,7 +5908,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Warden Lys cloaks her bog boardwalk in spirit mist. Four Spirit Braziers stand in the dark: THREE hold honest Amber Flame, and ONE is a Trick Wisp!"
+       "text": "Gym Leader Lys cloaks her bog boardwalk in spirit mist. Four Spirit Braziers stand in the dark: THREE hold honest Amber Flame, and ONE is a Trick Wisp!"
       },
       {
        "cmd": "say",
@@ -6168,7 +6168,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Warden Tobi runs a warp-pad circuit! Step onto the glowing Cyan & Amber Warp Pads in the lobby to zap over to the isolated turbine pods."
+       "text": "Gym Leader Tobi runs a warp-pad circuit! Step onto the glowing Cyan & Amber Warp Pads in the lobby to zap over to the isolated turbine pods."
       },
       {
        "cmd": "say",
@@ -6263,7 +6263,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "A roaring Amber Laser Fence seals Warden Tobi's platform! Warp via East Pod (B → C) to the North Overlook and trip the Beta Breaker."
+   "text": "A roaring Amber Laser Fence seals Gym Leader Tobi's platform! Warp via East Pod (B → C) to the North Overlook and trip the Beta Breaker."
   }
  ],
  "guide_mika_talk": [
@@ -6292,7 +6292,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! Watch your footing in Sunbone Citadel — Warden Mika runs a live fossil excavation!"
+       "text": "Yo, Champ-in-the-making! Watch your footing in Sunbone Citadel — Gym Leader Mika runs a live fossil excavation!"
       },
       {
        "cmd": "say",
@@ -6666,7 +6666,7 @@
        {
         "cmd": "say",
         "who": "narrator",
-        "text": "CHIME! A golden chime echoes up to the terrace! The final Fossil Gate opens to Warden Mika!"
+        "text": "CHIME! A golden chime echoes up to the terrace! The final Fossil Gate opens to Gym Leader Mika!"
        }
       ]
      ]
@@ -6707,7 +6707,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! Welcome to Wyrmspine's Hall of First Bones — Warden Odessa's domain!"
+       "text": "Yo, Champ-in-the-making! Welcome to Wyrmspine's Hall of First Bones — Gym Leader Odessa's domain!"
       },
       {
        "cmd": "say",
@@ -6850,7 +6850,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "ROAR!! Golden dragonfire streams from the Heart Trial Pedestal! The Ancestral Wyrm's crown ignites! The final Apex Rib-Bridge forms straight to Warden Odessa!"
+       "text": "ROAR!! Golden dragonfire streams from the Heart Trial Pedestal! The Ancestral Wyrm's crown ignites! The final Apex Rib-Bridge forms straight to Gym Leader Odessa!"
       }
      ],
      "else": [
@@ -6895,7 +6895,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Warden Juno froze the entire lagoon floor into slick black ice! Once you step onto ice, you'll glide until you bump into an ice crystal pillar or land on a timber boardwalk!"
+       "text": "Gym Leader Juno froze the entire lagoon floor into slick black ice! Once you step onto ice, you'll glide until you bump into an ice crystal pillar or land on a timber boardwalk!"
       },
       {
        "cmd": "say",
@@ -6958,7 +6958,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Coral Tide-Lock #2 radiates glacial calm. The causeway to Warden Juno is open."
+     "text": "Coral Tide-Lock #2 radiates glacial calm. The causeway to Gym Leader Juno is open."
     }
    ],
    "else": [
@@ -7005,7 +7005,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! This is it — the 8th and FINAL Primova Gym: Warden Rook's Iron Crucible!"
+       "text": "Yo, Champ-in-the-making! This is it — the 8th and FINAL Primova Gym: Gym Leader Rook's Iron Crucible!"
       },
       {
        "cmd": "say",
@@ -7232,7 +7232,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Warden Rook's Tri-Seal Iron Vault Gate! Activate all THREE Trial Seals (Force, Resolve, Mind) across the three wings to shatter it."
+   "text": "Gym Leader Rook's Tri-Seal Iron Vault Gate! Activate all THREE Trial Seals (Force, Resolve, Mind) across the three wings to shatter it."
   }
  ],
  "rare_grotto_ambrix": [

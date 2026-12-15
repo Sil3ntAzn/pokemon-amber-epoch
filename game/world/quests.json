@@ -4,9 +4,9 @@
   "name": "The Amber Egg",
   "giver": "Dr. Ines, Ambercrest City",
   "steps": [
-   "Dr. Ines lost an amber egg somewhere on Route 19 \u00b7 Cycad Trail. Find it.",
+   "Dr. Ines lost an amber egg somewhere on Route 19 · Cycad Trail. Find it.",
    "Bring the amber egg back to Dr. Ines in Ambercrest City.",
-   "Register Ambrix forms in your Pok\u00e9dex, then report to Dr. Ines. Forms: {forms}/17. Rewards at 3, 6, 10 and all 17.",
+   "Register Ambrix forms in your Pokédex, then report to Dr. Ines. Forms: {forms}/17. Rewards at 3, 6, 10 and all 17.",
    "Done! Every form registered. Dr. Ines gave you her rarest find."
   ]
  },
@@ -29,10 +29,10 @@
   ]
  },
  "amber_chain": {
-  "name": "The Amber Chain \u2014 Genesis Reset",
+  "name": "The Amber Chain — Genesis Reset",
   "giver": "Rowan & Professor Von Valencius",
   "steps": [
-   "Investigate Team Talon, Director Solenne Hale & mysterious Dr. Vesper as they raid Primova's Amber Monoliths \u2014 and help Rival Rowan recover his sister's stolen partner.",
+   "Investigate Team Talon, Talon Boss Solenne Hale & mysterious Dr. Vesper as they raid Primova's Amber Monoliths — and help Rival Rowan recover his sister's stolen partner.",
    "Survive the Amber Frigate siege on Wyrmspine Citadel and uncover Dr. Vesper's shocking secret behind the Amber Chain.",
    "Storm Victory Summit before Hale forces Primal Aurelith to trigger the Genesis Reset!",
    "Shattered the Amber Chain, saved Primova alongside Rowan & Sylveris, and calmed Primal Aurelith!"
@@ -42,7 +42,7 @@
   "name": "Crown of Molten Amber (Solaryx)",
   "giver": "Professor Von Valencius, Field Lab",
   "steps": [
-   "After shattering Director Hale's Amber Chain, molten amber rings have been sighted circling above The Worldhearth.",
+   "After shattering Talon Boss Hale's Amber Chain, molten amber rings have been sighted circling above The Worldhearth.",
    "Bring all three revived Legendary Fossils (Aeonyx, Cryodon, Voltaptera) to resonate at the caldera rim.",
    "Battle and earn the trust of Solaryx, the Solar Amber Sky-Wyrm."
   ]
@@ -60,7 +60,7 @@
   "name": "Post-Game: Voyage to Hoenn (Infinite Fusion)",
   "giver": "Professor Von Valencius, Field Lab",
   "steps": [
-   "Defeat Sovereign Director Hale, calm Primal Aurelith, and defeat Champion Aurora at the Primova Pok\u00e9mon League.",
+   "Defeat Sovereign Talon Boss Hale, calm Primal Aurelith, and defeat Champion Aurora at the Primova Pokémon League.",
    "Sail from Primova to the separate Hoenn Region (Infinite Fusion 2) to challenge Groudon, Kyogre, and Rayquaza!",
    "Conquer the Hoenn League and master DNA Fusion across both regions."
   ]
@@ -85,7 +85,7 @@
   "name": "The Art of DNA Fusion",
   "giver": "Fusion Connoisseur, Solflare City",
   "steps": [
-   "Use DNA Splicers from your Bag to fuse any two Pok\u00e9mon, then speak with the Fusion Connoisseur in Solflare City!",
+   "Use DNA Splicers from your Bag to fuse any two Pokémon, then speak with the Fusion Connoisseur in Solflare City!",
    "Done! Your fusion amazed Solflare and earned Super Splicers & TM28 Flamethrower!"
   ]
  }

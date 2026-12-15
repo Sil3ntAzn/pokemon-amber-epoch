@@ -87,7 +87,7 @@ func scene_lines(id: String) -> Array:
 	for l in SCENES.get(id, []):
 		var who: Dictionary = CAST.get(l.s, CAST.narrator)
 		out.append({"speaker": l.s, "name": (player_name if l.s == "you" else String(who.get("name", "")).replace("{rival}", rival_name)), "portrait": who.get("portrait", ""), "color": who.get("color", "#ffffff"),
-			"text": String(l.t).replace("{pip}", pip_name if pip_name != "" else "your critter").replace("{rival}", rival_name).replace("{player}", player_name)})
+			"text": String(l.t).replace("{pip}", pip_name if pip_name != "" else "your Pokémon").replace("{rival}", rival_name).replace("{player}", player_name)})
 	return out
 
 
@@ -119,7 +119,7 @@ static func _team(spec: Array) -> Array:
 	var out := []
 	for s in spec:
 		var gold: bool = String(s).ends_with("*")
-		out.append(Critter.make(String(s).trim_suffix("*"), gold))
+		out.append(Pokémon.make(String(s).trim_suffix("*"), gold))
 	return out
 
 
@@ -132,7 +132,7 @@ func circuit_opponent(st: Dictionary) -> Shop.PlayerState:
 	var hi: int = st.size[1]
 	var n := lo + DB.rng.randi() % (hi - lo + 1)
 	for i in n:
-		p.board.append(Critter.make(DB.rand_id(p.tier), DB.rng.randf() < 0.04 * p.tier))
+		p.board.append(Pokémon.make(DB.rand_id(p.tier), DB.rng.randf() < 0.04 * p.tier))
 	return p
 
 
@@ -193,11 +193,11 @@ static func delete_save() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
 
 
-static func _c2d(c: Critter) -> Dictionary:
+static func _c2d(c: Pokémon) -> Dictionary:
 	return {"id": c.id, "atk": c.atk, "hp": c.hp, "gold": c.gold, "barrier": c.barrier, "reward": c.reward, "keep": c.keep}
 
 
-static func _d2c(d: Dictionary) -> Critter:
+static func _d2c(d: Dictionary) -> Pokémon:
 	var c := Critter.make(d.id, d.gold)
 	c.atk = int(d.atk)
 	c.hp = int(d.hp)
