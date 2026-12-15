@@ -175,8 +175,8 @@
       {
        "cmd": "battle",
        "trainer": "rival_lab",
-       "lose_ok": true,
-       "tutorial": true
+       "tutorial": true,
+       "kind": "rival"
       },
       {
        "cmd": "if",
@@ -512,8 +512,53 @@
    "flag": "badge1",
    "then": [
     {
-     "cmd": "scene",
-     "id": "ezra_after"
+     "cmd": "if",
+     "flag": "prologue_done",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "ezra_after"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "show",
+       "npc": "rowan_r1",
+       "instant": true
+      },
+      {
+       "cmd": "say",
+       "who": "rowan",
+       "text": "Ready for another shot, {player}? You're not moving on until you beat me!"
+      },
+      {
+       "cmd": "battle",
+       "trainer": "rival_reveal",
+       "kind": "rival"
+      },
+      {
+       "cmd": "scene",
+       "id": "rowan_reveal_after"
+      },
+      {
+       "cmd": "hide",
+       "npc": "rowan_r1"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      },
+      {
+       "cmd": "scene",
+       "id": "prologue_next"
+      },
+      {
+       "cmd": "flag",
+       "set": "prologue_done"
+      }
+     ]
     }
    ],
    "else": [
@@ -556,7 +601,6 @@
       {
        "cmd": "battle",
        "trainer": "rival_reveal",
-       "lose_ok": true,
        "kind": "rival"
       },
       {
@@ -1831,8 +1875,53 @@
    "flag": "badge3",
    "then": [
     {
-     "cmd": "scene",
-     "id": "lys_after"
+     "cmd": "if",
+     "flag": "c2_rowan_done",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "lys_after"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "show",
+       "npc": "rowan_hall",
+       "instant": true
+      },
+      {
+       "cmd": "say",
+       "who": "rowan",
+       "text": "Back for a rematch in Lantern Hall, {player}? Show me you can beat me first!"
+      },
+      {
+       "cmd": "battle",
+       "trainer": "rowan_c2_adv",
+       "kind": "rival"
+      },
+      {
+       "cmd": "scene",
+       "id": "c2_rowan_post"
+      },
+      {
+       "cmd": "flag",
+       "set": "c2_rowan_done"
+      },
+      {
+       "cmd": "hide",
+       "npc": "rowan_hall"
+      },
+      {
+       "cmd": "scene",
+       "id": "lys_after_rowan"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
     }
    ],
    "else": [
@@ -1884,12 +1973,15 @@
       {
        "cmd": "battle",
        "trainer": "rowan_c2_adv",
-       "kind": "rival",
-       "lose_ok": true
+       "kind": "rival"
       },
       {
        "cmd": "scene",
        "id": "c2_rowan_post"
+      },
+      {
+       "cmd": "flag",
+       "set": "c2_rowan_done"
       },
       {
        "cmd": "hide",
@@ -3335,8 +3427,7 @@
   {
    "cmd": "battle",
    "trainer": "rowan_c6_adv",
-   "kind": "rival",
-   "lose_ok": true
+   "kind": "rival"
   },
   {
    "cmd": "scene",
@@ -4160,8 +4251,7 @@
   {
    "cmd": "battle",
    "trainer": "rowan_final",
-   "kind": "rival",
-   "lose_ok": true
+   "kind": "rival"
   },
   {
    "cmd": "scene",
@@ -8729,9 +8819,130 @@
  ],
  "rowan_plaza_wait": [
   {
-   "cmd": "say",
-   "who": "rowan",
-   "text": "What are you waiting for, {player}? Climb the stone stairs right behind me to Ambercrest Lookout — Prof. Von Valencius has your starter Pokémon waiting up there!"
+   "cmd": "if",
+   "flag": "has_starter",
+   "then": [
+    {
+     "cmd": "if",
+     "flag": "rival_intro_done",
+     "then": [],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "rowan",
+       "text": "Back for a rematch, {player}? You're not heading out to Route 19 until you beat me!"
+      },
+      {
+       "cmd": "show",
+       "npc": "rowan_plaza",
+       "instant": true
+      },
+      {
+       "cmd": "alert",
+       "npc": "rowan_plaza"
+      },
+      {
+       "cmd": "face",
+       "npc": "rowan_plaza",
+       "dir": "up"
+      },
+      {
+       "cmd": "rival_pick"
+      },
+      {
+       "cmd": "battle",
+       "trainer": "rival_lab",
+       "tutorial": true,
+       "kind": "rival"
+      },
+      {
+       "cmd": "if",
+       "flag": "last_battle_won",
+       "then": [
+        {
+         "cmd": "scene",
+         "id": "rival_lost"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "scene",
+         "id": "rival_won"
+        }
+       ]
+      },
+      {
+       "cmd": "show",
+       "npc": "professor_lookout",
+       "instant": true
+      },
+      {
+       "cmd": "move",
+       "npc": "professor_lookout",
+       "to": [
+        7,
+        8
+       ]
+      },
+      {
+       "cmd": "face",
+       "npc": "professor_lookout",
+       "dir": "down"
+      },
+      {
+       "cmd": "heal"
+      },
+      {
+       "cmd": "scene",
+       "id": "lookout_post_battle"
+      },
+      {
+       "cmd": "move",
+       "npc": "rowan_plaza",
+       "to": [
+        16,
+        9
+       ]
+      },
+      {
+       "cmd": "hide",
+       "npc": "rowan_plaza",
+       "instant": true
+      },
+      {
+       "cmd": "move",
+       "npc": "professor_lookout",
+       "to": [
+        16,
+        9
+       ]
+      },
+      {
+       "cmd": "hide",
+       "npc": "professor_lookout",
+       "instant": true
+      },
+      {
+       "cmd": "flag",
+       "set": "rival_intro_done"
+      },
+      {
+       "cmd": "flag",
+       "set": "route_open"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "rowan",
+     "text": "What are you waiting for, {player}? Climb the stone stairs right behind me to Ambercrest Lookout — Prof. Von Valencius has your starter Pokémon waiting up there!"
+    }
+   ]
   }
  ],
  "north_gate_lookout_hint": [
@@ -8899,8 +9110,8 @@
     {
      "cmd": "battle",
      "trainer": "rival_lab",
-     "lose_ok": true,
-     "tutorial": true
+     "tutorial": true,
+     "kind": "rival"
     },
     {
      "cmd": "if",
@@ -8917,6 +9128,11 @@
        "id": "rival_won"
       }
      ]
+    },
+    {
+     "cmd": "show",
+     "npc": "professor_lookout",
+     "instant": true
     },
     {
      "cmd": "move",
@@ -9344,6 +9560,84 @@
   },
   {
    "cmd": "hide_self"
+  }
+ ],
+ "rowan_r1_rematch": [
+  {
+   "cmd": "show",
+   "npc": "rowan_r1",
+   "instant": true
+  },
+  {
+   "cmd": "say",
+   "who": "rowan",
+   "text": "Ready for another shot, {player}? You're not moving on until you beat me!"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "rival_reveal",
+   "kind": "rival"
+  },
+  {
+   "cmd": "scene",
+   "id": "rowan_reveal_after"
+  },
+  {
+   "cmd": "hide",
+   "npc": "rowan_r1"
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
+  },
+  {
+   "cmd": "scene",
+   "id": "prologue_next"
+  },
+  {
+   "cmd": "flag",
+   "set": "prologue_done"
+  }
+ ],
+ "rowan_hall_rematch": [
+  {
+   "cmd": "show",
+   "npc": "rowan_hall",
+   "instant": true
+  },
+  {
+   "cmd": "say",
+   "who": "rowan",
+   "text": "Back for a rematch in Lantern Hall, {player}? Show me you can beat me first!"
+  },
+  {
+   "cmd": "battle",
+   "trainer": "rowan_c2_adv",
+   "kind": "rival"
+  },
+  {
+   "cmd": "scene",
+   "id": "c2_rowan_post"
+  },
+  {
+   "cmd": "flag",
+   "set": "c2_rowan_done"
+  },
+  {
+   "cmd": "hide",
+   "npc": "rowan_hall"
+  },
+  {
+   "cmd": "scene",
+   "id": "lys_after_rowan"
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "save"
   }
  ]
 }
