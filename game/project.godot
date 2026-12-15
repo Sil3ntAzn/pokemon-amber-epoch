@@ -18,6 +18,9 @@ config/version="3.3.0"
 run/main_scene="res://scenes/adventure.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.png"
+boot_splash/bg_color=Color(0.06, 0.065, 0.14, 1)
+boot_splash/fullsize=false
+boot_splash/image="res://icon.png"
 
 [autoload]
 
