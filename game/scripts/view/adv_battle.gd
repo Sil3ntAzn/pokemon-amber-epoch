@@ -523,21 +523,10 @@ func start(s: BattleSim, game: GameState, inf: Dictionary) -> void:
 	dock.size = Vector2(1260, 52)
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dock)
-	timer_lbl = Label.new()
-	timer_lbl.add_theme_font_override("font", Data.font_display)
-	timer_lbl.add_theme_font_size_override("font_size", 20)
-	var tp := StyleBoxFlat.new()
-	tp.bg_color = Color(0, 0, 0, 0.7)
-	tp.set_corner_radius_all(14)
-	tp.content_margin_left = 16
-	tp.content_margin_right = 16
-	timer_lbl.add_theme_stylebox_override("normal", tp)
-	timer_lbl.position = Vector2(604, 8)
-	add_child(timer_lbl)
-	# Compact top-center utility strip (Pause, Turbo Speed, Auto/Manual) tucked neatly under the timer
+	# Compact top-center utility strip (Pause, Turbo Speed, Auto/Manual) — no battle timer!
 	var util_bar := HBoxContainer.new()
-	util_bar.position = Vector2(516, 40)
-	util_bar.size = Vector2(248, 24)
+	util_bar.position = Vector2(516, 12)
+	util_bar.size = Vector2(248, 26)
 	util_bar.alignment = BoxContainer.ALIGNMENT_CENTER
 	util_bar.add_theme_constant_override("separation", 5)
 	add_child(util_bar)
@@ -715,24 +704,6 @@ func _process(_delta: float) -> void:
 		var vx := Transform2D(0.0, view.scale, 0.0, view.position)
 		ground.transform = vx * view.cam_xf * vx.affine_inverse() * ground_base
 	reveal_t = maxf(0.0, reveal_t - _delta)
-	if picker_mode == "faint":
-		picker_t += _delta
-		var limit := float(gs.options.get("pick_timeout", Rpg.PROG.pick_timeout.default))
-		var tl: Label = switch_menu.find_child("timer", true, false) if switch_menu else null
-		if limit > 0:
-			if tl:
-				tl.text = "  auto-pick in %d s" % int(ceil(limit - picker_t))
-			if picker_t >= limit:
-				var first: Array = sim.bench[0].filter(func(c): return c.cur_hp > 0)
-				if first.size() > 0:
-					_choose(first[0], "faint", null)
-	var sec := int(sim.t)
-	if sim.match_time > 0.0:   # Battle Tower: count down, red in Sudden Death
-		sec = int(ceil(maxf(0.0, sim.match_time - sim.t)))
-		timer_lbl.add_theme_color_override("font_color", Color("#ff5252") if sim.stall_mult() > 1.0 else Color.WHITE)
-		var sd0 := sim.match_time * (1.0 - float(DB.COMBAT.match_timer.sudden_death_frac))
-		Sfx.music_rush(0.0 if sim.over else (sim.t - sd0) / maxf(1.0, sim.match_time - sd0))
-	timer_lbl.text = "%d:%02d" % [sec / 60, sec % 60]
 	if info.get("no_catch", false) and not no_catch_banner_shown and view.intro <= 0.0:
 		no_catch_banner_shown = true
 		view.banner = {"text": "CAN'T CATCH — %s" % no_catch_reason, "life": 4.5}
@@ -763,8 +734,8 @@ func _refresh() -> void:
 		var n := int(gs.bag.get(cid, 0)) if cid != "" else 0
 		var is_no_catch := bool(info.get("no_catch", false))
 		var bshort := (String(Rpg.CAP.charms[cid].name).get_slice(" ", 0) + " Ball") if cid != "" else "Ball"
-		btns.throw.text = "✕ Can't Catch" if is_no_catch else (("◎ Timing! [Space]" if not sim.tether.is_empty() else "● %s x%d [T]" % [bshort, n]) if cid != "" else "● No Balls")
-		btns.throw.disabled = sim.over or (not is_no_catch and sim.tether.is_empty() and (n <= 0 or not sim.charm.is_empty()))
+		btns.throw.text = "✕ Can't Catch" if is_no_catch else (("● Catching..." if not sim.tether.is_empty() else "● %s x%d [T]" % [bshort, n]) if cid != "" else "● No Balls")
+		btns.throw.disabled = sim.over or (not is_no_catch and (not sim.tether.is_empty() or n <= 0 or not sim.charm.is_empty()))
 		btns.charm.visible = charm_ids.size() >= 2 and not is_no_catch
 		btns.charm.text = "⇄ Ball [C]"
 		btns.run.text = "Run [R]"
@@ -1023,7 +994,6 @@ func _throw() -> void:
 		Sfx.play("block")
 		return
 	if not sim.tether.is_empty():
-		sim.timing_press()
 		return
 	if charm_ids.is_empty():
 		view.banner = {"text": "OUT OF POKé BALLS!", "life": 2.6}
@@ -1336,8 +1306,8 @@ func _unhandled_input(e: InputEvent) -> void:
 			if sim.wild:
 				_throw()
 		KEY_SPACE:
-			if sim.wild and (not sim.tether.is_empty() or not sim.manual):
-				_throw()   # Space is the catch timing press while a tether struggles
+			if sim.wild and sim.tether.is_empty() and not sim.manual:
+				_throw()
 			elif sim.manual:
 				sim.player_dash(_steer())
 		KEY_Z, KEY_X:

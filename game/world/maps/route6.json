@@ -4,7 +4,18 @@
  "w": 30,
  "h": 40,
  "objects": [
-  {"sprite": "campfire", "at": [16, 20], "w": 1, "h": 1, "interact": {"campfire": "Route 6 · Thunderfen"}},
+  {
+   "sprite": "campfire",
+   "at": [
+    16,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "campfire": "Route 6 \u00b7 Thunderfen"
+   }
+  },
   {
    "sprite": "pine",
    "at": [
@@ -78,6 +89,245 @@
    "h": 1,
    "interact": {
     "text": "Route 6 \u00b7 Thunderfen. North: Sparkcrag. Lightning strikes often. Stay off the high ground."
+   }
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    27,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    27,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    8
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    27,
+    8
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    27,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    27,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    27,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    27,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    23
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    27,
+    23
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    26
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    27,
+    26
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    29
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    27,
+    29
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    32
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    27,
+    32
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    14,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 6 \u00b7 Thunderfen. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    26,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route6_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "swift_charm",
+    "n": 2,
+    "flag": "pickup_route6_ball"
    }
   }
  ],
@@ -226,7 +476,7 @@
   "h.............==.............h",
   "h.\"\"\"\"\"\"\"\"\"...==.............h",
   "h.\"\"\"\"\"\"\"\"\"...==.............h",
-  "h.\"\"\"\"\"\"\"\"\"...==.............h",
+  "h.\"\"\"\"\"\"\"\"\"...==.......___...h",
   "h.\"\"\"\"\"\"\"\"\"...==.............h",
   "h.\"\"\"\"\"\"\"\"\"...==..\"\"\"\"\"\"\"\"\"..h",
   "h.\"\"\"\"\"\"\"\"\"...==..\"\"\"\"\"\"\"\"\"..h",

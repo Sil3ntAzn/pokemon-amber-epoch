@@ -140,6 +140,185 @@
    "interact": {
     "text": "The Sunbone Citadel. Warden: Breeder Mika."
    }
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    31,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    31,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    31,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    31,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    31,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    31,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    31,
+    23
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    31,
+    26
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    31,
+    29
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    17,
+    16
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Ochrebasin. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    30,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_sandhollow_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "max_tonic",
+    "n": 1,
+    "flag": "pickup_sandhollow_ball"
+   }
   }
  ],
  "warps": [

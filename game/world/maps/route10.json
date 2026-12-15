@@ -4,7 +4,18 @@
  "w": 26,
  "h": 48,
  "objects": [
-  {"sprite": "campfire", "at": [13, 23], "w": 1, "h": 1, "interact": {"campfire": "Route 10 · Fossilway"}},
+  {
+   "sprite": "campfire",
+   "at": [
+    13,
+    23
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "campfire": "Route 10 \u00b7 Fossilway"
+   }
+  },
   {
    "sprite": "pine",
    "at": [
@@ -78,6 +89,245 @@
    "h": 1,
    "interact": {
     "text": "Route 10 \u00b7 Fossilway. North: Rimwatch Camp. The first trainers walked this way."
+   }
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    23,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    8
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    23,
+    8
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    23,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    23
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    23,
+    26
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    32
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    23,
+    32
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    35
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    23,
+    35
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    38
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    23,
+    38
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    41
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    23,
+    41
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    44
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    23,
+    44
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    13,
+    25
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 10 \u00b7 Fossilway. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    22,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route10_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "tm02_dragon_claw",
+    "n": 1,
+    "flag": "pickup_route10_ball"
    }
   }
  ],
@@ -311,7 +561,7 @@
   "R........\"\"\"\"\"\"\"\"\".==....R",
   "R........\"\"\"\"\"\"\"\"\".==....R",
   "R........\"\"\"\"\"\"\"\"\".==....R",
-  "R........\"\"\"\"\"\"\"\"\".==....R",
+  "R..___...\"\"\"\"\"\"\"\"\".==....R",
   "R..................==....R",
   "R........============....R",
   "R........============....R",

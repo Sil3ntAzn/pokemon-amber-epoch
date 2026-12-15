@@ -4,7 +4,18 @@
  "w": 22,
  "h": 40,
  "objects": [
-  {"sprite": "campfire", "at": [12, 20], "w": 1, "h": 1, "interact": {"campfire": "Route 2"}},
+  {
+   "sprite": "campfire",
+   "at": [
+    12,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "campfire": "Route 2"
+   }
+  },
   {
    "sprite": "sign",
    "at": [
@@ -14,7 +25,236 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 2. North: Ashcradle. The ash grass hides Pokémon that love the heat."
+    "text": "Route 2. North: Ashcradle. The ash grass hides Pok\u00e9mon that love the heat."
+   }
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    8
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    8
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    23
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    26
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    26
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    29
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    29
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    32
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    32
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    35
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    35
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    10,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 2 \u00b7 Conifer Brook. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    2,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route2_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "keen_charm",
+    "n": 2,
+    "flag": "pickup_route2_ball"
    }
   }
  ],
@@ -206,7 +446,7 @@
   "Raaaaaaaaa==agggggggaR",
   "Raaaaaaaaa==agggggggaR",
   "RaaaAaaaaa==agggggggaR",
-  "Raaaaaaaaa==agggggggaR",
+  "Raa___aaaa==agggggggaR",
   "Raaaaaaaaa==aaaaaaaaaR",
   "Raaaaaaaaa==aaaaaaaaaR",
   "Raggggggga==aaaaaaaaaR",
@@ -220,7 +460,7 @@
   "RRRRRRRaaa==aaaaaaaaaR",
   "Raaaaaaaaa==aaaaaaaaaR",
   "Raaaaaaaaa==aaggggggaR",
-  "RaaaaaaaAa==aaggggggaR",
+  "Raa___aaAa==aaggggggaR",
   "Raaaaaaaaa==aaggggggaR",
   "Raaaaaaaaa==aaggggggaR",
   "Raggggggaa==aaggggggaR",

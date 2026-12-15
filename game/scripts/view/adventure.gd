@@ -2556,6 +2556,30 @@ func _on_interact(kind: String, data) -> void:
 			_run_script_id(data.script)
 		elif data.has("scene"):
 			await _guarded(func(): await scene(data.scene))
+		elif data.has("item"):
+			await _guarded(func():
+				var iid := String(data.item)
+				var qty := int(data.get("n", 1))
+				var flg := String(data.get("flag", ""))
+				if flg != "" and gs.flags.get(flg, false):
+					return
+				if flg != "":
+					gs.flags[flg] = true
+				gs.give(iid, qty)
+				Sfx.play("item")
+				var iname := String(Rpg.ITEMS.get(iid, {}).get("name", iid))
+				var lbl := ("%dx %s" % [qty, iname]) if qty > 1 else iname
+				toast("Found %s!" % lbl)
+				await say([{"s": "narrator", "t": "You found %s! You tucked it safely into your Bag." % lbl}])
+				# Remove solid footprint so the cleared ball tile becomes walkable immediately
+				if world and not world.M.is_empty():
+					for o in world.M.objects:
+						if String(o.get("hide_flag", "")) == flg and flg != "":
+							for yy in range(int(o.at[1]), int(o.at[1]) + int(o.h)):
+								for xx in range(int(o.at[0]), int(o.at[0]) + int(o.w)):
+									if world._in(Vector2i(xx, yy)):
+										world.solid[yy][xx] = false
+					world.queue_redraw())
 		elif data.has("text"):
 			await _guarded(func(): await say([{"s": "narrator", "t": data.text}]))
 
@@ -4096,7 +4120,7 @@ func battle_trainer(tr: Dictionary, lose_ok: bool, opts := {}) -> Dictionary:
 		ar.final = true   # Cup Grand Final: spotlights
 	var sim := BattleSim.new(_my_side(), enemy, ar)
 	sim.trainer_battle = true
-	sim.match_time = float(opts.get("match_time", 0.0))   # Battle Tower only
+	sim.match_time = 0.0   # No battle timers (classic Pokémon pacing)
 	if tr.has("ace_phase") and enemy.board.size() > 0:   # Warden aces: one mid-fight phase (trainers.json)
 		sim.ace_phases[enemy.board[enemy.board.size() - 1]] = [tr.ace_phase]
 	if tr.has("ace_held") and enemy.board.size() > 0:
@@ -4128,8 +4152,7 @@ func battle_trainer(tr: Dictionary, lose_ok: bool, opts := {}) -> Dictionary:
 				pid = Rpg.evolved_for_level(gs.rival_starter if gs.rival_starter != "" else "finnip", int(t[1]))
 			pc.append(Rpg.make(pid, int(t[1]), false))
 		sim.add_allies(pc.slice(0, 1))
-	if tr.get("shrink", false) or kind in ["champion", "elite"]:   # special battles: the field closes in
-		sim.enable_shrink()
+	# No timed arena shrinking (classic Pokémon pacing)
 	var tips: Array = []
 	if opts.get("tutorial", false):
 		tips = ["Pokémon move, dodge, guard and clash on their own.", "Use Trainer Calls: G = Guard up, S = Switch Pokémon.", "B = Fall back to dodge a big attack. I = use a Berry Tonic.", "Each Pokémon fills its energy bar, then unleashes its signature move!", "Press 1-4 to call a move. Cards glow when the move is ready and in range.", "Tab = Manual mode: WASD to move, Space to dash, G to brace, Q to switch."]

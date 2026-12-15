@@ -4,7 +4,18 @@
  "w": 40,
  "h": 40,
  "objects": [
-  {"sprite": "campfire", "at": [15, 22], "w": 1, "h": 1, "interact": {"campfire": "Route 8 · Fangcrest Ridge"}},
+  {
+   "sprite": "campfire",
+   "at": [
+    15,
+    22
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "campfire": "Route 8 \u00b7 Fangcrest Ridge"
+   }
+  },
   {
    "sprite": "sign",
    "at": [
@@ -46,6 +57,175 @@
    "w": 1,
    "h": 1,
    "hide_flag": "w_nest_done"
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    37,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    37,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    37,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    37,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    23
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    37,
+    23
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    26
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    37,
+    26
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    29
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    32
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    20,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 8 \u00b7 Fangcrest Ridge. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    37,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route8_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "gilded_charm",
+    "n": 2,
+    "flag": "pickup_route8_ball"
+   }
   }
  ],
  "warps": [

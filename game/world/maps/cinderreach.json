@@ -142,6 +142,105 @@
    "interact": {
     "text": "East: the Basalt Ledge."
    }
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    29,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    29,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    29,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    29,
+    23
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    16,
+    13
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Ashcradle. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    29,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_cinderreach_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "super_tonic",
+    "n": 2,
+    "flag": "pickup_cinderreach_ball"
+   }
   }
  ],
  "warps": [
@@ -315,22 +414,22 @@
   "RRRRRRRRRaaaaaaaaaaaaaaaaaaaaaaR",
   "RRRRORRRRaaaaaaaaaaaaaaaaaaaaaaR",
   "Raaa=aaaaaaaaaaaaaaaaaaaaaaaaaaR",
-  "Raaa===aaaaaaaa==aaaaaaaaaaaaaaR",
-  "Raaa===aaaaaaaa==aaaaaaa==aaaaaR",
-  "Raaa===aaaaaaaa==aaaaaaa==aaaaaR",
+  "Raaa===aaaaaaas==aaaaaaaaaaaaaaR",
+  "Raaa===aaaaaaas==aaaaaas==aaaaaR",
+  "Raaa===aaaaaaaa==aaaaaas==aaaaaR",
   "Raaa===aaaaaaaa==aaaaaaa==aaaaaR",
   "Raaa===aaaaaaaa==aaaaaaa==aaaaaR",
   "Raaaa==========================a",
   "Raaaa==========================a",
   "Raaaaaaaaaaaaaa==aaaaaaaaaaaaaaR",
   "Raaaaaaaaaaaaaa==aaaAaaaaaaaaaaR",
-  "Raaaaaaaaaaaaaa==aaaaaaaaaaaaaaR",
-  "RaaaaaaaaaaaAaa==aaaaaaaaaaaaaaR",
+  "Raaasssaaaaaaaa==aaaaaaaaaaaaaaR",
+  "RaaasssaaaaaAaa==aaaaaaaaaaaaaaR",
   "Raaaaaaaaaaaaaa==aaaRRRRRRRRRaaR",
   "Raaaaaaaaaaaaaa==aaaRRLLLRRRRaaR",
   "RaaAaaaaaaaaaaa==aaaRRLLLRRRRaaR",
-  "Raaaaaaaaaaaaaa==aaaRRRRRRRRRaaR",
-  "RaaaaaaaaAaaaaa==aaaaaaaaaaaaaaR",
+  "Raaaaaaasssaaaa==aaaRRRRRRRRRaaR",
+  "Raaaaaaasssaaaa==aaaaaaaaaaaaaaR",
   "Raaaaaaaaaaaaaa==aaaaaaaaaaAaaaR",
   "Raaaaaaaaaaaaaa==aaaaaaaaaaaaaaR",
   "RRRRRRRRRRRRRRRaaRRRRRRRRRRRRRRR"

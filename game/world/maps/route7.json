@@ -4,7 +4,18 @@
  "w": 24,
  "h": 44,
  "objects": [
-  {"sprite": "campfire", "at": [16, 23], "w": 1, "h": 1, "interact": {"campfire": "Route 7 · Redrock Saltpan"}},
+  {
+   "sprite": "campfire",
+   "at": [
+    16,
+    23
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "campfire": "Route 7 \u00b7 Redrock Saltpan"
+   }
+  },
   {
    "sprite": "rock",
    "at": [
@@ -51,6 +62,305 @@
    "h": 1,
    "interact": {
     "text": "Route 7 \u00b7 Redrock Saltpan. North: Ochrebasin. Carry water. Carry two."
+   }
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    21,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    21,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    21,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    21,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    21,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    21,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    21,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    23
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    21,
+    23
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    26
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    21,
+    26
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    29
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    32
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    21,
+    32
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    35
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    21,
+    35
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    1,
+    38
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "bush",
+   "at": [
+    21,
+    38
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    41
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    21,
+    41
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    12,
+    22
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 7 \u00b7 Redrock Saltpan. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    21,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route7_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "lure_charm",
+    "n": 2,
+    "flag": "pickup_route7_ball"
    }
   }
  ],

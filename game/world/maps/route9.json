@@ -60,6 +60,255 @@
    "interact": {
     "text": "Route 9 \u00b7 Glacial Coast. North: Frosthearth. The ice is thin. Stay on the trail."
    }
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    23
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    26
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    29
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    29
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    32
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    19,
+    32
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    35
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    35
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    11,
+    19
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 9 \u00b7 Glacial Coast. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    19,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route9_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "crown_charm",
+    "n": 2,
+    "flag": "pickup_route9_ball"
+   }
   }
  ],
  "warps": [

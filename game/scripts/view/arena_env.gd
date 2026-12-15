@@ -264,11 +264,80 @@ func draw_back(off: Vector2, W: float, H: float, tint: Color) -> void:
 	if arena_pulse > 0.01:
 		var pc := arena_pulse_col
 		view.draw_rect(Rect2(0, 0, W, H), Color(pc, 0.10 * arena_pulse))
+	_draw_pokemon_stage(off, W, H)
 	_draw_zones(off)
 	if String(sim.arena.get("markings", "")) == "coliseum":
 		_draw_coliseum(off, W, H)
 	if sim.dojo != "":
 		_draw_dojo_ranges(off)
+
+
+## Classic Pokémon / Pokémon Studio (PSDK) battle stage: biome-matched elliptical battle pads + official Poké Ball court markings on Trainer/Gym battles.
+func _draw_pokemon_stage(off: Vector2, W: float, H: float) -> void:
+	var r: Rect2 = sim.field_rect()
+	var mid: Vector2 = r.get_center()
+	var pad_fill := Color("#6ec254")
+	var pad_rim := Color("#3d7d2c")
+	var pad_hi := Color("#a8eb7a")
+	match ground:
+		"leaf":
+			pad_fill = Color("#5eb848")
+			pad_rim = Color("#2e6924")
+			pad_hi = Color("#9be86e")
+		"ash":
+			pad_fill = Color("#633b2e")
+			pad_rim = Color("#ff702e")
+			pad_hi = Color("#ffb35c")
+		"snow":
+			pad_fill = Color("#cce8f7")
+			pad_rim = Color("#6ca8d4")
+			pad_hi = Color("#ffffff")
+		"splash":
+			pad_fill = Color("#46a8d6")
+			pad_rim = Color("#1e6291")
+			pad_hi = Color("#9ef0ff")
+		"stone":
+			pad_fill = Color("#8f8b84")
+			pad_rim = Color("#4c4945")
+			pad_hi = Color("#ded7c8")
+		"wood":
+			pad_fill = Color("#a87a4a")
+			pad_rim = Color("#5c3d1e")
+			pad_hi = Color("#deb478")
+		_:
+			pad_fill = Color("#8bc263")
+			pad_rim = Color("#537d35")
+			pad_hi = Color("#c8e88e")
+	# Subtle horizon vignette band separating sky/backdrop from battle floor (PSDK depth look)
+	view._xf(off)
+	view.draw_rect(Rect2(0, r.position.y - 24.0, W, 28.0), Color(pad_rim, 0.10))
+	# Trainer / Rival / Gym / Champion official Pokémon court frame + center Poké Ball emblem
+	if not sim.wild and String(sim.arena.get("markings", "")) != "coliseum":
+		var line_c := Color(1.0, 0.96, 0.86, 0.28)
+		view.draw_rect(r.grow(-10.0), line_c, false, 3.0)
+		view.draw_line(Vector2(mid.x, r.position.y + 10.0), Vector2(mid.x, r.end.y - 10.0), line_c, 2.5)
+		view._xf(off + mid, 0.0, Vector2(1.0, 0.52))
+		view.draw_circle(Vector2.ZERO, 66.0, Color(pad_rim, 0.14))
+		view.draw_arc(Vector2.ZERO, 66.0, 0.0, TAU, 48, Color(1.0, 0.92, 0.68, 0.34), 3.5)
+		view.draw_line(Vector2(-64.0, 0.0), Vector2(-18.0, 0.0), Color(1.0, 0.92, 0.68, 0.32), 3.0)
+		view.draw_line(Vector2(18.0, 0.0), Vector2(64.0, 0.0), Color(1.0, 0.92, 0.68, 0.32), 3.0)
+		view.draw_arc(Vector2.ZERO, 18.0, 0.0, TAU, 28, Color(1.0, 0.92, 0.68, 0.42), 3.5)
+		view.draw_circle(Vector2.ZERO, 7.0, Color(1.0, 0.85, 0.38, 0.38))
+	# Iconic Pokémon elliptical home-base battle pads on Player (left) & Foe (right) sides
+	var pad_spots := [
+		Vector2(r.position.x + r.size.x * 0.24, mid.y + 18.0),
+		Vector2(r.position.x + r.size.x * 0.76, mid.y - 14.0),
+	]
+	for pi in pad_spots.size():
+		var pp: Vector2 = pad_spots[pi]
+		var rad := 104.0 if pi == 0 else 96.0
+		view._xf(off + pp, 0.0, Vector2(1.0, 0.42))
+		view.draw_circle(Vector2(0, 7.0), rad + 5.0, Color(0.0, 0.0, 0.0, 0.22))
+		view.draw_circle(Vector2.ZERO, rad, Color(pad_rim, 0.56))
+		view.draw_circle(Vector2(0, -3.0), rad - 5.5, Color(pad_fill, 0.52))
+		view.draw_arc(Vector2(0, -3.0), rad - 6.0, PI * 1.08, PI * 1.92, 32, Color(pad_hi, 0.42), 2.5)
+		view.draw_arc(Vector2.ZERO, rad - 1.0, 0.0, TAU, 44, Color(pad_rim.darkened(0.25), 0.55), 2.5)
+	view._xf(off)
 
 
 ## Training Dojo: chalk range rings around your lead (close = bites and claws, mid = bursts, long = beams and sprays).

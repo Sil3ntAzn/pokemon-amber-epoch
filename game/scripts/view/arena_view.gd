@@ -1090,9 +1090,6 @@ func _draw() -> void:
 		for k in 3:
 			var col := Color("#53d98b") if k < int(sim.tether.i) else Color(1, 1, 1, 0.35)
 			draw_circle(c0 + Vector2(-12 + k * 12, rr + 10), 4, col)
-		var tr2 := sim.timing_ring()
-		if tr2 >= 0 and not sim.tether.graded:
-			draw_arc(c0, rr + tr2 * 60.0, 0, TAU, 48, Color(1, 1, 1, 0.8), 2.0)
 	for b in bolts:
 		_draw_bolt(b)
 	for p in parts:

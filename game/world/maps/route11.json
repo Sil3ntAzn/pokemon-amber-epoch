@@ -3,7 +3,97 @@
  "name": "Route 11 \u00b7 Cinder Stair",
  "w": 36,
  "h": 18,
- "objects": [],
+ "objects": [
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    33,
+    2
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    33,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    33,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    18,
+    9
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 11 \u00b7 Cinder Stair. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    33,
+    15
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route11_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "dna_splicers",
+    "n": 2,
+    "flag": "pickup_route11_ball"
+   }
+  }
+ ],
  "warps": [
   {
    "at": [

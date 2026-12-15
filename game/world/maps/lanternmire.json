@@ -158,6 +158,35 @@
    "interact": {
     "text": "North: the Highbough Spans to Sparkcrag."
    }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    16,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Bogstilt. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    31,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_lanternmire_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "super_tonic",
+    "n": 2,
+    "flag": "pickup_lanternmire_ball"
+   }
   }
  ],
  "warps": [
@@ -409,8 +438,8 @@
   "oouuuuuuuooooooBBoooBBoouuuuuuuuoo",
   "oouuuuuuuooooooBBoooBBoouuuuuuuuoo",
   "oouuuuuuuooooooBBoooBBoouuuuuuuuoo",
-  "oouuuuuuuooooooBBoooBBoouuuuuuuuoo",
-  "oouuBBuuuooooBBBBBBoBBoouuuBBuuuoo",
+  "oousssuuuooooooBBoooBBoouusssuuuoo",
+  "oousBBuuuooooBBBBBBoBBoouusBBuuuoo",
   "ooooBBoooooooBBBBBBoBBoooooBBooooo",
   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
@@ -425,8 +454,8 @@
   "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
   "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
   "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
-  "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
-  "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
+  "oousssuuuuoooooBBooooousssuuuuuooo",
+  "oousssuuuuoooooBBooooousssuuuuuooo",
   "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
   "oooooooooooooooBBooooooooooooooooo",
   "oooooooooooooooBBooooooooooooooooo",

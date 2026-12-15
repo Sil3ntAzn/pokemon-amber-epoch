@@ -197,6 +197,11 @@
    "mat",
    false
   ],
+  "_": [
+   "grass",
+   true,
+   "ledge_s"
+  ],
   "S": [
    "stairs",
    false

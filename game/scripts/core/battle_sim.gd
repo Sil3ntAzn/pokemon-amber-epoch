@@ -2394,7 +2394,7 @@ func _update_tether() -> void:
 	if tether.t < float(st.shake_time):
 		return
 	var n := int(st.shakes)
-	var p := pow(clampf(float(tether.chance) * float(tether.bonus), 0.0, 1.0), 1.0 / n)
+	var p := pow(clampf(float(tether.chance) * 1.12, 0.0, 1.0), 1.0 / n)
 	tether.t = 0.0
 	tether.graded = false
 	if rng.randf() < p:

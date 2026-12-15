@@ -1,6 +1,6 @@
 {
  "id": "route4",
- "name": "Route 4 · Tarbog Walkways",
+ "name": "Route 4 \u00b7 Tarbog Walkways",
  "w": 22,
  "h": 48,
  "objects": [
@@ -68,6 +68,95 @@
    "h": 1,
    "interact": {
     "text": "Route 4. Tarbog Walkways. North: Bogstilt. Critters hide in the reed beds."
+   }
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    14
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    19,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    20
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    41
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    11,
+    23
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 4 \u00b7 Tarbog Walkways. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    16,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route4_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "swift_charm",
+    "n": 2,
+    "flag": "pickup_route4_ball"
    }
   }
  ],

@@ -94,6 +94,175 @@
    "interact": {
     "text": "East: the glacier. Talon drill site. KEEP OUT."
    }
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    33,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    33,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    33,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    33,
+    17
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    33,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    23
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    33,
+    23
+   ],
+   "w": 2,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    26
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    33,
+    26
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    19,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Frosthearth. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    32,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_rimeholt_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "max_tonic",
+    "n": 2,
+    "flag": "pickup_rimeholt_ball"
+   }
   }
  ],
  "warps": [
@@ -307,17 +476,17 @@
   "InnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
   "Innnnnnnnnnnnnnnn===================",
   "Innnnnnnnnnnnnn=====================",
-  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
-  "InZZZZnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==snnnnnnnnnnnnnnnnnI",
+  "InZZZZnnnnnnnnn==snnnnnnnnnnnnnnnnnI",
   "InZZZZnnnnnnnnn==nnnnnnnnnnnZZZZnnnI",
-  "InZZZZnnnnnnnnn==nnnnnnnnnnnZZZZnnnI",
-  "InZZZZnnnnnnnnn==nnnnnnnnnnnZZZZnnnI",
+  "InZZZZnnnnnnnnn==nnnnnnsssnnZZZZnnnI",
+  "InZZZZnnnnnnnnn==nnnnnnsssnnZZZZnnnI",
   "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
   "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
   "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
-  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
-  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
-  "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==nnnnnnsssnnnnnnnnnI",
+  "Innnnnnsssnnnnn==nnnnnnsssnnnnnnnnnI",
+  "Innnnnnsssnnnnn==nnnnnnnnnnnnnnnnnnI",
   "Inn==============================nnI",
   "Inn==============================nnI",
   "Innnnnnnnnnnnn====nnnnnnnnnnnnnnnnnI",

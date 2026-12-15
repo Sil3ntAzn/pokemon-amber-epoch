@@ -25,6 +25,55 @@
    "interact": {
     "text": "Route 3 \u00b7 Basalt Ledge. The ridge rig is private property of the Gilded Accord. KEEP OUT."
    }
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    1,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "rock",
+   "at": [
+    37,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    20,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "_overhaul": true,
+   "interact": {
+    "text": "An ancient Amber Crystal of Route 3 \u00b7 Basalt Ledge. Its golden glow pulses steadily."
+   }
+  },
+  {
+   "sprite": "item_ball",
+   "at": [
+    36,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "pickup_route3_ball",
+   "_overhaul": true,
+   "interact": {
+    "item": "lure_charm",
+    "n": 2,
+    "flag": "pickup_route3_ball"
+   }
   }
  ],
  "warps": [

@@ -41,6 +41,7 @@ var p_to := Vector2.ZERO
 var p_t := 1.0
 var facing := "down"
 var walking := false
+var jumping := false            # classic Pokémon one-way ledge hop arc
 # classic walk feel (see docs/REFERENCE_FANGAMES.md "Walking"): feet alternate each tile, a tap turns in place,
 # walking into a wall marches on the spot with a soft bump
 var step_parity := 0
@@ -310,11 +311,12 @@ func _process(delta: float) -> void:
 	var step_over := 0.0
 	if p_t < 1.0:
 		var running: bool = Input.is_key_pressed(KEY_SHIFT) != bool(gs.options.get("auto_run", false))
-		var spd := 4.2 * (2.2 if gs.bike_on else (1.95 if running and gs.bag.has("running_boots") else 1.0))
+		var spd := 3.1 if jumping else (4.2 * (2.2 if gs.bike_on else (1.95 if running and gs.bag.has("running_boots") else 1.0)))
 		walk_anim_k = 1.65 if gs.bike_on else (1.45 if spd > 4.2 else 1.0)
 		p_t += delta * spd
 		if p_t >= 1.0:
-			step_over = minf(0.45, p_t - 1.0)
+			step_over = 0.0 if jumping else minf(0.45, p_t - 1.0)
+			jumping = false
 			p_t = 1.0
 			_arrived()
 	if p_t >= 1.0 and not locked:
@@ -334,6 +336,21 @@ func _process(delta: float) -> void:
 				var wild_here := _wild_at(np)
 				if not wild_here.is_empty():
 					wild_bump.emit(wild_here)
+				elif d == Vector2i(0, 1) and _in(np) and terrain[np.y][np.x] == "ledge_s" and not blocked(player + Vector2i(0, 2)):
+					# Classic Pokémon one-way ledge hop (2 tiles south with jump arc!)
+					var land := player + Vector2i(0, 2)
+					p_from = Vector2(player)
+					f_from = f_to
+					f_to = p_from
+					f_out = f_out or f_from != f_to
+					player = land
+					p_to = Vector2(land)
+					p_t = 0.0
+					walking = true
+					jumping = true
+					bump_t = -1.0
+					step_parity = 1 - step_parity
+					Sfx.play("whoosh", -8.0)
 				elif not blocked(np):
 					p_from = Vector2(player)
 					f_from = f_to                    # the partner steps onto the tile the player leaves
@@ -725,6 +742,8 @@ func _draw() -> void:
 			var tn: String = cell_tile[y][x] if y < cell_tile.size() else String(legend.get(row[x], ["grass"])[0])
 			draw_texture_rect_region(tiles_tex, Rect2(x * TS, y * TS, TS, TS), _tile(tn), tint)
 			_draw_overlay(x, y)
+			if y < terrain.size() and terrain[y][x] == "ledge_s":
+				_draw_ledge(x, y)
 	# y-sorted drawables
 	var items := []
 	for o in M.objects:
@@ -753,20 +772,49 @@ func _draw() -> void:
 			"follower":
 				_draw_follower()
 			"player":
-				var bob := -absf(sin(p_t * PI)) * 1.5 if p_t < 1.0 and Data.world_tex(gs.look + "_walk") == null else 0.0
+				var j_arc := -sin(p_t * PI) * 10.5 if jumping and p_t < 1.0 else 0.0
+				var bob := j_arc if jumping else (-absf(sin(p_t * PI)) * 1.5 if p_t < 1.0 and Data.world_tex(gs.look + "_walk") == null else 0.0)
+				if jumping:
+					draw_circle(_player_px() + Vector2(0, TS * 0.42), 5.0, Color(0, 0, 0, 0.34))
 				var pcol := 0
 				if p_t < 1.0:
 					pcol = (1 if step_parity == 0 else 3) if p_t < 0.55 else 0   # foot forward, then stand
 				elif bump_t >= 0.0:
 					pcol = [0, 1, 0, 3][int(bump_t * 4.5) % 4]               # marching on the spot
 				_draw_char(gs.look, facing, _player_px() + Vector2(0, TS * 0.5 + bob), p_t < 1.0 or bump_t >= 0.0, pcol)
-				_grass_over(Vector2i(round(p_to.x), round(p_to.y)))
-				_draw_rustle()
+				if not jumping:
+					_grass_over(Vector2i(round(p_to.x), round(p_to.y)))
+					_draw_rustle()
 	if not bubble.is_empty():
 		var bp: Vector2 = (Vector2(bubble.pos) + Vector2(0.5, -1.2)) * TS
 		draw_rect(Rect2(bp - Vector2(5, 7), Vector2(10, 12)), Color.WHITE)
 		draw_rect(Rect2(bp - Vector2(1, 5), Vector2(2, 6)), Color("#d02020"))
 		draw_rect(Rect2(bp + Vector2(-1, 2), Vector2(2, 2)), Color("#d02020"))
+	# Subtle Gen 5 / Pokémon Studio outdoor atmosphere motes (sunlit pollen, embers, snow)
+	if bool(M.get("outdoor", false)) and not battle_mode:
+		var mid_s := String(M.get("id", ""))
+		var mcol := Color(1.0, 0.94, 0.62, 0.36)
+		var drift_x := 6.0
+		var drift_y := 3.5
+		if "rime" in mid_s or "glacier" in mid_s:
+			mcol = Color(0.92, 0.98, 1.0, 0.55)
+			drift_x = -8.0
+			drift_y = 14.0
+		elif "cinder" in mid_s or "ember" in mid_s or "basalt" in mid_s:
+			mcol = Color(1.0, 0.58, 0.22, 0.45)
+			drift_x = 4.0
+			drift_y = -11.0
+		elif "lantern" in mid_s or "mire" in mid_s:
+			mcol = Color(0.55, 0.98, 0.76, 0.44)
+			drift_x = 3.0
+			drift_y = -5.0
+		var vw := float(x1 - x0) * TS
+		var vh := float(y1 - y0) * TS
+		if vw > 16.0 and vh > 16.0:
+			for i in 14:
+				var sx := fposmod(float(i * 73) + t * drift_x + sin(t * 1.1 + i) * 6.0, vw) + float(x0) * TS
+				var sy := fposmod(float(i * 47) + t * drift_y + cos(t * 0.9 + i * 1.3) * 4.0, vh) + float(y0) * TS
+				draw_circle(Vector2(sx, sy), 1.0 + float(i % 2) * 0.45, mcol)
 
 
 func _grass_over(p: Vector2i) -> void:
@@ -874,6 +922,12 @@ func _draw_obj(o: Dictionary) -> void:
 	if o.sprite == "campfire" and Data.world_tex("campfire") == null:
 		_draw_campfire(Vector2((float(o.at[0]) + 0.5) * TS, (float(o.at[1]) + 0.75) * TS))
 		return
+	if o.sprite == "item_ball":
+		_draw_item_ball(Vector2((float(o.at[0]) + 0.5) * TS, (float(o.at[1]) + 0.62) * TS))
+		return
+	if o.sprite == "amber_crystal":
+		_draw_amber_crystal(Vector2((float(o.at[0]) + float(o.w) * 0.5) * TS, (float(o.at[1]) + float(o.h)) * TS))
+		return
 	var tex := Data.world_tex(o.sprite)
 	var foot_w := float(o.w) * TS
 	var bottom := (float(o.at[1]) + float(o.h)) * TS
@@ -917,12 +971,87 @@ func _draw_campfire(c: Vector2) -> void:
 		draw_arc(c, lerpf(10.0, 44.0, 1.0 - camp_pulse), 0, TAU, 32, Color(0.45, 0.95, 0.68, camp_pulse), 2.0, true)
 
 
+## Classic Gen 4/5 Pokémon one-way jumpable south ledge (shaded earth cliff + grassy lip + drop shadow).
+func _draw_ledge(x: int, y: int) -> void:
+	var px := float(x * TS)
+	var py := float(y * TS)
+	# Drop shadow on the ground beneath the ledge
+	draw_rect(Rect2(px, py + 11.0, TS, 5.0), Color(0.05, 0.12, 0.06, 0.34))
+	# Dark cliff face
+	draw_rect(Rect2(px, py + 5.0, TS, 7.0), Color(0.38, 0.25, 0.14) * tint)
+	# Mid earth band + pixel texture ribs
+	draw_rect(Rect2(px, py + 5.0, TS, 4.0), Color(0.54, 0.38, 0.22) * tint)
+	draw_rect(Rect2(px + 2.0, py + 8.0, 3.0, 2.0), Color(0.30, 0.19, 0.10) * tint)
+	draw_rect(Rect2(px + 10.0, py + 7.0, 4.0, 2.0), Color(0.30, 0.19, 0.10) * tint)
+	# Crisp dark rim + bright grassy top lip
+	draw_rect(Rect2(px, py + 11.0, TS, 1.5), Color(0.20, 0.12, 0.06) * tint)
+	draw_rect(Rect2(px, py + 3.0, TS, 2.5), Color(0.36, 0.68, 0.28) * tint)
+	draw_rect(Rect2(px, py + 2.0, TS, 1.5), Color(0.56, 0.84, 0.38) * tint)
+
+
+## Classic Pokémon overworld item Poké Ball (red/white orb + center button + metallic glint + ground shadow).
+func _draw_item_ball(c: Vector2) -> void:
+	draw_set_transform(c + Vector2(0, 3.5), 0.0, Vector2(1.0, 0.5))
+	draw_circle(Vector2.ZERO, 5.2, Color(0, 0, 0, 0.32))
+	draw_set_transform(Vector2.ZERO)
+	var bob := sin(t * 2.6 + c.x * 0.1) * 0.4
+	var p := c + Vector2(0, bob)
+	draw_circle(p, 5.2, Color(0.08, 0.08, 0.10) * tint)
+	draw_circle(p, 4.3, Color(0.95, 0.96, 0.98) * tint)
+	# Red top hemisphere
+	var top_pts := PackedVector2Array()
+	for i in 11:
+		var a := PI + PI * float(i) / 10.0
+		top_pts.append(p + Vector2(cos(a) * 4.3, sin(a) * 4.3))
+	draw_colored_polygon(top_pts, Color(0.88, 0.18, 0.18) * tint)
+	draw_line(p + Vector2(-4.4, 0), p + Vector2(4.4, 0), Color(0.10, 0.10, 0.12) * tint, 1.4)
+	draw_circle(p, 1.8, Color(0.10, 0.10, 0.12) * tint)
+	draw_circle(p, 1.1, Color.WHITE)
+	draw_circle(p + Vector2(-1.6, -2.0), 0.9, Color(1, 1, 1, 0.78))
+
+
+## Primal Amber Epoch landmark: glowing translucent amber monolith with pulsing warm aura and rising motes.
+func _draw_amber_crystal(base: Vector2) -> void:
+	var pulse := 0.85 + sin(t * 2.4 + base.x * 0.05) * 0.15
+	draw_set_transform(base + Vector2(0, -2.0), 0.0, Vector2(1.0, 0.48))
+	draw_circle(Vector2.ZERO, 16.0 * pulse, Color(1.0, 0.68, 0.16, 0.18))
+	draw_circle(Vector2.ZERO, 9.5, Color(0.12, 0.08, 0.03, 0.42))
+	draw_set_transform(Vector2.ZERO)
+	# Ancient mossy stone pedestal
+	draw_colored_polygon(PackedVector2Array([
+		base + Vector2(-9, 0), base + Vector2(-7, -5), base + Vector2(7, -5), base + Vector2(9, 0)
+	]), Color(0.36, 0.34, 0.30) * tint)
+	# Translucent faceted Amber spire
+	draw_colored_polygon(PackedVector2Array([
+		base + Vector2(-5.5, -4), base + Vector2(-6.5, -14), base + Vector2(-1.0, -24),
+		base + Vector2(4.5, -15), base + Vector2(5.5, -4)
+	]), Color(0.92, 0.54, 0.08, 0.94) * tint)
+	# Bright inner golden core facet
+	draw_colored_polygon(PackedVector2Array([
+		base + Vector2(-2.5, -5), base + Vector2(-3.0, -14), base + Vector2(-0.5, -21),
+		base + Vector2(2.2, -13), base + Vector2(2.0, -5)
+	]), Color(1.0, 0.84, 0.32, 0.92))
+	# Side crystal shard
+	draw_colored_polygon(PackedVector2Array([
+		base + Vector2(4.0, -4), base + Vector2(8.0, -11), base + Vector2(7.5, -4)
+	]), Color(0.96, 0.64, 0.14, 0.90) * tint)
+	# Rising golden amber sparkles
+	for i in 3:
+		var ph := fmod(t * 0.55 + i * 0.33, 1.0)
+		var sp := base + Vector2(sin(t * 2.5 + i * 2.1) * 5.0, -8.0 - ph * 18.0)
+		draw_circle(sp, 1.0, Color(1.0, 0.92, 0.48, (1.0 - ph) * 0.9))
+
+
 ## Walk sheets: art/world/<sprite>_walk.png, 4 rows (down, left, right, up) x 4 frames, 32x32 each - the classic layout.
 ## Without one, the single down/up/side pictures are used with a small step bob.
 const WALK_ROWS := {"down": 0, "left": 1, "right": 2, "up": 3}
 
 
 func _draw_char(sprite: String, f: String, feet: Vector2, moving: bool, frame := -1) -> void:
+	# Crisp Gen 4/5 ground shadow under every character
+	draw_set_transform(feet + Vector2(0, -1.5), 0.0, Vector2(1.0, 0.48))
+	draw_circle(Vector2.ZERO, 5.6, Color(0.0, 0.0, 0.0, 0.28))
+	draw_set_transform(Vector2.ZERO)
 	var sheet := Data.world_tex("%s_walk" % sprite)
 	if sheet:
 		var fw := sheet.get_width() / 4.0
