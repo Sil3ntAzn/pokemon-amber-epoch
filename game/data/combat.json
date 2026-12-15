@@ -5951,7 +5951,7 @@
    "kind": "primal",
    "weather": "storm",
    "electric_speed": 0.8,
-   "text": "Brings a thunderstorm. Allied Electric critters attack 20% faster."
+   "text": "Brings a thunderstorm. Allied Electric Pokémon attack 20% faster."
   },
   "bulwark": {
    "name": "Bulwark",
@@ -5966,13 +5966,13 @@
    "weather": "rain",
    "enemy_speed": 0.85,
    "heal_every": 3.0,
-   "text": "Brings rain. Enemies move 15% slower; allied Water critters heal 1 every 3 s."
+   "text": "Brings rain. Enemies move 15% slower; allied Water Pokémon heal 1 every 3 s."
   },
   "first_resonance": {
    "name": "First Resonance",
    "kind": "primal",
    "weather": "",
-   "text": "Your golden critters get +1/+1 at the start of battle."
+   "text": "Your golden Pokémon get +1/+1 at the start of battle."
   },
   "deep_roots": {
    "name": "Deep Roots",

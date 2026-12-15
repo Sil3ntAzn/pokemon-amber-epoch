@@ -102,7 +102,7 @@
     {
       "id": "fossil_reviver",
       "title": "Prehistoric Revival",
-      "desc": "Revive a Fossil at the Voltspire Fossil Museum.",
+      "desc": "Revive a Fossil at the Solflare City Fossil Museum.",
       "stat": "fossils",
       "need": 1
     },
@@ -115,7 +115,7 @@
     },
     {
       "id": "champion_crown",
-      "title": "Kindle Isles Champion",
+      "title": "Primova Champion",
       "desc": "Defeat Champion Aurora and enter the Hall of Fame.",
       "stat": "champion",
       "need": 1

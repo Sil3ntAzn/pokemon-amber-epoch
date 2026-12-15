@@ -5,7 +5,7 @@ const Cinematic := preload("res://scripts/view/cinematic.gd")
 const Card := preload("res://scripts/view/card.gd")
 const BattleScreen := preload("res://scripts/view/battle_screen.gd")
 const DEMO := preload("res://scripts/view/demo.gd")
-const DISCLAIMER := "Kindlewild is a free, non-commercial fan project inspired by monster-battling games. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures Inc. or The Pokémon Company."
+const DISCLAIMER := "Pokémon: Amber Epoch is a free, non-commercial fan project. Not affiliated with or endorsed by Nintendo, Game Freak, Creatures Inc., or The Pokémon Company."
 
 
 class DropRow:
@@ -166,7 +166,7 @@ func _old_title() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
-	# parade of critters
+	# parade of Pokémon
 	var parade := Control.new()
 	parade.set_script(preload("res://scripts/view/parade.gd"))
 	parade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -176,7 +176,7 @@ func _old_title() -> void:
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.add_theme_constant_override("separation", 14)
 	root.add_child(v)
-	var logo := _label("Kindlewild", 84, Color("#ffcf3f"))
+	var logo := _label("AMBER EPOCH", 84, Color("#ffcf3f"))
 	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	logo.add_theme_constant_override("outline_size", 14)
 	logo.add_theme_color_override("font_outline_color", Color("#7a3a00"))
@@ -261,7 +261,7 @@ func _build_game_ui() -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	col.add_child(head)
-	var logo := _label("Kindlewild", 28, Color("#ffcf3f"))
+	var logo := _label("AMBER EPOCH", 28, Color("#ffcf3f"))
 	logo.add_theme_constant_override("outline_size", 6)
 	logo.add_theme_color_override("font_outline_color", Color("#7a3a00"))
 	logo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -401,7 +401,7 @@ func render() -> void:
 	roll_btn.text = "Reroll  (%d)" % int(DB.RULES.reroll_cost)
 	roll_btn.disabled = me.gold < int(DB.RULES.reroll_cost)
 	frz_btn.text = "Frozen" if me.frozen else "Freeze"
-	shop_note.text = "  tier %d  ·  %d critters  ·  catch for %d gold" % [me.tier, int(DB.RULES.shop_size[me.tier]), int(DB.RULES.buy_cost)]
+	shop_note.text = "  tier %d  ·  %d Pokémon  ·  catch for %d gold" % [me.tier, int(DB.RULES.shop_size[me.tier]), int(DB.RULES.buy_cost)]
 	board_ct.text = "  %d/%d  ·  left side lines up at the front" % [me.board.size(), int(DB.RULES.board_max)]
 	hand_ct.text = "  %d/%d" % [me.hand.size(), int(DB.RULES.hand_max)]
 	_fill(shop_row, me.shop, "shop", int(DB.RULES.buy_cost))
@@ -444,7 +444,7 @@ func _fill(row: HBoxContainer, list: Array, zone: String, price: int) -> void:
 					_play_sel(me.board.size()))
 			row.add_child(slot)
 	if zone == "hand" and list.is_empty():
-		row.add_child(_label("Caught critters wait here until you put them on your team.", 13, Color("#9aa0cf"), false))
+		row.add_child(_label("Caught Pokémon wait here until you put them on your team.", 13, Color("#9aa0cf"), false))
 
 
 func _render_lb() -> void:
@@ -516,9 +516,9 @@ func _render_info() -> void:
 		sel = {}
 		var foe := "%s · tier %d · %d HP" % [next_opp.name, next_opp.tier, next_opp.hp] if next_opp else "-"
 		if mode == "story":
-			info_txt.text = "[b]%s[/b]\n[color=#9aa0cf]%s Drag critters between rows, or click to select. %s stays on your team all game.[/color]" % [story.current_chapter().title, _story_goal(), story.pip_name]
+			info_txt.text = "[b]%s[/b]\n[color=#9aa0cf]%s Drag Pokémon between rows, or click to select. %s stays on your team all game.[/color]" % [story.current_chapter().title, _story_goal(), story.pip_name]
 			return
-		info_txt.text = "[b]Round %d: build your team[/b]\n[color=#9aa0cf]Next foe: %s. Drag critters between rows, or click to select. Winners deal damage equal to their tier plus the tiers of their surviving critters.[/color]" % [turn, foe]
+		info_txt.text = "[b]Round %d: build your team[/b]\n[color=#9aa0cf]Next foe: %s. Drag Pokémon between rows, or click to select. Winners deal damage equal to their tier plus the tiers of their surviving Pokémon.[/color]" % [turn, foe]
 		return
 	var d: Dictionary = DB.DEFS[u.id]
 	var kws := ""
@@ -535,7 +535,7 @@ func _render_info() -> void:
 	info_txt.text = "[b]%s%s[/b] [color=#9aa0cf]· [color=%s]%s[/color] · tier %d · %d/%d[/color]\n%s%s%s%s\n[color=#9aa0cf]%s. Dodge %d%%. Super effective against %s.%s[/color]" % [
 		"Golden " if u.gold else "", u.name, ty.color, u.type, u.tier, u.atk, u.hp,
 		d.text, " (doubled)" if u.gold and d.text != "" else "", kws, sig + tr,
-		ty.style, int(ty.dodge * 100), ", ".join(DB.strong_against(u.type)), " Play it to get a bonus critter from the next tier." if u.reward else ""]
+		ty.style, int(ty.dodge * 100), ", ".join(DB.strong_against(u.type)), " Play it to get a bonus Pokémon from the next tier." if u.reward else ""]
 	match sel.zone:
 		"shop":
 			var b := _btn("Catch · %d" % int(DB.RULES.buy_cost), info_acts, func(): _buy(sel.idx), Color("#f5b414"))
@@ -598,7 +598,7 @@ func _play_sel(pos: int) -> void:
 		Sfx.play("play")
 		sel = {}
 	else:
-		toast("Your team is full (%d). Release a critter first." % int(DB.RULES.board_max))
+		toast("Your team is full (%d). Release a Pokémon first." % int(DB.RULES.board_max))
 	render()
 
 
@@ -624,7 +624,7 @@ func _swap(a: int, b: int) -> void:
 func _upgrade() -> void:
 	if Shop.upgrade(me):
 		Sfx.play("upgrade")
-		toast("Tier %d! Stronger critters appear in the grass." % me.tier)
+		toast("Tier %d! Stronger Pokémon appear in the grass." % me.tier)
 	render()
 
 
@@ -792,13 +792,13 @@ func show_help(_first: bool) -> void:
 		var kw := ""
 		for k in DB.KW:
 			kw += "[b]%s[/b]: %s\n" % [DB.KW[k].name, DB.KW[k].help]
-		t.text = ("Eight trainers, one arena. Each round you shop for critters, then your team fights another trainer in a real-time battle. Last trainer standing wins.\n\n" +
-			"• [b]Catch[/b] critters for %d gold, [b]release[/b] one for %d. Reroll for %d or freeze the grass to keep it.\n" % [int(DB.RULES.buy_cost), int(DB.RULES.sell_gold), int(DB.RULES.reroll_cost)] +
-			"• You get 3 gold on round 1 and one more each round, up to %d. [b]Upgrade your tier[/b] for stronger critters; the price drops each round.\n" % int(DB.RULES.max_gold) +
-			"• Battles are live: critters move, keep their range, [b]dodge[/b] (a quick sidestep), raise a [b]guard[/b] (a shield that wears down) and [b]clash[/b] when attacks meet. Energy fills over time and unleashes each critter's [b]signature move[/b].\n" +
+		t.text = ("Eight trainers, one arena. Each round you shop for Pokémon, then your team fights another trainer in a real-time battle. Last trainer standing wins.\n\n" +
+			"• [b]Catch[/b] Pokémon for %d gold, [b]release[/b] one for %d. Reroll for %d or freeze the grass to keep it.\n" % [int(DB.RULES.buy_cost), int(DB.RULES.sell_gold), int(DB.RULES.reroll_cost)] +
+			"• You get 3 gold on round 1 and one more each round, up to %d. [b]Upgrade your tier[/b] for stronger Pokémon; the price drops each round.\n" % int(DB.RULES.max_gold) +
+			"• Battles are live: Pokémon move, keep their range, [b]dodge[/b] (a quick sidestep), raise a [b]guard[/b] (a shield that wears down) and [b]clash[/b] when attacks meet. Energy fills over time and unleashes each Pokémon's [b]signature move[/b].\n" +
 			"• Moves can cause Burn, Shock, Sleep, Poison, Root, Daze or Fear, and raise or lower Attack, Defense and Speed. Each arena has its own weather.\n" +
-			"• Three copies of a critter evolve into a golden one with double stats and effects; playing it gives a bonus critter from the next tier.\n" +
-			"• The loser takes damage equal to the winner's tier plus the tiers of their surviving critters. Everyone starts at %d.\n\n" % int(DB.RULES.start_hp) +
+			"• Three copies of a Pokémon evolve into a golden one with double stats and effects; playing it gives a bonus Pokémon from the next tier.\n" +
+			"• The loser takes damage equal to the winner's tier plus the tiers of their surviving Pokémon. Everyone starts at %d.\n\n" % int(DB.RULES.start_hp) +
 			"[b]Type advantage[/b] (x1.5): " + chart + "\n\n" + kw)
 		v.add_child(t)
 		var dl := _label(DISCLAIMER, 11, Color("#7d82b3"), false)
@@ -838,7 +838,7 @@ func _story_menu() -> void:
 	var saved := Story.has_save()
 	_modal(func(v: VBoxContainer):
 		v.add_child(_label("The Resonance Circuit", 34, Color("#ffcf3f")))
-		var t := _label("A newcomer arrives in the Kindle Isles with one critter and no badge. Six islands, six Wardens, and something old waking under every arena.", 15, Color.WHITE, false)
+		var t := _label("A newcomer arrives in Primova with one Pokémon and no badge. Six islands, six Wardens, and something old waking under every arena.", 15, Color.WHITE, false)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD
 		t.custom_minimum_size = Vector2(620, 0)
 		v.add_child(t)
@@ -914,7 +914,7 @@ func _story_go() -> void:
 			_clear()
 			_modal(func(v: VBoxContainer):
 				v.add_child(_label("The End", 40, Color("#ffcf3f")))
-				var l := _label("You calmed every Primal in the Kindle Isles. Badges: %s.\nPrimals with you: %s.\n\n%s" % [", ".join(story.badges), ", ".join(story.primals.map(func(x): return DB.DEFS[x].name)), DISCLAIMER], 14, Color.WHITE, false)
+				var l := _label("You calmed every Primal in Primova. Badges: %s.\nPrimals with you: %s.\n\n%s" % [", ".join(story.badges), ", ".join(story.primals.map(func(x): return DB.DEFS[x].name)), DISCLAIMER], 14, Color.WHITE, false)
 				l.autowrap_mode = TextServer.AUTOWRAP_WORD
 				l.custom_minimum_size = Vector2(620, 0)
 				v.add_child(l)
@@ -937,11 +937,11 @@ func _story_goal() -> String:
 				"protect":
 					extra = " Keep the three lost ghosts safe."
 				"hazard":
-					extra = " Lightning marks will strike the arena: critters step out of them."
+					extra = " Lightning marks will strike the arena: Pokémon step out of them."
 				"duo":
 					extra = " Rowan fights beside you. Break its Guard to hurt it."
 				"all_alive":
-					extra = " Every one of your critters must survive."
+					extra = " Every one of your Pokémon must survive."
 				"aurelith":
 					extra = " Hold on until the Resonance takes hold."
 			return "Next: %s.%s" % [String(e.name).replace("{rival}", story.rival_name), extra]
@@ -982,7 +982,7 @@ func _story_battle() -> void:
 		foe = e.enemy
 		sim = story.make_sim(foe, e.arena, e.enc, e.allies, e.protect)
 	if me.board.is_empty():
-		toast("Put at least one critter on your team first.")
+		toast("Put at least one Pokémon on your team first.")
 		phase = "shop"
 		return
 	var music := "music_battle"
@@ -1062,7 +1062,7 @@ func _render_story_panel() -> void:
 func _starter_pick() -> void:
 	_clear()
 	_modal(func(v: VBoxContainer):
-		v.add_child(_label("Choose your first critter", 30, Color("#ffcf3f")))
+		v.add_child(_label("Choose your first Pokémon", 30, Color("#ffcf3f")))
 		var l := _label("It stays on your team for the whole story.", 14, Color("#9aa0cf"), false)
 		v.add_child(l)
 		var h := HBoxContainer.new()

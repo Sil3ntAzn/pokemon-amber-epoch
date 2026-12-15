@@ -4947,13 +4947,13 @@ func battle_wild(c: Critter, opts := {}) -> Dictionary:
 	sim.setup_party(1, 1)
 	var tips: Array = []
 	if opts.get("catch_tutorial", false):
-		tips = ["Hold Back is ON: your Pokémon won't knock it out.", "Let your team wear it down...", "When its HP is low, press T (Throw Poké Ball).", "While the Poké Ball shakes, press SPACE as the white ring lines up!", "Catch odds show above the wild Pokémon's HP bar."]
+		tips = ["Hold Back is ON: your Pokémon won't knock it out.", "Let your team wear it down...", "When its HP is low, press T (Throw Poké Ball).", "Press C to cycle Poké Ball types — status conditions boost your catch rate!", "Catch odds show above the wild Pokémon's HP bar."]
 	if c.shiny:
 		get_tree().create_timer(0.4).timeout.connect(func(): Sfx.play("shiny_sparkle"))
 	var zone: String = String(world.M.id) if world else ""
 	var is_postgame := bool(gs.flags.get("champion_beaten", false) or gs.flags.get("champion_done", false) or gs.flags.get("champion", false) or gs.flags.get("postgame", false))
 	var starter_locked := false
-	if not is_postgame and c.id in ["rexlet", "pyroclaw", "tyrannoblaze", "finnip", "fintide", "megalomaw", "trikelet", "horngrove", "triceragrove"]:
+	if not is_postgame and c.id in ["rexlet", "blazejaw", "tyrannoblaze", "finnip", "razorjaw", "megalomaw", "trikelet", "thornhorn", "triceragrove"]:
 		var my_starter_ids := []
 		for p in gs.team + gs.box:
 			if p.keep:
@@ -9961,7 +9961,7 @@ func catch_evolve() -> void:
 		# --- 1. catch one critter from the beaten team
 		var got := [-1]
 		_modal(func(v: VBoxContainer, m: Control):
-			v.add_child(_label("%s won!  Step 1 of 3: catch one of %s's critters" % [title, parts[opp].name], 24, Color("#9fe07a")))
+			v.add_child(_label("%s won!  Step 1 of 3: catch one of %s's Pokémon" % [title, parts[opp].name], 24, Color("#9fe07a")))
 			var h := HBoxContainer.new()
 			v.add_child(h)
 			for q in parts[opp].roster.size():
@@ -10074,7 +10074,7 @@ func critter_grid(practice := false) -> void:
 		cells = cf.get_value("daily", "cells", cells)
 		st.tries = int(cf.get_value("daily", "tries", st.tries))
 		st.finished = bool(cf.get_value("daily", "finished", false))
-	var msg := ["Fill all 9 cells with different critters that fit both clues." if not st.finished else "Today's grid is done. Come back tomorrow, or try Practice.", Color("#80deea")]
+	var msg := ["Fill all 9 cells with different Pokémon that fit both clues." if not st.finished else "Today's grid is done. Come back tomorrow, or try Practice.", Color("#80deea")]
 	var score := func() -> int:
 		var t := 0
 		for c in cells:

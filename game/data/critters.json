@@ -6,7 +6,7 @@
   "keywords": {
     "guard": {
       "name": "Taunt",
-      "help": "Enemies must attack Taunt critters first. (Every critter can also raise a Guard stance in battle.)"
+      "help": "Enemies must attack Taunt Pokémon first. (Every Pokémon can also raise a Guard stance in battle.)"
     },
     "barrier": {
       "name": "Barrier",
@@ -146,7 +146,7 @@
       },
       "style": "dodge",
       "category": "Coil Mouse Pokémon",
-      "dex": "Hides in Fernhollow's wind-wheels and nibbles the copper bindings. The coil in its tail stores a day of static and snaps it all out at once when startled.",
+      "dex": "Hides in Ambercrest City's wind-wheels and nibbles the copper bindings. The coil in its tail stores a day of static and snaps it all out at once when startled.",
       "size": 0.52,
       "twist": "its tail is a real copper bedspring that it winds up by spinning in circles; crackling fossil-amber storm crystals along its crest",
       "trait": "static_fur",
@@ -217,7 +217,7 @@
       "hidden_trait": "sun_bather",
       "weight": 8.6,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 40,
         "atk": 36,
@@ -333,7 +333,7 @@
       "hidden_trait": "leaf_eater",
       "weight": 6.4,
       "height": 0.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 40,
         "atk": 28,
@@ -559,7 +559,7 @@
       "tier": 2,
       "atk": 3,
       "hp": 2,
-      "text": "After attacking: give your other Fire critters +1 Attack.",
+      "text": "After attacking: give your other Fire Pokémon +1 Attack.",
       "abilities": [
         {
           "when": "after_attack",
@@ -662,7 +662,7 @@
       },
       "style": "balanced",
       "category": "Reef Tortoise Pokémon",
-      "dex": "Coral grows on its shell a little more every year. Fishers read the rings of coral to guess its age, and some are older than Fernhollow.",
+      "dex": "Coral grows on its shell a little more every year. Fishers read the rings of coral to guess its age, and some are older than Ambercrest City.",
       "size": 0.72,
       "twist": "its shell is a ruined stone lighthouse with a faint light at the top; luminous prehistoric sea-runes and reef-amber fin trim",
       "trait": "rain_rider",
@@ -670,7 +670,7 @@
       "gait": "stomp",
       "weight": 39.6,
       "height": 0.9,
-      "habitat": "Fernhollow, Route 3 · Basalt Ledge",
+      "habitat": "Ambercrest City, Route 3 · Basalt Ledge",
       "base_stats": {
         "hp": 50,
         "atk": 28,
@@ -726,7 +726,7 @@
       "gait": "stomp",
       "weight": 4.5,
       "height": 0.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 31,
         "atk": 25,
@@ -804,7 +804,7 @@
       "tier": 2,
       "atk": 2,
       "hp": 2,
-      "text": "On play: give another critter Barrier.",
+      "text": "On play: give another Pokémon Barrier.",
       "abilities": [
         {
           "when": "play",
@@ -847,7 +847,7 @@
       "gait": "float",
       "weight": 7.4,
       "height": 0.6,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 31,
         "atk": 28,
@@ -1040,7 +1040,7 @@
       "gait": "fly",
       "weight": 2.8,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 30,
         "atk": 36,
@@ -1092,7 +1092,7 @@
       "gait": "fly",
       "weight": 17.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 40,
         "atk": 47,
@@ -1164,7 +1164,7 @@
       "tier": 3,
       "atk": 4,
       "hp": 3,
-      "text": "Start of battle: give your other Fire critters +2 Attack.",
+      "text": "Start of battle: give your other Fire Pokémon +2 Attack.",
       "abilities": [
         {
           "when": "start",
@@ -1206,7 +1206,7 @@
       "hidden_trait": "sharp_claws",
       "weight": 37.9,
       "height": 1.2,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 40,
         "atk": 57,
@@ -1224,7 +1224,7 @@
       "tier": 3,
       "atk": 3,
       "hp": 4,
-      "text": "On play: give your other Water critters +1/+2.",
+      "text": "On play: give your other Water Pokémon +1/+2.",
       "abilities": [
         {
           "when": "play",
@@ -1269,7 +1269,7 @@
       "gait": "slither",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Fernhollow, Route 3 · Basalt Ledge, Route 4 · Tarbog Walkways",
+      "habitat": "Ambercrest City, Route 3 · Basalt Ledge, Route 4 · Tarbog Walkways",
       "base_stats": {
         "hp": 50,
         "atk": 36,
@@ -1324,7 +1324,7 @@
       "adventure_only": true,
       "weight": 2.9,
       "height": 0.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 30,
         "atk": 25,
@@ -1375,7 +1375,7 @@
       "hidden_trait": "toxic_spines",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 31,
         "atk": 28,
@@ -1427,7 +1427,7 @@
       "gait": "float",
       "weight": 8.1,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 31,
         "atk": 36,
@@ -1445,7 +1445,7 @@
       "tier": 3,
       "atk": 3,
       "hp": 3,
-      "text": "End of turn: give two other critters +1/+1.",
+      "text": "End of turn: give two other Pokémon +1/+1.",
       "abilities": [
         {
           "when": "end_turn",
@@ -1494,7 +1494,7 @@
       ],
       "weight": 19.3,
       "height": 0.9,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 40,
         "atk": 36,
@@ -1547,7 +1547,7 @@
       "adventure_only": true,
       "weight": 54.5,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 52,
@@ -1615,7 +1615,7 @@
       "hidden_trait": "sand_skin",
       "weight": 48.8,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 50,
         "atk": 47,
@@ -1677,7 +1677,7 @@
       "gait": "stomp",
       "weight": 74.5,
       "height": 1.6,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 57,
@@ -1732,7 +1732,7 @@
       "adventure_only": true,
       "weight": 7.4,
       "height": 0.6,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 31,
         "atk": 47,
@@ -1848,7 +1848,7 @@
       "gait": "stomp",
       "weight": 7.6,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 40,
         "atk": 25,
@@ -1956,7 +1956,7 @@
       "adventure_only": true,
       "weight": 7.4,
       "height": 0.6,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 31,
         "atk": 28,
@@ -2072,7 +2072,7 @@
       "gait": "stomp",
       "weight": 300.0,
       "height": 1.7,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 69,
         "atk": 57,
@@ -2129,7 +2129,7 @@
       "gait": "fly",
       "weight": 2.8,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 31,
         "atk": 25,
@@ -2188,7 +2188,7 @@
       "gait": "fly",
       "weight": 17.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 36,
@@ -2244,7 +2244,7 @@
       "adventure_only": true,
       "weight": 1.2,
       "height": 0.3,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 31,
         "atk": 28,
@@ -2304,7 +2304,7 @@
       "hidden_trait": "toxic_spines",
       "weight": 12.0,
       "height": 1.3,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 50,
         "atk": 44,
@@ -2373,7 +2373,7 @@
       "gait": "slither",
       "weight": 54.5,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 68,
@@ -2419,7 +2419,7 @@
       "hidden_trait": "sun_bather",
       "weight": 54.5,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 68,
@@ -2439,7 +2439,7 @@
       "atk": 4,
       "hp": 8,
       "guard": true,
-      "text": "Faint: give your Water critters +3/+3.",
+      "text": "Faint: give your Water Pokémon +3/+3.",
       "abilities": [
         {
           "when": "faint",
@@ -2530,7 +2530,7 @@
       "gait": "stomp",
       "weight": 320.0,
       "height": 2.8,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 69,
         "atk": 52,
@@ -2591,7 +2591,7 @@
       "gait": "fly",
       "weight": 14.3,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 50,
         "atk": 68,
@@ -2670,7 +2670,7 @@
       "tier": 5,
       "atk": 4,
       "hp": 7,
-      "text": "On play: give all other critters +1/+1.",
+      "text": "On play: give all other Pokémon +1/+1.",
       "abilities": [
         {
           "when": "play",
@@ -2712,7 +2712,7 @@
       "gait": "fly",
       "weight": 14.3,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 78,
         "atk": 57,
@@ -2765,7 +2765,7 @@
       "gait": "fly",
       "weight": 64.6,
       "height": 1.9,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 78,
         "atk": 89,
@@ -2827,7 +2827,7 @@
       "gait": "stomp",
       "weight": 385.0,
       "height": 2.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 126,
         "atk": 78,
@@ -2845,7 +2845,7 @@
       "tier": 6,
       "atk": 6,
       "hp": 8,
-      "text": "End of turn: give all other critters +1/+1.",
+      "text": "End of turn: give all other Pokémon +1/+1.",
       "abilities": [
         {
           "when": "end_turn",
@@ -2882,7 +2882,7 @@
       "gait": "float",
       "weight": 98.3,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 88,
         "atk": 61,
@@ -2941,7 +2941,7 @@
       "gait": "fly",
       "weight": 56.9,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 89,
@@ -2960,7 +2960,7 @@
       "tier": 6,
       "atk": 6,
       "hp": 6,
-      "text": "Whenever you play an Electric, give all critters +1/+1.",
+      "text": "Whenever you play an Electric, give all Pokémon +1/+1.",
       "abilities": [
         {
           "when": "friend_played",
@@ -2997,7 +2997,7 @@
       "hidden_trait": "early_riser",
       "weight": 98.3,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 69,
         "atk": 78,
@@ -3104,7 +3104,7 @@
       "gait": "float",
       "weight": 48.0,
       "height": 2.4,
-      "habitat": "Lanternmire · Fog Isle Sanctum",
+      "habitat": "Strataholm · Fog Sanctum",
       "hidden_trait": "eclipse",
       "base_stats": {
         "hp": 136,
@@ -3151,7 +3151,7 @@
       },
       "style": "dodge",
       "category": "Storm City Pokémon",
-      "dex": "A thundercloud with a stone head. Its wind-wheels spin up the island's endless storm, and Sparkcrag's harbor lives or dies by its mood.",
+      "dex": "A thundercloud with a stone head. Its wind-wheels spin up the island's endless storm, and Solflare City's harbor lives or dies by its mood.",
       "size": 1.52,
       "twist": "wind-wheel blades spin in its storm-cloud shoulders; crackling fossil-amber storm crystals along its crest",
       "legendary": true,
@@ -3479,7 +3479,7 @@
       "hidden_trait": "sun_bather",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 50,
         "atk": 57,
@@ -3532,7 +3532,7 @@
       "hidden_trait": "static_fur",
       "weight": 98.3,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 98,
         "atk": 89,
@@ -3588,7 +3588,7 @@
       "gait": "slither",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 44,
@@ -3642,7 +3642,7 @@
       "gait": "float",
       "weight": 98.3,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 116,
         "atk": 69,
@@ -3697,7 +3697,7 @@
       "hidden_trait": "leaf_eater",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 50,
         "atk": 52,
@@ -3750,7 +3750,7 @@
       "hidden_trait": "stonewill",
       "weight": 155.2,
       "height": 1.8,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 126,
         "atk": 77,
@@ -3802,7 +3802,7 @@
       "gait": "float",
       "weight": 1.4,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 44,
@@ -3905,7 +3905,7 @@
       ],
       "weight": 4.8,
       "height": 0.5,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "trait": "wildgrowth",
       "hidden_trait": "sun_bather",
       "base_stats": {
@@ -3952,7 +3952,7 @@
       "twist": "has a tiny bird's nest hat; primeval cycad fronds and golden Mesozoic amber pollen",
       "weight": 19.3,
       "height": 0.9,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "trait": "regrowth",
       "hidden_trait": "sun_bather",
       "base_stats": {
@@ -4015,7 +4015,7 @@
       "gait": "float",
       "weight": 16.9,
       "height": 0.7,
-      "habitat": "Fernhollow, Route 3 · Basalt Ledge, Ammonite Cliffs",
+      "habitat": "Ambercrest City, Route 3 · Basalt Ledge, Ammonite Cliffs",
       "base_stats": {
         "hp": 50,
         "atk": 36,
@@ -4060,7 +4060,7 @@
       },
       "style": "guard",
       "category": "Abyss Fossil Pokémon",
-      "dex": "Once ruled the deep trenches around the Kindle Isles. Its lure glowed in total darkness to draw prey into its jaws, and fishers still find its shells in their nets.",
+      "dex": "Once ruled the deep trenches around the Primova. Its lure glowed in total darkness to draw prey into its jaws, and fishers still find its shells in their nets.",
       "size": 1.2,
       "twist": "its lure is a glowing antique ship lantern; jagged volcanic obsidian plates and gilded fossil ridges",
       "trait": "stonewill",
@@ -4068,7 +4068,7 @@
       "gait": "slither",
       "weight": 215.0,
       "height": 2.2,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 78,
         "atk": 68,
@@ -4128,7 +4128,7 @@
       "hidden_trait": "crushing_bite",
       "weight": 16.9,
       "height": 0.7,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 40,
         "atk": 47,
@@ -4181,7 +4181,7 @@
       "gait": "fly",
       "weight": 48.0,
       "height": 1.5,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 89,
@@ -4360,7 +4360,7 @@
       "gait": "stomp",
       "weight": 54.5,
       "height": 1.4,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 78,
         "atk": 57,
@@ -4538,7 +4538,7 @@
       "hidden_trait": "sharp_claws",
       "weight": 6.2,
       "height": 0.7,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 40,
         "atk": 47,
@@ -4589,7 +4589,7 @@
       "hidden_trait": "sharp_claws",
       "weight": 26.5,
       "height": 1.3,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 60,
         "atk": 89,
@@ -4835,7 +4835,7 @@
       "hidden_trait": "tyrant_crown",
       "weight": 12.4,
       "height": 0.6,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 50,
         "atk": 47,
@@ -4894,7 +4894,7 @@
       "hidden_trait": "tyrant_crown",
       "weight": 37.9,
       "height": 1.2,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 69,
         "atk": 68,
@@ -4955,7 +4955,7 @@
       "gait": "stomp",
       "weight": 285.0,
       "height": 2.6,
-      "habitat": "Kindle Isles Starter Evolution · Volcanic Slopes",
+      "habitat": "Primova Starter Evolution · Volcanic Slopes",
       "base_stats": {
         "hp": 98,
         "atk": 100,
@@ -5022,7 +5022,7 @@
       "gait": "slither",
       "weight": 9.2,
       "height": 0.5,
-      "habitat": "Fernhollow, Route 3 · Basalt Ledge",
+      "habitat": "Ambercrest City, Route 3 · Basalt Ledge",
       "base_stats": {
         "hp": 40,
         "atk": 36,
@@ -5081,7 +5081,7 @@
       "hidden_trait": "blood_in_water",
       "weight": 59.9,
       "height": 1.2,
-      "habitat": "Fernhollow",
+      "habitat": "Ambercrest City",
       "base_stats": {
         "hp": 60,
         "atk": 52,
@@ -5142,7 +5142,7 @@
       "gait": "stomp",
       "weight": 340.0,
       "height": 3.1,
-      "habitat": "Kindle Isles Starter Evolution · Glacial Coast",
+      "habitat": "Primova Starter Evolution · Glacial Coast",
       "base_stats": {
         "hp": 98,
         "atk": 77,
@@ -5208,7 +5208,7 @@
       "hidden_trait": "living_grove",
       "weight": 16.8,
       "height": 0.7,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 50,
         "atk": 47,
@@ -5267,7 +5267,7 @@
       "hidden_trait": "living_grove",
       "weight": 45.8,
       "height": 1.3,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 78,
         "atk": 57,
@@ -5328,7 +5328,7 @@
       "gait": "stomp",
       "weight": 310.0,
       "height": 2.5,
-      "habitat": "Kindle Isles Starter Evolution · Primeval Jungle",
+      "habitat": "Primova Starter Evolution · Primeval Jungle",
       "base_stats": {
         "hp": 116,
         "atk": 89,
@@ -5750,7 +5750,7 @@
       "dex": "A rare hatchling whose amber crest soaks up whatever it lives with: a stone, a habit, a feeling. Seventeen forms are known. Researchers suspect there are more.",
       "weight": 10.7,
       "height": 0.7,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 55,
         "atk": 55,
@@ -5810,7 +5810,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 65,
         "atk": 130,
@@ -5870,7 +5870,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 130,
         "atk": 65,
@@ -5930,7 +5930,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 65,
         "atk": 110,
@@ -5990,7 +5990,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 65,
         "atk": 65,
@@ -6110,7 +6110,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 85,
         "atk": 115,
@@ -6171,7 +6171,7 @@
       "gait": "float",
       "weight": 16.3,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 95,
         "atk": 65,
@@ -6232,7 +6232,7 @@
       "gait": "float",
       "weight": 8.1,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 65,
         "atk": 75,
@@ -6293,7 +6293,7 @@
       "gait": "fly",
       "weight": 17.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 75,
         "atk": 95,
@@ -6353,7 +6353,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 80,
         "atk": 130,
@@ -6413,7 +6413,7 @@
       "from": "ambrix",
       "weight": 63.4,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 95,
         "atk": 95,
@@ -6473,7 +6473,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 65,
         "atk": 65,
@@ -6533,7 +6533,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 95,
         "atk": 65,
@@ -6593,7 +6593,7 @@
       "from": "ambrix",
       "weight": 30.9,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 80,
         "atk": 95,
@@ -6653,7 +6653,7 @@
       "from": "ambrix",
       "weight": 63.4,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 65,
         "atk": 115,
@@ -6713,7 +6713,7 @@
       "from": "ambrix",
       "weight": 48.8,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 100,
         "atk": 115,
@@ -6773,7 +6773,7 @@
       "from": "ambrix",
       "weight": 48.8,
       "height": 1.1,
-      "habitat": "Evolution · Kindle Isles",
+      "habitat": "Evolution · Primova",
       "base_stats": {
         "hp": 105,
         "atk": 120,
@@ -6915,7 +6915,7 @@
       "size": 1.46,
       "gait": "stomp",
       "category": "Amber-Crowned Despot Pokémon",
-      "dex": "King of the Mesozoic Kindle Isles. Ancient resin hardened into a burning amber crown along its skull.",
+      "dex": "King of the Mesozoic Primova. Ancient resin hardened into a burning amber crown along its skull.",
       "twist": "blazing amber crown spikes and glowing fossil ribs",
       "pokemon": true,
       "weight": 270.0,
@@ -7396,7 +7396,7 @@
       ],
       "weight": 7.5,
       "height": 0.4,
-      "habitat": "Fernhollow",
+      "habitat": "Ambercrest City",
       "base_stats": {
         "hp": 35,
         "atk": 40,
@@ -7539,7 +7539,7 @@
       ],
       "weight": 11.5,
       "height": 0.5,
-      "habitat": "Fernhollow",
+      "habitat": "Ambercrest City",
       "base_stats": {
         "hp": 30,
         "atk": 80,
@@ -8154,7 +8154,7 @@
       "pokemon": true,
       "weight": 220.0,
       "height": 2.5,
-      "habitat": "Fernhollow",
+      "habitat": "Ambercrest City",
       "base_stats": {
         "hp": 130,
         "atk": 85,
@@ -8976,7 +8976,7 @@
       "size": 1.84,
       "gait": "float",
       "category": "Sea Basin Leviathan Pokémon",
-      "dex": "Sovereign of the primordial ocean trenches who raised the ancient seas around the Kindle Isles.",
+      "dex": "Sovereign of the primordial ocean trenches who raised the ancient seas around the Primova.",
       "twist": "luminous ancient sea-runes tracing its colossal fins",
       "pokemon": true,
       "legendary": true,
@@ -9294,7 +9294,7 @@
       "size": 0.58,
       "gait": "walk",
       "category": "Seed Pokémon",
-      "dex": "The prehistoric bulb on its back thrives explosively in the warm Mesozoic sunlight of Fernhollow.",
+      "dex": "The prehistoric bulb on its back thrives explosively in the warm Mesozoic sunlight of Ambercrest City.",
       "twist": "prehistoric cycad-tinted bulb",
       "pokemon": true,
       "evolutions": [
@@ -9558,7 +9558,7 @@
       "size": 0.58,
       "gait": "walk",
       "category": "Lizard Pokémon",
-      "dex": "The flame on its tail burns fiercely in the volcanic air of the Kindle Isles.",
+      "dex": "The flame on its tail burns fiercely in the volcanic air of the Primova.",
       "twist": "bright volcanic tail flame",
       "pokemon": true,
       "evolutions": [
@@ -9839,7 +9839,7 @@
       ],
       "weight": 9.0,
       "height": 0.5,
-      "habitat": "Fernhollow",
+      "habitat": "Ambercrest City",
       "base_stats": {
         "hp": 44,
         "atk": 48,
@@ -10291,7 +10291,7 @@
       "category": "Mesozoic Apex Triad Pokémon",
       "twist": "fire tyrant, megalodon, and triceratops united in resonance",
       "look": "triple fusion of Tyrannoblaze, Megalomaw, and Triceragrove",
-      "dex": "The ultimate bond of the three Kindle Isles starters — volcanic jaws, oceanic armor, and primeval horns in one.",
+      "dex": "The ultimate bond of the three Primova starters — volcanic jaws, oceanic armor, and primeval horns in one.",
       "weight": 780.0,
       "height": 4.6,
       "habitat": "DNA Fusion Lab (Tyrannoblaze + Megalomaw + Triceragrove)",
