@@ -856,45 +856,69 @@ func title_screen() -> void:
 			atmo.queue_redraw())
 		atmo.add_child(atm_tm)
 	_title_embers(root)
-	# --- Iconic Amber Epoch Title Lockup (Top-Left)
+	# --- Luxury Frosted Obsidian-Glass Left Command Dock
+	var dock_frame := PanelContainer.new()
+	var df_sb := StyleBoxFlat.new()
+	df_sb.bg_color = Color(0.038, 0.044, 0.078, 0.84)
+	df_sb.border_color = Color(0.95, 0.76, 0.34, 0.55)
+	df_sb.set_border_width_all(2)
+	df_sb.border_width_left = 4
+	df_sb.set_corner_radius_all(20)
+	df_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	df_sb.shadow_size = 28
+	dock_frame.add_theme_stylebox_override("panel", df_sb)
+	dock_frame.position = Vector2(44, 24)
+	dock_frame.size = Vector2(512, 628)
+	dock_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(dock_frame)
+
+	# --- Iconic Amber Epoch Title Lockup (Top-Left inside Dock)
 	var eye_pill := PanelContainer.new()
 	var ep_sb := StyleBoxFlat.new()
-	ep_sb.bg_color = Color(0.95, 0.75, 0.28, 0.14)
-	ep_sb.border_color = Color(0.95, 0.76, 0.34, 0.55)
+	ep_sb.bg_color = Color(0.95, 0.75, 0.28, 0.16)
+	ep_sb.border_color = Color(0.95, 0.76, 0.34, 0.65)
 	ep_sb.set_border_width_all(1)
-	ep_sb.set_corner_radius_all(8)
+	ep_sb.set_corner_radius_all(9)
 	ep_sb.content_margin_left = 12
 	ep_sb.content_margin_right = 12
-	ep_sb.content_margin_top = 3
-	ep_sb.content_margin_bottom = 3
+	ep_sb.content_margin_top = 4
+	ep_sb.content_margin_bottom = 4
 	eye_pill.add_theme_stylebox_override("panel", ep_sb)
-	eye_pill.position = Vector2(68, 38)
+	eye_pill.position = Vector2(68, 42)
 	eye_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(eye_pill)
-	eye_pill.add_child(_label("✦  P O K É M O N  ·  F A N  E D I T I O N", 12, Color("#ffd86b"), false))
-	var logo := _label("AMBER EPOCH", 60, Color("#ffe89e"))
+	eye_pill.add_child(_label("✦  P O K É M O N  ·  A M B E R  E D I T I O N", 11, Color("#ffd86b"), false))
+	var logo := _label("AMBER EPOCH", 62, Color("#ffecaa"))
 	logo.add_theme_constant_override("outline_size", 12)
 	logo.add_theme_color_override("font_outline_color", Color("#2a1306"))
-	logo.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.75))
+	logo.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.80))
 	logo.add_theme_constant_override("shadow_offset_x", 0)
 	logo.add_theme_constant_override("shadow_offset_y", 5)
-	logo.position = Vector2(66, 70)
-	logo.size = Vector2(540, 78)
+	logo.position = Vector2(66, 74)
+	logo.size = Vector2(476, 78)
 	root.add_child(logo)
 	var glow := logo.create_tween().set_loops()
 	glow.tween_property(logo, "modulate", Color(1.08, 1.03, 0.92), 2.2).set_trans(Tween.TRANS_SINE)
 	glow.tween_property(logo, "modulate", Color.WHITE, 2.2).set_trans(Tween.TRANS_SINE)
-	var sub := _label("KINDLE ISLES  ·  HOENN  ·  INFINITE FUSION RPG", 13, Color("#e8dab8"), false)
-	sub.position = Vector2(70, 152)
-	sub.size = Vector2(480, 22)
+	var sub := _label("KINDLE ISLES  ·  HOENN  ·  INFINITE FUSION RPG", 12, Color("#d8c8a2"), false)
+	sub.position = Vector2(70, 154)
+	sub.size = Vector2(468, 22)
 	root.add_child(sub)
-	# --- Sleek floating top-right utility bar
+	# --- Sleek floating top-right glass utility bar
+	var bar_p := PanelContainer.new()
+	var bar_sb := StyleBoxFlat.new()
+	bar_sb.bg_color = Color(0.045, 0.055, 0.095, 0.85)
+	bar_sb.border_color = Color(0.95, 0.76, 0.34, 0.42)
+	bar_sb.set_border_width_all(1)
+	bar_sb.set_corner_radius_all(12)
+	bar_sb.set_content_margin_all(5)
+	bar_p.add_theme_stylebox_override("panel", bar_sb)
+	bar_p.position = Vector2(886, 18)
+	root.add_child(bar_p)
 	var bar := HBoxContainer.new()
-	bar.position = Vector2(960, 18)
-	bar.size = Vector2(302, 36)
 	bar.alignment = BoxContainer.ALIGNMENT_END
-	bar.add_theme_constant_override("separation", 8)
-	root.add_child(bar)
+	bar.add_theme_constant_override("separation", 6)
+	bar_p.add_child(bar)
 	var mb := _button("♪ Music: %s" % ("ON" if Sfx.music_vol > 0.001 and not Sfx.muted else "OFF"), bar, func(): pass)
 	mb.pressed.connect(func():
 		if Sfx.music_vol > 0.001:
@@ -903,8 +927,9 @@ func title_screen() -> void:
 		else:
 			Sfx.set_volumes(float(Sfx.get_meta("music_before_mute", 0.8)), Sfx.sfx_vol)
 		mb.text = "♪ Music: %s" % ("ON" if Sfx.music_vol > 0.001 else "OFF"))
+	_button("❓ Guide", bar, func(): _beginner_guide(true))
 	if not OS.has_feature("web"):
-		_button("Quit", bar, func(): get_tree().quit())
+		_button("✕ Quit", bar, func(): get_tree().quit())
 	# --- save info
 	var has := GameState.has_save()
 	var sm := {}
@@ -931,9 +956,22 @@ func title_screen() -> void:
 		if sm.get("one_life", false):
 			var ext_t := ("✝ Extinction Mode over · %d lost" if sm.run_over else "✝ Extinction Mode · %d lost") % int(sm.lost)
 			tag = (tag + "  ·  " + ext_t) if tag != "" else ext_t
-		hero = _title_card(root, Rect2(68, 212, 464, 126), "CONTINUE STORY", lines, Color("#ffcf3f"), _continue, tag, String(sm.lead_id))
+		hero = _title_card(root, Rect2(68, 206, 464, 134), "CONTINUE STORY", lines, Color("#ffcf3f"), _continue, tag, String(sm.lead_id))
+		# Visual 8-Badge Progress Pips right on the Hero Continue card!
+		var bpips := HBoxContainer.new()
+		bpips.position = Vector2(142, 108)
+		bpips.add_theme_constant_override("separation", 5)
+		bpips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hero.add_child(bpips)
+		var nb_got := int(sm.badges)
+		for bi in 8:
+			var pip := ColorRect.new()
+			pip.custom_minimum_size = Vector2(22, 6)
+			pip.color = Color("#ffd86b") if bi < nb_got else Color(1, 1, 1, 0.16)
+			pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bpips.add_child(pip)
 	else:
-		hero = _title_card(root, Rect2(68, 212, 464, 126), "NEW ADVENTURE", ["Explore Kindle Isles & Hoenn, fuse 168 species & stop Team Talon."], Color("#ffcf3f"), _new_game_confirm, "MESOZOIC CAMPAIGN", "amberquaza.rayquaza")
+		hero = _title_card(root, Rect2(68, 206, 464, 134), "NEW ADVENTURE", ["Explore Kindle Isles & Hoenn, fuse 168 species & stop Team Talon."], Color("#ffcf3f"), _new_game_confirm, "MESOZOIC CAMPAIGN", "amberquaza.rayquaza")
 	var open_battle_modes := func():
 		_modal(func(mv: VBoxContainer, mm: Control):
 			mv.add_child(_label("BATTLE MODES", 28, Color("#ffcf3f")))
@@ -966,9 +1004,9 @@ func title_screen() -> void:
 				bb.custom_minimum_size = Vector2(560, 48)
 			_button("Back", mv, func(): mm.queue_free(), true))
 	var cards: Array = []
-	cards.append(_title_card(root, Rect2(68, 354, 464, 72), "⚔  BATTLE MODES", ["PB Ranked Tower  ·  Catch & Evolve  ·  Training Dojo"], Color("#56d4e8"), open_battle_modes))
-	cards.append(_title_card(root, Rect2(68, 440, 464, 72), "◈  SAVE SLOTS & NEW GAME+", ["Switch saves, Extinction Mode, or New Game+"], Color("#60d884"), _slots_menu))
-	cards.append(_title_card(root, Rect2(68, 526, 464, 72), "⚙  OPTIONS & EXTRAS", ["Settings  ·  Daily Poké Grid  ·  Circuit & Shiny Dex"], Color("#c898f0"), open_extras_opts))
+	cards.append(_title_card(root, Rect2(68, 358, 464, 76), "⚔  BATTLE MODES", ["PB Ranked Tower  ·  Catch & Evolve  ·  Training Dojo"], Color("#48c6d8"), open_battle_modes))
+	cards.append(_title_card(root, Rect2(68, 448, 464, 76), "◈  SAVE SLOTS & NEW GAME+", ["Switch saves, Extinction Mode, or New Game+"], Color("#69f0ae"), _slots_menu))
+	cards.append(_title_card(root, Rect2(68, 538, 464, 76), "⚙  OPTIONS & EXTRAS", ["Settings  ·  Daily Poké Grid  ·  Circuit & Shiny Dex"], Color("#c898f0"), open_extras_opts))
 	# --- Clean footer bar
 	var disc := _label(DISCLAIMER + "  ·  Free, non-commercial fan project.", 12, Color("#969cc4"), false)
 	disc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
