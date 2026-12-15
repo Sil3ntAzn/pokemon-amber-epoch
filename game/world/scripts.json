@@ -9339,19 +9339,23 @@
  "pokecenter_nurse": [
   {
    "cmd": "say",
-   "who": "narrator",
-   "text": "Nurse: \"Welcome to the Pokémon Center! Let me restore your tired Pokémon to full health.\""
+   "who": "nurse_joy",
+   "text": "Welcome to the Pokémon Center! We restore your tired Pokémon to full health. Let me take your Poké Balls for a moment!"
   },
   {
    "cmd": "heal"
+  },
+  {
+   "cmd": "wait",
+   "t": 1.45
   },
   {
    "cmd": "save"
   },
   {
    "cmd": "say",
-   "who": "narrator",
-   "text": "Ding-ding, ding-da-ding! Your Pokémon are fighting fit! We hope to see you again!"
+   "who": "nurse_joy",
+   "text": "Thank you for waiting! Your Pokémon are fighting fit! We hope to see you again!"
   }
  ],
  "pokecenter_pc": [

@@ -639,5 +639,10 @@
   "portrait": "brendan",
   "sprite": "brendan",
   "color": "#ff7868"
+ },
+ "nurse_joy": {
+  "name": "Nurse Joy",
+  "color": "#ff88b8",
+  "portrait": "nurse_joy"
  }
 }

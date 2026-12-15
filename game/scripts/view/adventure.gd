@@ -3137,12 +3137,19 @@ func _on_warp(w: Dictionary) -> void:
 		var rmap := String(gs.flags.get("_ret_map", String(w.get("to", "hearthmoor"))))
 		var rx := int(gs.flags.get("_ret_x", int(w.pos[0]) if w.has("pos") else 14))
 		var ry := int(gs.flags.get("_ret_y", int(w.pos[1]) if w.has("pos") else 14))
+		gs.flags.erase("_ret_map")
+		gs.flags.erase("_ret_x")
+		gs.flags.erase("_ret_y")
 		enter_map(rmap, Vector2i(rx, ry), "down")
 		return
 	if bool(w.get("save_return", false)) and world and not world.M.is_empty():
 		gs.flags["_ret_map"] = String(world.M.id)
 		gs.flags["_ret_x"] = int(w.at[0])
 		gs.flags["_ret_y"] = int(w.at[1]) + 1
+	else:
+		gs.flags.erase("_ret_map")
+		gs.flags.erase("_ret_x")
+		gs.flags.erase("_ret_y")
 	enter_map(w.to, Vector2i(int(w.pos[0]), int(w.pos[1])), w.get("facing", "down"))
 
 
@@ -3865,10 +3872,14 @@ func run_cmd(c: Dictionary) -> bool:
 					var hy := int(gs.flags.get("_ret_y", 14))
 					gs.heal_point = [hmap, hx, hy]
 					gs.travel_points[hmap] = [hx, hy]
+					Sfx.duck(-14.0, 1.55)
+					Sfx.play("pokecenter_heal")
 				else:
 					gs.heal_point = [String(world.M.id), world.player.x, world.player.y]
 					gs.travel_points[String(world.M.id)] = [world.player.x, world.player.y]
-			Sfx.play("buff")
+					Sfx.play("buff")
+			else:
+				Sfx.play("buff")
 		"pc":
 			await _box_menu()
 		"strata_tower":   # the Battle Tower desk in Strataholm
