@@ -1541,20 +1541,20 @@ func _draw_obj(o: Dictionary) -> void:
 		if o.has("door") and DOOR_ANCHOR_X.has(String(o.sprite)):
 			var door_cx := (float(o.door[0]) + 0.5) * TS
 			draw_x = door_cx - float(DOOR_ANCHOR_X[String(o.sprite)])
-		# 45-degree directional drop shadow cast by 2.5D buildings & large props (rgba(15, 20, 40, 0.35))
+		# Crisp B2W2 directional drop shadow hugged tightly to the rendered building footprint
 		if _has_b2w2_layers and (o.has("door") or int(o.get("w", 1)) >= 3):
-			var sh_col := Color(15.0 / 255.0, 20.0 / 255.0, 40.0 / 255.0, 0.35)
-			var bx := float(o.at[0]) * TS
-			var by := float(o.at[1]) * TS
-			var bw := float(o.w) * TS
-			var bh := float(o.h) * TS
+			var sh_col := Color(15.0 / 255.0, 20.0 / 255.0, 40.0 / 255.0, 0.24)
+			var bx := draw_x + 3.0
+			var bw := maxf(8.0, sz.x - 6.0)
+			var by := bottom - minf(sz.y * 0.55, float(o.h) * TS)
+			var bh := bottom - by
 			draw_colored_polygon(PackedVector2Array([
 				Vector2(bx + bw, by + 4.0),
-				Vector2(bx + bw + 7.0, by + 11.0),
-				Vector2(bx + bw + 7.0, by + bh + 6.0),
-				Vector2(bx + 7.0, by + bh + 6.0),
-				Vector2(bx + 2.0, by + bh),
-				Vector2(bx + bw, by + bh),
+				Vector2(bx + bw + 5.0, by + 9.0),
+				Vector2(bx + bw + 5.0, bottom + 3.0),
+				Vector2(bx + 5.0, bottom + 3.0),
+				Vector2(bx + 1.0, bottom),
+				Vector2(bx + bw, bottom),
 			]), sh_col)
 		draw_texture_rect(tex, Rect2(draw_x, bottom - sz.y, sz.x, sz.y), false, tint)
 	else:
