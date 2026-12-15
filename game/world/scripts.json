@@ -9312,7 +9312,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Half-buried beside the causeway pillar: a glowing Suncrown Fossil! Bring it to the Solflare Fossil Museum to revive Spinolet!"
+   "text": "Half-buried beside the causeway pillar: a glowing Suncrown Fossil! Bring it to the Solflare Fossil Museum to revive Solifin!"
   },
   {
    "cmd": "give",
@@ -9331,7 +9331,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Embedded in the undervault strata: a massive Ironmaul Fossil! Bring it to the Solflare Fossil Museum to revive Ankylit!"
+   "text": "Embedded in the undervault strata: a massive Ironmaul Fossil! Bring it to the Solflare Fossil Museum to revive Bastilet!"
   },
   {
    "cmd": "give",

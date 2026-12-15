@@ -10495,7 +10495,7 @@
   },
   {
    "id": "spinolet",
-   "name": "Spinolet",
+   "name": "Solifin",
    "types": [
     "Rock",
     "Dragon"
@@ -10551,7 +10551,7 @@
   },
   {
    "id": "spinosurge",
-   "name": "Spinosurge",
+   "name": "Heliosail",
    "types": [
     "Rock",
     "Dragon"
@@ -10608,7 +10608,7 @@
   },
   {
    "id": "spinozar",
-   "name": "Spinozar",
+   "name": "Velaurex",
    "types": [
     "Rock",
     "Dragon"
@@ -10662,7 +10662,7 @@
   },
   {
    "id": "ankylit",
-   "name": "Ankylit",
+   "name": "Bastilet",
    "types": [
     "Rock",
     "Steel"
@@ -10714,7 +10714,7 @@
   },
   {
    "id": "ankylodon",
-   "name": "Ankylodon",
+   "name": "Bastimaul",
    "types": [
     "Rock",
     "Steel"
