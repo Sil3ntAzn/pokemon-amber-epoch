@@ -26,6 +26,7 @@ var corpses: Array = []
 var ambient: Array = []
 var callout := [null, null]
 var move_banner := [null, null]  # last move per side, shown under that side's HUD panel
+var ability_banner := [null, null] # B2W2 slide-in side Ability Callout plaques per side: {owner, name, col, life, max, age}
 var shake := 0.0
 var shield_flash: Array = []
 var bg: Texture2D
@@ -39,7 +40,7 @@ var glow_xf := Transform2D.IDENTITY
 var charm_trail := PackedVector2Array()   # glowing arc behind a thrown charm (drawn on the glow layer)
 var vfx              # decals, beams, hex shields, slashes, Primal ribbons, weather (arena_vfx.gd)
 var env              # depth layers, footsteps, hazards, weather fade (arena_env.gd)
-const WEATHER_VFX := {"sun": "sun", "desolate_land": "sun", "rain": "rain", "primordial_sea": "rain", "storm": "rain", "delta_stream": "ash", "sandstorm": "ash", "snow": "hail"}
+const WEATHER_VFX := {"sun": "sun", "desolate_land": "sun", "rain": "rain", "primordial_sea": "rain", "storm": "rain", "delta_stream": "wind", "sandstorm": "sand", "sand": "sand", "snow": "hail", "hail": "hail", "fog": "fog"}
 var impact := {}               # knockout impact frame: white flash, black speed lines, silhouettes (like the reference stream)
 var waves: Array = []
 var banner := {}
@@ -106,7 +107,7 @@ func setup(s: BattleSim, left_name: String, right_name: String) -> void:
 	bg = Data.arena_tex(sim.arena.key)
 	env = preload("res://scripts/view/arena_env.gd").new()
 	env.setup(self, sim)
-	weather_name = DB.COMBAT.weather[sim.weather].name
+	weather_name = String(DB.COMBAT.weather.get(sim.weather, {"name": String(sim.weather).capitalize()}).name)
 	var amb: Dictionary = FX.ambient.get(sim.arena.get("ambient", ""), {})
 	for i in int(amb.get("count", 0)):
 		ambient.append({"pos": Vector2(randf() * sim.W, randf() * sim.H), "alt": randf() < 0.3, "ph": randf() * TAU})
@@ -228,6 +229,11 @@ func _update_fx(dt: float, real_dt: float) -> void:
 			move_banner[i].life -= real_dt
 			if move_banner[i].life <= 0:
 				move_banner[i] = null
+		if ability_banner[i]:
+			ability_banner[i].life -= real_dt
+			ability_banner[i].age = float(ability_banner[i].get("age", 0.0)) + real_dt
+			if ability_banner[i].life <= 0:
+				ability_banner[i] = null
 		if callout[i]:
 			callout[i].life -= dt
 	for v in vis.values():
@@ -393,6 +399,47 @@ func _on_event(e: Dictionary) -> void:
 			if vfx and not e.miss:
 				vfx.spawn_sparks(bto, bcol, 10, 240.0)
 			Sfx.play("zap")
+		"beam":
+			var bm_mv: Dictionary = e.move
+			var bm_vf := _vfx_of(bm_mv)
+			var bm_col := Data.type_color(String(bm_mv.get("type", u.type if u else "Normal")))
+			var bm_from: Vector2 = e.from
+			var bm_to: Vector2 = e.to + (Vector2(randf_range(-38, 38), randf_range(-18, 18)) if e.get("miss", false) else Vector2.ZERO)
+			var bm_big := bm_mv.has("energy") or float(bm_mv.get("power", 1.0)) >= 1.25
+			var bm_w := 28.0 if bm_big else 18.0
+			var bm_dur := 0.56 if bm_big else 0.42
+			beams.append({"a": bm_from, "b": bm_to, "col": bm_col, "life": bm_dur})
+			if vfx:
+				vfx.spawn_beam(str(u.uid if u else 0), bm_from, bm_to, float(bm_mv.get("power", 1.0)) * 80.0,
+					bm_col.darkened(0.15), bm_col.lightened(0.35), bm_w, bm_dur, bm_big)
+				if not e.get("miss", false):
+					vfx.spawn_sparks(bm_to, bm_col.lightened(0.3), 16 if bm_big else 10, 260.0)
+			hit_flashes.append({"pos": bm_from, "col": bm_col, "life": 0.24, "max": 0.24, "r": 36.0 if bm_big else 24.0, "cross": true})
+			hit_flashes.append({"pos": bm_to, "col": bm_col, "life": 0.30, "max": 0.30, "r": 56.0 if bm_big else 38.0, "cross": true})
+			if not e.get("miss", false) and not bm_vf.is_empty():
+				_vimpact(bm_vf, bm_to + Vector2(0, 14), u.face if u else 1, bm_big)
+			_shake(7.5 if bm_big else 4.5)
+			Sfx.play("nova" if bm_big else "pulse")
+		"self_buff":
+			if u:
+				var sb_mv: Dictionary = e.move
+				var sb_vf := _vfx_of(sb_mv)
+				var sb_col := Data.type_color(String(sb_mv.get("type", u.type)))
+				var sb_pos := u.pos + Vector2(0, -18)
+				var sb_sheet := String(sb_vf.get("sheet", "buff"))
+				if sb_mv.has("weather"):
+					sb_sheet = String({"sun": "sun", "rain": "rain", "sandstorm": "sand", "sand": "sand", "snow": "ice", "hail": "ice"}.get(String(sb_mv.weather), sb_sheet))
+				elif sb_mv.get("barrier", false) or String(sb_mv.get("vfx", "")) == "shield":
+					sb_sheet = "shield"
+					if vfx:
+						vfx.spawn_hex_shield(sb_pos, 0.0 if u.face > 0 else PI, 44.0, Color("#5ce8ff"), 0.75)
+				vfx_anims.append({"pos": sb_pos, "sheet": sb_sheet, "t": 0.0, "dur": 0.52, "size": 152.0, "face": u.face})
+				rings.append({"pos": u.pos + Vector2(0, 2), "r0": 10.0, "r1": 62.0, "life": 0.45, "dur": 0.45, "col": sb_col, "thick": 3.5, "flat": true})
+				rings.append({"pos": sb_pos, "r0": 8.0, "r1": 52.0, "life": 0.38, "dur": 0.38, "col": Color.WHITE, "thick": 2.2})
+				if not sb_vf.is_empty():
+					_vparts(sb_pos, sb_vf, int(sb_vf.get("n", 10)), 125.0, 0.55, true)
+				else:
+					_burst(sb_pos, sb_col, {"count": 12, "speed": 100, "life": 0.5, "size": 3, "gravity": -80})
 		"pulse_warn":
 			rings.append({"pos": e.pos + Vector2(0, -14), "r0": e.radius + 6.0, "r1": 4.0, "life": E.pulse.warn_time, "dur": E.pulse.warn_time, "col": Data.fx_color(e.move.fx), "thick": 2.0})
 			Sfx.play("pulse_charge")
@@ -461,7 +508,7 @@ func _on_event(e: Dictionary) -> void:
 				vfx.spawn_sparks(t.pos + Vector2(0, -18), col.lightened(0.25), 16 if is_big else 8, 320.0 if is_big else 210.0)
 				if is_big:
 					vfx._spawn_shockwave(t.pos + Vector2(0, -18), 76.0 if (e.se or is_crit) else 52.0, col, 0.28)
-			if e.get("vfx", "") != "" and not e.get("kind", "") in ["melee", "dash", "pulse", "nova"] and FX.vfx.has(e.vfx):
+			if e.get("vfx", "") != "" and not e.get("kind", "") in ["melee", "dash", "pulse", "nova", "beam"] and FX.vfx.has(e.vfx):
 				_vimpact(FX.vfx[e.vfx], t.pos, e.src.face if e.src else 1, e.se or is_crit)
 			var dmg_col := Color("#8fd4ff") if e.guarded else (Color("#ff9e2c") if is_crit else (Color("#ffe44d") if e.se else (Color("#b6c4e0") if e.get("weak", false) else Color.WHITE)))
 			_text(t.pos + Vector2(0, -44), "%d" % e.amount, dmg_col, true)
@@ -585,37 +632,46 @@ func _on_event(e: Dictionary) -> void:
 			var ab_low := ab_txt.to_lower()
 			var ab_col := Color("#ffe680")
 			var upos := u.pos + Vector2(0, -18)
-			if String(e.get("ab_kind", "")) == "weather" or ab_low in ["drizzle", "primordial sea", "drought", "desolate land", "delta stream", "sand stream", "snow warning", "air lock", "amber sky", "ozone reign", "dust bringer", "tide bringer", "snowfall"]:
+			var ab_sheet := "buff"
+			if String(e.get("ab_kind", "")) == "weather" or ab_low in ["drizzle", "primordial sea", "drought", "desolate land", "delta stream", "sand stream", "snow warning", "air lock", "amber sky", "ozone reign", "dust bringer", "tide bringer", "snowfall", "glacial heart", "extinction event", "storm bringer", "storm crown", "sunrise", "undertow", "overcast", "bulwark", "vigil", "kiln heart", "stratosphere"]:
 				var wkey := String(e.get("weather", sim.weather))
-				ab_col = {"rain": Color("#5ac8ff"), "primordial_sea": Color("#2a8cff"), "sun": Color("#ffba3b"), "desolate_land": Color("#ff6a1a"), "delta_stream": Color("#56f2a8"), "sandstorm": Color("#e0b25c"), "snow": Color("#a8ebff"), "storm": Color("#ffe04a")}.get(wkey, Color("#ffe680"))
+				ab_col = {"rain": Color("#5ac8ff"), "primordial_sea": Color("#2a8cff"), "sun": Color("#ffba3b"), "desolate_land": Color("#ff6a1a"), "delta_stream": Color("#56f2a8"), "sandstorm": Color("#e0b25c"), "snow": Color("#a8ebff"), "storm": Color("#ffe04a"), "fog": Color("#a48cff")}.get(wkey, Color("#ffe680"))
+				ab_sheet = String({"rain": "rain", "primordial_sea": "rain", "sun": "sun", "desolate_land": "sun", "delta_stream": "wind", "sandstorm": "sand", "snow": "ice", "storm": "lightning", "fog": "ghost"}.get(wkey, "buff"))
 				rings.append({"pos": upos, "r0": 12.0, "r1": 165.0, "life": 0.55, "dur": 0.55, "col": ab_col, "thick": 4.5})
 				rings.append({"pos": upos, "r0": 6.0, "r1": 110.0, "life": 0.42, "dur": 0.42, "col": Color.WHITE, "thick": 2.5})
 				_burst(upos, ab_col, {"count": 20, "speed": 140, "life": 0.65, "size": 3, "gravity": -40})
 				if vfx:
 					vfx.add_shake(6.0 if wkey in ["primordial_sea", "desolate_land", "delta_stream"] else 3.5)
-				if adventure_hud:
-					banner = {"text": "%s'S %s!" % [_nm(u).to_upper(), ab_txt.to_upper()], "life": 1.6}
-			elif ab_low in ["intimidate", "pressure", "menace", "unnerve"]:
+			elif ab_low in ["intimidate", "pressure", "menace", "unnerve", "tyrant crown"]:
 				ab_col = Color("#ff5c7a")
+				ab_sheet = "dark"
 				rings.append({"pos": upos, "r0": 8.0, "r1": 115.0, "life": 0.45, "dur": 0.45, "col": ab_col, "thick": 3.5})
 				_burst(upos, ab_col, {"count": 14, "speed": 110, "life": 0.5, "size": 3, "gravity": 20})
-			elif ab_low in ["multiscale", "sturdy", "thick fat", "wonder guard", "levitate", "bulwark", "stonewill", "shell armor", "battle armor", "solid rock"]:
+			elif ab_low in ["multiscale", "sturdy", "thick fat", "wonder guard", "levitate", "bulwark", "stonewill", "shell armor", "battle armor", "solid rock", "amber eternity", "amber oracle", "living memory", "clear body", "hover", "grounded", "sky sovereign", "soundproof", "rock head"]:
 				ab_col = Color("#6be8ff")
+				ab_sheet = "shield"
 				if vfx:
-					vfx.spawn_hex_shield(upos, 0.0 if u.face > 0 else PI, 38.0, ab_col, 0.45)
-				rings.append({"pos": upos, "r0": 10.0, "r1": 70.0, "life": 0.38, "dur": 0.38, "col": ab_col, "thick": 3.0})
-			elif ab_low in ["rough skin", "iron barbs", "static", "flame body", "poison point", "effect spore", "cursed body", "bramble coat", "ember hide", "static fur", "toxic spines"]:
+					vfx.spawn_hex_shield(upos, 0.0 if u.face > 0 else PI, 38.0, ab_col, 0.55)
+				rings.append({"pos": upos, "r0": 10.0, "r1": 74.0, "life": 0.4, "dur": 0.4, "col": ab_col, "thick": 3.0})
+			elif ab_low in ["rough skin", "iron barbs", "static", "flame body", "poison point", "effect spore", "cursed body", "bramble coat", "ember hide", "static fur", "toxic spines", "chill hide", "fluff spores"]:
 				ab_col = Color("#ff9248")
+				ab_sheet = "impact"
 				_burst(upos, ab_col, {"count": 14, "speed": 130, "life": 0.4, "size": 3, "gravity": 60})
-			elif ab_low in ["regenerator", "rain dish", "harvest", "regrowth"]:
+			elif ab_low in ["regenerator", "rain dish", "harvest", "regrowth", "water absorb", "volt absorb", "flash fire", "sap sipper", "storm drain", "lightning rod", "soak skin", "ember eater", "leaf eater", "primordial soup", "living grove"]:
 				ab_col = Color("#6bff9e")
+				ab_sheet = "heal"
 				_burst(upos, ab_col, {"count": 12, "speed": 70, "life": 0.55, "size": 3, "gravity": -90})
 			else:
-				# Offensive / Stat / Signature ability aura burst (Moxie, Blaze, Speed Boost, Guts, Tough Claws, etc.)
+				# Offensive / Stat / Signature ability aura burst (Moxie, Blaze, Speed Boost, Guts, Tough Claws, Swift Swim, etc.)
 				ab_col = Color("#ffd54f")
+				ab_sheet = "buff"
 				rings.append({"pos": upos, "r0": 8.0, "r1": 85.0, "life": 0.4, "dur": 0.4, "col": ab_col, "thick": 3.0})
 				_burst(upos, ab_col, {"count": 14, "speed": 95, "life": 0.48, "size": 3, "gravity": -80})
-			_text(u.pos + Vector2(0, -64), "⚡ " + ab_txt, ab_col, true, 1.05)
+			vfx_anims.append({"pos": upos, "sheet": ab_sheet, "t": 0.0, "dur": 0.46, "size": 128.0, "face": u.face})
+			# Authentic B2W2 slide-in side Ability Callout plaque!
+			if u.s == 0 or u.s == 1:
+				ability_banner[u.s] = {"owner": _nm(u).to_upper() + "'S", "name": ab_txt.to_upper() + "!", "col": ab_col, "life": 2.35, "max": 2.35, "age": 0.0}
+			_text(u.pos + Vector2(0, -64), ab_txt, ab_col, true, 0.95)
 			Sfx.play("ability_pop", -6.0, 0.0)
 		"summon":
 			_vis(u)
@@ -646,7 +702,7 @@ func _on_event(e: Dictionary) -> void:
 			_shake(6)
 			Sfx.play("hit_super")
 		"weather":
-			weather_name = DB.COMBAT.weather[e.weather].name
+			weather_name = String(DB.COMBAT.weather.get(e.weather, {"name": String(e.weather).capitalize()}).name)
 			vfx.set_weather(WEATHER_VFX.get(e.weather, ""), 1e9)
 		"ascend":     # Mega Evolution / Ascension: PB Ranked rainbow title card, spotlight dim + rainbow orb
 			banner = {"text": e.text, "life": 2.6, "rainbow": true, "sub": "MEGA EVOLUTION!" if e.get("mega", false) else "ASCENSION!"}
@@ -692,7 +748,7 @@ func _on_event(e: Dictionary) -> void:
 			_burst(e.pos, Color(E.wall.color), {"count": 8, "speed": 90, "life": 0.3, "size": 3, "gravity": 200})
 			Sfx.play("block")
 		"wave":
-			waves.append({"side": e.side, "life": E.wave.life})
+			waves.append({"side": e.side, "life": E.wave.life, "col": Data.type_color(String(e.get("type", "Water")))})
 			_shake(E.wave.shake)
 			Sfx.play("shoot_jet")
 		"time_up":   # Battle Tower clock ran out: more team HP wins
@@ -1233,7 +1289,38 @@ func _draw() -> void:
 			draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[0]]), Color(mb.col.lightened(0.25) if is_sig else mb.col, al), 2.2)
 			draw_string_outline(f, Vector2(x + 18, y + (19 if is_sig else 18)), mb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if is_sig else 15, 4, Color(0, 0, 0, al))
 			draw_string(f, Vector2(x + 18, y + (19 if is_sig else 18)), mb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if is_sig else 15, Color("#fff4c2") if is_sig else Color(1, 1, 1, al))
-		# PB Ranked Combo Counter badge (appears cleanly under move banner at 2+ rapid hits)
+		# Authentic B2W2 slide-in side Ability Callout plaque (cleanly positioned beneath move banner)
+		var ab = ability_banner[s]
+		if ab:
+			var fa := Data.font_display
+			var own_s := String(ab.owner)
+			var nm_s := String(ab.name)
+			var ab_c: Color = ab.col
+			var pw := maxf(164.0, maxf(fa.get_string_size(own_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x, fa.get_string_size(nm_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x) + 34.0)
+			var ph := 40.0
+			var age_ab := float(ab.get("age", 0.2))
+			var life_ab := float(ab.life)
+			var slide_in := 1.0 - pow(1.0 - clampf(age_ab / 0.16, 0.0, 1.0), 3.0)
+			var slide_out := clampf(life_ab / 0.22, 0.0, 1.0)
+			var slide_k := minf(slide_in, slide_out)
+			var ax := lerpf(-pw - 12.0, 6.0, slide_k) if s == 0 else lerpf(sim.W + 12.0, sim.W - 6.0 - pw, slide_k)
+			var ay := 124.0
+			var bevel := 11.0
+			var bpts := PackedVector2Array([Vector2(ax, ay), Vector2(ax + pw - bevel, ay), Vector2(ax + pw, ay + ph), Vector2(ax, ay + ph)]) if s == 0 else PackedVector2Array([Vector2(ax + bevel, ay), Vector2(ax + pw, ay), Vector2(ax + pw, ay + ph), Vector2(ax, ay + ph)])
+			draw_colored_polygon(bpts, Color(0.06, 0.08, 0.16, 0.94))
+			# Top B2W2 accent header bar
+			var hpts := PackedVector2Array([Vector2(ax, ay), Vector2(ax + pw - bevel, ay), Vector2(ax + pw - bevel * 0.6, ay + 15.0), Vector2(ax, ay + 15.0)]) if s == 0 else PackedVector2Array([Vector2(ax + bevel, ay), Vector2(ax + pw, ay), Vector2(ax + pw, ay + 15.0), Vector2(ax + bevel * 0.6, ay + 15.0)])
+			draw_colored_polygon(hpts, Color(ab_c.darkened(0.18), 0.96))
+			# Crisp B2W2 pixel border + side indicator tab
+			var tab := Rect2(ax, ay, 5.0, ph) if s == 0 else Rect2(ax + pw - 5.0, ay, 5.0, ph)
+			draw_rect(tab, ab_c.lightened(0.25))
+			draw_polyline(PackedVector2Array([bpts[0], bpts[1], bpts[2], bpts[3], bpts[0]]), Color(ab_c.lightened(0.2), 0.95), 2.0)
+			var tx0 := ax + (12.0 if s == 0 else 16.0)
+			draw_string_outline(fa, Vector2(tx0, ay + 12), own_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0.03, 0.04, 0.08, 0.95))
+			draw_string(fa, Vector2(tx0, ay + 12), own_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#fff8dc"))
+			draw_string_outline(fa, Vector2(tx0, ay + 32), nm_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0.02, 0.03, 0.07, 0.98))
+			draw_string(fa, Vector2(tx0, ay + 32), nm_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color.WHITE)
+		# PB Ranked Combo Counter badge (appears cleanly under move/ability banner at 2+ rapid hits)
 		var cb: Dictionary = combo[s]
 		if int(cb.n) >= 2:
 			var cal := clampf(float(cb.t) * 1.8, 0.0, 1.0)
@@ -1241,7 +1328,7 @@ func _draw() -> void:
 			var csz := int(18.0 + float(cb.pop) * 7.0)
 			var ctxt := "%d HIT COMBO!" % int(cb.n)
 			var cx := 16.0 if s == 0 else sim.W - 16.0 - Data.font_display.get_string_size(ctxt, HORIZONTAL_ALIGNMENT_LEFT, -1, csz).x
-			_outlined(Vector2(cx, 138.0), ctxt, csz, Color(ccol, cal), false)
+			_outlined(Vector2(cx, 184.0 if ability_banner[s] != null else 138.0), ctxt, csz, Color(ccol, cal), false)
 	_draw_hud(W, H)
 	var obj := sim.objective()
 	if obj != "":
@@ -1902,18 +1989,18 @@ func _draw_proj(p: Dictionary) -> void:
 		parts.append({"pos": pos + Vector2(randf_range(-3, 3), randf_range(-3, 3)), "vel": Vector2(0, -10), "life": tr.life, "max": tr.life, "col": col, "size": tr.size, "grav": 0})
 	var pvf: Dictionary = _vfx_of(p.move) if p.move is Dictionary else {}
 	if not pvf.is_empty() and p.move.get("vfx", "") != "water_jet":
-		var shp := String(pvf.shape)
+		var shp := String(pvf.get("shape", "star"))
 		var ang: float = (p.dest - p.pos).angle()
-		draw_circle(pos, r + 5, Color(Color(pvf.c1), 0.25))
+		draw_circle(pos, r + 5, Color(Color(String(pvf.get("c1", "#ffe082"))), 0.25))
 		var sr: float = r * (1.5 if shp in ["rock", "bubble", "face", "heart", "star"] else 1.3)
 		var rr: float = ang if shp in ["thorn", "shard", "feather", "leaf", "spark"] else p.spin * 3.0
 		if shp == "flame":
 			rr = 0.0
-		_draw_shape(shp, pos, sr, rr, Color(pvf.c1))
+		_draw_shape(shp, pos, sr, rr, Color(String(pvf.get("c1", "#ffe082"))))
 		if shp in ["flame", "bubble", "drop"]:
-			draw_circle(pos, sr * 0.35, Color(pvf.c2))
+			draw_circle(pos, sr * 0.35, Color(String(pvf.get("c2", "#ffffff"))))
 		if randf() < 0.7:
-			parts.append({"pos": pos, "vel": Vector2(randf_range(-15, 15), randf_range(-15, 15)), "life": 0.3, "max": 0.3, "col": Color(pvf.c2), "size": 3.0, "grav": 0, "shape": shp, "rot": randf() * TAU, "spin": 4.0})
+			parts.append({"pos": pos, "vel": Vector2(randf_range(-15, 15), randf_range(-15, 15)), "life": 0.3, "max": 0.3, "col": Color(String(pvf.get("c2", "#ffffff"))), "size": 3.0, "grav": 0, "shape": shp, "rot": randf() * TAU, "spin": 4.0})
 		return
 	match p.fx:
 		"jet":
@@ -2028,8 +2115,10 @@ func _draw_story_air() -> void:
 	for w in waves:
 		var k: float = 1.0 - w.life / FX.events.wave.life
 		var x := sim.W * k if w.side == 0 else sim.W * (1.0 - k)
-		draw_rect(Rect2(x - 30, 40, 60, sim.H - 60), Color(Color(E.wave.color), 0.35 * (1.0 - k)))
-		draw_rect(Rect2(x - 6, 40, 12, sim.H - 60), Color(1, 1, 1, 0.4 * (1.0 - k)))
+		var wcol: Color = w.get("col", Color(E.wave.color))
+		draw_rect(Rect2(x - 32, 40, 64, sim.H - 60), Color(wcol.darkened(0.2), 0.35 * (1.0 - k)))
+		draw_rect(Rect2(x - 16, 40, 32, sim.H - 60), Color(wcol, 0.55 * (1.0 - k)))
+		draw_rect(Rect2(x - 5, 40, 10, sim.H - 60), Color(1, 1, 1, 0.72 * (1.0 - k)))
 	for k2 in strikes:
 		var a2 := clampf(k2.life / FX.events.mark.strike_life, 0, 1)
 		var pts := PackedVector2Array([Vector2(k2.pos.x + randf_range(-6, 6), 0)])
@@ -2095,16 +2184,16 @@ func _vimpact(vf: Dictionary, pos: Vector2, face: int, big := false) -> void:
 
 ## Contact moves: jaws snap shut, claws rake, fists and horns leave a star.
 func _vcontact(vf: Dictionary, pos: Vector2, face: int) -> void:
-	match String(vf.contact):
+	match String(vf.get("contact", "none")):
 		"jaws":
-			jaws.append({"pos": pos + Vector2(0, -18), "life": 0.34, "dur": 0.34, "col": Color(vf.c2), "face": face})
+			jaws.append({"pos": pos + Vector2(0, -18), "life": 0.34, "dur": 0.34, "col": Color(String(vf.get("c2", "#ffffff"))), "face": face})
 		"slash":
-			slashes.append({"pos": pos + Vector2(0, -16), "life": FX.events.slash.life, "face": face, "col": Color(vf.c2)})
+			slashes.append({"pos": pos + Vector2(0, -16), "life": FX.events.slash.life, "face": face, "col": Color(String(vf.get("c2", "#ffffff")))})
 		"fist":
-			stars.append({"pos": pos + Vector2(-face * 6, -18), "life": 0.26, "dur": 0.26, "col": Color(vf.c1), "r": 20.0})
+			stars.append({"pos": pos + Vector2(-face * 6, -18), "life": 0.26, "dur": 0.26, "col": Color(String(vf.get("c1", "#ffd06a"))), "r": 20.0})
 		"horn":
-			stars.append({"pos": pos + Vector2(-face * 8, -14), "life": 0.3, "dur": 0.3, "col": Color(vf.c1), "r": 24.0})
-			rings.append({"pos": pos, "r0": 6.0, "r1": 46.0, "life": 0.3, "dur": 0.3, "col": Color(vf.c1), "thick": 3.0, "flat": true})
+			stars.append({"pos": pos + Vector2(-face * 8, -14), "life": 0.3, "dur": 0.3, "col": Color(String(vf.get("c1", "#d8c49a"))), "r": 24.0})
+			rings.append({"pos": pos, "r0": 6.0, "r1": 46.0, "life": 0.3, "dur": 0.3, "col": Color(String(vf.get("c1", "#d8c49a"))), "thick": 3.0, "flat": true})
 
 
 ## Body language of each move, layered on the sprite: [offset, scale, rotation].
@@ -2190,84 +2279,107 @@ func _pose_release(u: BattleUnit, mv: Dictionary) -> void:
 			_burst(u.pos + Vector2(0, -10), Color("#e8f4ff"), {"count": 8, "speed": 140, "life": 0.35, "size": 2, "gravity": 0})
 
 
-## Generic little shapes used by particles and projectiles.
+## B2W2 dark-ink-outlined shapes used by particles and projectiles.
 func _draw_shape(shape: String, pos: Vector2, s: float, rot: float, c: Color) -> void:
+	var ink := Color(c.r * 0.22, c.g * 0.18, c.b * 0.28, c.a * 0.92)
 	match shape:
 		"flame":
 			var w := sin(sim.t * 30.0 + pos.x) * 0.25
-			draw_colored_polygon(PackedVector2Array([pos + Vector2(w * s, -s * 1.7), pos + Vector2(s * 0.8, 0), pos + Vector2(0, s * 0.7), pos + Vector2(-s * 0.8, 0)]), c)
-			draw_circle(pos + Vector2(0, -s * 0.05), s * 0.35, Color(1, 0.95, 0.7, c.a))
+			var fpts := PackedVector2Array([pos + Vector2(w * s, -s * 1.7), pos + Vector2(s * 0.8, 0), pos + Vector2(0, s * 0.7), pos + Vector2(-s * 0.8, 0)])
+			draw_colored_polygon(fpts, c)
+			draw_polyline(fpts + PackedVector2Array([fpts[0]]), ink, 1.5)
+			draw_circle(pos + Vector2(0, -s * 0.05), s * 0.38, Color(1, 0.95, 0.7, c.a))
 		"drop":
-			draw_colored_polygon(PackedVector2Array([pos + Vector2(0, -s * 1.3), pos + Vector2(s * 0.6, 0), pos + Vector2(-s * 0.6, 0)]), c)
-			draw_circle(pos, s * 0.62, c)
+			var dpts := PackedVector2Array([pos + Vector2(0, -s * 1.3), pos + Vector2(s * 0.65, 0), pos + Vector2(0, s * 0.7), pos + Vector2(-s * 0.65, 0)])
+			draw_colored_polygon(dpts, c)
+			draw_polyline(dpts + PackedVector2Array([dpts[0]]), ink, 1.4)
+			draw_circle(pos + Vector2(-s * 0.15, -s * 0.1), s * 0.22, Color(1, 1, 1, c.a * 0.75))
 		"bubble":
-			draw_arc(pos, s, 0, TAU, 16, c, 1.5)
+			draw_arc(pos, s + 0.8, 0, TAU, 16, ink, 1.6)
+			draw_arc(pos, s, 0, TAU, 16, c, 1.8)
 			draw_circle(pos + Vector2(-s * 0.35, -s * 0.35), s * 0.25, Color(1, 1, 1, c.a))
 		"leaf", "scale", "feather":
 			var d := Vector2(cos(rot), sin(rot))
 			var n := Vector2(-d.y, d.x)
 			var ln := s * (1.6 if shape == "feather" else 1.2)
-			draw_colored_polygon(PackedVector2Array([pos + d * ln, pos + n * s * 0.55, pos - d * ln, pos - n * s * 0.55]), c)
+			var lpts := PackedVector2Array([pos + d * ln, pos + n * s * 0.55, pos - d * ln, pos - n * s * 0.55])
+			draw_colored_polygon(lpts, c)
+			draw_polyline(lpts + PackedVector2Array([lpts[0]]), ink, 1.4)
 			if shape != "scale":
-				draw_line(pos - d * ln, pos + d * ln, Color(1, 1, 1, c.a * 0.6), 1.0)
+				draw_line(pos - d * ln, pos + d * ln, Color(1, 1, 1, c.a * 0.65), 1.0)
 		"petal":
-			draw_circle(pos + Vector2(cos(rot), sin(rot)) * s * 0.4, s * 0.55, c)
-			draw_circle(pos - Vector2(cos(rot), sin(rot)) * s * 0.4, s * 0.45, c)
+			draw_circle(pos + Vector2(cos(rot), sin(rot)) * s * 0.4, s * 0.65, ink)
+			draw_circle(pos - Vector2(cos(rot), sin(rot)) * s * 0.4, s * 0.55, ink)
+			draw_circle(pos + Vector2(cos(rot), sin(rot)) * s * 0.4, s * 0.52, c)
+			draw_circle(pos - Vector2(cos(rot), sin(rot)) * s * 0.4, s * 0.42, c)
 		"thorn", "shard":
 			var d2 := Vector2(cos(rot), sin(rot))
 			var n2 := Vector2(-d2.y, d2.x)
-			if shape == "thorn":
-				draw_colored_polygon(PackedVector2Array([pos + d2 * s * 1.6, pos + n2 * s * 0.45 - d2 * s * 0.6, pos - n2 * s * 0.45 - d2 * s * 0.6]), c)
-			else:
-				draw_colored_polygon(PackedVector2Array([pos + d2 * s * 1.5, pos + n2 * s * 0.5, pos - d2 * s * 1.5, pos - n2 * s * 0.5]), c)
-				draw_line(pos - d2 * s, pos + d2 * s, Color(1, 1, 1, c.a * 0.8), 1.0)
+			var tpts := PackedVector2Array([pos + d2 * s * 1.6, pos + n2 * s * 0.45 - d2 * s * 0.6, pos - n2 * s * 0.45 - d2 * s * 0.6]) if shape == "thorn" else PackedVector2Array([pos + d2 * s * 1.5, pos + n2 * s * 0.5, pos - d2 * s * 1.5, pos - n2 * s * 0.5])
+			draw_colored_polygon(tpts, c)
+			draw_polyline(tpts + PackedVector2Array([tpts[0]]), ink, 1.4)
+			if shape == "shard":
+				draw_line(pos - d2 * s, pos + d2 * s, Color(1, 1, 1, c.a * 0.85), 1.2)
 		"rock":
 			var pts := PackedVector2Array()
 			for i in 6:
 				var a := rot + i * TAU / 6.0
 				pts.append(pos + Vector2(cos(a), sin(a)) * s * (0.8 + 0.25 * ((i * 7) % 3)))
 			draw_colored_polygon(pts, c)
-			draw_circle(pos + Vector2(-s * 0.3, -s * 0.3), s * 0.25, Color(1, 1, 1, c.a * 0.35))
+			draw_polyline(pts + PackedVector2Array([pts[0]]), ink, 1.6)
+			draw_circle(pos + Vector2(-s * 0.3, -s * 0.3), s * 0.25, Color(1, 1, 1, c.a * 0.4))
 		"star":
 			var sp := PackedVector2Array()
 			for i in 8:
 				var a2 := rot + i * TAU / 8.0
 				sp.append(pos + Vector2(cos(a2), sin(a2)) * s * (1.0 if i % 2 == 0 else 0.4))
 			draw_colored_polygon(sp, c)
+			draw_polyline(sp + PackedVector2Array([sp[0]]), ink, 1.3)
 		"spark":
 			var d3 := Vector2(cos(rot), sin(rot)) * s
+			draw_line(pos - d3, pos + d3, ink, 3.6)
+			draw_line(pos - Vector2(-d3.y, d3.x) * 0.6, pos + Vector2(-d3.y, d3.x) * 0.6, ink, 3.6)
 			draw_line(pos - d3, pos + d3, c, 2.0)
 			draw_line(pos - Vector2(-d3.y, d3.x) * 0.6, pos + Vector2(-d3.y, d3.x) * 0.6, c, 2.0)
 		"smoke":
 			draw_circle(pos, s, Color(c, c.a * 0.55))
+			draw_arc(pos, s, 0, TAU, 12, Color(ink, c.a * 0.45), 1.2)
 		"heart":
 			draw_circle(pos + Vector2(-s * 0.4, 0), s * 0.5, c)
 			draw_circle(pos + Vector2(s * 0.4, 0), s * 0.5, c)
 			draw_colored_polygon(PackedVector2Array([pos + Vector2(-s * 0.9, s * 0.15), pos + Vector2(s * 0.9, s * 0.15), pos + Vector2(0, s * 1.1)]), c)
 		"bone":
 			var d4 := Vector2(cos(rot), sin(rot)) * s
+			draw_line(pos - d4, pos + d4, ink, 4.2)
 			draw_line(pos - d4, pos + d4, c, 2.5)
 			for e in [pos - d4, pos + d4]:
-				draw_circle(e, s * 0.35, c)
+				draw_circle(e, s * 0.42, ink)
+				draw_circle(e, s * 0.32, c)
 		"crescent", "ring":
 			if shape == "ring":
-				draw_arc(pos, s, 0, TAU, 16, c, 1.5)
+				draw_arc(pos, s, 0, TAU, 16, ink, 3.2)
+				draw_arc(pos, s, 0, TAU, 16, c, 1.8)
 			else:
-				draw_arc(pos, s, rot, rot + PI * 1.1, 12, c, 3.0)
+				draw_arc(pos, s, rot, rot + PI * 1.1, 12, ink, 4.6)
+				draw_arc(pos, s, rot, rot + PI * 1.1, 12, c, 2.8)
 		"rune":
 			_xf(pos, rot)
-			draw_rect(Rect2(-s * 0.7, -s * 0.7, s * 1.4, s * 1.4), c, false, 1.5)
+			draw_rect(Rect2(-s * 0.7, -s * 0.7, s * 1.4, s * 1.4), ink, false, 3.0)
+			draw_rect(Rect2(-s * 0.7, -s * 0.7, s * 1.4, s * 1.4), c, false, 1.6)
 			_xf(Vector2.ZERO)
 		"face":
-			draw_circle(pos, s, Color(c, c.a * 0.7))
+			draw_circle(pos, s, Color(c, c.a * 0.75))
+			draw_arc(pos, s, 0, TAU, 14, ink, 1.6)
 			draw_circle(pos + Vector2(-s * 0.35, -s * 0.15), s * 0.18, Color(0.1, 0, 0.2, c.a))
 			draw_circle(pos + Vector2(s * 0.35, -s * 0.15), s * 0.18, Color(0.1, 0, 0.2, c.a))
 		"vine":
 			var d5 := Vector2(cos(rot) * 0.3, -1.0).normalized() * s * 1.8
-			draw_line(pos, pos + d5, c, 3.0)
-			draw_circle(pos + d5, s * 0.4, Color(0.6, 0.85, 0.35, c.a))
+			draw_line(pos, pos + d5, ink, 4.6)
+			draw_line(pos, pos + d5, c, 2.8)
+			draw_circle(pos + d5, s * 0.42, Color(0.6, 0.85, 0.35, c.a))
 		_:
 			draw_rect(Rect2(pos - Vector2(s, s) / 2.0, Vector2(s, s)), c)
+			draw_rect(Rect2(pos - Vector2(s, s) / 2.0, Vector2(s, s)), ink, false, 1.2)
 
 
 func _draw_jaws(j: Dictionary) -> void:

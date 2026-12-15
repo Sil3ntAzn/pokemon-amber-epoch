@@ -50,6 +50,7 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_build_layers()
 
 
@@ -63,25 +64,30 @@ func _build_layers() -> void:
 	_decal_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_decal_viewport)
 	_decal_stamper = _DrawProxy.new(_draw_pending_decals)
+	_decal_stamper.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_decal_viewport.add_child(_decal_stamper)
 
 	# 2. Ground telegraphs
 	_telegraph_layer = _DrawProxy.new(_draw_telegraphs)
+	_telegraph_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_telegraph_layer)
 
 	# 3. Additive VFX (beams, slashes, shields, sparks, orbs)
 	var add_mat := CanvasItemMaterial.new()
 	add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_additive_layer = _DrawProxy.new(_draw_additive_vfx)
+	_additive_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_additive_layer.material = add_mat
 	add_child(_additive_layer)
 
 	# 4. Weather (world space, over the critters)
 	_weather_layer = _DrawProxy.new(_draw_weather)
+	_weather_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_weather_layer)
 
 	# 5. Primal Awakening vignette and ribbons
 	_primal_layer = _DrawProxy.new(_draw_primal_overlay)
+	_primal_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_primal_layer)
 
 
@@ -239,7 +245,7 @@ func set_weather(type: String, duration: float = 18.0) -> void:
 	_weather_particles.clear()
 	if type == "":
 		return
-	var count := 95 if type == "rain" else (36 if type == "sun" else 70)
+	var count := 95 if type == "rain" else (42 if type == "sun" else (24 if type == "fog" else (55 if type == "wind" else (85 if type == "sand" else 70))))
 	for _i in range(count):
 		_weather_particles.append(_make_weather_particle(type, true))
 
@@ -653,8 +659,12 @@ func _draw_additive_vfx(c: CanvasItem) -> void:
 		c.draw_arc(w["pos"], rad, 0.0, TAU, 32, Color(col.r, col.g, col.b, 1.0 - t), maxf(1.2, (1.0 - t) * 5.0), true)
 	for pt in _particles:
 		var col: Color = pt["color"]
-		col.a = clampf(pt["life"] / pt["max_life"], 0.0, 1.0)
-		c.draw_circle(pt["pos"], pt["size"], col)
+		var a := clampf(pt["life"] / pt["max_life"], 0.0, 1.0)
+		col.a = a
+		var sz: float = maxf(2.0, roundf(float(pt["size"]) * 1.4))
+		var pp := Vector2(roundf(pt["pos"].x), roundf(pt["pos"].y))
+		c.draw_rect(Rect2(pp - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), col)
+		c.draw_rect(Rect2(pp - Vector2(sz, sz) * 0.25, Vector2(sz * 0.5, sz * 0.5)), Color(1, 1, 1, a * 0.85))
 
 
 func _draw_primal_overlay(c: CanvasItem) -> void:
@@ -697,22 +707,49 @@ func _draw_weather(c: CanvasItem) -> void:
 	var rect := Rect2(Vector2.ZERO, Vector2(arena_size))
 	match _weather_type:
 		"sun":
-			c.draw_rect(rect, Color(1.0, 0.55, 0.1, 0.11 * fade))
+			c.draw_rect(rect, Color(1.0, 0.58, 0.12, 0.10 * fade))
 			for pt in _weather_particles:
-				c.draw_circle(pt["pos"], pt["size"], Color(1.0, 0.76, 0.35, 0.75 * fade))
+				var sz: float = roundf(float(pt["size"]) * 1.5)
+				var p: Vector2 = pt["pos"].round()
+				c.draw_rect(Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), Color(1.0, 0.78, 0.28, 0.72 * fade))
+				c.draw_rect(Rect2(p - Vector2(1, 1), Vector2(2, 2)), Color(1.0, 0.98, 0.82, 0.9 * fade))
 		"rain":
-			c.draw_rect(rect, Color(0.08, 0.19, 0.35, 0.14 * fade))
+			c.draw_rect(rect, Color(0.08, 0.19, 0.36, 0.14 * fade))
 			for pt in _weather_particles:
-				var p: Vector2 = pt["pos"]
-				c.draw_line(p, p + Vector2(-4.5, pt["len"]), Color(0.65, 0.85, 1.0, 0.55 * fade), 1.4, true)
+				var p: Vector2 = pt["pos"].round()
+				c.draw_line(p, p + Vector2(-5.0, pt["len"]), Color(0.58, 0.84, 1.0, 0.62 * fade), 2.0, false)
+		"sand":
+			c.draw_rect(rect, Color(0.62, 0.44, 0.18, 0.16 * fade))
+			for pt in _weather_particles:
+				var p: Vector2 = pt["pos"].round()
+				var sz: float = roundf(float(pt["size"]))
+				c.draw_rect(Rect2(p, Vector2(sz * 3.0, sz)), Color(0.92, 0.76, 0.44, 0.68 * fade))
+				c.draw_rect(Rect2(p + Vector2(sz, 0), Vector2(sz, sz)), Color(1.0, 0.92, 0.72, 0.75 * fade))
+		"wind":
+			c.draw_rect(rect, Color(0.12, 0.42, 0.32, 0.09 * fade))
+			for pt in _weather_particles:
+				var p: Vector2 = pt["pos"].round()
+				var ln: float = float(pt["len"])
+				c.draw_line(p, p + Vector2(ln, -ln * 0.18), Color(0.45, 0.96, 0.74, 0.55 * fade), 2.5, false)
+				c.draw_line(p + Vector2(4, -1), p + Vector2(ln * 0.7, -ln * 0.12), Color(0.92, 1.0, 0.96, 0.75 * fade), 1.5, false)
+		"fog":
+			c.draw_rect(rect, Color(0.14, 0.12, 0.24, 0.18 * fade))
+			for pt in _weather_particles:
+				var p: Vector2 = pt["pos"].round()
+				var w: float = float(pt["len"])
+				c.draw_rect(Rect2(p, Vector2(w, 12.0)), Color(0.76, 0.74, 0.92, 0.14 * fade))
 		"ash":
 			c.draw_rect(rect, Color(0.42, 0.3, 0.2, 0.15 * fade))
 			for pt in _weather_particles:
-				c.draw_rect(Rect2(pt["pos"], Vector2(pt["size"] * 2.2, pt["size"])), Color(0.85, 0.72, 0.58, 0.55 * fade))
+				var p: Vector2 = pt["pos"].round()
+				c.draw_rect(Rect2(p, Vector2(pt["size"] * 2.2, pt["size"])), Color(0.85, 0.72, 0.58, 0.55 * fade))
 		"hail":
-			c.draw_rect(rect, Color(0.7, 0.88, 1.0, 0.1 * fade))
+			c.draw_rect(rect, Color(0.68, 0.88, 1.0, 0.11 * fade))
 			for pt in _weather_particles:
-				c.draw_circle(pt["pos"], pt["size"], Color(0.9, 0.96, 1.0, 0.85 * fade))
+				var p: Vector2 = pt["pos"].round()
+				var sz: float = roundf(float(pt["size"]) * 1.4)
+				c.draw_rect(Rect2(p - Vector2(sz, sz) * 0.5, Vector2(sz, sz)), Color(0.55, 0.85, 1.0, 0.88 * fade))
+				c.draw_rect(Rect2(p - Vector2(sz, sz) * 0.25, Vector2(sz * 0.5, sz * 0.5)), Color(1.0, 1.0, 1.0, 0.95 * fade))
 
 
 # ==============================================================================
@@ -755,12 +792,22 @@ func _spawn_shockwave(pos: Vector2, max_r: float, col: Color, dur: float) -> voi
 
 func _make_weather_particle(type: String, random_y: bool) -> Dictionary:
 	var x := randf_range(-60.0, float(arena_size.x) + 60.0)
-	var y := randf_range(0.0, float(arena_size.y)) if random_y else (float(arena_size.y) + 12.0 if type == "sun" else -24.0)
+	var y := randf_range(0.0, float(arena_size.y)) if random_y else (float(arena_size.y) + 12.0 if type == "sun" else (randf_range(0.0, float(arena_size.y)) if type in ["sand", "wind", "fog"] else -24.0))
+	if not random_y and type in ["sand", "ash"]:
+		x = float(arena_size.x) + 40.0
+	elif not random_y and type in ["wind", "fog"]:
+		x = -60.0
 	match type:
 		"rain":
 			return {"pos": Vector2(x, y), "vel": Vector2(-150.0, randf_range(580.0, 740.0)), "len": randf_range(14.0, 24.0)}
 		"sun":
 			return {"pos": Vector2(x, y), "vel": Vector2(randf_range(-20.0, 20.0), randf_range(-105.0, -50.0)), "size": randf_range(2.0, 3.8), "phase": randf() * TAU}
+		"sand":
+			return {"pos": Vector2(x, y), "vel": Vector2(randf_range(-560.0, -380.0), randf_range(35.0, 95.0)), "size": randf_range(2.0, 4.0)}
+		"wind":
+			return {"pos": Vector2(x, y), "vel": Vector2(randf_range(420.0, 620.0), randf_range(-90.0, -40.0)), "len": randf_range(28.0, 56.0)}
+		"fog":
+			return {"pos": Vector2(x, y), "vel": Vector2(randf_range(28.0, 55.0), 0.0), "len": randf_range(90.0, 180.0)}
 		"ash":
 			return {"pos": Vector2(x, y), "vel": Vector2(randf_range(-460.0, -320.0), randf_range(55.0, 100.0)), "size": randf_range(2.0, 4.0)}
 		_:

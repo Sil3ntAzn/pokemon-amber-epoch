@@ -5303,7 +5303,8 @@
    "fx": "ice",
    "sfx": "ice",
    "desc": "A sweeping gust of freezing wind that lowers enemy speed.",
-   "vfx": "frost"
+   "vfx": "frost",
+   "push": 45
   },
   "ingrain": {
    "name": "Ingrain",
@@ -5456,7 +5457,7 @@
   "water_pulse": {
    "name": "Water Pulse",
    "type": "Water",
-   "kind": "proj",
+   "kind": "projectile",
    "fx": "jet",
    "vfx": "pulse",
    "pose": "spit",
@@ -5473,7 +5474,7 @@
   "bullet_seed": {
    "name": "Bullet Seed",
    "type": "Grass",
-   "kind": "proj",
+   "kind": "projectile",
    "fx": "leaf",
    "vfx": "leaf",
    "pose": "spit",
@@ -5522,7 +5523,7 @@
    "range": 999,
    "windup": 0.28,
    "recover": 0.24,
-   "weather": "sand",
+   "weather": "sandstorm",
    "energy": 80
   },
   "hail": {
@@ -5536,7 +5537,7 @@
    "range": 999,
    "windup": 0.28,
    "recover": 0.24,
-   "weather": "hail",
+   "weather": "snow",
    "energy": 80
   },
   "protect": {
@@ -5555,7 +5556,9 @@
     "amount": 2,
     "who": "self"
    },
-   "energy": 80
+   "energy": 80,
+   "barrier": true,
+   "refill_guard": true
   },
   "light_screen": {
    "name": "Light Screen",
@@ -5573,7 +5576,8 @@
     "amount": 2,
     "who": "self"
    },
-   "energy": 80
+   "energy": 80,
+   "refill_guard": true
   },
   "reflect": {
    "name": "Reflect",
@@ -5591,7 +5595,8 @@
     "amount": 2,
     "who": "self"
    },
-   "energy": 80
+   "energy": 80,
+   "refill_guard": true
   },
   "shock_wave": {
    "name": "Shock Wave",
@@ -5608,7 +5613,7 @@
   "rock_tomb": {
    "name": "Rock Tomb",
    "type": "Rock",
-   "kind": "proj",
+   "kind": "projectile",
    "fx": "dust",
    "vfx": "rock",
    "pose": "stomp",
@@ -5783,7 +5788,7 @@
   "silver_wind": {
    "name": "Silver Wind",
    "type": "Bug",
-   "kind": "proj",
+   "kind": "projectile",
    "fx": "leaf",
    "vfx": "wind",
    "pose": "cast",
@@ -5858,7 +5863,8 @@
    "range": 290,
    "windup": 0.28,
    "recover": 0.26,
-   "heal": 0.25
+   "heal": 0.25,
+   "drain": 0.4
   }
  },
  "traits": {
@@ -6730,7 +6736,12 @@
    "kind": "boost",
    "weather": "sandstorm",
    "mult": 1.3,
-   "text": "Boosts Rock, Ground, and Steel power in a sandstorm."
+   "text": "Boosts Rock, Ground, and Steel power in a sandstorm.",
+   "types": [
+    "Rock",
+    "Ground",
+    "Steel"
+   ]
   },
   "sand_rush": {
    "name": "Sand Rush",
@@ -7218,7 +7229,8 @@
   "kinds": [
    "bolt",
    "projectile",
-   "pulse"
+   "pulse",
+   "beam"
   ]
  },
  "weather_time": 18.0,

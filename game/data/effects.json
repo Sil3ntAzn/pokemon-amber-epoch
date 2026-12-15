@@ -764,7 +764,7 @@
    "impact": "burst",
    "n": 10,
    "grav": 60,
-   "sheet": "rock"
+   "sheet": "buff"
   },
   "quake": {
    "shape": "rock",
@@ -784,7 +784,7 @@
    "impact": "splash",
    "n": 14,
    "grav": 180,
-   "sheet": "rock"
+   "sheet": "sand"
   },
   "mud": {
    "shape": "drop",
@@ -1104,7 +1104,7 @@
    "impact": "burst",
    "n": 4,
    "grav": 0,
-   "sheet": "bug"
+   "sheet": "sound"
   },
   "meteor": {
    "shape": "flame",
@@ -1177,25 +1177,114 @@
    "sheet": "buff"
   },
   "fang_psy": {
+   "shape": "ring",
    "c1": "#ff66cc",
-   "c2": "#c44aff",
+   "c2": "#ffd6ec",
    "contact": "jaws",
-   "shake": 5.5,
-   "burst": "psychic"
+   "impact": "burst",
+   "n": 10,
+   "grav": 40,
+   "sheet": "bite"
   },
   "fang_poison": {
-   "c1": "#b844e8",
-   "c2": "#66d85a",
+   "shape": "drop",
+   "c1": "#a844e8",
+   "c2": "#74ef68",
    "contact": "jaws",
-   "shake": 5.0,
-   "burst": "poison"
+   "impact": "splash",
+   "n": 10,
+   "grav": 180,
+   "sheet": "bite"
   },
   "poison": {
+   "shape": "drop",
    "c1": "#a83ce0",
-   "c2": "#5ad44e",
-   "contact": "ring",
-   "shake": 3.5,
-   "burst": "poison"
+   "c2": "#74ef68",
+   "contact": "none",
+   "impact": "splash",
+   "n": 12,
+   "grav": 200,
+   "sheet": "venom"
+  },
+  "ring": {
+   "shape": "ring",
+   "c1": "#fff2a6",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 8,
+   "grav": 0,
+   "sheet": "sound"
+  },
+  "pulse": {
+   "shape": "ring",
+   "c1": "#6cd2ff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": 0,
+   "sheet": "psy"
+  },
+  "sun": {
+   "shape": "star",
+   "c1": "#ffba3b",
+   "c2": "#fff6c0",
+   "contact": "none",
+   "impact": "rise",
+   "n": 14,
+   "grav": -80,
+   "sheet": "sun"
+  },
+  "rain": {
+   "shape": "drop",
+   "c1": "#58a8ff",
+   "c2": "#d8f0ff",
+   "contact": "none",
+   "impact": "fall",
+   "n": 16,
+   "grav": 280,
+   "sheet": "rain"
+  },
+  "hail": {
+   "shape": "shard",
+   "c1": "#9ce8ff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "fall",
+   "n": 16,
+   "grav": 260,
+   "sheet": "ice"
+  },
+  "shield": {
+   "shape": "rune",
+   "c1": "#5ce8ff",
+   "c2": "#ffffff",
+   "contact": "none",
+   "impact": "burst",
+   "n": 10,
+   "grav": -30,
+   "sheet": "shield"
+  },
+  "slash": {
+   "shape": "star",
+   "c1": "#dce6ff",
+   "c2": "#ffffff",
+   "contact": "slash",
+   "impact": "burst",
+   "n": 10,
+   "grav": 0,
+   "sheet": "claw"
+  },
+  "shade": {
+   "shape": "smoke",
+   "c1": "#4c2c7a",
+   "c2": "#d88aff",
+   "contact": "slash",
+   "impact": "burst",
+   "n": 12,
+   "grav": -20,
+   "sheet": "dark"
   }
  },
  "camera": {
@@ -1263,28 +1352,6 @@
    "wingbeat": 0.06,
    "wing_speed": 15,
    "breath_amount": 0.0
-  }
- },
- "move_fx": {
-  "fang_psy": {
-   "shape": "ring",
-   "c1": "#f2559a",
-   "c2": "#ffd6ec",
-   "contact": "jaws",
-   "impact": "burst",
-   "n": 10,
-   "grav": 40,
-   "sheet": "bite"
-  },
-  "fang_poison": {
-   "shape": "smoke",
-   "c1": "#9d4edd",
-   "c2": "#e0aaff",
-   "contact": "jaws",
-   "impact": "burst",
-   "n": 10,
-   "grav": 80,
-   "sheet": "bite"
   }
  }
 }

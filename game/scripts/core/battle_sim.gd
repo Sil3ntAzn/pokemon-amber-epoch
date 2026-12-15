@@ -98,6 +98,8 @@ var shrink_on := false
 var bounds := Rect2()              # playable area when the battle happens on a small map (empty = whole arena)
 var zones: Array = []              # arena floor zones from arenas.json "hazards": slow pools and erupting vents
 var entry_hazards: Array = [[], []]  # per-side active entry hazards: spikes, toxic_spikes, stealth_rock
+var _ab_cd := {}                     # "uid:trait" -> last time popped (throttles passive B2W2 ability banners)
+var _w_boost_done := {}              # uid -> weather name where stage_start weather boost already fired
 
 
 func _init(pa, pb, arena_def: Dictionary = {}, seed := -1) -> void:
@@ -355,9 +357,14 @@ func _start_part(u: BattleUnit, tr: Dictionary) -> void:
 			u.barrier = true
 			emit("ability", {"unit": u, "text": tr.name})
 		"stage_start":
-			change_stage(u, tr.stat, int(tr.amount), u)
+			var req_w := String(tr.get("weather", ""))
+			if req_w == "" or _weather_matches(req_w):
+				if req_w != "":
+					_w_boost_done[u.uid] = weather
+				change_stage(u, tr.stat, int(tr.amount), u)
+				_emit_ability(u, String(tr.get("name", u.trait_id)))
 		"weather":
-			var new_w: String = String(tr.weather)
+			var new_w: String = _norm_weather(String(tr.weather))
 			var cur_primal: bool = bool(C.weather.get(weather, {}).get("primal", false))
 			var new_primal: bool = bool(C.weather.get(new_w, {}).get("primal", false))
 			if cur_primal and not new_primal:
@@ -367,11 +374,13 @@ func _start_part(u: BattleUnit, tr: Dictionary) -> void:
 				weather_left = -1.0 if new_primal else float(C.get("weather_time", 18.0))
 				emit("weather", {"weather": weather, "unit": u})
 				emit("ability", {"unit": u, "text": tr.name, "ab_kind": "weather", "weather": weather})
+				_on_weather_changed()
 		"primal":
 			if tr.weather != "" and not enc.get("lock_weather", false):
-				weather = tr.weather
+				weather = _norm_weather(String(tr.weather))
 				weather_left = -1.0
 				emit("weather", {"weather": weather, "unit": u})
+				_on_weather_changed()
 			emit("ability", {"unit": u, "text": tr.name})
 			match u.trait_id:
 				"bulwark":
@@ -795,7 +804,7 @@ func request_ascend(s: int) -> bool:
 func _choose_move(u: BattleUnit, dist: float) -> Dictionary:
 	if not u.called.is_empty():
 		var cm: Dictionary = u.called
-		if cm.get("kind", "") in ["self", "wall", "wave", "bloom", "marks", "lanterns", "chorus"] or dist <= float(cm.get("range", 60)) * 1.15 or cm.get("kind", "") in ["projectile", "bolt", "spray"]:
+		if cm.get("kind", "") in ["self", "wall", "wave", "bloom", "marks", "lanterns", "chorus"] or dist <= float(cm.get("range", 60)) * 1.15 or cm.get("kind", "") in ["projectile", "proj", "beam", "bolt", "spray"]:
 			return cm
 		return cm   # keep closing in until it reaches
 
@@ -944,11 +953,21 @@ func _release(u: BattleUnit) -> void:
 		return
 	emit("release", {"unit": u, "move": mv, "target": tg})
 	match mv.kind:
-		"projectile":
+		"projectile", "proj":
 			_spawn_projectile(u, tg, mv, 0.0)
 			_recover(u)
+		"beam":
+			var dodged_b := react(tg, u, "bolt")
+			var bfrom := u.pos + Vector2(u.face * 16, -20)
+			var bto := tg.pos + Vector2(0, -18)
+			emit("beam", {"unit": u, "target": tg, "from": bfrom, "to": bto, "miss": dodged_b, "move": mv})
+			if dodged_b:
+				emit("miss", {"pos": tg.pos})
+			else:
+				land(u, tg, mv)
+			_recover(u)
 		"spray":
-			var n := int(mv.get("count", 3))
+			var n := int(mv.get("count", mv.get("shots", 3)))
 			var spread: float = mv.get("spread", 0.3)
 			for i in n:
 				var off := (i - (n - 1) / 2.0) * (spread / maxf(1, n - 1) * 2.0)
@@ -1017,18 +1036,21 @@ func _release(u: BattleUnit) -> void:
 				u.hp = mini(u.max_hp, u.hp + h)
 				emit("heal", {"unit": u, "amount": h, "text": String(mv.get("name", "Heal"))})
 			if mv.has("weather"):
-				var new_w := String(mv.weather)
+				var new_w := _norm_weather(String(mv.weather))
 				if not bool(C.weather.get(weather, {}).get("primal", false)) and C.weather.has(new_w):
 					weather = new_w
 					weather_left = float(C.get("weather_time", 18.0))
 					emit("weather", {"weather": weather, "unit": u})
 					emit("ability", {"unit": u, "text": String(mv.get("name", new_w)), "ab_kind": "weather", "weather": weather})
+					_on_weather_changed()
 			if mv.has("hazard"):
 				var hk := String(mv.hazard)
 				var es := 1 - u.s
 				if not (hk in entry_hazards[es]):
 					entry_hazards[es].append(hk)
 					emit("hazard_set", {"side": es, "kind": hk, "unit": u})
+			if mv.get("barrier", false):
+				give_barrier(u)
 			if mv.get("refill_guard", false):
 				u.guard_meter = C.guard.meter
 			emit("self_buff", {"unit": u, "move": mv})
@@ -1186,7 +1208,8 @@ func _update_projectiles() -> void:
 		if p.done:
 			continue
 		var tg: BattleUnit = p.target
-		if p.homing and tg.hp > 0 and (p.big or tg.pos.distance_to(p.pos) > 70):
+		var eclipse_blocks: bool = (not bool(p.big)) and _side_has_trait(1 - int(p.side), "eclipse", 0.0) == 0.0
+		if p.homing and not eclipse_blocks and tg.hp > 0 and (p.big or tg.pos.distance_to(p.pos) > 70):
 			p.dest = tg.pos + Vector2(0, -14)
 		var to: Vector2 = p.dest - p.pos
 		var d := to.length()
@@ -1213,6 +1236,12 @@ func _update_projectiles() -> void:
 				apply_damage(hit_unit, p.fixed, null, {}, false, "ability", p.fx)
 			else:
 				land(p.src, hit_unit, p.move)
+				var aoe_r := float(p.move.get("aoe", 0.0)) if p.move is Dictionary else 0.0
+				if aoe_r > 0.0:
+					emit("pulse", {"pos": hit_unit.pos, "radius": aoe_r, "move": p.move, "unit": p.src})
+					for e2 in alive_units(1 - p.side):
+						if e2 != hit_unit and e2.hp > 0 and e2.invuln <= 0 and e2.pos.distance_to(hit_unit.pos) <= aoe_r:
+							land(p.src, e2, p.move, 0.75)
 			continue
 		if d <= mvd:
 			p.done = true
@@ -1261,7 +1290,11 @@ func react(t: BattleUnit, src: BattleUnit, kind: String) -> bool:
 		dodge_ch += wd.dodge.get(t.type, 0.0)
 	for dtr in t.trait_parts():
 		if dtr.has("dodge_bonus"):
-			dodge_ch += float(dtr.dodge_bonus)
+			var dw := String(dtr.get("weather", ""))
+			if dw == "" or _weather_matches(dw):
+				dodge_ch += float(dtr.dodge_bonus)
+	if t.trait_id != "eclipse" and _side_has_trait(t.s, "eclipse", 0.0) == 0.0:
+		dodge_ch += float(DB.TRAITS.eclipse.get("dodge_bonus", 0.2))
 	if t.has_status("root"):
 		dodge_ch = 0.0
 	if weather in ["rain", "primordial_sea"] and src != null:
@@ -1438,7 +1471,11 @@ func capped_heal(u: BattleUnit, n: int) -> bool:
 
 ## A beam: a signature fired as a straight energy stream (these can lock in a beam clash).
 func is_beam(mv: Dictionary) -> bool:
-	if mv.is_empty() or not mv.has("energy"):
+	if mv.is_empty():
+		return false
+	if String(mv.get("kind", "")) == "beam":
+		return true
+	if not mv.has("energy"):
 		return false
 	var B: Dictionary = C.beam_clash
 	return String(mv.get("vfx", "beam")) in B.vfx and String(mv.get("kind", "")) in B.kinds
@@ -1517,6 +1554,7 @@ func land(u: BattleUnit, t: BattleUnit, mv: Dictionary, mult := 1.0) -> void:
 	var gt := u.trait_part("status_atk")
 	if not gt.is_empty() and not u.statuses.is_empty():
 		x *= float(gt.get("mult", 1.45))
+		_emit_ability(u, String(gt.get("name", "Guts")), 5.0)
 	x *= _boost(u, t, mv)
 	x *= u.rel("phys" if String(mv.get("kind", "")) in ["melee", "dash"] else "spec", 1.0) * t.rel("taken", 1.0)   # held relics
 	var is_status_only := float(mv.get("power", 0.0)) <= 0.0
@@ -1525,6 +1563,9 @@ func land(u: BattleUnit, t: BattleUnit, mv: Dictionary, mult := 1.0) -> void:
 		landed = t != null and t.hp > 0 and not t.hidden and t.state != "tethered"
 	else:
 		_crit = rng.randf() < float(C.crit.chance) + u.rel("crit", 0.0) + float(mv.get("crit_bonus", 0.0))
+		if _crit and t.trait_id in ["battle_armor", "shell_armor"]:
+			_crit = false
+			_emit_ability(t, String(t.trait_data().get("name", t.trait_id)), 4.0)
 		if _crit:
 			x *= float(C.crit.mult)
 		var dmg := maxi(int(C.damage.minimum), int(round(x)))
@@ -1575,22 +1616,26 @@ func apply_damage(t: BattleUnit, amt: int, src: BattleUnit, mv: Dictionary, se: 
 		return false
 	for tr in t.trait_parts():
 		if mtype != "" and tr.kind == "immune" and tr.type == mtype:
+			_emit_ability(t, String(tr.name), 2.5)
 			emit("immune", {"unit": t, "text": tr.name})
 			return false
 		if mtype != "" and tr.kind == "absorb" and tr.type == mtype:
 			t.hp = mini(t.max_hp, t.hp + amt)
+			_emit_ability(t, String(tr.name), 2.0)
 			emit("heal", {"unit": t, "amount": amt, "text": tr.name})
 			return false
 		if cause == "move" and tr.kind == "wonder_guard" and not se:
+			_emit_ability(t, String(tr.name), 2.5)
 			emit("immune", {"unit": t, "text": tr.name})
 			return false
 		if cause == "move" and tr.kind == "full_hp_halve" and t.hp >= int(t.max_hp * 0.95):
 			amt = maxi(1, int(round(amt * 0.5)))
-			emit("ability", {"unit": t, "text": tr.name})
+			_emit_ability(t, String(tr.name), 3.0)
 		if cause == "move" and tr.kind == "dmg_taken_mult":
 			var ttypes: Array = tr.get("types", [])
 			if ttypes.is_empty() or (mtype != "" and mtype in ttypes):
 				amt = maxi(1, int(round(amt * float(tr.get("mult", 0.5)))))
+				_emit_ability(t, String(tr.name), 5.5)
 	var stw := t.trait_part("sturdy")
 	if not stw.is_empty() and not t.sturdy_used and amt >= t.hp and t.hp >= t.max_hp * float(stw.get("above", 0.5)):
 		t.sturdy_used = true
@@ -1671,8 +1716,11 @@ func apply_damage(t: BattleUnit, amt: int, src: BattleUnit, mv: Dictionary, se: 
 	if se or amt >= C.hitstop.heavy_damage:
 		hitstop = maxf(hitstop, C.hitstop.super_effective if se else C.hitstop.heavy)
 	emit("hit", {"unit": t, "amount": amt, "se": se, "weak": mv.has("type") and src != null and DB.effect(mv.type, t.types) < 1.0, "src": src, "guarded": guarded, "crit": _crit, "cause": cause, "fx": fx, "vfx": mv.get("vfx", ""), "kind": mv.get("kind", ""), "type": src.type if src else mtype})
-	if src != null and src.hp > 0 and float(mv.get("drain", 0.0)) > 0.0 and amt > 0:
-		var dh := maxi(1, int(round(amt * float(mv.drain))))
+	var drain_frac := float(mv.get("drain", 0.0))
+	if drain_frac <= 0.0 and float(mv.get("power", 0.0)) > 0.0 and float(mv.get("heal", 0.0)) > 0.0:
+		drain_frac = float(mv.get("heal", 0.0))
+	if src != null and src.hp > 0 and drain_frac > 0.0 and amt > 0:
+		var dh := maxi(1, int(round(amt * drain_frac)))
 		src.hp = mini(src.max_hp, src.hp + dh)
 		emit("drain", {"from": t, "to": src, "amount": dh})
 	return not guarded
@@ -1690,6 +1738,7 @@ func add_status(t: BattleUnit, sid: String) -> void:
 		return
 	for pt in t.trait_parts():
 		if pt.kind == "status_immune" and sid in pt.statuses:
+			_emit_ability(t, String(pt.name), 3.0)
 			emit("immune", {"unit": t, "text": pt.name})
 			return
 	if sid == "burn" and not t.statuses.has("burn"):
@@ -1736,6 +1785,10 @@ func _tick_statuses(u: BattleUnit, dt: float) -> void:
 
 
 func change_stage(t: BattleUnit, stat: String, amount: int, src: BattleUnit = null) -> void:
+	if amount < 0 and src != null and src.s != t.s and t.trait_id == "clear_body":
+		_emit_ability(t, String(t.trait_data().get("name", "Clear Body")), 3.0)
+		emit("immune", {"unit": t, "text": "Clear Body"})
+		return
 	var before: int = t.stages[stat]
 	t.stages[stat] = clampi(before + amount, int(C.stages.min), int(C.stages.max))
 	if t.stages[stat] != before:
@@ -2071,11 +2124,11 @@ func _release_special(u: BattleUnit, tg: BattleUnit, mv: Dictionary) -> void:
 			walls[u.s] = {"t": float(mv.wall_time), "x": wx}
 			emit("wall", {"unit": u, "x": wx, "time": float(mv.wall_time), "side": u.s})
 		"wave":
-			emit("wave", {"unit": u, "side": u.s})
+			emit("wave", {"unit": u, "side": u.s, "type": String(mv.get("type", "Water"))})
 			for e in foes:
 				var dirx := 1.0 if u.s == 0 else -1.0
 				if e.trait_id != "deep_roots":
-					e.pos.x += dirx * float(mv.push)
+					e.pos.x += dirx * float(mv.get("push", 45.0))
 				e.guard_meter = 0.0
 				if e.state == "guard":
 					e.state = "move"
@@ -2097,9 +2150,12 @@ func _release_special(u: BattleUnit, tg: BattleUnit, mv: Dictionary) -> void:
 			for a3 in alive_units(u.s):
 				if a3.pos.distance_to(u.pos) < float(mv.radius):
 					capped_heal(a3, int(mv.heal))
+			var bst: Dictionary = mv.get("status", {"id": "root", "chance": 1.0})
+			var bst_id := String(bst.get("id", "root"))
+			var bst_ch := float(bst.get("chance", 1.0))
 			for e in foes:
-				if e.pos.distance_to(u.pos) < float(mv.radius):
-					add_status(e, "root")
+				if e.pos.distance_to(u.pos) < float(mv.radius) and rng.randf() < bst_ch:
+					add_status(e, bst_id)
 
 
 ## One line for the arena HUD: what the player has to do in this Story battle.
@@ -2195,6 +2251,8 @@ func _spawn_from_bench(s: int, c: Critter, at := Vector2(-1, -1)) -> BattleUnit:
 	if s == 0:
 		participants[c.uid] = c
 	emit("switch_in", {"unit": u})
+	if started:
+		_start_trait(u)
 	if trainer_battle and _bench_healthy(s) == 0:
 		emit("last_pokemon", {"side": s, "unit": u})
 	for hk in entry_hazards[s]:
@@ -2582,12 +2640,67 @@ func _ai_switch() -> void:
 
 # ------------------------------------------------------------------ abilities (combat.json traits)
 
-## Does an ability part apply to this move? Optional filters: type, kinds, poses.
+func _norm_weather(w: String) -> String:
+	match w:
+		"sand":
+			return "sandstorm"
+		"hail":
+			return "snow"
+	return w
+
+
+func _weather_matches(req: String) -> bool:
+	var r := _norm_weather(req)
+	if r == "":
+		return true
+	if weather == r:
+		return true
+	if r == "rain" and weather == "primordial_sea":
+		return true
+	if r == "sun" and weather == "desolate_land":
+		return true
+	return false
+
+
+func _on_weather_changed() -> void:
+	for s2 in 2:
+		for uu in side[s2]:
+			if uu.hp <= 0:
+				continue
+			for pt in uu.trait_parts():
+				if pt.kind == "stage_start" and String(pt.get("weather", "")) != "" and _weather_matches(String(pt.weather)):
+					if String(_w_boost_done.get(uu.uid, "")) != weather:
+						_w_boost_done[uu.uid] = weather
+						change_stage(uu, String(pt.stat), int(pt.amount), uu)
+						_emit_ability(uu, String(pt.get("name", uu.trait_id)))
+
+
+func _emit_ability(u: BattleUnit, text: String, cd := 0.0, extra := {}) -> void:
+	if u == null or text == "":
+		return
+	if cd > 0.0:
+		var k := "%d:%s" % [u.uid, text]
+		if t - float(_ab_cd.get(k, -99.0)) < cd:
+			return
+		_ab_cd[k] = t
+	var d := {"unit": u, "text": text}
+	for ek in extra:
+		d[ek] = extra[ek]
+	emit("ability", d)
+
+
+## Does an ability part apply to this move? Optional filters: type, types, kinds, poses.
 func _part_matches(pt: Dictionary, mv: Dictionary) -> bool:
 	if pt.has("type") and String(pt.type) != "" and mv.get("type", "") != pt.type:
 		return false
-	if pt.has("kinds") and not (mv.get("kind", "") in pt.kinds):
+	if pt.has("types") and not (mv.get("type", "") in pt.types):
 		return false
+	if pt.has("kinds"):
+		var mk := String(mv.get("kind", ""))
+		if mk == "proj":
+			mk = "projectile"
+		if not (mk in pt.kinds):
+			return false
 	if pt.has("poses") and not (mv.get("pose", "") in pt.poses):
 		return false
 	return true
@@ -2599,13 +2712,18 @@ func _boost(u: BattleUnit, t: BattleUnit, mv: Dictionary) -> float:
 	for pt in u.trait_parts():
 		if pt.kind != "boost" or not _part_matches(pt, mv):
 			continue
+		if u.trait_id == "adaptability" and not (mv.get("type", "") in u.types):
+			continue
 		if pt.has("below") and u.hp > u.max_hp * float(pt.below):
 			continue
 		if pt.has("foe_below") and t.hp > t.max_hp * float(pt.foe_below):
 			continue
-		if pt.has("weather") and weather != pt.weather:
+		if pt.has("weather") and not _weather_matches(String(pt.weather)):
 			continue
-		m *= float(pt.mult)
+		var bm := float(pt.get("mult", 1.0))
+		if bm > 1.01:
+			m *= bm
+			_emit_ability(u, String(pt.get("name", u.trait_id)), 6.0)
 	return m
 
 
