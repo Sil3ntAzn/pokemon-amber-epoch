@@ -32,6 +32,8 @@ var picker_t := 0.0
 var reveal_t := 0.0
 var swap_idx := 0
 var dock: Control
+var pause_panel: Control
+var battle_paused := false
 var no_catch_reason := ""
 var no_catch_banner_shown := false
 
@@ -553,6 +555,7 @@ func start(s: BattleSim, game: GameState, inf: Dictionary) -> void:
 		btns.charm = _btn(bar, _cycle_charm)
 		btns.run = _btn(bar, _run)
 	btns.dodge = _btn(bar, func(): sim.player_dash(_steer()))
+	btns.pause = _btn(bar, _toggle_pause)
 	btns.speed = _btn(bar, _speed)
 	btns.mode = _btn(bar, _toggle_mode)
 	tip_label = Label.new()
@@ -716,6 +719,9 @@ func _refresh() -> void:
 			sim.hold_back = false
 			view.banner = {"text": "OUT OF POKE BALLS: HOLD BACK OFF", "life": 2.0}
 	var ts_i := maxi(1, int(round(Engine.time_scale)))
+	btns.pause.text = "▶ Resume [P]" if battle_paused else "⏸ Pause [P]"
+	btns.pause.modulate = Color("#69f0ae") if battle_paused else Color("#ffe082")
+	btns.pause.disabled = sim.over
 	btns.speed.text = ("Turbo %dx [F]" % ts_i) if ts_i > 1 else "1x [F]"
 	btns.speed.modulate = Color("#ffd166") if ts_i > 1 else Color.WHITE
 	btns.mode.text = ("MANUAL [Tab]" if sim.manual else "AUTO [Tab]")
@@ -764,27 +770,34 @@ func _on_sim_event(e: Dictionary) -> void:
 			view.banner = {"text": "%s IS ABOUT TO SEND OUT %s!  [S] SWITCH?" % [String(info.get("enemy_name", "")).to_upper(), e.critter.name.to_upper()], "life": reveal_t}
 
 
+func _sync_pause() -> void:
+	if view:
+		view.paused = battle_paused or (switch_menu != null)
+		view.time_scale = 1.0
+
+
 func _close_picker() -> void:
 	if switch_menu:
 		switch_menu.queue_free()
 	switch_menu = null
 	picker_mode = ""
-	view.time_scale = 1.0
+	_sync_pause()
 
 
-## The party picker (faint replacement or voluntary switch), styled like the battle HUD.
+## The party picker (faint replacement or voluntary switch), styled like the battle HUD. Pauses the battle while open!
 func open_picker(mode: String) -> void:
+	if battle_paused:
+		_set_battle_pause(false)
 	if switch_menu:
 		switch_menu.queue_free()
 	picker_mode = mode
 	picker_t = 0.0
-	view.time_scale = 0.03 if mode == "faint" else 0.2
 	var actives := sim.alive_units(0).filter(func(u): return not u.ally)
 	var out_unit: BattleUnit = actives[mini(swap_idx, actives.size() - 1)] if actives.size() > 0 else null
 	var block := sim.switch_block(out_unit) if mode == "switch" else ""
 	var root := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.03, 0.04, 0.1, 0.92)
+	sb.bg_color = Color(0.04, 0.055, 0.11, 0.96)
 	sb.border_color = Color("#5ab0ff")
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(12)
@@ -793,11 +806,12 @@ func open_picker(mode: String) -> void:
 	root.position = Vector2(190, 150)
 	add_child(root)
 	switch_menu = root
+	_sync_pause()
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	root.add_child(v)
 	var title := Label.new()
-	title.text = "Choose who comes out!" if mode == "faint" else "Switch: who comes in?"
+	title.text = "⏸ PAUSED  ·  Choose who comes out!" if mode == "faint" else "⏸ PAUSED  ·  Switch: who comes in?"
 	title.add_theme_font_override("font", Data.font_display)
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", Color("#ffe680"))
@@ -972,6 +986,222 @@ func _run() -> void:
 	view.banner = {"text": "GOT AWAY SAFELY!", "life": 2.0}
 
 
+func _toggle_pause() -> void:
+	if sim == null or sim.over:
+		return
+	if switch_menu != null:
+		if picker_mode == "switch":
+			_close_picker()
+		return
+	_set_battle_pause(not battle_paused)
+	Sfx.play("click")
+
+
+func _set_battle_pause(on: bool) -> void:
+	battle_paused = on
+	if pause_panel and is_instance_valid(pause_panel):
+		pause_panel.queue_free()
+	pause_panel = null
+	_sync_pause()
+	if not on:
+		return
+	var root := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.045, 0.058, 0.105, 0.96)
+	sb.border_color = Color("#e8b648")
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(14)
+	sb.set_content_margin_all(16)
+	sb.shadow_color = Color(0, 0, 0, 0.65)
+	sb.shadow_size = 24
+	root.add_theme_stylebox_override("panel", sb)
+	root.position = Vector2(150, 108)
+	root.size = Vector2(980, 444)
+	add_child(root)
+	pause_panel = root
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	root.add_child(v)
+
+	var hdr := HBoxContainer.new()
+	hdr.add_theme_constant_override("separation", 12)
+	v.add_child(hdr)
+	var ttl := Label.new()
+	ttl.text = "⏸  BATTLE PAUSED  ·  TACTICAL SCOUT & ABILITIES"
+	ttl.add_theme_font_override("font", Data.font_display)
+	ttl.add_theme_font_size_override("font_size", 21)
+	ttl.add_theme_color_override("font_color", Color("#ffd86b"))
+	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr.add_child(ttl)
+	var res_btn := Button.new()
+	res_btn.text = "▶ Resume Battle [P / Esc]"
+	res_btn.focus_mode = Control.FOCUS_NONE
+	res_btn.custom_minimum_size = Vector2(200, 34)
+	res_btn.add_theme_font_size_override("font_size", 13)
+	res_btn.add_theme_color_override("font_color", Color("#121a14"))
+	var rbs := StyleBoxFlat.new()
+	rbs.bg_color = Color("#69f0ae")
+	rbs.set_corner_radius_all(8)
+	res_btn.add_theme_stylebox_override("normal", rbs)
+	res_btn.pressed.connect(func():
+		_set_battle_pause(false)
+		Sfx.play("click"))
+	hdr.add_child(res_btn)
+
+	var cols := HBoxContainer.new()
+	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cols.add_theme_constant_override("separation", 14)
+	v.add_child(cols)
+
+	for side_i in [0, 1]:
+		var us := sim.alive_units(side_i)
+		var u: BattleUnit = us[0] if us.size() > 0 else null
+		var col_col := Color("#4aa8ff") if side_i == 0 else Color("#ff6870")
+		var card := PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var csb := StyleBoxFlat.new()
+		csb.bg_color = Color(0.075, 0.095, 0.155, 0.96)
+		csb.border_color = col_col
+		csb.set_border_width_all(2)
+		csb.set_corner_radius_all(11)
+		csb.set_content_margin_all(12)
+		card.add_theme_stylebox_override("panel", csb)
+		cols.add_child(card)
+		var cv := VBoxContainer.new()
+		cv.add_theme_constant_override("separation", 7)
+		card.add_child(cv)
+		var tag_l := Label.new()
+		tag_l.text = "YOUR ACTIVE POKéMON" if side_i == 0 else "OPPONENT'S ACTIVE POKéMON"
+		tag_l.add_theme_font_size_override("font_size", 11)
+		tag_l.add_theme_color_override("font_color", col_col)
+		cv.add_child(tag_l)
+		if u == null:
+			var emp := Label.new()
+			emp.text = "No active Pokémon."
+			cv.add_child(emp)
+			continue
+		var top_r := HBoxContainer.new()
+		top_r.add_theme_constant_override("separation", 10)
+		cv.add_child(top_r)
+		var tex := Data.sheet(Data.sprite_key(u), "idle", Data.variant_of(u))
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(0, 0, tex.get_height(), tex.get_height())
+		var tr := TextureRect.new()
+		tr.texture = at
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.custom_minimum_size = Vector2(68, 68)
+		top_r.add_child(tr)
+		var nv := VBoxContainer.new()
+		nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nv.add_theme_constant_override("separation", 3)
+		top_r.add_child(nv)
+		var nm_l := Label.new()
+		var dname: String = u.src.display_name() if u.src else u.name
+		var lv_s := ("  Lv.%d" % u.src.level) if (u.src and u.src.level > 0) else ""
+		nm_l.text = "%s%s" % [dname, lv_s]
+		nm_l.add_theme_font_override("font", Data.font_display)
+		nm_l.add_theme_font_size_override("font_size", 19)
+		nm_l.add_theme_color_override("font_color", Color("#ffe082") if (u.src and u.src.shiny) else Color.WHITE)
+		nv.add_child(nm_l)
+		var pr := HBoxContainer.new()
+		pr.add_theme_constant_override("separation", 5)
+		nv.add_child(pr)
+		for t in u.types:
+			pr.add_child(_pill(String(t).to_upper(), Color(DB.TYPES[t].color)))
+		for sid in u.statuses:
+			var sym: String = {"burn": "🔥", "shock": "⚡", "sleep": "💤", "poison": "☠", "root": "🌿", "daze": "★", "fear": "!", "freeze": "❄"}.get(String(sid), "◈")
+			pr.add_child(_pill("%s %s" % [sym, DB.COMBAT.statuses[sid].name.to_upper()], Color(DB.COMBAT.statuses[sid].color).darkened(0.2)))
+		var hp_l := Label.new()
+		hp_l.text = "HP: %d / %d (%d%%)" % [maxi(0, u.hp), u.max_hp, int(ceil(100.0 * maxi(0, u.hp) / maxf(1, u.max_hp)))]
+		hp_l.add_theme_font_size_override("font_size", 12)
+		hp_l.add_theme_color_override("font_color", Color("#cfe0f5"))
+		nv.add_child(hp_l)
+
+		# Ability Card
+		var ab_d: Dictionary = u.trait_data()
+		var ab_p := PanelContainer.new()
+		var absb := StyleBoxFlat.new()
+		absb.bg_color = Color(0.11, 0.13, 0.21, 0.95)
+		absb.border_color = Color("#e8b648")
+		absb.set_border_width_all(1)
+		absb.border_width_left = 4
+		absb.set_corner_radius_all(8)
+		absb.set_content_margin_all(8)
+		ab_p.add_theme_stylebox_override("panel", absb)
+		cv.add_child(ab_p)
+		var ab_v := VBoxContainer.new()
+		ab_v.add_theme_constant_override("separation", 2)
+		ab_p.add_child(ab_v)
+		var ab_name := Label.new()
+		ab_name.text = "ABILITY: %s" % String(ab_d.get("name", "None")).to_upper()
+		ab_name.add_theme_font_size_override("font_size", 12)
+		ab_name.add_theme_color_override("font_color", Color("#ffd86b"))
+		ab_v.add_child(ab_name)
+		var ab_desc := Label.new()
+		ab_desc.text = String(ab_d.get("text", ab_d.get("desc", "No passive battle ability.")))
+		ab_desc.add_theme_font_size_override("font_size", 12)
+		ab_desc.add_theme_color_override("font_color", Color("#dbe6f6"))
+		ab_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ab_v.add_child(ab_desc)
+
+		# 6-Stat Readout + Stat Stages
+		var st_str := "HP %d  ·  ATK %d  ·  DEF %d  ·  SpA %d  ·  SpD %d  ·  SPE %d" % [u.max_hp, u.atk, u.def_stat, u.spa, u.spd, u.spe]
+		var st_l := Label.new()
+		st_l.text = st_str
+		st_l.add_theme_font_size_override("font_size", 12)
+		st_l.add_theme_color_override("font_color", Color("#9ad4f5"))
+		cv.add_child(st_l)
+		var stage_parts := []
+		for sk in ["atk", "def", "spd"]:
+			var sv_i: int = int(u.stages.get(sk, 0))
+			if sv_i != 0:
+				stage_parts.append("%s %+d" % [sk.to_upper(), sv_i])
+		if not stage_parts.is_empty():
+			var stg_l := Label.new()
+			stg_l.text = "Active Stat Stages: %s" % "  ·  ".join(stage_parts)
+			stg_l.add_theme_font_size_override("font_size", 11)
+			stg_l.add_theme_color_override("font_color", Color("#69f0ae"))
+			cv.add_child(stg_l)
+
+		# Move List
+		var mv_hdr := Label.new()
+		mv_hdr.text = "MOVES"
+		mv_hdr.add_theme_font_size_override("font_size", 11)
+		mv_hdr.add_theme_color_override("font_color", Color("#9ab0cc"))
+		cv.add_child(mv_hdr)
+		var mg := GridContainer.new()
+		mg.columns = 2
+		mg.add_theme_constant_override("h_separation", 6)
+		mg.add_theme_constant_override("v_separation", 5)
+		cv.add_child(mg)
+		var mvs: Array = dock.call("_moves", u) if dock else []
+		for mv in mvs:
+			if mv == null or mv.is_empty():
+				continue
+			var mcat := String(mv.get("category", "physical"))
+			var c_ico := "✦" if mcat == "special" else ("◈" if mcat == "status" else "⚔")
+			var ml := Label.new()
+			ml.text = " %s %s " % [c_ico, String(mv.get("name", "?"))]
+			ml.add_theme_font_size_override("font_size", 12)
+			ml.add_theme_color_override("font_color", Color.WHITE)
+			ml.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var ms := StyleBoxFlat.new()
+			ms.bg_color = Color(0.11, 0.14, 0.22, 0.95)
+			ms.border_color = Color(DB.TYPES.get(String(mv.get("type", u.type)), {}).get("color", "#88aacc"))
+			ms.set_border_width_all(1)
+			ms.border_width_left = 4
+			ms.set_corner_radius_all(5)
+			ms.content_margin_left = 6
+			ms.content_margin_top = 3
+			ms.content_margin_bottom = 3
+			ml.add_theme_stylebox_override("normal", ms)
+			mg.add_child(ml)
+
+
 func _speed() -> void:
 	var sp: float = {1.0: 2.0, 2.0: 3.0}.get(roundf(Engine.time_scale), 1.0)
 	Engine.time_scale = sp
@@ -984,17 +1214,21 @@ func _input(e: InputEvent) -> void:
 	# Intercept TAB before Godot's GUI focus navigation (ui_focus_next) consumes it!
 	# Shift+Tab or F cycles Turbo speed (1x/2x/3x) at any time during battle.
 	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode == KEY_P or (e.keycode == KEY_ESCAPE and not sim.over):
+			_toggle_pause()
+			get_viewport().set_input_as_handled()
+			return
 		if e.keycode == KEY_F or (e.keycode == KEY_TAB and e.shift_pressed):
 			_speed()
 			get_viewport().set_input_as_handled()
 			return
-		if e.keycode == KEY_TAB and not sim.over:
+		if e.keycode == KEY_TAB and not sim.over and not battle_paused:
 			_toggle_mode()
 			get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if not (e is InputEventKey and e.pressed and not e.echo) or sim.over:
+	if not (e is InputEventKey and e.pressed and not e.echo) or sim.over or battle_paused:
 		return
 	match e.keycode:
 		KEY_1, KEY_2, KEY_3, KEY_4:

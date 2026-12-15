@@ -11,6 +11,7 @@ var sim: BattleSim
 var speed := 1.0
 var acc := 0.0
 var intro := 1.6
+var paused := false
 var outro := 0.0
 var done_emitted := false
 var FX: Dictionary
@@ -144,6 +145,11 @@ func _process(delta: float) -> void:
 	_update_cam(dt)
 	if env:
 		env.step(dt)
+	if paused:
+		queue_redraw()
+		if glow:
+			glow.queue_redraw()
+		return
 	if intro > 0:
 		intro = maxf(0.0, intro - real_dt)
 		if intro <= 0:
@@ -1308,6 +1314,11 @@ func _draw() -> void:
 	_draw_caught_card(W, H)
 	if flash_screen > 0:
 		draw_rect(Rect2(0, 0, W, H), Color(1, 1, 1, flash_screen * (0.08 if calm else 0.25)))
+	if paused:
+		queue_redraw()
+		if glow:
+			glow.queue_redraw()
+		return
 	if intro > 0:
 		draw_rect(Rect2(0, 0, W, H), Color(0, 0, 0, minf(0.5, intro * 0.5)))
 		var txt: String = (intro_text if intro_text != "" else sim.arena.name) if intro > 0.45 else "FIGHT!"
