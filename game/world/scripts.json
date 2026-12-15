@@ -9174,5 +9174,138 @@
    "who": "local",
    "text": "Every Gym Badge you earn unlocks stronger Poké Balls, Hyper Potions, and Evolution Stones at every Poké Mart in Primova!"
   }
+ ],
+ "fossil_jaw_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "You brushed away the golden dune sand and unearthed a Jaw Fossil! Take it to the Solflare Fossil Museum to revive Tyrunt!"
+  },
+  {
+   "cmd": "give",
+   "item": "jaw_fossil",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_jaw_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "fossil_sail_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Preserved in crystalline permafrost—you freed a Sail Fossil! Bring it to the Solflare Fossil Museum to revive Amaura!"
+  },
+  {
+   "cmd": "give",
+   "item": "sail_fossil",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_sail_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "fossil_amber_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A translucent chunk of Old Amber humming with Primal energy! Bring it to the Solflare Fossil Museum to revive Aerodactyl!"
+  },
+  {
+   "cmd": "give",
+   "item": "old_amber",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_old_amber"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "fossil_dome_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Half-buried along the tidal frost shelf: a Dome Fossil! Bring it to the Solflare Fossil Museum to revive Kabuto!"
+  },
+  {
+   "cmd": "give",
+   "item": "dome_fossil",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_dome_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "fossil_helix_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Wedged in the sea-carved cliff strata: a Helix Fossil! Bring it to the Solflare Fossil Museum to revive Omanyte!"
+  },
+  {
+   "cmd": "give",
+   "item": "helix_fossil",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_helix_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "fossil_skull_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Exposed by Team Talon's quarry blasting: a Skull Fossil! Bring it to the Solflare Fossil Museum to revive Cranidos!"
+  },
+  {
+   "cmd": "give",
+   "item": "skull_fossil",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_skull_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "fossil_armor_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Embedded in the cavern's amber-veined wall: an Armor Fossil! Bring it to the Solflare Fossil Museum to revive Shieldon!"
+  },
+  {
+   "cmd": "give",
+   "item": "armor_fossil",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_armor_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
  ]
 }
