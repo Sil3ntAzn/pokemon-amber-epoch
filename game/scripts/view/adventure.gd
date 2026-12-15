@@ -1993,7 +1993,7 @@ func _beginner_guide() -> void:
 			"tip": "Take your time exploring Fernhollow — talk to neighbors, check your Trainer Card, and enjoy the Amber Epoch!",
 		},
 	]
-	var state := {"idx": 0}
+	var idx := 0
 	var root := Control.new()
 	root.set_meta("box", true)
 	root.set_meta("no_esc", true)
@@ -2009,11 +2009,10 @@ func _beginner_guide() -> void:
 	host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(host)
 
-	var render_page: Callable
-	render_page = func():
+	while idx < pages.size():
 		for ch in host.get_children():
 			ch.queue_free()
-		var p: Dictionary = pages[state.idx]
+		var p: Dictionary = pages[idx]
 		var accent: Color = p.accent
 		var card := PanelContainer.new()
 		var csb := StyleBoxFlat.new()
@@ -2080,25 +2079,30 @@ func _beginner_guide() -> void:
 		var nav := HBoxContainer.new()
 		nav.add_theme_constant_override("separation", 12)
 		v.add_child(nav)
-		if state.idx > 0:
+		var step := {"delta": 1, "done": false}
+		if idx > 0:
 			_button("← Back", nav, func():
-				state.idx -= 1
-				render_page.call())
+				if step.done:
+					return
+				step.done = true
+				step.delta = -1
+				choice_done.emit(-1))
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nav.add_child(spacer)
-		var is_last: bool = state.idx >= pages.size() - 1
+		var is_last: bool = idx >= pages.size() - 1
 		var nxt := _button("Start Adventure! ★" if is_last else "Next Page →", nav, func():
-			if is_last:
-				root.queue_free()
-				choice_done.emit(true)
-			else:
-				state.idx += 1
-				render_page.call(), true)
+			if step.done:
+				return
+			step.done = true
+			step.delta = 1
+			choice_done.emit(1), true)
 		nxt.grab_focus.call_deferred()
+		await choice_done
+		idx = maxi(0, idx + int(step.delta))
 
-	render_page.call()
-	await choice_done
+	if is_instance_valid(root):
+		root.queue_free()
 
 
 func _yes_no(prompt: String) -> bool:
