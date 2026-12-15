@@ -1,6 +1,6 @@
 {
  "id": "wyrm_landing",
- "name": "Clawrock Cove",
+ "name": "Mistralton Airfield Gate",
  "w": 20,
  "h": 14,
  "objects": [
@@ -40,7 +40,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Clawrock Cove. North: Drakeperch. Please don't feed the dragons."
+    "text": "Clawrock Cove. North: Opelucid City. Please don't feed the dragons."
    }
   }
  ],

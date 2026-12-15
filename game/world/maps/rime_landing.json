@@ -1,6 +1,6 @@
 {
  "id": "rime_landing",
- "name": "Driftice Quay",
+ "name": "Undella Bay \u00b7 Marine Tube Pier",
  "w": 20,
  "h": 14,
  "objects": [
@@ -40,7 +40,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Driftice Quay. North: Route 9 and Frosthearth."
+    "text": "Driftice Quay. North: Route 9 and Humilau City."
    }
   }
  ],

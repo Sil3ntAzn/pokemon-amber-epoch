@@ -1,6 +1,6 @@
 {
  "id": "sandhollow",
- "name": "Ochrebasin",
+ "name": "Driftveil City \u00b7 Amber Quarry",
  "w": 34,
  "h": 32,
  "objects": [
@@ -126,7 +126,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Ochrebasin. The palace came back. Mind the tourists."
+    "text": "Driftveil City. The palace came back. Mind the tourists."
    }
   },
   {
@@ -301,7 +301,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Ochrebasin. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Driftveil City. Its golden glow pulses steadily."
    }
   },
   {

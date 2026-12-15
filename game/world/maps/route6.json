@@ -1,6 +1,6 @@
 {
  "id": "route6",
- "name": "Route 6 \u00b7 Thunderfen",
+ "name": "Route 5 \u00b7 Drawbridge Approach",
  "w": 30,
  "h": 40,
  "objects": [
@@ -88,7 +88,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 6 \u00b7 Thunderfen. North: Sparkcrag. Lightning strikes often. Stay off the high ground."
+    "text": "Route 6 \u00b7 Thunderfen. North: Nimbasa City. Lightning strikes often. Stay off the high ground."
    }
   },
   {

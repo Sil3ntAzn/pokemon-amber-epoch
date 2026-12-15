@@ -1,6 +1,6 @@
 {
  "id": "route7",
- "name": "Route 7 \u00b7 Redrock Saltpan",
+ "name": "Desert Resort \u00b7 Fossil Dunes",
  "w": 24,
  "h": 44,
  "objects": [
@@ -61,7 +61,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 7 \u00b7 Redrock Saltpan. North: Ochrebasin. Carry water. Carry two."
+    "text": "Route 7 \u00b7 Redrock Saltpan. North: Driftveil City. Carry water. Carry two."
    }
   },
   {

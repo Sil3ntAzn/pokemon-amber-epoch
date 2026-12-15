@@ -1,6 +1,6 @@
 {
  "id": "route5",
- "name": "Route 5 \u00b7 Highbough Spans",
+ "name": "Route 4 \u00b7 Amber Desert Blvd",
  "w": 22,
  "h": 60,
  "objects": [
@@ -97,7 +97,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 5 \u00b7 Highbough Spans. North: Route 6 and Sparkcrag. No running on the planks!"
+    "text": "Route 5 \u00b7 Highbough Spans. North: Route 6 and Nimbasa City. No running on the planks!"
    }
   },
   {

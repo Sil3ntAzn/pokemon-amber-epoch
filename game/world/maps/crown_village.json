@@ -1,6 +1,6 @@
 {
  "id": "crown_village",
- "name": "Rimwatch Camp",
+ "name": "Lacunosa Town \u00b7 Walled Village",
  "w": 34,
  "h": 32,
  "objects": [
@@ -117,7 +117,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Rimwatch Camp. The last stop before the summit."
+    "text": "Lacunosa Town. The last stop before the summit."
    }
   },
   {
@@ -306,7 +306,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Rimwatch Camp. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Lacunosa Town. Its golden glow pulses steadily."
    }
   },
   {

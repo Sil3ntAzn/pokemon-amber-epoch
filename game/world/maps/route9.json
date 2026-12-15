@@ -1,6 +1,6 @@
 {
  "id": "route9",
- "name": "Route 9 \u00b7 Glacial Coast",
+ "name": "Route 13 \u00b7 Undella Cliffs",
  "w": 22,
  "h": 38,
  "objects": [
@@ -58,7 +58,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 9 \u00b7 Glacial Coast. North: Frosthearth. The ice is thin. Stay on the trail."
+    "text": "Route 9 \u00b7 Glacial Coast. North: Humilau City. The ice is thin. Stay on the trail."
    }
   },
   {

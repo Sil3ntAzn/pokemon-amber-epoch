@@ -1,6 +1,6 @@
 {
  "id": "lanternmire",
- "name": "Bogstilt",
+ "name": "Castelia City \u00b7 Amber Quarter",
  "w": 34,
  "h": 28,
  "objects": [
@@ -108,7 +108,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Bogstilt. Village of lanterns. The festival is postponed until the fog lifts."
+    "text": "Castelia City. Village of lanterns. The festival is postponed until the fog lifts."
    }
   },
   {
@@ -156,7 +156,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "North: the Highbough Spans to Sparkcrag."
+    "text": "North: the Highbough Spans to Nimbasa City."
    }
   },
   {
@@ -169,7 +169,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Bogstilt. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Castelia City. Its golden glow pulses steadily."
    }
   },
   {
@@ -438,8 +438,8 @@
   "oouuuuuuuooooooBBoooBBoouuuuuuuuoo",
   "oouuuuuuuooooooBBoooBBoouuuuuuuuoo",
   "oouuuuuuuooooooBBoooBBoouuuuuuuuoo",
-  "oousssuuuooooooBBoooBBoouusssuuuoo",
-  "oousBBuuuooooBBBBBBoBBoouusBBuuuoo",
+  "ooupppuuuooooooBBoooBBoouupppuuuoo",
+  "ooupBBuuuooooBBBBBBoBBoouupBBuuuoo",
   "ooooBBoooooooBBBBBBoBBoooooBBooooo",
   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
   "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
@@ -454,8 +454,8 @@
   "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
   "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
   "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
-  "oousssuuuuoooooBBooooousssuuuuuooo",
-  "oousssuuuuoooooBBooooousssuuuuuooo",
+  "ooupppuuuuoooooBBoooooupppuuuuuooo",
+  "ooupppuuuuoooooBBoooooupppuuuuuooo",
   "oouuuuuuuuoooooBBooooouuuuuuuuuooo",
   "oooooooooooooooBBooooooooooooooooo",
   "oooooooooooooooBBooooooooooooooooo",

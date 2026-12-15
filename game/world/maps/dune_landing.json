@@ -1,6 +1,6 @@
 {
  "id": "dune_landing",
- "name": "Saltflat Slipway",
+ "name": "Driftveil Drawbridge Dock",
  "w": 20,
  "h": 14,
  "objects": [
@@ -31,7 +31,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Saltflat Slipway. North: Route 7, the Redrock Saltpan, and Ochrebasin."
+    "text": "Saltflat Slipway. North: Route 7, the Redrock Saltpan, and Driftveil City."
    }
   }
  ],

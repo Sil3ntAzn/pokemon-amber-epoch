@@ -1,6 +1,6 @@
 {
  "id": "route1",
- "name": "Route 1 \u00b7 Cycad Trail",
+ "name": "Route 19 \u00b7 Floccesy Trail",
  "w": 20,
  "h": 36,
  "objects": [
@@ -35,7 +35,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 1 \u2014 Tall grass ahead! Wild Pok\u00e9mon live here. Rest at the trail campfire halfway north if your team gets hurt."
+    "text": "Route 19 (Floccesy Trail) \u2014 Tall grass ahead! Wild Pok\u00e9mon live here. Rest at the trail campfire halfway north if your team gets hurt."
    }
   },
   {
@@ -47,7 +47,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Meadow Ring. Warden: Camper Ezra."
+    "text": "Aspertia Lookout Gym. Warden: Camper Ezra."
    }
   },
   {

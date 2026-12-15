@@ -1,6 +1,6 @@
 {
  "id": "cinder_pier",
- "name": "Scorchrock Jetty",
+ "name": "Virbank Harbor Pier",
  "w": 20,
  "h": 14,
  "objects": [
@@ -13,7 +13,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Scorchrock Jetty. North: Route 2 and Ashcradle. Mind the hot rocks."
+    "text": "Scorchrock Jetty. North: Route 2 and Virbank City. Mind the hot rocks."
    }
   }
  ],

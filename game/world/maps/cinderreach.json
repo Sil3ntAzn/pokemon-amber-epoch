@@ -1,6 +1,6 @@
 {
  "id": "cinderreach",
- "name": "Ashcradle",
+ "name": "Virbank City \u00b7 Amber Refinery",
  "w": 32,
  "h": 26,
  "objects": [
@@ -104,7 +104,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Ashcradle. Mining town of the red cliffs. Mines closed until the mountain calms down."
+    "text": "Virbank City. Mining town of the red cliffs. Mines closed until the mountain calms down."
    }
   },
   {
@@ -128,7 +128,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Ambervein Drift. DANGER. Authorised miners only."
+    "text": "Castelia Sewers. DANGER. Authorised miners only."
    }
   },
   {
@@ -140,7 +140,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "East: the Basalt Ledge."
+    "text": "East: the Virbank Complex."
    }
   },
   {
@@ -223,7 +223,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Ashcradle. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Virbank City. Its golden glow pulses steadily."
    }
   },
   {

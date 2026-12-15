@@ -1,6 +1,6 @@
 {
  "id": "crown_landing",
- "name": "Caldera Mooring",
+ "name": "Route 23 \u00b7 Victory Gate",
  "w": 20,
  "h": 14,
  "objects": [
@@ -31,7 +31,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Caldera Mooring. The Fossilway climbs north to Rimwatch Camp."
+    "text": "Caldera Mooring. The Fossilway climbs north to Lacunosa Town."
    }
   }
  ],

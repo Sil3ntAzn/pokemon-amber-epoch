@@ -1,6 +1,6 @@
 {
  "id": "talon_hideout",
- "name": "Talon Ambervault",
+ "name": "Clay Tunnel \u00b7 Talon Vault",
  "w": 34,
  "h": 22,
  "objects": [
@@ -103,7 +103,7 @@
    "w": 2,
    "h": 1,
    "interact": {
-    "text": "SHIPPING: Amber Heart (vault) -> Summit. Revival machine (museum) -> pending. Glacier Skull -> Frosthearth drill, Phase 3."
+    "text": "SHIPPING: Amber Heart (vault) -> Summit. Revival machine (museum) -> pending. Glacier Skull -> Humilau City drill, Phase 3."
    }
   },
   {

@@ -1,6 +1,6 @@
 {
  "id": "rimeholt",
- "name": "Frosthearth",
+ "name": "Humilau City \u00b7 Coral Lagoon",
  "w": 36,
  "h": 30,
  "objects": [
@@ -68,7 +68,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Frosthearth. The first Circuit was fought here."
+    "text": "Humilau City. The first Circuit was fought here."
    }
   },
   {
@@ -245,7 +245,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Frosthearth. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Humilau City. Its golden glow pulses steadily."
    }
   },
   {
@@ -476,17 +476,17 @@
   "InnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnI",
   "Innnnnnnnnnnnnnnn===================",
   "Innnnnnnnnnnnnn=====================",
-  "Innnnnnnnnnnnnn==snnnnnnnnnnnnnnnnnI",
-  "InZZZZnnnnnnnnn==snnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==BnnnnnnnnnnnnnnnnnI",
+  "InZZZZnnnnnnnnn==BnnnnnnnnnnnnnnnnnI",
   "InZZZZnnnnnnnnn==nnnnnnnnnnnZZZZnnnI",
-  "InZZZZnnnnnnnnn==nnnnnnsssnnZZZZnnnI",
-  "InZZZZnnnnnnnnn==nnnnnnsssnnZZZZnnnI",
+  "InZZZZnnnnnnnnn==nnnnnnBBBnnZZZZnnnI",
+  "InZZZZnnnnnnnnn==nnnnnnBBBnnZZZZnnnI",
   "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
   "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
   "Innnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnI",
-  "Innnnnnnnnnnnnn==nnnnnnsssnnnnnnnnnI",
-  "Innnnnnsssnnnnn==nnnnnnsssnnnnnnnnnI",
-  "Innnnnnsssnnnnn==nnnnnnnnnnnnnnnnnnI",
+  "Innnnnnnnnnnnnn==nnnnnnBBBnnnnnnnnnI",
+  "InnnnnnBBBnnnnn==nnnnnnBBBnnnnnnnnnI",
+  "InnnnnnBBBnnnnn==nnnnnnnnnnnnnnnnnnI",
   "Inn==============================nnI",
   "Inn==============================nnI",
   "Innnnnnnnnnnnn====nnnnnnnnnnnnnnnnnI",

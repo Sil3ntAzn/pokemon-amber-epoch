@@ -1,6 +1,6 @@
 {
  "id": "wyrmrest",
- "name": "Drakeperch",
+ "name": "Opelucid City \u00b7 Dragon Citadel",
  "w": 34,
  "h": 28,
  "objects": [
@@ -90,7 +90,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Drakeperch. Where the dragons come home."
+    "text": "Opelucid City. Where the dragons come home."
    }
   },
   {
@@ -209,7 +209,7 @@
    "h": 1,
    "_overhaul": true,
    "interact": {
-    "text": "An ancient Amber Crystal of Drakeperch. Its golden glow pulses steadily."
+    "text": "An ancient Amber Crystal of Opelucid City. Its golden glow pulses steadily."
    }
   },
   {
