@@ -47,7 +47,7 @@ var step_parity := 0
 var turn_t := 0.0
 var bump_t := -1.0
 var bump_sfx_t := 0.0
-const TURN_DELAY := 0.09
+const TURN_DELAY := 0.065
 var npcs: Array = []            # {id, sprite, pos: Vector2i, facing, script, wander, hidden, draw_pos}
 var wilds: Array = []           # {id, level, pos, from, to, t, shiny, critter}
 var locked := false
@@ -306,15 +306,18 @@ func _process(delta: float) -> void:
 	if battle_mode:
 		queue_redraw()
 		return
-	# player movement
+	# player movement (zero-stutter continuous tile-chaining like Gen 4/5 Pokémon)
+	var step_over := 0.0
 	if p_t < 1.0:
 		var running: bool = Input.is_key_pressed(KEY_SHIFT) != bool(gs.options.get("auto_run", false))
-		var spd := 4.0 * (2.2 if gs.bike_on else (2.0 if running and gs.bag.has("running_boots") else 1.0))
-		walk_anim_k = 1.65 if gs.bike_on else (1.45 if spd > 4.0 else 1.0)
-		p_t = minf(1.0, p_t + delta * spd)
+		var spd := 4.2 * (2.2 if gs.bike_on else (1.95 if running and gs.bag.has("running_boots") else 1.0))
+		walk_anim_k = 1.65 if gs.bike_on else (1.45 if spd > 4.2 else 1.0)
+		p_t += delta * spd
 		if p_t >= 1.0:
+			step_over = minf(0.45, p_t - 1.0)
+			p_t = 1.0
 			_arrived()
-	elif not locked:
+	if p_t >= 1.0 and not locked:
 		var d := _input_dir()
 		bump_sfx_t -= delta
 		if d != Vector2i.ZERO:
@@ -340,7 +343,7 @@ func _process(delta: float) -> void:
 					f_out = f_out or f_from != f_to
 					player = np
 					p_to = Vector2(np)
-					p_t = 0.0
+					p_t = step_over
 					walking = true
 					bump_t = -1.0
 					step_parity = 1 - step_parity
@@ -355,22 +358,23 @@ func _process(delta: float) -> void:
 			walking = false
 			bump_t = -1.0
 			turn_t = 0.0
-	# NPC wandering
+	# NPC wandering (crisp constant-speed Pokémon grid-stepping, zero sliding!)
 	for n in npcs:
 		if n.hidden:
 			continue
 		if not n.get("script_walk", false):
-			n.draw_pos = n.draw_pos.lerp(Vector2(n.pos), minf(1.0, delta * 8.0))
-		if int(n.get("wander", 0)) > 0 and not locked:
+			n.draw_pos = n.draw_pos.move_toward(Vector2(n.pos), delta * 3.8)
+		if int(n.get("wander", 0)) > 0 and not locked and n.draw_pos.distance_to(Vector2(n.pos)) < 0.02:
 			n.wt -= delta
 			if n.wt <= 0:
-				n.wt = 1.5 + randf() * 2.5
+				n.wt = 1.6 + randf() * 2.4
 				var dirs := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 				var d: Vector2i = dirs[randi() % 4]
 				var np: Vector2i = n.pos + d
 				n.facing = _dir_name(d)
-				if np.distance_to(n.home) <= int(n.wander) and not blocked(np, n) and np != player:
+				if np.distance_to(n.home) <= int(n.wander) and not blocked(np, n) and np != player and Vector2(np) != p_to:
 					n.pos = np
+					n["step_parity"] = 1 - int(n.get("step_parity", 0))
 	if not rustle.is_empty():
 		rustle.t -= delta
 		if rustle.t <= 0:
