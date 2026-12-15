@@ -2183,6 +2183,75 @@ func _prompt_party_swap_if_full(c: Critter) -> String:
 	return "team"
 
 
+## Classic Pokémon prompt when a Pokémon levels up and wants to learn a new move while already knowing 4 moves.
+func _prompt_learn_move(c: Critter, mv_id: String) -> void:
+	if mv_id in c.moves or not DB.MOVES.has(mv_id):
+		return
+	var mvd: Dictionary = DB.MOVES[mv_id]
+	var mname := String(mvd.get("name", mv_id))
+	var mtype := String(mvd.get("type", c.type))
+	var mcat := String(mvd.get("category", "physical"))
+	var c_ico := "✦ Special" if mcat == "special" else ("◈ Status" if mcat == "status" else "⚔ Physical")
+	var mpwr := float(mvd.get("power", 0.0))
+	var ptxt := "Status" if mpwr <= 0.0 else "Power %d" % int(round(mpwr * 60.0))
+	var out := {"idx": -1}
+	_modal(func(v: VBoxContainer, mm: Control):
+		var skip_cb := func():
+			mm.queue_free()
+			choice_done.emit(-1)
+		mm.set_meta("esc_close", skip_cb)
+		v.add_child(_label("%s wants to learn %s!" % [c.display_name(), mname], 22, Color("#ffd86b")))
+		v.add_child(_label("%s already knows 4 moves. Choose a move to replace, or keep current moves:" % c.display_name(), 13, Color("#c8d8ee"), false))
+		var np := PanelContainer.new()
+		var nsb := StyleBoxFlat.new()
+		nsb.bg_color = Color(0.09, 0.14, 0.12, 0.96)
+		nsb.border_color = Color("#69f0ae")
+		nsb.set_border_width_all(2)
+		nsb.border_width_left = 5
+		nsb.set_corner_radius_all(9)
+		nsb.set_content_margin_all(10)
+		np.add_theme_stylebox_override("panel", nsb)
+		v.add_child(np)
+		var nv := VBoxContainer.new()
+		nv.add_theme_constant_override("separation", 2)
+		np.add_child(nv)
+		nv.add_child(_label("NEW MOVE:  %s   ·   %s   ·   %s   ·   %s" % [mname, mtype.to_upper(), c_ico, ptxt], 14, Color("#69f0ae")))
+		var ndesc := String(mvd.get("desc", mvd.get("text", "")))
+		if ndesc != "":
+			var ndl := _label(ndesc, 12, Color("#dceee4"), false)
+			ndl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			nv.add_child(ndl)
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 8)
+		grid.add_theme_constant_override("v_separation", 8)
+		v.add_child(grid)
+		for i in c.moves.size():
+			var old_id := String(c.moves[i])
+			var od: Dictionary = DB.MOVES.get(old_id, {"name": old_id, "type": c.type, "power": 0.0})
+			var ocat := String(od.get("category", "physical"))
+			var oico := "✦" if ocat == "special" else ("◈" if ocat == "status" else "⚔")
+			var opwr := float(od.get("power", 0.0))
+			var optxt := "Status" if opwr <= 0.0 else "Pow %d" % int(round(opwr * 60.0))
+			var slot_i := i
+			var b := _button("Replace: %s %s\n[%s · %s]" % [oico, String(od.get("name", old_id)), String(od.get("type", c.type)).to_upper(), optxt], grid, func():
+				out.idx = slot_i
+				mm.queue_free()
+				choice_done.emit(slot_i))
+			b.custom_minimum_size = Vector2(268, 56)
+			b.tooltip_text = String(od.get("desc", od.get("text", "")))
+		_button("Keep Current Moves (Don't Learn %s)" % mname, v, skip_cb))
+	await choice_done
+	var pick: int = int(out.idx)
+	if pick >= 0 and pick < c.moves.size():
+		var old_name := String(DB.MOVES.get(String(c.moves[pick]), {}).get("name", c.moves[pick]))
+		c.moves[pick] = mv_id
+		Sfx.play("buff")
+		await say([{"s": "narrator", "t": "1, 2, and... Poof! %s forgot %s and learned %s!" % [c.display_name(), old_name, mname]}])
+	else:
+		await say([{"s": "narrator", "t": "%s did not learn %s." % [c.display_name(), mname]}])
+
+
 func _yes_no(prompt: String) -> bool:
 	var out := {"v": false}
 	_modal(func(v: VBoxContainer, mm: Control):
@@ -4119,6 +4188,7 @@ func _after_battle(sim: BattleSim, res: Dictionary, defeated: Array, trainer: bo
 				killer[u.src] = u.killed_by
 		var lines := []
 		var to_evolve := []
+		var to_learn := []
 		var exp_share_on := bool(gs.options.get("exp_share", true))
 		for c in gs.team:
 			var fainted_part: bool = (c.cur_hp <= 0 and (c in parts))
@@ -4141,12 +4211,16 @@ func _after_battle(sim: BattleSim, res: Dictionary, defeated: Array, trainer: bo
 					leveled = true
 				elif m.kind == "move":
 					lines.append("%s learned %s!" % [c.display_name(), m.move])
+				elif m.kind == "move_offer":
+					to_learn.append([c, String(m.move_id)])
 			var ev := Rpg.evolution_ready(c, {"leveled": leveled or c.level >= gs.level_cap(), "time": "night" if gs.is_night() else "day", "weather": sim.weather})
 			if not ev.is_empty():
 				to_evolve.append([c, ev])
 		if not lines.is_empty():
 			Sfx.play("stat_up")
 			await say(lines.map(func(l): return {"s": "narrator", "t": l}))
+		for lp in to_learn:
+			await _prompt_learn_move(lp[0], lp[1])
 		for pair in to_evolve:
 			await evolve_scene(pair[0], pair[1].to)
 	if gs.options.get("one_life", false) and not lose_ok and sim.dojo == "":

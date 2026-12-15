@@ -148,8 +148,11 @@ static func gain_xp(c: Critter, amount: int, cap: int, ctx: Dictionary = {}) -> 
 		for lid in learn_ids:
 			for l in DB.DEFS[lid].get("learnset", []):
 				if int(l[0]) == c.level and not (l[1] in c.moves):
-					c.moves.append(l[1])
-					out.append({"kind": "move", "move": DB.MOVES[l[1]].name})
+					if c.moves.size() < 4:
+						c.moves.append(l[1])
+						out.append({"kind": "move", "move": DB.MOVES[l[1]].name, "move_id": l[1]})
+					else:
+						out.append({"kind": "move_offer", "move": DB.MOVES[l[1]].name, "move_id": l[1]})
 	if c.level >= cap:
 		c.xp = mini(c.xp, xp_to_next(c.level, c.id) - 1)
 	return out
