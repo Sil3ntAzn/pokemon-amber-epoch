@@ -1420,12 +1420,14 @@ func _grass_over(p: Vector2i, sway_x := 0.0, frac := 0.5) -> void:
 
 ## Exact painted door center (in native sprite px from left edge) so the player walks dead-center into every door.
 const DOOR_ANCHOR_X := {
-	"farmhouse": 22.5,
-	"barn_lab": 62.5,
-	"house": 31.0,
+	"farmhouse": 34.5,
+	"city_house": 32.0,
+	"house": 29.5,
+	"barn_lab": 54.0,
+	"heal_lodge": 44.5,
+	"outfitter": 41.0,
 	"stilt_house": 25.0,
 	"fossil_museum": 52.5,
-	"outfitter": 36.5,
 }
 
 ## Classic Pokemon Infinite Fusion style flavor text for inspectable books, furniture, lab gear, and props.
