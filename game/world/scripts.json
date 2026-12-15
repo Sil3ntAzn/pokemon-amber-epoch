@@ -638,9 +638,13 @@
  ],
  "meadow_ring_door": [
   {
-   "cmd": "say",
-   "who": "narrator",
-   "text": "The Meadow Ring. Camper Ezra is waiting at the gate."
+   "cmd": "warp",
+   "map": "meadow_ring",
+   "pos": [
+    8,
+    18
+   ],
+   "facing": "up"
   }
  ],
  "fisher_stop": [

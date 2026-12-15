@@ -1253,6 +1253,39 @@ func _draw() -> void:
 	if _has_b2w2_layers:
 		var g_grid: Array = b2w2_layers.get("ground", [])
 		var d_grid: Array = b2w2_layers.get("terrain_detail", [])
+		# Seamless outdoor border fill so narrow routes/cities never show dark void bars
+		if bool(M.get("outdoor", true)) and not g_grid.is_empty():
+			var vx0 := int(floor(-position.x / (TS * sc_now))) - 1
+			var vy0 := int(floor(-position.y / (TS * sc_now))) - 1
+			var vx1 := vx0 + int(ceil(vp.x / (TS * sc_now))) + 3
+			var vy1 := vy0 + int(ceil(vp.y / (TS * sc_now))) + 3
+			var c_grid_b: Array = b2w2_layers.get("collision_objects", [])
+			var o_grid_b: Array = b2w2_layers.get("overhead_fringe", [])
+			var mw := int(M.w)
+			var mh := int(M.h)
+			for by in range(vy0, vy1):
+				for bx in range(vx0, vx1):
+					if bx >= 0 and bx < mw and by >= 0 and by < mh:
+						continue
+					var cx := clampi(bx, 0, mw - 1)
+					var cy := clampi(by, 0, mh - 1)
+					var eg = g_grid[cy][cx]
+					var eg_name := String(eg[0]) if (eg is Array and not eg.is_empty()) else String(eg)
+					if eg_name != "":
+						_draw_b2w2_tile(eg_name, bx, by)
+					var has_edge_tree := false
+					if cy < c_grid_b.size() and cx < c_grid_b[cy].size():
+						var ec := String(c_grid_b[cy][cx])
+						if ec == "tree_trunk" or ec == "cycad_base":
+							has_edge_tree = true
+					if not has_edge_tree and cy < o_grid_b.size() and cx < o_grid_b[cy].size():
+						var eo := String(o_grid_b[cy][cx])
+						if eo.begins_with("canopy_"):
+							has_edge_tree = true
+					if has_edge_tree:
+						_draw_b2w2_tile("tree_trunk", bx, by)
+						var can := "canopy_cycad" if ((absi(bx * 7 + by * 13)) % 5 == 0) else "canopy_mid"
+						_draw_b2w2_tile(can, bx, by)
 		# Layer 1: ground (32x32 crisp Unova terrain, water, paths, plazas, cliffs)
 		for y in range(y0, y1):
 			var row: String = M.tiles[y]
