@@ -3047,6 +3047,32 @@ func run_cmd(c: Dictionary) -> bool:
 			gs.flags[c.set] = true
 		"unflag":
 			gs.flags.erase(c.set)
+		"toggle_flag":
+			gs.flags[c.set] = not bool(gs.flags.get(c.set, false))
+		"refresh_gym":
+			if world:
+				world.apply_flag_tiles(true)
+			if c.has("sfx"):
+				Sfx.play(String(c.sfx))
+			if c.has("toast"):
+				toast(String(c.toast))
+		"toast":
+			toast(String(c.text))
+		"start_trainer":
+			var tr_id := String(c.get("id", ""))
+			if world and tr_id != "":
+				var tn: Dictionary = world.npc(tr_id)
+				if not tn.is_empty() and not bool(tn.get("defeated", false)):
+					var tdef := {"name": tn.name, "sprite": tn.sprite, "team": tn.team, "arena_kind": "trainer", "money": tn.get("money", 150), "doubles": tn.get("doubles", false)}
+					var res_t := await battle_trainer(tdef, false)
+					gs.flags.last_battle_won = res_t.get("winner", -1) == 0
+					if res_t.get("winner", -1) == 0:
+						tn.defeated = true
+						gs.defeated_trainers[tn.id] = true
+					if res_t.get("whiteout", false):
+						return true
+				else:
+					gs.flags.last_battle_won = true
 		"if":
 			if _cond(c):
 				await run_cmds(c.get("then", []))
@@ -3706,6 +3732,15 @@ func _region_map_menu(fly_mode := false) -> void:
 
 ## Script conditions: flag, quest step (at least), Ambrix-style family forms registered.
 func _cond(c: Dictionary) -> bool:
+	if c.has("all_flags"):
+		for fl in c.all_flags:
+			if not bool(gs.flags.get(String(fl), false)):
+				return false
+		return true
+	if c.has("not_flag"):
+		return not bool(gs.flags.get(String(c.not_flag), false))
+	if c.has("defeated"):
+		return bool(gs.defeated_trainers.get(String(c.defeated), false))
 	if c.has("has_fusion"):
 		return gs.team.any(func(x): return x.fused) or gs.box.any(func(x): return x.fused)
 	if c.has("badges_min"):

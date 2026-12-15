@@ -234,7 +234,7 @@
       {
        "cmd": "say",
        "who": "professor",
-       "text": "Before you head out, take this Starter Kit: 5 Pok\u00e9 Balls, 2 Berry Tonics, and 3 DNA Splicers (plus a DNA Reverser) \u2014 just use them right from your Bag whenever you want to fuse Pok\u00e9mon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
+       "text": "Before you head out, take this Starter Kit: 5 Poké Balls, 2 Berry Tonics, and 3 DNA Splicers (plus a DNA Reverser) — just use them right from your Bag whenever you want to fuse Pokémon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
       },
       {
        "cmd": "scene",
@@ -252,7 +252,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "Three Pok\u00e9 Balls rest on the lab table. Better ask the Professor first."
+       "text": "Three Poké Balls rest on the lab table. Better ask the Professor first."
       }
      ]
     }
@@ -507,7 +507,7 @@
     {
      "cmd": "say",
      "who": "villager",
-     "text": "Good morning, dear! Hurry east to Professor Elmwood's lab to pick your first Pok\u00e9mon\u2014then come back anytime for warm fern tea!"
+     "text": "Good morning, dear! Hurry east to Professor Elmwood's lab to pick your first Pokémon—then come back anytime for warm fern tea!"
     }
    ]
   }
@@ -623,12 +623,12 @@
     {
      "cmd": "say",
      "who": "fisher",
-     "text": "I'm the angler down by Fernhollow's pond. Saw you just got your first partner Pok\u00e9mon! Ever fished for Water-types?"
+     "text": "I'm the angler down by Fernhollow's pond. Saw you just got your first partner Pokémon! Ever fished for Water-types?"
     },
     {
      "cmd": "say",
      "who": "fisher",
-     "text": "Here \u2014 take my spare Old Rod! Face any water, press the action key (Space/E) to cast, and press again fast when the '!' pops up!"
+     "text": "Here — take my spare Old Rod! Face any water, press the action key (Space/E) to cast, and press again fast when the '!' pops up!"
     },
     {
      "cmd": "give",
@@ -678,7 +678,7 @@
       {
        "cmd": "say",
        "who": "fisher",
-       "text": "Shh! You'll scare them. ...Oh, you're the new trainer. Ever fished for Pok\u00e9mon?"
+       "text": "Shh! You'll scare them. ...Oh, you're the new trainer. Ever fished for Pokémon?"
       },
       {
        "cmd": "say",
@@ -703,7 +703,7 @@
       {
        "cmd": "say",
        "who": "fisher",
-       "text": "Shh! You'll scare the Water-types! Stop by Prof. Valencius's Research Lab for your first Pok\u00e9mon partner\u2014once you have a team, come back and I'll give you my spare Old Rod."
+       "text": "Shh! You'll scare the Water-types! Stop by Prof. Valencius's Research Lab for your first Pokémon partner—once you have a team, come back and I'll give you my spare Old Rod."
       }
      ]
     }
@@ -1228,7 +1228,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Welcome to the Ashcradle Pok\u00e9 Mart! Pok\u00e9 Balls, Potions, Repels. Everything but cold water."
+   "text": "Welcome to the Ashcradle Poké Mart! Poké Balls, Potions, Repels. Everything but cold water."
   },
   {
    "cmd": "shop"
@@ -1615,7 +1615,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. \u2014 Bogstilt Council'"
+     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. — Bogstilt Council'"
     },
     {
      "cmd": "push",
@@ -1645,7 +1645,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Bogstilt Supplies. Lantern oil's sold out, but the Pok\u00e9 Balls are fresh."
+   "text": "Bogstilt Supplies. Lantern oil's sold out, but the Poké Balls are fresh."
   },
   {
    "cmd": "shop"
@@ -2009,7 +2009,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Sparkcrag Trading Post! Storm Shards, Potions, Pok\u00e9 Balls. Everything charged by lightning, prices set by the Accord."
+   "text": "Sparkcrag Trading Post! Storm Shards, Potions, Poké Balls. Everything charged by lightning, prices set by the Accord."
   },
   {
    "cmd": "shop"
@@ -2200,7 +2200,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "The doors are locked. 'Out on storm watch. \u2014 Tobi'"
+       "text": "The doors are locked. 'Out on storm watch. — Tobi'"
       }
      ]
     }
@@ -2483,7 +2483,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Water! Potions! Pok\u00e9 Balls that don't melt! Desert prices, sorry."
+   "text": "Water! Potions! Poké Balls that don't melt! Desert prices, sorry."
   },
   {
    "cmd": "shop"
@@ -2518,7 +2518,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Ochrebasin Bazaar! Pok\u00e9 Balls, Potions, Dusk Lanterns, Fire Stones and more."
+   "text": "Ochrebasin Bazaar! Poké Balls, Potions, Dusk Lanterns, Fire Stones and more."
   },
   {
    "cmd": "shop"
@@ -3189,7 +3189,7 @@
   {
    "cmd": "say",
    "who": "mika",
-   "text": "I brought blankets for the Pok\u00e9mon. And soup. Juno says nobody fights on an empty stomach."
+   "text": "I brought blankets for the Pokémon. And soup. Juno says nobody fights on an empty stomach."
   }
  ],
  "w_odessa_talk": [
@@ -3265,7 +3265,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Frosthearth Provisions. Warm Potions, hot Pok\u00e9 Balls. Well, warm-ish."
+   "text": "Frosthearth Provisions. Warm Potions, hot Poké Balls. Well, warm-ish."
   },
   {
    "cmd": "shop"
@@ -3670,7 +3670,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Pilgrim supplies! Full Potions, Revives, the best Pok\u00e9 Balls on the islands."
+   "text": "Pilgrim supplies! Full Potions, Revives, the best Poké Balls on the islands."
   },
   {
    "cmd": "shop"
@@ -3691,7 +3691,7 @@
     {
      "cmd": "say",
      "who": "villager",
-     "text": "The crucible at the top has been humming for days. The clay cups rattle on the shelves. The Pok\u00e9mon won't come out."
+     "text": "The crucible at the top has been humming for days. The clay cups rattle on the shelves. The Pokémon won't come out."
     }
    ]
   }
@@ -3714,7 +3714,7 @@
   {
    "cmd": "say",
    "who": "kid",
-   "text": "Rook can punch through a boulder! Well, his Pok\u00e9mon can. Same thing!"
+   "text": "Rook can punch through a boulder! Well, his Pokémon can. Same thing!"
   }
  ],
  "cv_hiker_talk": [
@@ -4411,7 +4411,7 @@
       {
        "cmd": "say",
        "who": "professor",
-       "text": "Congratulations, Champion! The S.S. Tidal Ferry to the Hoenn Region is now boarding at the harbor \u2014 or open Pok\u00e9Nav in your Quests / Pok\u00e9 Gear anytime to sail to Slateport Harbor!"
+       "text": "Congratulations, Champion! The S.S. Tidal Ferry to the Hoenn Region is now boarding at the harbor — or open PokéNav in your Quests / Poké Gear anytime to sail to Slateport Harbor!"
       },
       {
        "cmd": "heal"
@@ -4558,7 +4558,7 @@
   {
    "cmd": "say",
    "who": "villager",
-   "text": "I help Pok\u00e9mon remember. Moves their families knew, before they grew up and forgot. A small fee, dear."
+   "text": "I help Pokémon remember. Moves their families knew, before they grew up and forgot. A small fee, dear."
   },
   {
    "cmd": "move_relearner"
@@ -4664,7 +4664,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Awakened by Team Talon's shattering of the Three Fossil Seals, SOLARYX \u2014 Sovereign of the Primordial Sky \u2014 descends to judge your Resonance!"
+   "text": "Awakened by Team Talon's shattering of the Three Fossil Seals, SOLARYX — Sovereign of the Primordial Sky — descends to judge your Resonance!"
   },
   {
    "cmd": "battle",
@@ -4700,7 +4700,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "SYLVERIS \u2014 Guardian of the Amber Epoch's bond between Pok\u00e9mon and Trainers \u2014 steps forward to test your heart!"
+   "text": "SYLVERIS — Guardian of the Amber Epoch's bond between Pokémon and Trainers — steps forward to test your heart!"
   },
   {
    "cmd": "battle",
@@ -4735,7 +4735,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The lab's Recovery Station hums warmly... Your Pok\u00e9mon are fully healed!"
+     "text": "The lab's Recovery Station hums warmly... Your Pokémon are fully healed!"
     },
     {
      "cmd": "heal"
@@ -4748,7 +4748,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Professor Elmwood's Recovery Station. Once you have a Pok\u00e9mon, you can heal your team here anytime!"
+     "text": "Professor Elmwood's Recovery Station. Once you have a Pokémon, you can heal your team here anytime!"
     }
    ]
   }
@@ -4757,7 +4757,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "You rest beside the warm trail campfire. Your Pok\u00e9mon are restored to full health!"
+   "text": "You rest beside the warm trail campfire. Your Pokémon are restored to full health!"
   },
   {
    "cmd": "heal"
@@ -4829,7 +4829,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Welcome to the Slateport Harbor Pok\u00e9 Mart! Stock up on Pok\u00e9 Balls, DNA Splicers, Medicine, and TMs!"
+   "text": "Welcome to the Slateport Harbor Poké Mart! Stock up on Poké Balls, DNA Splicers, Medicine, and TMs!"
   },
   {
    "cmd": "shop"
@@ -4849,7 +4849,7 @@
   {
    "cmd": "say",
    "who": "professor",
-   "text": "Fascinating! DNA Fusion works seamlessly between Kindle Isles dinosaurs and classic Hoenn Pok\u00e9mon. Want to open the Fusion Lab?"
+   "text": "Fascinating! DNA Fusion works seamlessly between Kindle Isles dinosaurs and classic Hoenn Pokémon. Want to open the Fusion Lab?"
   },
   {
    "cmd": "fusion_lab"
@@ -4881,7 +4881,7 @@
          {
           "cmd": "say",
           "who": "ezra",
-          "text": "Remarkable! Even across two regions, your bond with your Pok\u00e9mon shines brighter than any gemstone."
+          "text": "Remarkable! Even across two regions, your bond with your Pokémon shines brighter than any gemstone."
          },
          {
           "cmd": "save"
@@ -4920,7 +4920,7 @@
       {
        "cmd": "say",
        "who": "ezra",
-       "text": "Incredible! You have conquered both the Kindle Isles and Hoenn! Take these Infinite Splicers \u2014 fuse freely without limit across every region!"
+       "text": "Incredible! You have conquered both the Kindle Isles and Hoenn! Take these Infinite Splicers — fuse freely without limit across every region!"
       },
       {
        "cmd": "save"
@@ -4945,7 +4945,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Resin Grove's ancient amber roots pulse with emerald light! ELDER BOUGH \u2014 Primeval World-Tree Guardian \u2014 awakens to test your bond!"
+     "text": "Resin Grove's ancient amber roots pulse with emerald light! ELDER BOUGH — Primeval World-Tree Guardian — awakens to test your bond!"
     },
     {
      "cmd": "battle",
@@ -4989,7 +4989,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "A crystalline chime ripples through the Solflare Resonance Vault! ECHO \u2014 Phantom of the Resonance Vault \u2014 materializes from the soundwaves!"
+     "text": "A crystalline chime ripples through the Solflare Resonance Vault! ECHO — Phantom of the Resonance Vault — materializes from the soundwaves!"
     },
     {
      "cmd": "battle",
@@ -5033,7 +5033,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Golden eclipse shadows spiral across Sunbone Ruins's chamber! NYXAUREL \u2014 Weaver of the Golden Eclipse \u2014 descends from the twilight!"
+     "text": "Golden eclipse shadows spiral across Sunbone Ruins's chamber! NYXAUREL — Weaver of the Golden Eclipse — descends from the twilight!"
     },
     {
      "cmd": "battle",
@@ -5077,7 +5077,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Iridescent pearl currents swirl across Tideglass Bay's sunken altar! NACRELLE \u2014 Sunken Pearl Oracle \u2014 rises from the abyss!"
+     "text": "Iridescent pearl currents swirl across Tideglass Bay's sunken altar! NACRELLE — Sunken Pearl Oracle — rises from the abyss!"
     },
     {
      "cmd": "battle",
@@ -5121,7 +5121,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The frost-locked crater of Rimecrater Chasm cracks with starfire! METEORATH \u2014 Astral Comet of the Chasm \u2014 blazes to life!"
+     "text": "The frost-locked crater of Rimecrater Chasm cracks with starfire! METEORATH — Astral Comet of the Chasm — blazes to life!"
     },
     {
      "cmd": "battle",
@@ -5165,7 +5165,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Molten First-Age amber wells up from Caldera Maw's caldera! ORIGENIX \u2014 Progenitor of the First Amber \u2014 emerges from deep time!"
+     "text": "Molten First-Age amber wells up from Caldera Maw's caldera! ORIGENIX — Progenitor of the First Amber — emerges from deep time!"
     },
     {
      "cmd": "battle",
@@ -5209,7 +5209,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Sunlight pierces the clouds above Victory Road's summit! ZENITHAR \u2014 Celestial Crown of Victory Peak \u2014 descends in blinding radiance!"
+     "text": "Sunlight pierces the clouds above Victory Road's summit! ZENITHAR — Celestial Crown of Victory Peak — descends in blinding radiance!"
     },
     {
      "cmd": "battle",
@@ -5253,7 +5253,7 @@
     {
      "cmd": "say",
      "who": "hiker",
-     "text": "Thanks again for stepping up! Our Fernstead Ranch herd is calm again\u2014and word is Rowan's heading toward Cinderport looking for Team Talon!"
+     "text": "Thanks again for stepping up! Our Fernstead Ranch herd is calm again—and word is Rowan's heading toward Cinderport looking for Team Talon!"
     }
    ],
    "else": [
@@ -5264,12 +5264,12 @@
       {
        "cmd": "say",
        "who": "hiker",
-       "text": "Whoa\u2014you already beat Camper Ezra at Ambercrest Lookout Gym and drove off those suspicious hooded scouts near Fernstead Ranch!"
+       "text": "Whoa—you already beat Camper Ezra at Ambercrest Lookout Gym and drove off those suspicious hooded scouts near Fernstead Ranch!"
       },
       {
        "cmd": "say",
        "who": "hiker",
-       "text": "Our little Ambrix came straight home safe and sound! Here\u2014take our ranch supplies for the road to Cinderport City!"
+       "text": "Our little Ambrix came straight home safe and sound! Here—take our ranch supplies for the road to Cinderport City!"
       },
       {
        "cmd": "give",
@@ -5303,7 +5303,7 @@
       {
        "cmd": "say",
        "who": "hiker",
-       "text": "Hey, trainer! Strange grunts in dark coats spooked our ranch Pok\u00e9mon along Route 19!"
+       "text": "Hey, trainer! Strange grunts in dark coats spooked our ranch Pokémon along Route 19!"
       },
       {
        "cmd": "say",
@@ -5378,7 +5378,7 @@
       {
        "cmd": "say",
        "who": "villager",
-       "text": "Clear out the disturbance and earn Strataholm's Lantern Badge\u2014I'll reward you with genuine DNA Splicers!"
+       "text": "Clear out the disturbance and earn Strataholm's Lantern Badge—I'll reward you with genuine DNA Splicers!"
       }
      ]
     }
@@ -5393,7 +5393,7 @@
     {
      "cmd": "say",
      "who": "tailor",
-     "text": "Ah, a true master of Infinite Fusion! Keep experimenting with DNA Splicers\u2014even Legendaries can combine into unheard-of forms!"
+     "text": "Ah, a true master of Infinite Fusion! Keep experimenting with DNA Splicers—even Legendaries can combine into unheard-of forms!"
     }
    ],
    "else": [
@@ -5404,7 +5404,7 @@
       {
        "cmd": "say",
        "who": "tailor",
-       "text": "MAGNIFICENT! My eyes do not deceive me\u2014you have a genuine DNA-Fused Pok\u00e9mon right there in your roster!"
+       "text": "MAGNIFICENT! My eyes do not deceive me—you have a genuine DNA-Fused Pokémon right there in your roster!"
       },
       {
        "cmd": "say",
@@ -5443,7 +5443,7 @@
       {
        "cmd": "say",
        "who": "tailor",
-       "text": "Greetings, trainer! I am Solflare's Fusion Connoisseur! Open your Bag and use DNA Splicers to fuse any two Pok\u00e9mon together!"
+       "text": "Greetings, trainer! I am Solflare's Fusion Connoisseur! Open your Bag and use DNA Splicers to fuse any two Pokémon together!"
       },
       {
        "cmd": "say",
@@ -5453,6 +5453,1690 @@
      ]
     }
    ]
+  }
+ ],
+ "guide_ezra_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge1",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "Look at you — you conquered the Open-Air Trial and earned Ezra's Sprout Badge! The whole region's cheering for you!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "guide_ezra_gift",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Watch out for Ezra's Trail Scouts guarding the groves — after ringing each chime, you can hop straight back down the grass ledges! Ground and Fire moves shine against his Grass/Electric team."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Yo, Champ-in-the-making! Welcome to Ambercrest Lookout — Primova's ONLY Open-Air Meadow Gym!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Warden Ezra refuses to battle under a roof. To open the living hedge gate up to his hilltop ring, ring BOTH Meadow Signal Chimes tucked in the West and East flower groves!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Watch out for Ezra's Trail Scouts guarding the groves — after ringing each chime, you can hop straight back down the grass ledges! Ground and Fire moves shine against his Grass/Electric team."
+      },
+      {
+       "cmd": "give",
+       "item": "berry_tonic",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "guide_ezra_gift"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Take this Berry Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ezra_chime_w_use": [
+  {
+   "cmd": "if",
+   "flag": "ezra_chime_w",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The West Meadow Signal Chime hums warmly in the breeze."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "ezra_chime_w"
+    },
+    {
+     "cmd": "sound",
+     "id": "buy"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "DING-DONG! You rang the West Meadow Signal Chime! Its golden resonance echoes across the hilltop."
+    },
+    {
+     "cmd": "if",
+     "flag": "ezra_chime_e",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "ezra_gate_open"
+      },
+      {
+       "cmd": "refresh_gym",
+       "sfx": "evolve",
+       "toast": "The living hedge gate parted!"
+      },
+      {
+       "cmd": "say",
+       "who": "ezra",
+       "text": "Both chimes heard loud and clear! Come on up to the sunlit ring — let's see what you've got!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "refresh_gym",
+       "toast": "West Chime rung! (1/2)"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "One chime remains on the opposite side of the clearing!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ezra_chime_e_use": [
+  {
+   "cmd": "if",
+   "flag": "ezra_chime_e",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The East Meadow Signal Chime hums warmly in the breeze."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "ezra_chime_e"
+    },
+    {
+     "cmd": "sound",
+     "id": "buy"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "DING-DONG! You rang the East Meadow Signal Chime! Its golden resonance echoes across the hilltop."
+    },
+    {
+     "cmd": "if",
+     "flag": "ezra_chime_w",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "ezra_gate_open"
+      },
+      {
+       "cmd": "refresh_gym",
+       "sfx": "evolve",
+       "toast": "The living hedge gate parted!"
+      },
+      {
+       "cmd": "say",
+       "who": "ezra",
+       "text": "Both chimes heard loud and clear! Come on up to the sunlit ring — let's see what you've got!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "refresh_gym",
+       "toast": "East Chime rung! (1/2)"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "One chime remains on the opposite side of the clearing!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ezra_hedge_locked": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A thick living hedge seals the way to Warden Ezra's hilltop ring. Ring BOTH Meadow Signal Chimes in the West and East groves to part it!"
+  }
+ ],
+ "guide_bram_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge2",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "You quenched Bram's Crucible and walked out with the Forge Badge! Even the magma cooled down to applaud you!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "guide_bram_gift",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Start on the West Crucible walkway, cool your way across the Center Anvil to the East Furnace, then cross the Upper Foundry straight to Bram! Water and Ground types rule the forge."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Yo, Champ-in-the-making! Feel that heat? Welcome to Cinderport's Magma Crucible!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Warden Bram flooded the inner walkways with live lava! Turn all THREE Forge Coolant Valves on the outer rings — each valve quenches a molten channel into a solid obsidian bridge!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Start on the West Crucible walkway, cool your way across the Center Anvil to the East Furnace, then cross the Upper Foundry straight to Bram! Water and Ground types rule the forge."
+      },
+      {
+       "cmd": "give",
+       "item": "berry_tonic",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "guide_bram_gift"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Take this Berry Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bram_v1_use": [
+  {
+   "cmd": "if",
+   "flag": "bram_v1",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Forge Coolant Valve #1 is already wide open, hissing cool vapor over the hardened obsidian."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "bram_v1"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "shoot_jet",
+     "toast": "Lava cooled into Obsidian Bridge #1!"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "KSSSHHH!! Coolant surges through Valve #1! The molten trench between the West Crucible and the Center Anvil hardens into a walkable obsidian bridge!"
+    }
+   ]
+  }
+ ],
+ "bram_v2_use": [
+  {
+   "cmd": "if",
+   "flag": "bram_v2",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Forge Coolant Valve #2 is already wide open, hissing cool vapor over the hardened obsidian."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "bram_v2"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "shoot_jet",
+     "toast": "Lava cooled into Obsidian Bridge #2!"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "KSSSHHH!! Coolant surges through Valve #2! Steam billows as a second obsidian span freezes across the northern lava chasm to the Upper Foundry!"
+    }
+   ]
+  }
+ ],
+ "bram_v3_use": [
+  {
+   "cmd": "if",
+   "flag": "bram_v3",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Forge Coolant Valve #3 is already wide open, hissing cool vapor over the hardened obsidian."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "bram_v3"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "shoot_jet",
+     "toast": "Lava cooled into Obsidian Bridge #3!"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "KSSSHHH!! Coolant surges through Valve #3! With a thunderous crack, the Grand Crucible Bridge solidifies straight up to Warden Bram's ring!"
+    }
+   ]
+  }
+ ],
+ "guide_lys_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge3",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "The mist parted and the lanterns still glow gold for you! That Veil Badge looks right at home in your case."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "guide_lys_gift",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Light all THREE True Braziers to expand your light, banish the shadow veil, and shatter the Spectral Seal guarding Lys! Listen to the Mediums' clues — Dark and Ghost moves hit hard here."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Yo, Champ-in-the-making! Shhh — stay close to your lantern light inside Amberwisp Hall!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Warden Lys cloaks her bog boardwalk in spirit mist. Four Spirit Braziers stand in the dark: THREE hold honest Amber Flame, and ONE is a Trick Wisp!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Light all THREE True Braziers to expand your light, banish the shadow veil, and shatter the Spectral Seal guarding Lys! Listen to the Mediums' clues — Dark and Ghost moves hit hard here."
+      },
+      {
+       "cmd": "give",
+       "item": "berry_tonic",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "guide_lys_gift"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Take this Berry Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lys_b1_use": [
+  {
+   "cmd": "if",
+   "flag": "lys_b1",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Southwest Spirit Brazier burns with steady, golden amber fire."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "lys_b1"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "buff",
+     "toast": "Southwest Spirit Brazier lit!"
+    },
+    {
+     "cmd": "if",
+     "all_flags": [
+      "lys_b1",
+      "lys_b2",
+      "lys_b3"
+     ],
+     "then": [
+      {
+       "cmd": "refresh_gym",
+       "sfx": "evolve",
+       "toast": "The Spectral Seal shattered!"
+      },
+      {
+       "cmd": "say",
+       "who": "lys",
+       "text": "All three true flames answer your step... The mist lifts. Come face me at the shrine."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Warm golden amber erupts from the Southwest Brazier! Your lantern glow widens across the hall."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lys_b2_use": [
+  {
+   "cmd": "if",
+   "flag": "lys_b2",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The East Spirit Brazier burns with steady, golden amber fire."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "lys_b2"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "buff",
+     "toast": "East Spirit Brazier lit!"
+    },
+    {
+     "cmd": "if",
+     "all_flags": [
+      "lys_b1",
+      "lys_b2",
+      "lys_b3"
+     ],
+     "then": [
+      {
+       "cmd": "refresh_gym",
+       "sfx": "evolve",
+       "toast": "The Spectral Seal shattered!"
+      },
+      {
+       "cmd": "say",
+       "who": "lys",
+       "text": "All three true flames answer your step... The mist lifts. Come face me at the shrine."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Warm golden amber erupts from the East Brazier! Your lantern glow widens across the hall."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lys_b3_use": [
+  {
+   "cmd": "if",
+   "flag": "lys_b3",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Northwest Spirit Brazier burns with steady, golden amber fire."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "lys_b3"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "buff",
+     "toast": "Northwest Spirit Brazier lit!"
+    },
+    {
+     "cmd": "if",
+     "all_flags": [
+      "lys_b1",
+      "lys_b2",
+      "lys_b3"
+     ],
+     "then": [
+      {
+       "cmd": "refresh_gym",
+       "sfx": "evolve",
+       "toast": "The Spectral Seal shattered!"
+      },
+      {
+       "cmd": "say",
+       "who": "lys",
+       "text": "All three true flames answer your step... The mist lifts. Come face me at the shrine."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Warm golden amber erupts from the Northwest Brazier! Your lantern glow widens across the hall."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lys_trick_use": [
+  {
+   "cmd": "if",
+   "flag": "lys_trick_done",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Only violet soot remains where the Trick Wisp laughed."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "sound",
+     "id": "status"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "WHOOSH! Violet fire cackles out of the brazier — it's a Trick Wisp! A Hex Maniac leaps from the mist!"
+    },
+    {
+     "cmd": "start_trainer",
+     "id": "gym3_vexi"
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "lys_trick_done"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Ehehe! You beat my prank! Remember: the honest flames sit Southwest, East, and Northwest!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lys_seal_locked": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A violet Spectral Seal bars the shrine bridge. Light all THREE True Spirit Braziers in the hall to shatter it!"
+  }
+ ],
+ "guide_tobi_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge4",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "You cracked Tobi's warp grid and took home the Storm Badge! Talk about high-voltage!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "guide_tobi_gift",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Flip BOTH the Alpha Breaker (West Pod) and Beta Breaker (North Overlook via East Pod) to drop the double laser gates on Tobi's central runway! Ground types short-circuit his team."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Yo, Champ-in-the-making! Welcome to Solflare's Geyserwind Hall — highest voltage in Primova!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Warden Tobi runs a warp-pad circuit! Step onto the glowing Cyan & Amber Warp Pads in the lobby to zap over to the isolated turbine pods."
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Flip BOTH the Alpha Breaker (West Pod) and Beta Breaker (North Overlook via East Pod) to drop the double laser gates on Tobi's central runway! Ground types short-circuit his team."
+      },
+      {
+       "cmd": "give",
+       "item": "super_tonic",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "guide_tobi_gift"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Take this Super Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tobi_alpha_use": [
+  {
+   "cmd": "if",
+   "flag": "tobi_alpha",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Alpha Breaker is switched OFF — the Cyan Laser Gate is down."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "tobi_alpha"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "zap",
+     "toast": "Alpha Breaker tripped! Cyan Laser Gate OFF!"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "BZZZT-CLUNK! The Cyan Laser Barrier on the central runway powers down! Now warp to the East Pod to reach the Beta Breaker!"
+    }
+   ]
+  }
+ ],
+ "tobi_beta_use": [
+  {
+   "cmd": "if",
+   "flag": "tobi_beta",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Beta Breaker is switched OFF — the Amber Laser Gate is down."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "tobi_beta"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "evolve",
+     "toast": "Beta Breaker tripped! Amber Laser Gate OFF!"
+    },
+    {
+     "cmd": "say",
+     "who": "tobi",
+     "text": "Whoa, you shorted out both containment gates! Ride the pad back and sprint straight down my runway — let's battle!"
+    }
+   ]
+  }
+ ],
+ "tobi_laser_a_locked": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A crackling Cyan Laser Fence seals the runway! Take the West Warp Pad (A) and trip the Alpha Circuit Breaker."
+  }
+ ],
+ "tobi_laser_b_locked": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A roaring Amber Laser Fence seals Warden Tobi's platform! Warp via East Pod (B → C) to the North Overlook and trip the Beta Breaker."
+  }
+ ],
+ "guide_mika_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge5",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "Brains AND brawn! You aced Mika's Sunbone Excavation and claimed the Dune Badge!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "guide_mika_gift",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Answer a tablet's Primova lore riddle right and the gate opens on the spot — miss it and an Excavation Guard jumps out to test you in battle! Water, Ice, and Fighting moves do wonders here."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Yo, Champ-in-the-making! Watch your footing in Sunbone Citadel — Warden Mika runs a live fossil excavation!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Golden Sand-Conveyor Chutes sweep down the side trenches for quick returns. Up the center terraces stand THREE Ancient Fossil Riddle Tablets locking the stone gates!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Answer a tablet's Primova lore riddle right and the gate opens on the spot — miss it and an Excavation Guard jumps out to test you in battle! Water, Ice, and Fighting moves do wonders here."
+      },
+      {
+       "cmd": "give",
+       "item": "super_tonic",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "guide_mika_gift"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Take this Super Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mika_q1_use": [
+  {
+   "cmd": "if",
+   "flag": "mika_q1",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Fossil Riddle Tablet #1 glows emerald-gold. Its gate stands wide open."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "ANCIENT FOSSIL TABLET #1: \"Which types strike SUPER EFFECTIVE against BOTH Rock and Ground Pokémon?\""
+    },
+    {
+     "cmd": "choice",
+     "prompt": "Which types strike SUPER EFFECTIVE against BOTH Rock and Ground Pokémon?",
+     "options": [
+      "Water & Grass",
+      "Electric & Poison",
+      "Fire & Normal"
+     ],
+     "branches": [
+      [
+       {
+        "cmd": "flag",
+        "set": "mika_q1"
+       },
+       {
+        "cmd": "refresh_gym",
+        "sfx": "evolve",
+        "toast": "Correct! Fossil Gate #1 opened!"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "CHIME! The sandstone runes glow emerald! Fossil Gate #1 grinds open into the middle dig!"
+       }
+      ],
+      [
+       {
+        "cmd": "sound",
+        "id": "guard"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "BUZZ! Dust rains from the ceiling — Excavator Rusk leaps out! 'Back to field study, challenger!'"
+       },
+       {
+        "cmd": "start_trainer",
+        "id": "gym5_rusk"
+       },
+       {
+        "cmd": "if",
+        "flag": "last_battle_won",
+        "then": [
+         {
+          "cmd": "flag",
+          "set": "mika_q1"
+         },
+         {
+          "cmd": "refresh_gym",
+          "sfx": "evolve",
+          "toast": "Excavation Guard beaten! Gate #1 opened!"
+         },
+         {
+          "cmd": "say",
+          "who": "local",
+          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #1 open for you!"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "cmd": "sound",
+        "id": "guard"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "BUZZ! Dust rains from the ceiling — Excavator Rusk leaps out! 'Back to field study, challenger!'"
+       },
+       {
+        "cmd": "start_trainer",
+        "id": "gym5_rusk"
+       },
+       {
+        "cmd": "if",
+        "flag": "last_battle_won",
+        "then": [
+         {
+          "cmd": "flag",
+          "set": "mika_q1"
+         },
+         {
+          "cmd": "refresh_gym",
+          "sfx": "evolve",
+          "toast": "Excavation Guard beaten! Gate #1 opened!"
+         },
+         {
+          "cmd": "say",
+          "who": "local",
+          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #1 open for you!"
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "mika_q2_use": [
+  {
+   "cmd": "if",
+   "flag": "mika_q2",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Fossil Riddle Tablet #2 glows emerald-gold. Its gate stands wide open."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "ANCIENT FOSSIL TABLET #2: \"Which rare device lets Trainers combine two Pokémon into one Fusion?\""
+    },
+    {
+     "cmd": "choice",
+     "prompt": "Which rare device lets Trainers combine two Pokémon into one Fusion?",
+     "options": [
+      "Tether Charm",
+      "DNA Splicers",
+      "Skyreed Whistle"
+     ],
+     "branches": [
+      [
+       {
+        "cmd": "sound",
+        "id": "guard"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "BUZZ! Fossil Hunter Cleo slides down the trench! 'Never skip fusion class — battle me!'"
+       },
+       {
+        "cmd": "start_trainer",
+        "id": "gym5_cleo"
+       },
+       {
+        "cmd": "if",
+        "flag": "last_battle_won",
+        "then": [
+         {
+          "cmd": "flag",
+          "set": "mika_q2"
+         },
+         {
+          "cmd": "refresh_gym",
+          "sfx": "evolve",
+          "toast": "Excavation Guard beaten! Gate #2 opened!"
+         },
+         {
+          "cmd": "say",
+          "who": "local",
+          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #2 open for you!"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "cmd": "flag",
+        "set": "mika_q2"
+       },
+       {
+        "cmd": "refresh_gym",
+        "sfx": "evolve",
+        "toast": "Correct! Fossil Gate #2 opened!"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "CHIME! Twin amber spirals flash across the tablet! Fossil Gate #2 rolls open!"
+       }
+      ],
+      [
+       {
+        "cmd": "sound",
+        "id": "guard"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "BUZZ! Fossil Hunter Cleo slides down the trench! 'Never skip fusion class — battle me!'"
+       },
+       {
+        "cmd": "start_trainer",
+        "id": "gym5_cleo"
+       },
+       {
+        "cmd": "if",
+        "flag": "last_battle_won",
+        "then": [
+         {
+          "cmd": "flag",
+          "set": "mika_q2"
+         },
+         {
+          "cmd": "refresh_gym",
+          "sfx": "evolve",
+          "toast": "Excavation Guard beaten! Gate #2 opened!"
+         },
+         {
+          "cmd": "say",
+          "who": "local",
+          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #2 open for you!"
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "mika_q3_use": [
+  {
+   "cmd": "if",
+   "flag": "mika_q3",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Fossil Riddle Tablet #3 glows emerald-gold. Its gate stands wide open."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "ANCIENT FOSSIL TABLET #3: \"Which prehistoric weather buffs Rock, Ground, and Steel while chipping others?\""
+    },
+    {
+     "cmd": "choice",
+     "prompt": "Which prehistoric weather buffs Rock, Ground, and Steel while chipping others?",
+     "options": [
+      "Harsh Sunlight",
+      "Hailstorm",
+      "Sandstorm"
+     ],
+     "branches": [
+      [
+       {
+        "cmd": "sound",
+        "id": "guard"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "BUZZ! Ruin Delver Orin blocks the steps! 'You'll earn this overlook the hard way!'"
+       },
+       {
+        "cmd": "start_trainer",
+        "id": "gym5_orin"
+       },
+       {
+        "cmd": "if",
+        "flag": "last_battle_won",
+        "then": [
+         {
+          "cmd": "flag",
+          "set": "mika_q3"
+         },
+         {
+          "cmd": "refresh_gym",
+          "sfx": "evolve",
+          "toast": "Excavation Guard beaten! Gate #3 opened!"
+         },
+         {
+          "cmd": "say",
+          "who": "local",
+          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #3 open for you!"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "cmd": "sound",
+        "id": "guard"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "BUZZ! Ruin Delver Orin blocks the steps! 'You'll earn this overlook the hard way!'"
+       },
+       {
+        "cmd": "start_trainer",
+        "id": "gym5_orin"
+       },
+       {
+        "cmd": "if",
+        "flag": "last_battle_won",
+        "then": [
+         {
+          "cmd": "flag",
+          "set": "mika_q3"
+         },
+         {
+          "cmd": "refresh_gym",
+          "sfx": "evolve",
+          "toast": "Excavation Guard beaten! Gate #3 opened!"
+         },
+         {
+          "cmd": "say",
+          "who": "local",
+          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #3 open for you!"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "cmd": "flag",
+        "set": "mika_q3"
+       },
+       {
+        "cmd": "refresh_gym",
+        "sfx": "evolve",
+        "toast": "Correct! Fossil Gate #3 opened!"
+       },
+       {
+        "cmd": "say",
+        "who": "narrator",
+        "text": "CHIME! A golden chime echoes up to the terrace! The final Fossil Gate opens to Warden Mika!"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "mika_gate_locked": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "A heavy sandstone Fossil Gate bars the stairs. Inspect the glowing Fossil Riddle Tablet right beside it!"
+  }
+ ],
+ "guide_odessa_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge6",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "You climbed the Ancestral Wyrm's spine and won Odessa's Wyrm Badge! Pure legend!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "guide_odessa_gift",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Defeat the Dragon Tamer guarding each tier (careful: Tier 3 is a 2v2 Double Battle!), then ignite the Skull Pedestal to summon a golden Rib-Bridge! Ice, Fairy, and Dragon moves cut deepest."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Yo, Champ-in-the-making! Welcome to Wyrmspine's Hall of First Bones — Warden Odessa's domain!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Odessa despises trick mazes. Here, you ascend the colossal Ancestral Wyrm's spine by earning THREE Dragon Skull Pedestals — Fang, Wing, and Heart!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Defeat the Dragon Tamer guarding each tier (careful: Tier 3 is a 2v2 Double Battle!), then ignite the Skull Pedestal to summon a golden Rib-Bridge! Ice, Fairy, and Dragon moves cut deepest."
+      },
+      {
+       "cmd": "give",
+       "item": "super_tonic",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "guide_odessa_gift"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Take this Super Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "odessa_p1_use": [
+  {
+   "cmd": "if",
+   "flag": "odessa_p1",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Fang Trial Dragon Pedestal blazes with golden amber fire."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "defeated": "gym6_kael",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "odessa_p1"
+      },
+      {
+       "cmd": "refresh_gym",
+       "sfx": "evolve",
+       "toast": "Fang Trial Rib-Bridge summoned!"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "ROAR!! Golden dragonfire streams from the Fang Trial Pedestal! A shimmering golden Rib-Bridge locks into place across the lower chasm!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Fang Trial Dragon Pedestal refuses to ignite until you defeat this tier's Dragon Tamer!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "odessa_p2_use": [
+  {
+   "cmd": "if",
+   "flag": "odessa_p2",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Wing Trial Dragon Pedestal blazes with golden amber fire."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "defeated": "gym6_lyra",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "odessa_p2"
+      },
+      {
+       "cmd": "refresh_gym",
+       "sfx": "evolve",
+       "toast": "Wing Trial Rib-Bridge summoned!"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "ROAR!! Golden dragonfire streams from the Wing Trial Pedestal! The middle fossil ribs flare bright gold, forming a soaring span to the Spine's Heart!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Wing Trial Dragon Pedestal refuses to ignite until you defeat this tier's Dragon Tamer!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "odessa_p3_use": [
+  {
+   "cmd": "if",
+   "flag": "odessa_p3",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Heart Trial Dragon Pedestal blazes with golden amber fire."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "defeated": "gym6_duo",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "odessa_p3"
+      },
+      {
+       "cmd": "refresh_gym",
+       "sfx": "evolve",
+       "toast": "Heart Trial Rib-Bridge summoned!"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "ROAR!! Golden dragonfire streams from the Heart Trial Pedestal! The Ancestral Wyrm's crown ignites! The final Apex Rib-Bridge forms straight to Warden Odessa!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Heart Trial Dragon Pedestal refuses to ignite until you defeat this tier's Dragon Tamer!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "guide_juno_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge7",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "Graceful on the ice and unstoppable in battle! Seven badges — only Rook stands between you and the League!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "guide_juno_gift",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Glide west to trigger Tide-Lock #1 (freezing the east lagoon bridge), then glide across the upper rink to hit Tide-Lock #2 and freeze the causeway up to Juno! Electric and Grass excel here."
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Yo, Champ-in-the-making! Step lightly inside Coralspire's Kelpstone Sanctum!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Warden Juno froze the entire lagoon floor into slick black ice! Once you step onto ice, you'll glide until you bump into an ice crystal pillar or land on a timber boardwalk!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Glide west to trigger Tide-Lock #1 (freezing the east lagoon bridge), then glide across the upper rink to hit Tide-Lock #2 and freeze the causeway up to Juno! Electric and Grass excel here."
+      },
+      {
+       "cmd": "give",
+       "item": "max_tonic",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "guide_juno_gift"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Take this Max Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "juno_t1_use": [
+  {
+   "cmd": "if",
+   "flag": "juno_t1",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Coral Tide-Lock #1 shimmers with frost. The East Lagoon Bridge is frozen solid."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "juno_t1"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "evolve",
+     "toast": "Tide-Lock #1! East Lagoon Bridge frozen!"
+    },
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "CRACK-SHIMMER!! A wave of sea-frost sweeps east, freezing a boardwalk path across the central channel!"
+    }
+   ]
+  }
+ ],
+ "juno_t2_use": [
+  {
+   "cmd": "if",
+   "flag": "juno_t2",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Coral Tide-Lock #2 radiates glacial calm. The causeway to Warden Juno is open."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "flag",
+     "set": "juno_t2"
+    },
+    {
+     "cmd": "refresh_gym",
+     "sfx": "evolve",
+     "toast": "Tide-Lock #2! Juno's Sanctum Causeway frozen!"
+    },
+    {
+     "cmd": "say",
+     "who": "juno",
+     "text": "Well skated, challenger. The tide has frozen still for our match — step forward!"
+    }
+   ]
+  }
+ ],
+ "guide_rook_talk": [
+  {
+   "cmd": "if",
+   "flag": "badge8",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "local",
+     "text": "EIGHT PRIMOVA BADGES!! You shattered Rook's Iron Crucible — the Elite Four and Champion Aurora await!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "flag": "guide_rook_gift",
+     "then": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Rook's Ace Guardians don't hold back — one even wields a powerhouse team! Drop down the side return ledges anytime if you want to heal at Wallstone Village between wings. Fighting, Ground, and Fire hit hardest!"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Yo, Champ-in-the-making! This is it — the 8th and FINAL Primova Gym: Warden Rook's Iron Crucible!"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "The Tri-Seal Vault Gate ahead only opens when ALL THREE Iron Trial Seals are activated: Force (West Wing), Resolve (Center Pit), and Mind (East Wing)."
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Rook's Ace Guardians don't hold back — one even wields a powerhouse team! Drop down the side return ledges anytime if you want to heal at Wallstone Village between wings. Fighting, Ground, and Fire hit hardest!"
+      },
+      {
+       "cmd": "give",
+       "item": "max_tonic",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "guide_rook_gift"
+      },
+      {
+       "cmd": "say",
+       "who": "local",
+       "text": "Take this Max Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rook_s1_use": [
+  {
+   "cmd": "if",
+   "flag": "rook_s1",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Iron Seal of Force burns crimson-gold."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "defeated": "gym8_vance",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "rook_s1"
+      },
+      {
+       "cmd": "if",
+       "all_flags": [
+        "rook_s1",
+        "rook_s2",
+        "rook_s3"
+       ],
+       "then": [
+        {
+         "cmd": "refresh_gym",
+         "sfx": "guard_break",
+         "toast": "ALL 3 SEALS LIT! VAULT GATE SHATTERED!"
+        },
+        {
+         "cmd": "say",
+         "who": "rook",
+         "text": "Force, Resolve, and Mind — all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "refresh_gym",
+         "sfx": "buy",
+         "toast": "Iron Seal of Force activated!"
+        },
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "CLANG!! The Iron Seal of Force locks into place! Activate all three seals to shatter Rook's Vault Gate."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Iron Seal of Force is locked! Defeat this wing's Ace Guardian first."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rook_s2_use": [
+  {
+   "cmd": "if",
+   "flag": "rook_s2",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Iron Seal of Resolve burns crimson-gold."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "defeated": "gym8_nadia",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "rook_s2"
+      },
+      {
+       "cmd": "if",
+       "all_flags": [
+        "rook_s1",
+        "rook_s2",
+        "rook_s3"
+       ],
+       "then": [
+        {
+         "cmd": "refresh_gym",
+         "sfx": "guard_break",
+         "toast": "ALL 3 SEALS LIT! VAULT GATE SHATTERED!"
+        },
+        {
+         "cmd": "say",
+         "who": "rook",
+         "text": "Force, Resolve, and Mind — all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "refresh_gym",
+         "sfx": "buy",
+         "toast": "Iron Seal of Resolve activated!"
+        },
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "CLANG!! The Iron Seal of Resolve locks into place! Activate all three seals to shatter Rook's Vault Gate."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Iron Seal of Resolve is locked! Defeat this wing's Ace Guardian first."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rook_s3_use": [
+  {
+   "cmd": "if",
+   "flag": "rook_s3",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The Iron Seal of Mind burns crimson-gold."
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "defeated": "gym8_corin",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "rook_s3"
+      },
+      {
+       "cmd": "if",
+       "all_flags": [
+        "rook_s1",
+        "rook_s2",
+        "rook_s3"
+       ],
+       "then": [
+        {
+         "cmd": "refresh_gym",
+         "sfx": "guard_break",
+         "toast": "ALL 3 SEALS LIT! VAULT GATE SHATTERED!"
+        },
+        {
+         "cmd": "say",
+         "who": "rook",
+         "text": "Force, Resolve, and Mind — all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
+        }
+       ],
+       "else": [
+        {
+         "cmd": "refresh_gym",
+         "sfx": "buy",
+         "toast": "Iron Seal of Mind activated!"
+        },
+        {
+         "cmd": "say",
+         "who": "narrator",
+         "text": "CLANG!! The Iron Seal of Mind locks into place! Activate all three seals to shatter Rook's Vault Gate."
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "The Iron Seal of Mind is locked! Defeat this wing's Ace Guardian first."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rook_gate_locked": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Warden Rook's Tri-Seal Iron Vault Gate! Activate all THREE Trial Seals (Force, Resolve, Mind) across the three wings to shatter it."
   }
  ]
 }

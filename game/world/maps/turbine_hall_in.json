@@ -1,6 +1,6 @@
 {
  "id": "turbine_hall_in",
- "name": "Solflare Gym \u00b7 Geyserwind Hall",
+ "name": "Solflare Gym · Geyserwind Hall",
  "w": 16,
  "h": 18,
  "objects": [
@@ -25,7 +25,7 @@
   {
    "sprite": "storm_obelisk",
    "at": [
-    2,
+    1,
     15
    ],
    "w": 1,
@@ -34,11 +34,65 @@
   {
    "sprite": "storm_obelisk",
    "at": [
-    13,
+    14,
     15
    ],
    "w": 1,
    "h": 1
+  },
+  {
+   "sprite": "gym_breaker",
+   "at": [
+    3,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "tobi_alpha",
+   "interact": {
+    "script": "tobi_alpha_use"
+   }
+  },
+  {
+   "sprite": "gym_breaker",
+   "at": [
+    10,
+    4
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "tobi_beta",
+   "interact": {
+    "script": "tobi_beta_use"
+   }
+  },
+  {
+   "sprite": "gym_barrier_laser",
+   "at": [
+    7,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "color": "#38e8ff",
+   "hide_flag": "tobi_alpha",
+   "interact": {
+    "script": "tobi_laser_a_locked"
+   }
+  },
+  {
+   "sprite": "gym_barrier_laser",
+   "at": [
+    7,
+    6
+   ],
+   "w": 2,
+   "h": 1,
+   "color": "#ffae28",
+   "hide_flag": "tobi_beta",
+   "interact": {
+    "script": "tobi_laser_b_locked"
+   }
   }
  ],
  "warps": [
@@ -77,56 +131,90 @@
    ],
    "facing": "down",
    "script": "tobi_talk"
+  },
+  {
+   "id": "guide_tobi",
+   "sprite": "npc_sunny",
+   "at": [
+    5,
+    16
+   ],
+   "facing": "right",
+   "script": "guide_tobi_talk"
   }
  ],
  "trainers": [
   {
-   "id": "tg_guitar",
-   "name": "Rocker Jett",
-   "sprite": "npc_blaze",
+   "id": "gym4_volt",
+   "name": "Engineer Volt",
+   "sprite": "youngster",
    "at": [
     4,
-    11
+    9
    ],
-   "facing": "right",
-   "sight": 4,
+   "facing": "left",
+   "sight": 3,
    "team": [
     [
-     "voltmouse",
+     "zapcoil",
+     23
+    ],
+    [
+     "voltrix",
+     24
+    ]
+   ],
+   "intro": "gym4_volt_intro",
+   "defeat": "gym4_volt_defeat",
+   "money": 720
+  },
+  {
+   "id": "gym4_spark",
+   "name": "Technician Spark",
+   "sprite": "lass",
+   "at": [
+    11,
+    9
+   ],
+   "facing": "right",
+   "sight": 3,
+   "team": [
+    [
+     "stormhawk",
      24
     ],
     [
      "zapcoil",
-     25
-    ]
-   ],
-   "intro": "tg_guitar_intro",
-   "defeat": "tg_guitar_defeat",
-   "money": 750
-  },
-  {
-   "id": "tg_ranger",
-   "name": "Storm Ranger Ivo",
-   "sprite": "npc_camper",
-   "at": [
-    11,
-    7
-   ],
-   "facing": "left",
-   "sight": 4,
-   "team": [
-    [
-     "stormhawk",
-     25
-    ],
-    [
-     "shellguard",
      24
     ]
    ],
-   "intro": "tg_ranger_intro",
-   "defeat": "tg_ranger_defeat",
-   "money": 780
+   "intro": "gym4_spark_intro",
+   "defeat": "gym4_spark_defeat",
+   "money": 760
+  },
+  {
+   "id": "gym4_kai",
+   "name": "Storm Ace Kai",
+   "sprite": "npc_sunny",
+   "at": [
+    11,
+    5
+   ],
+   "facing": "right",
+   "sight": 3,
+   "team": [
+    [
+     "tidecaller",
+     24
+    ],
+    [
+     "thunderox",
+     25
+    ]
+   ],
+   "intro": "gym4_kai_intro",
+   "defeat": "gym4_kai_defeat",
+   "money": 820
   }
  ],
  "triggers": [],
@@ -143,20 +231,101 @@
   "NNNNNNNNNNNNNNNN",
   "NNNNNNNNNNNNNNNN",
   "NMMMMMMrrMMMMMMN",
+  "NMMMMMMrrMNNNNNN",
+  "NMMNNNNrrNMMMMMN",
+  "NMMNNNNrrNMMMMMN",
+  "NMMNNNNrrNMMMMMN",
+  "NNNNNNNrrNNNNNNN",
+  "NMrrrrNrrNrrrrMN",
+  "NMrrrrNrrNrrrrMN",
+  "NMrrrrNrrNrrrrMN",
+  "NMrrrrNrrNrrrrMN",
+  "NNNNNNNrrNNNNNNN",
+  "NNNNNNNrrNNNNNNN",
   "NMMMMMMrrMMMMMMN",
-  "NMMNNNNrrNNNNMMN",
-  "NMMrrMMrrMMrrMMN",
-  "NMMrrNNNNNNrrMMN",
-  "NMMrrrrrrrrrrMMN",
-  "NNNNNNNNNNNrrMMN",
-  "NMMrrrrrrrrrrMMN",
-  "NMMrrNNNNNNNNNNN",
-  "NMMrrrrrrrrrrMMN",
-  "NMMrrNNNNNNrrMMN",
-  "NMMrrMMMMMMrrMMN",
-  "NMMNNNNMMNNNNMMN",
   "NMMMMMMrrMMMMMMN",
   "NMMMMMMrrMMMMMMN",
   "NNNNNNNmmNNNNNNN"
- ]
+ ],
+ "gym_warps": [
+  {
+   "at": [
+    3,
+    15
+   ],
+   "to": [
+    3,
+    10
+   ],
+   "color": "#38e8ff",
+   "label": "A",
+   "facing": "up"
+  },
+  {
+   "at": [
+    2,
+    11
+   ],
+   "to": [
+    4,
+    15
+   ],
+   "color": "#38e8ff",
+   "label": "A",
+   "facing": "down"
+  },
+  {
+   "at": [
+    12,
+    15
+   ],
+   "to": [
+    12,
+    10
+   ],
+   "color": "#ffae28",
+   "label": "B",
+   "facing": "up"
+  },
+  {
+   "at": [
+    13,
+    11
+   ],
+   "to": [
+    11,
+    15
+   ],
+   "color": "#ffae28",
+   "label": "B",
+   "facing": "down"
+  },
+  {
+   "at": [
+    12,
+    8
+   ],
+   "to": [
+    12,
+    6
+   ],
+   "color": "#c864ff",
+   "label": "C",
+   "facing": "up"
+  },
+  {
+   "at": [
+    13,
+    6
+   ],
+   "to": [
+    9,
+    14
+   ],
+   "color": "#5ef08e",
+   "label": "X",
+   "facing": "left"
+  }
+ ],
+ "flag_tiles": []
 }

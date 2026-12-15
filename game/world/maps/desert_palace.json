@@ -1,6 +1,6 @@
 {
  "id": "desert_palace",
- "name": "Quarrymaw Gym \u00b7 Sunbone Citadel",
+ "name": "Quarrymaw Gym · Sunbone Citadel",
  "w": 24,
  "h": 22,
  "objects": [
@@ -27,6 +27,84 @@
    "h": 1,
    "interact": {
     "text": "A carving: the first trainers stand in a ring around a golden giant. Three beasts lie at their feet, asleep."
+   }
+  },
+  {
+   "sprite": "gym_tablet",
+   "at": [
+    10,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "mika_q1",
+   "interact": {
+    "script": "mika_q1_use"
+   }
+  },
+  {
+   "sprite": "gym_tablet",
+   "at": [
+    13,
+    12
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "mika_q2",
+   "interact": {
+    "script": "mika_q2_use"
+   }
+  },
+  {
+   "sprite": "gym_tablet",
+   "at": [
+    10,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "mika_q3",
+   "interact": {
+    "script": "mika_q3_use"
+   }
+  },
+  {
+   "sprite": "gym_barrier_gate",
+   "at": [
+    11,
+    16
+   ],
+   "w": 2,
+   "h": 1,
+   "hide_flag": "mika_q1",
+   "interact": {
+    "script": "mika_gate_locked"
+   }
+  },
+  {
+   "sprite": "gym_barrier_gate",
+   "at": [
+    11,
+    11
+   ],
+   "w": 2,
+   "h": 1,
+   "hide_flag": "mika_q2",
+   "interact": {
+    "script": "mika_gate_locked"
+   }
+  },
+  {
+   "sprite": "gym_barrier_gate",
+   "at": [
+    11,
+    6
+   ],
+   "w": 2,
+   "h": 1,
+   "hide_flag": "mika_q3",
+   "interact": {
+    "script": "mika_gate_locked"
    }
   }
  ],
@@ -91,60 +169,90 @@
    "facing": "down",
    "hidden": true,
    "script": "idle_rowan"
+  },
+  {
+   "id": "guide_mika",
+   "sprite": "npc_camper",
+   "at": [
+    9,
+    20
+   ],
+   "facing": "right",
+   "script": "guide_mika_talk"
   }
  ],
  "trainers": [
   {
-   "id": "dp_breeder",
-   "name": "Breeder Tamsin",
+   "id": "gym5_rusk",
+   "name": "Excavator Rusk",
+   "sprite": "npc_camper",
+   "at": [
+    14,
+    17
+   ],
+   "facing": "down",
+   "sight": 0,
+   "team": [
+    [
+     "gravelgolem",
+     29
+    ],
+    [
+     "rockram",
+     30
+    ]
+   ],
+   "intro": "gym5_rusk_intro",
+   "defeat": "gym5_rusk_defeat",
+   "money": 900
+  },
+  {
+   "id": "gym5_cleo",
+   "name": "Fossil Hunter Cleo",
    "sprite": "lass",
    "at": [
-    5,
-    10
+    9,
+    12
    ],
-   "facing": "right",
-   "sight": 4,
+   "facing": "down",
+   "sight": 0,
+   "team": [
+    [
+     "verdalune",
+     30
+    ],
+    [
+     "gravelgolem",
+     31
+    ]
+   ],
+   "intro": "gym5_cleo_intro",
+   "defeat": "gym5_cleo_defeat",
+   "money": 940
+  },
+  {
+   "id": "gym5_orin",
+   "name": "Ruin Delver Orin",
+   "sprite": "npc_blaze",
+   "at": [
+    14,
+    7
+   ],
+   "facing": "down",
+   "sight": 0,
    "team": [
     [
      "drakeling",
      31
     ],
     [
-     "rockram",
-     31
+     "elderoak",
+     32
     ]
    ],
-   "intro": "dp_breeder_intro",
-   "defeat": "dp_breeder_defeat",
+   "intro": "gym5_orin_intro",
+   "defeat": "gym5_orin_defeat",
    "money": 980
-  },
-  {
-   "id": "dp_guide",
-   "name": "Tour Guide Oren",
-   "sprite": "npc_camper",
-   "at": [
-    15,
-    14
-   ],
-   "facing": "left",
-   "sight": 4,
-   "team": [
-    [
-     "gravelgolem",
-     32
-    ],
-    [
-     "ambersting",
-     32
-    ],
-    [
-     "terrix",
-     32
-    ]
-   ],
-   "intro": "dp_guide_intro",
-   "defeat": "dp_guide_defeat",
-   "money": 1000
   }
  ],
  "triggers": [],
@@ -160,25 +268,147 @@
  "tiles": [
   "RRRRRRRRRRRRRRRRRRRRRRRR",
   "RRRRRRRRRRRRRRRRRRRRRRRR",
-  "RssssssssssppssssssssssR",
-  "RssssssssssppssssssssssR",
-  "RssZZZZZZssppZZssZZZZssR",
-  "RssZssssZssppZZssZssZssR",
-  "RssZssssZssppZZssZssZssR",
-  "RssZssssZZZZZZZssZssZssR",
-  "RssZsssssssssssssZssZssR",
-  "RssZZZZZZZZZZZsssZssZssR",
-  "RssssssssssssZssssssZssR",
-  "RssZZZZZsssssZZZZZZZZssR",
-  "RssZsssZsssssssssssssssR",
-  "RssZsssZZZZZZZZZZZsssssR",
-  "RssZsssssssssssssZsssssR",
-  "RssZZZZZZZZZsssssZsssssR",
-  "RxxxsssssssZsssssZZZZssR",
-  "RxxxsssssssZsssssssssssR",
-  "RxxxsssssssZZZZZZssssssR",
-  "RxxxssssssssssppsssssssR",
-  "RsssssssssssssppsssssssR",
+  "RssssssssssppppssssssssR",
+  "RssssssssssppppssssssssR",
+  "RssssssssssppppssssssssR",
+  "RssssssssssppppssssssssR",
+  "RZZZZZZZZZZppZZZZZZsZZZR",
+  "RssspppppppppppppppssssR",
+  "RssspppppppppppppppssssR",
+  "RssspppZZZZppZZZZppssssR",
+  "RssspppppppppppppppssssR",
+  "RZZZZZZZZZZppZZZZZZsZZZR",
+  "RssspppppppppppppppssssR",
+  "RssspppppppppppppppssssR",
+  "RssspppZZZZppZZZZppssssR",
+  "RssspppppppppppppppssssR",
+  "RZZZZZZZZZZppZZZZZZsZZZR",
+  "RxxxsssssssppppssssssssR",
+  "RxxxsssssssppppssssssssR",
+  "RxxxsssssssppppssssssssR",
+  "RssssssssssppppssssssssR",
   "RRRRRRRRRRRppRRRRRRRRRRR"
- ]
+ ],
+ "push_tiles": [
+  {
+   "at": [
+    19,
+    6
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    7
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    8
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    9
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    10
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    11
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    12
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    13
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    14
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    15
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    16
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    17
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    19,
+    18
+   ],
+   "dir": "down"
+  },
+  {
+   "at": [
+    6,
+    13
+   ],
+   "dir": "right"
+  },
+  {
+   "at": [
+    7,
+    13
+   ],
+   "dir": "right"
+  },
+  {
+   "at": [
+    16,
+    8
+   ],
+   "dir": "left"
+  },
+  {
+   "at": [
+    15,
+    8
+   ],
+   "dir": "left"
+  }
+ ],
+ "flag_tiles": []
 }

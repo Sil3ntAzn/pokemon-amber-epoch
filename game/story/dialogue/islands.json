@@ -102,7 +102,7 @@
  "r2_grunt_intro": [
   {
    "s": "talon_grunt",
-   "t": "Team Talon wants your Pok\u00e9mon! ...Wait, wrong speech. Team Talon wants you to turn around!"
+   "t": "Team Talon wants your Pokémon! ...Wait, wrong speech. Team Talon wants you to turn around!"
   }
  ],
  "r2_grunt_defeat": [
@@ -158,7 +158,7 @@
   },
   {
    "s": "villager",
-   "t": "She said it wakes when people forget how to sing to their Pok\u00e9mon. I thought it was a bedtime story."
+   "t": "She said it wakes when people forget how to sing to their Pokémon. I thought it was a bedtime story."
   }
  ],
  "c_elder_after": [
@@ -176,7 +176,7 @@
  "bram_note": [
   {
    "s": "narrator",
-   "t": "A note is nailed to the door: 'Gone up the Basalt Ledge to look at that rig. Want a match? Beat the trainers on the road first. \u2014 Bram'"
+   "t": "A note is nailed to the door: 'Gone up the Basalt Ledge to look at that rig. Want a match? Beat the trainers on the road first. — Bram'"
   }
  ],
  "eg_ash_intro": [
@@ -206,7 +206,7 @@
  "bram_tm_gift": [
   {
    "s": "bram",
-   "t": "And take this Ember Core. Fire Pok\u00e9mon change when they hold one. Now get down to Ambervein Drift. I'll meet you at the bottom."
+   "t": "And take this Ember Core. Fire Pokémon change when they hold one. Now get down to Ambervein Drift. I'll meet you at the bottom."
   }
  ],
  "bram_lost": [
@@ -294,7 +294,7 @@
  "t6_miner_b_intro": [
   {
    "s": "t6_miner_b",
-   "t": "Bram's Pok\u00e9mon are stuck down there. I'm not letting just anyone through!"
+   "t": "Bram's Pokémon are stuck down there. I'm not letting just anyone through!"
   }
  ],
  "t6_miner_b_defeat": [
@@ -324,7 +324,7 @@
  "c1_next": [
   {
    "s": "bram",
-   "t": "My Pok\u00e9mon are out. Every one of them. I owe you, kid. Cinderport City owes you."
+   "t": "My Pokémon are out. Every one of them. I owe you, kid. Cinderport City owes you."
   },
   {
    "s": "professor",
@@ -406,7 +406,7 @@
  "r4_ranger": [
   {
    "s": "ranger",
-   "t": "Ghost Pok\u00e9mon come out after dark here. If you want a Wisplet, the reed beds at night are your best bet."
+   "t": "Ghost Pokémon come out after dark here. If you want a Wisplet, the reed beds at night are your best bet."
   }
  ],
  "mire_house_a": [
@@ -422,7 +422,7 @@
  "mire_house_b": [
   {
    "s": "villager",
-   "t": "A Gilded Accord man came round collecting 'stray ghost Pok\u00e9mon' in crates. Said it was for their safety. Crates don't look safe to me."
+   "t": "A Gilded Accord man came round collecting 'stray ghost Pokémon' in crates. Said it was for their safety. Crates don't look safe to me."
   }
  ],
  "mire_house_b_after": [
@@ -456,13 +456,13 @@
  "m_kid": [
   {
    "s": "kid",
-   "t": "Lys can see in the fog! Well, she says she can HEAR in the fog. Her Pok\u00e9mon are impossible to hit!"
+   "t": "Lys can see in the fog! Well, she says she can HEAR in the fog. Her Pokémon are impossible to hit!"
   }
  ],
  "lg_medium_intro": [
   {
    "s": "lg_medium",
-   "t": "Lys taught us to fight by listening. Can you hear my Pok\u00e9mon coming?"
+   "t": "Lys taught us to fight by listening. Can you hear my Pokémon coming?"
   }
  ],
  "lg_medium_defeat": [
@@ -474,7 +474,7 @@
  "lg_lamplighter_intro": [
   {
    "s": "lg_lamplighter",
-   "t": "Every lamp in this hall is lit by hand. My Pok\u00e9mon are just as patient. Mostly."
+   "t": "Every lamp in this hall is lit by hand. My Pokémon are just as patient. Mostly."
   }
  ],
  "lg_lamplighter_defeat": [
@@ -486,7 +486,7 @@
  "lys_gift": [
   {
    "s": "lys",
-   "t": "Take this Dusk Lantern too. Ghost Pok\u00e9mon change when they hold one up to the dark."
+   "t": "Take this Dusk Lantern too. Ghost Pokémon change when they hold one up to the dark."
   }
  ],
  "lys_lost": [
@@ -498,7 +498,7 @@
  "lys_after_rowan": [
   {
    "s": "lys",
-   "t": "That boy's Pok\u00e9mon was frightened of him. ...Something is very wrong out there. Listen. Do you hear shouting by the boardwalk?"
+   "t": "That boy's Pokémon was frightened of him. ...Something is very wrong out there. Listen. Do you hear shouting by the boardwalk?"
   }
  ],
  "lys_after": [
@@ -588,7 +588,7 @@
  "r6_engineer_intro": [
   {
    "s": "r6_engineer",
-   "t": "Lightning harvesting is perfectly safe! Our forced... I mean, FOCUSED Pok\u00e9mon say so!"
+   "t": "Lightning harvesting is perfectly safe! Our forced... I mean, FOCUSED Pokémon say so!"
   }
  ],
  "r6_engineer_defeat": [
@@ -718,13 +718,13 @@
  "tg_ranger_defeat": [
   {
    "s": "tg_ranger",
-   "t": "Quick hands, quick Pok\u00e9mon. Go on."
+   "t": "Quick hands, quick Pokémon. Go on."
   }
  ],
  "tobi_gift": [
   {
    "s": "tobi",
-   "t": "And a Storm Shard. Some Electric Pok\u00e9mon change when they touch one."
+   "t": "And a Storm Shard. Some Electric Pokémon change when they touch one."
   },
   {
    "s": "tobi",
@@ -788,7 +788,7 @@
  "dune_ferry_go": [
   {
    "s": "ferry",
-   "t": "Wyrmspine Citadel? The dragon island? ...Fine. Keep your Pok\u00e9mon inside the boat. Dragons like shiny things."
+   "t": "Wyrmspine Citadel? The dragon island? ...Fine. Keep your Pokémon inside the boat. Dragons like shiny things."
   },
   {
    "s": "narrator",
@@ -882,7 +882,7 @@
  "s_elder": [
   {
    "s": "villager",
-   "t": "Mika raised half the Pok\u00e9mon in this town. If a hatchling's sick, she carries it all night. She fights the same way: gently, and forever."
+   "t": "Mika raised half the Pokémon in this town. If a hatchling's sick, she carries it all night. She fights the same way: gently, and forever."
   }
  ],
  "dp_breeder_intro": [
@@ -922,7 +922,7 @@
  "mika_gift": [
   {
    "s": "mika",
-   "t": "Take a Verdant Seed too. Some Pok\u00e9mon bloom when they hold one."
+   "t": "Take a Verdant Seed too. Some Pokémon bloom when they hold one."
   },
   {
    "s": "mika",
@@ -974,7 +974,7 @@
  "th_scientist_defeat": [
   {
    "s": "th_scientist",
-   "t": "...My Pok\u00e9mon flinched when I raised my hand. It never used to do that."
+   "t": "...My Pokémon flinched when I raised my hand. It never used to do that."
   }
  ],
  "c4_fm_retry": [
@@ -1010,7 +1010,7 @@
   },
   {
    "s": "rowan",
-   "t": "Wyrmspine Citadel. Mum used to say the dragons there won't let anyone with a forced Pok\u00e9mon land."
+   "t": "Wyrmspine Citadel. Mum used to say the dragons there won't let anyone with a forced Pokémon land."
   },
   {
    "s": "rowan",
@@ -1048,7 +1048,7 @@
   },
   {
    "s": "odessa",
-   "t": "You're Solenne's boy. ...The dragons won't trust anyone whose Pok\u00e9mon wears an Accord band. Does yours?"
+   "t": "You're Solenne's boy. ...The dragons won't trust anyone whose Pokémon wears an Accord band. Does yours?"
   },
   {
    "s": "rowan",
@@ -1458,7 +1458,7 @@
  "crown_arrive": [
   {
    "s": "narrator",
-   "t": "Caldera Mooring. Sun, then sleet, then sun again, every few breaths. Wild Pok\u00e9mon huddle under every rock."
+   "t": "Caldera Mooring. Sun, then sleet, then sun again, every few breaths. Wild Pokémon huddle under every rock."
   },
   {
    "s": "rowan",
@@ -1913,5 +1913,269 @@
    "t": "Whoa, your team hits like a meteor! Wait till you challenge Champion Steven by the harbor plaza!"
   }
  ],
- "_comment": "Written by tools/data/make_islands.py (overworld dialogue for the islands). Edit there, not here."
+ "_comment": "Written by tools/data/make_islands.py (overworld dialogue for the islands). Edit there, not here.",
+ "gym1_pip_intro": [
+  {
+   "s": "local",
+   "t": "Hey! Trying to reach the West Meadow Chime? Ezra told me to test your trail legs first!"
+  }
+ ],
+ "gym1_pip_defeat": [
+  {
+   "s": "local",
+   "t": "Whoa, crisp footwork! Go ahead and ring the West Chime — then hop right down the grass ledge!"
+  }
+ ],
+ "gym1_fern_intro": [
+  {
+   "s": "local",
+   "t": "The East Signal Chime sings only for Trainers who know their partner's rhythm. Show me!"
+  }
+ ],
+ "gym1_fern_defeat": [
+  {
+   "s": "local",
+   "t": "Your bond's already shining! Ring the East Chime to part Ezra's living hedge gate!"
+  }
+ ],
+ "gym2_cole_intro": [
+  {
+   "s": "local",
+   "t": "Careful near the crucible, rookie! Nobody touches Coolant Valve #1 without surviving my heat!"
+  }
+ ],
+ "gym2_cole_defeat": [
+  {
+   "s": "local",
+   "t": "Phew — you've got fireproof nerve! Crank Valve #1 to cool the lava bridge to the Center Anvil!"
+  }
+ ],
+ "gym2_ash_intro": [
+  {
+   "s": "local",
+   "t": "Made it across the first obsidian span? Let's see if your team can handle the East Furnace!"
+  }
+ ],
+ "gym2_ash_defeat": [
+  {
+   "s": "local",
+   "t": "Sizzled out! Flip Valve #2 up north to bridge across to the Upper Foundry!"
+  }
+ ],
+ "gym2_tessa_intro": [
+  {
+   "s": "local",
+   "t": "One valve left between you and Warden Bram! I'm the blacksmith's final hammer — brace yourself!"
+  }
+ ],
+ "gym2_tessa_defeat": [
+  {
+   "s": "local",
+   "t": "Tempered like fine steel! Crank Valve #3 and march right up to Bram's Forgemaster Ring!"
+  }
+ ],
+ "gym3_soren_intro": [
+  {
+   "s": "local",
+   "t": "Lost in Lady Lys's amber mist? Let my spirits weigh your courage!"
+  }
+ ],
+ "gym3_soren_defeat": [
+  {
+   "s": "local",
+   "t": "Hear my whisper: honest flames wait Southwest, East, and Northwest... beware the glowing Southeast mimic!"
+  }
+ ],
+ "gym3_vexi_intro": [
+  {
+   "s": "local",
+   "t": "Ehehehe! You lit the Trick Wisp! Ready for a ghost-light ambush?!"
+  }
+ ],
+ "gym3_vexi_defeat": [
+  {
+   "s": "local",
+   "t": "Aww, no fair! Okay, okay — skip the Southeast urn and light the three honest braziers!"
+  }
+ ],
+ "gym3_mora_intro": [
+  {
+   "s": "local",
+   "t": "The boardwalk groans beneath your boots... Can you read shadows as well as light?"
+  }
+ ],
+ "gym3_mora_defeat": [
+  {
+   "s": "local",
+   "t": "Your lantern burns bright. Light the East and Northwest braziers to shatter Lady Lys's Spectral Seal."
+  }
+ ],
+ "gym4_volt_intro": [
+  {
+   "s": "local",
+   "t": "Zap! Welcome to the West Turbine Pod! Gotta beat me before you touch the Alpha Breaker!"
+  }
+ ],
+ "gym4_volt_defeat": [
+  {
+   "s": "local",
+   "t": "Short-circuited! Trip the Alpha Breaker behind me, then hop Pad A2 back to the lobby!"
+  }
+ ],
+ "gym4_spark_intro": [
+  {
+   "s": "local",
+   "t": "Nice jump onto the East Pod! One more warp pad up to the Overlook — right after you get through me!"
+  }
+ ],
+ "gym4_spark_defeat": [
+  {
+   "s": "local",
+   "t": "Blew my fuses! Step on Purple Warp Pad C to jump straight up to the North Overlook!"
+  }
+ ],
+ "gym4_kai_intro": [
+  {
+   "s": "local",
+   "t": "You made it to the North Overlook! I guard the Beta Breaker — let's crank the amps to max!"
+  }
+ ],
+ "gym4_kai_defeat": [
+  {
+   "s": "local",
+   "t": "Total blackout! Trip the Beta Breaker and ride the Express Pad straight back to Tobi's open runway!"
+  }
+ ],
+ "gym5_rusk_intro": [
+  {
+   "s": "local",
+   "t": "Missed the first fossil riddle? No problem — my shovel-ready team will quiz you the hard way!"
+  }
+ ],
+ "gym5_rusk_defeat": [
+  {
+   "s": "local",
+   "t": "Alright, alright! Water and Grass crush Rock and Ground — remember that for Mika!"
+  }
+ ],
+ "gym5_cleo_intro": [
+  {
+   "s": "local",
+   "t": "Trickier than it looks, huh? Let's test your excavation stamina in battle!"
+  }
+ ],
+ "gym5_cleo_defeat": [
+  {
+   "s": "local",
+   "t": "DNA Splicers are Primova's greatest wonder! Keep climbing toward Mika's overlook!"
+  }
+ ],
+ "gym5_orin_intro": [
+  {
+   "s": "local",
+   "t": "Last stone gate before Warden Mika! Show me you can weather a real prehistoric storm!"
+  }
+ ],
+ "gym5_orin_defeat": [
+  {
+   "s": "local",
+   "t": "Solid as bedrock! Go show Warden Mika what you're made of!"
+  }
+ ],
+ "gym6_kael_intro": [
+  {
+   "s": "local",
+   "t": "Tier One: the Fang Trial! No dragon bridge rises for a timid challenger!"
+  }
+ ],
+ "gym6_kael_defeat": [
+  {
+   "s": "local",
+   "t": "Sharp fangs indeed! Ignite the Fang Pedestal to summon the first golden Rib-Bridge!"
+  }
+ ],
+ "gym6_lyra_intro": [
+  {
+   "s": "local",
+   "t": "Tier Two: the Wing Trial! Can you match the wind and fire of Wyrmspine Citadel?"
+  }
+ ],
+ "gym6_lyra_defeat": [
+  {
+   "s": "local",
+   "t": "You soared right past us! Light the Wing Pedestal — fair warning, Tier Three is a Double Battle!"
+  }
+ ],
+ "gym6_duo_intro": [
+  {
+   "s": "local",
+   "t": "Tier Three: the Heart Trial! Together we guard the Ancestral Wyrm's heart — 2-on-2, full power!"
+  }
+ ],
+ "gym6_duo_defeat": [
+  {
+   "s": "local",
+   "t": "Magnificent synergy! Ignite the Heart Pedestal and cross the Apex Bridge to Warden Odessa!"
+  }
+ ],
+ "gym7_mira_intro": [
+  {
+   "s": "local",
+   "t": "Smooth landing on the West Island! Before you touch Tide-Lock #1, test your balance against my squad!"
+  }
+ ],
+ "gym7_mira_defeat": [
+  {
+   "s": "local",
+   "t": "Not even a wobble! Activate Tide-Lock #1 to freeze the lagoon channel east!"
+  }
+ ],
+ "gym7_kaien_intro": [
+  {
+   "s": "local",
+   "t": "You made it across Juno's frozen lagoon! Ready for the frigid deep before the upper rink?"
+  }
+ ],
+ "gym7_kaien_defeat": [
+  {
+   "s": "local",
+   "t": "Brisk battle! Slide north from the eastern timber tile, bank west, and drop onto Tide-Lock #2!"
+  }
+ ],
+ "gym8_vance_intro": [
+  {
+   "s": "local",
+   "t": "West Wing — Trial of Force! If you can't break iron, you've no business challenging Rook!"
+  }
+ ],
+ "gym8_vance_defeat": [
+  {
+   "s": "local",
+   "t": "Pure power! Activate the Iron Seal of Force behind me!"
+  }
+ ],
+ "gym8_nadia_intro": [
+  {
+   "s": "local",
+   "t": "Center Pit — Trial of Resolve! Rook's toughest aces fight with full heart. Show me yours!"
+  }
+ ],
+ "gym8_nadia_defeat": [
+  {
+   "s": "local",
+   "t": "Unshakable resolve! Activate the Center Iron Seal — two down or three to go!"
+  }
+ ],
+ "gym8_corin_intro": [
+  {
+   "s": "local",
+   "t": "East Wing — Trial of Mind! Eight badges are won with strategy, not luck. En garde!"
+  }
+ ],
+ "gym8_corin_defeat": [
+  {
+   "s": "local",
+   "t": "Tactical mastery! Light the Iron Seal of Mind — Rook's Vault Gate awaits!"
+  }
+ ]
 }

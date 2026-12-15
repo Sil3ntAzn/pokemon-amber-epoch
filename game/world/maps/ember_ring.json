@@ -1,6 +1,6 @@
 {
  "id": "ember_ring",
- "name": "Cinderport Gym \u00b7 Magma Crucible",
+ "name": "Cinderport Gym · Magma Crucible",
  "w": 16,
  "h": 18,
  "objects": [
@@ -21,6 +21,45 @@
    ],
    "w": 1,
    "h": 1
+  },
+  {
+   "sprite": "gym_valve",
+   "at": [
+    4,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "bram_v1",
+   "interact": {
+    "script": "bram_v1_use"
+   }
+  },
+  {
+   "sprite": "gym_valve",
+   "at": [
+    13,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "bram_v2",
+   "interact": {
+    "script": "bram_v2_use"
+   }
+  },
+  {
+   "sprite": "gym_valve",
+   "at": [
+    3,
+    5
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "bram_v3",
+   "interact": {
+    "script": "bram_v3_use"
+   }
   }
  ],
  "warps": [
@@ -59,56 +98,90 @@
    ],
    "facing": "down",
    "script": "bram_talk"
+  },
+  {
+   "id": "guide_bram",
+   "sprite": "npc_camper",
+   "at": [
+    5,
+    16
+   ],
+   "facing": "right",
+   "script": "guide_bram_talk"
   }
  ],
  "trainers": [
   {
-   "id": "eg_ash",
-   "name": "Miner Asha",
+   "id": "gym2_cole",
+   "name": "Smelter Cole",
    "sprite": "npc_blaze",
    "at": [
-    4,
-    11
+    5,
+    13
    ],
-   "facing": "right",
-   "sight": 4,
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "pebblit",
+     11
+    ],
+    [
+     "cinderpup",
+     12
+    ]
+   ],
+   "intro": "gym2_cole_intro",
+   "defeat": "gym2_cole_defeat",
+   "money": 360
+  },
+  {
+   "id": "gym2_ash",
+   "name": "Pyromancer Ash",
+   "sprite": "lass",
+   "at": [
+    11,
+    10
+   ],
+   "facing": "left",
+   "sight": 3,
    "team": [
     [
      "cinderpup",
-     13
+     12
     ],
     [
-     "pebblit",
+     "pyrevix",
      13
     ]
    ],
-   "intro": "eg_ash_intro",
-   "defeat": "eg_ash_defeat",
-   "money": 390
+   "intro": "gym2_ash_intro",
+   "defeat": "gym2_ash_defeat",
+   "money": 400
   },
   {
-   "id": "eg_cole",
-   "name": "Firebreather Cole",
+   "id": "gym2_tessa",
+   "name": "Blacksmith Tessa",
    "sprite": "npc_camper",
    "at": [
-    11,
-    7
+    6,
+    6
    ],
-   "facing": "left",
-   "sight": 4,
+   "facing": "right",
+   "sight": 3,
    "team": [
-    [
-     "magmaroo",
-     14
-    ],
     [
      "rockram",
      13
+    ],
+    [
+     "magmaroo",
+     14
     ]
    ],
-   "intro": "eg_cole_intro",
-   "defeat": "eg_cole_defeat",
-   "money": 420
+   "intro": "gym2_tessa_intro",
+   "defeat": "gym2_tessa_defeat",
+   "money": 440
   }
  ],
  "triggers": [],
@@ -125,20 +198,100 @@
   "XXXXXXXXXXXXXXXX",
   "XXXXXXXXXXXXXXXX",
   "XLLbbbbbbbbbbLLX",
-  "XLLbbLLLLLLbbLLX",
-  "XLLbbLLLLLLbbLLX",
-  "XLLbbbbbLLLbbLLX",
-  "XLLLLLbbLLLbbLLX",
-  "XLLbbbLLLLbbbLLX",
-  "XLLbbLLLLLLbbLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLbbLLLLLLLLLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLLLLLLLLLbbLLX",
-  "XLLbbbbbbbbbbLLX",
-  "XLLbbLLLLLLbbLLX",
-  "XbbbbbbLLbbbbbbX",
+  "XLLLLLLLLLLLLLLX",
+  "XLLLLLLLLLLLLLLX",
+  "XLLbbbbbbbbLLLLX",
+  "XLLbbbbbbLLLbbLX",
+  "XLLbbbbbbLLLbbLX",
+  "XLLLLLLLLLLLbbLX",
+  "XLLLLLbbbbbbbbLX",
+  "XLLbbbLbbbbbbbLX",
+  "XLLbbbLbbbbbbbLX",
+  "XLLbbbLbbbbLLLLX",
+  "XLLbbbLLLLLLLLLX",
+  "XLLbbbLLLLLLLLLX",
+  "XbbbbbbbbbbbbbbX",
   "XbbbbbbbbbbbbbbX",
   "XXXXXXXmmXXXXXXX"
+ ],
+ "flag_tiles": [
+  {
+   "flag": "bram_v1",
+   "color": "#4ce8ff",
+   "tiles": [
+    [
+     6,
+     11,
+     "b"
+    ],
+    [
+     6,
+     12,
+     "b"
+    ]
+   ]
+  },
+  {
+   "flag": "bram_v2",
+   "color": "#4ce8ff",
+   "tiles": [
+    [
+     9,
+     6,
+     "b"
+    ],
+    [
+     10,
+     6,
+     "b"
+    ],
+    [
+     11,
+     6,
+     "b"
+    ],
+    [
+     9,
+     7,
+     "b"
+    ],
+    [
+     10,
+     7,
+     "b"
+    ],
+    [
+     11,
+     7,
+     "b"
+    ]
+   ]
+  },
+  {
+   "flag": "bram_v3",
+   "color": "#ffe066",
+   "tiles": [
+    [
+     7,
+     3,
+     "b"
+    ],
+    [
+     8,
+     3,
+     "b"
+    ],
+    [
+     7,
+     4,
+     "b"
+    ],
+    [
+     8,
+     4,
+     "b"
+    ]
+   ]
+  }
  ]
 }

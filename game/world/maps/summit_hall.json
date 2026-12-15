@@ -1,6 +1,6 @@
 {
  "id": "summit_hall",
- "name": "Mirefrost Gym \u00b7 Wyrmspire Hall",
+ "name": "Mirefrost Gym · Wyrmspire Hall",
  "w": 16,
  "h": 18,
  "objects": [
@@ -23,7 +23,7 @@
    "h": 1
   },
   {
-   "sprite": "glacial_spire",
+   "sprite": "storm_obelisk",
    "at": [
     2,
     15
@@ -32,7 +32,7 @@
    "h": 1
   },
   {
-   "sprite": "glacial_spire",
+   "sprite": "storm_obelisk",
    "at": [
     13,
     15
@@ -41,22 +41,60 @@
    "h": 1
   },
   {
-   "sprite": "storm_obelisk",
+   "sprite": "gym_seal",
    "at": [
-    2,
-    9
+    3,
+    6
    ],
    "w": 1,
-   "h": 1
+   "h": 1,
+   "state_flag": "rook_s1",
+   "interact": {
+    "script": "rook_s1_use"
+   }
   },
   {
-   "sprite": "storm_obelisk",
+   "sprite": "gym_seal",
    "at": [
-    13,
-    9
+    7,
+    7
    ],
    "w": 1,
-   "h": 1
+   "h": 1,
+   "state_flag": "rook_s2",
+   "interact": {
+    "script": "rook_s2_use"
+   }
+  },
+  {
+   "sprite": "gym_seal",
+   "at": [
+    12,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "rook_s3",
+   "interact": {
+    "script": "rook_s3_use"
+   }
+  },
+  {
+   "sprite": "gym_barrier_gate",
+   "at": [
+    7,
+    4
+   ],
+   "w": 2,
+   "h": 1,
+   "hide_all_flags": [
+    "rook_s1",
+    "rook_s2",
+    "rook_s3"
+   ],
+   "interact": {
+    "script": "rook_gate_locked"
+   }
   }
  ],
  "warps": [
@@ -95,56 +133,90 @@
    ],
    "facing": "down",
    "script": "rook_talk"
+  },
+  {
+   "id": "guide_rook",
+   "sprite": "npc_blaze",
+   "at": [
+    5,
+    16
+   ],
+   "facing": "right",
+   "script": "guide_rook_talk"
   }
  ],
  "trainers": [
   {
-   "id": "sh_black",
-   "name": "Black Belt Kenji",
-   "sprite": "npc_camper",
+   "id": "gym8_vance",
+   "name": "Iron Ace Vance",
+   "sprite": "npc_blaze",
    "at": [
-    4,
-    7
+    3,
+    10
    ],
-   "facing": "right",
-   "sight": 4,
-   "team": [
-    [
-     "thornhorn",
-     51
-    ],
-    [
-     "magmaroo",
-     52
-    ]
-   ],
-   "intro": "sh_black_intro",
-   "defeat": "sh_black_defeat",
-   "money": 1800
-  },
-  {
-   "id": "sh_smith",
-   "name": "Smith Hilde",
-   "sprite": "lass",
-   "at": [
-    11,
-    12
-   ],
-   "facing": "left",
-   "sight": 4,
+   "facing": "down",
+   "sight": 3,
    "team": [
     [
      "ferrix",
-     52
+     45
     ],
     [
      "titanshell",
-     52
+     46
     ]
    ],
-   "intro": "sh_smith_intro",
-   "defeat": "sh_smith_defeat",
-   "money": 1850
+   "intro": "gym8_vance_intro",
+   "defeat": "gym8_vance_defeat",
+   "money": 1520
+  },
+  {
+   "id": "gym8_nadia",
+   "name": "Resolve Ace Nadia",
+   "sprite": "lass",
+   "at": [
+    7,
+    10
+   ],
+   "facing": "down",
+   "sight": 3,
+   "team": [
+    [
+     "brawlrix",
+     46
+    ],
+    [
+     "tyrannoblaze",
+     47
+    ]
+   ],
+   "intro": "gym8_nadia_intro",
+   "defeat": "gym8_nadia_defeat",
+   "money": 1600
+  },
+  {
+   "id": "gym8_corin",
+   "name": "Apex Veteran Corin",
+   "sprite": "npc_camper",
+   "at": [
+    12,
+    10
+   ],
+   "facing": "down",
+   "sight": 3,
+   "team": [
+    [
+     "triceragrove",
+     46
+    ],
+    [
+     "drakorix",
+     47
+    ]
+   ],
+   "intro": "gym8_corin_intro",
+   "defeat": "gym8_corin_defeat",
+   "money": 1640
   }
  ],
  "triggers": [],
@@ -162,19 +234,20 @@
   "RRRRRRRRRRRRRRRR",
   "RppppppppppppppR",
   "RppppppppppppppR",
-  "RppIIIIppIIIIppR",
-  "RppIpppRRpppIppR",
-  "RppIppRRRRppIppR",
-  "RppIppppppppIppR",
-  "RppIIIppppIIIppR",
+  "RRRRRRRrrRRRRRRR",
+  "RpppppprrppppppR",
+  "RppppRprrpRppppR",
+  "RppppRppppRppppR",
+  "RppppRppppRppppR",
+  "RppppRppppRppppR",
+  "RppppRppppRppppR",
+  "RppppRppppRppppR",
+  "RppppRppppRppppR",
+  "Rpp_pRppppRp_ppR",
   "RppppppppppppppR",
-  "RppRRRppppRRRppR",
-  "RppRppppppppRppR",
-  "RppRppppppppRppR",
-  "RppRppRRRRppRppR",
-  "RppRppppppppRppR",
   "RpppppprrppppppR",
   "RpppppprrppppppR",
   "RRRRRRRmmRRRRRRR"
- ]
+ ],
+ "flag_tiles": []
 }

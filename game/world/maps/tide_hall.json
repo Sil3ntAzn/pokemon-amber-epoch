@@ -1,6 +1,6 @@
 {
  "id": "tide_hall",
- "name": "Coralspire Gym \u00b7 Kelpstone Sanctum",
+ "name": "Coralspire Gym · Kelpstone Sanctum",
  "w": 16,
  "h": 18,
  "objects": [
@@ -23,19 +23,10 @@
    "h": 1
   },
   {
-   "sprite": "lab_terrarium",
-   "at": [
-    7,
-    10
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
    "sprite": "if2_palm_plant",
    "at": [
     2,
-    15
+    16
    ],
    "w": 1,
    "h": 1
@@ -44,10 +35,36 @@
    "sprite": "if2_palm_plant",
    "at": [
     13,
-    15
+    16
    ],
    "w": 1,
    "h": 1
+  },
+  {
+   "sprite": "gym_tidelock",
+   "at": [
+    2,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "juno_t1",
+   "interact": {
+    "script": "juno_t1_use"
+   }
+  },
+  {
+   "sprite": "gym_tidelock",
+   "at": [
+    9,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "juno_t2",
+   "interact": {
+    "script": "juno_t2_use"
+   }
   }
  ],
  "warps": [
@@ -86,60 +103,66 @@
    ],
    "facing": "down",
    "script": "juno_talk"
+  },
+  {
+   "id": "guide_juno",
+   "sprite": "npc_tide",
+   "at": [
+    5,
+    16
+   ],
+   "facing": "right",
+   "script": "guide_juno_talk"
   }
  ],
  "trainers": [
   {
-   "id": "th_swimmer",
-   "name": "Swimmer Oda",
-   "sprite": "npc_tide",
+   "id": "gym7_mira",
+   "name": "Tide Disciple Mira",
+   "sprite": "lass",
    "at": [
-    3,
-    11
-   ],
-   "facing": "right",
-   "sight": 4,
-   "team": [
-    [
-     "maristelle",
-     44
-    ],
-    [
-     "tidecaller",
-     43
-    ]
-   ],
-   "intro": "th_swimmer_intro",
-   "defeat": "th_swimmer_defeat",
-   "money": 1500
-  },
-  {
-   "id": "th_singer",
-   "name": "Choir Singer Ren",
-   "sprite": "npc_mystic",
-   "at": [
-    12,
-    6
+    4,
+    10
    ],
    "facing": "left",
-   "sight": 4,
+   "sight": 2,
    "team": [
     [
-     "cosmind",
-     44
+     "tidecaller",
+     39
     ],
     [
-     "seermoth",
-     44
-    ],
-    [
-     "psypup",
-     43
+     "maristelle",
+     40
     ]
    ],
-   "intro": "th_singer_intro",
-   "defeat": "th_singer_defeat",
-   "money": 1550
+   "intro": "gym7_mira_intro",
+   "defeat": "gym7_mira_defeat",
+   "money": 1280
+  },
+  {
+   "id": "gym7_kaien",
+   "name": "Frost Swimmer Kaien",
+   "sprite": "npc_tide",
+   "at": [
+    12,
+    9
+   ],
+   "facing": "down",
+   "sight": 2,
+   "team": [
+    [
+     "coralord",
+     40
+    ],
+    [
+     "shellguard",
+     41
+    ]
+   ],
+   "intro": "gym7_kaien_intro",
+   "defeat": "gym7_kaien_defeat",
+   "money": 1360
   }
  ],
  "triggers": [],
@@ -155,21 +178,116 @@
  "tiles": [
   "IIIIIIIIIIIIIIII",
   "IIIIIIIIIIIIIIII",
-  "IiiiiiiiiiiiiiiI",
-  "IiiiiiiiiiiiiiiI",
-  "I~~~~~~ii~~~~~~I",
-  "I~~~~~~ii~~~~~~I",
-  "Iiiiiiiiii~iiiiI",
-  "Iii~~~~~~~~~~iiI",
-  "Iiiiiii~~iiiiiiI",
-  "I~~~~ii~~ii~~~~I",
-  "I~~~~iiiiii~~~~I",
-  "Iiiiiii~~iiiiiiI",
-  "Iii~~~~~~~~~~iiI",
-  "Iiiiiii~~iiiiiiI",
-  "I~~~~ii~~ii~~~~I",
-  "Iiiiiii~~iiiiiiI",
-  "IiiiiiiiiiiiiiiI",
+  "IBBBBBBBBBBBBBBI",
+  "IBBBBBBBBBBBBBBI",
+  "I~~~~~~~~~~~~~~I",
+  "I~~~~~~~~~~~~I~I",
+  "I~~iiiiiiIiiii~I",
+  "I~~iiiiii~iiii~I",
+  "I~~iii~~~BB~ii~I",
+  "I~BBB~~~~~~BBB~I",
+  "I~BBB~~~~~~BBB~I",
+  "I~BBBiiiiiiBBB~I",
+  "I~iiiiIIiiiiii~I",
+  "I~Iiiiiiiiiiii~I",
+  "I~iiiiiiiiiiii~I",
+  "I~iiiiiiiiiiii~I",
+  "IBBBBBBBBBBBBBBI",
   "IIIIIIImmIIIIIII"
+ ],
+ "gym_ice_slide": true,
+ "flag_tiles": [
+  {
+   "flag": "juno_t1",
+   "color": "#8ce8ff",
+   "tiles": [
+    [
+     5,
+     10,
+     "B"
+    ],
+    [
+     6,
+     10,
+     "B"
+    ],
+    [
+     7,
+     10,
+     "B"
+    ],
+    [
+     8,
+     10,
+     "B"
+    ],
+    [
+     9,
+     10,
+     "B"
+    ],
+    [
+     10,
+     10,
+     "B"
+    ]
+   ]
+  },
+  {
+   "flag": "juno_t2",
+   "color": "#ffffff",
+   "tiles": [
+    [
+     8,
+     8,
+     "B"
+    ],
+    [
+     7,
+     8,
+     "B"
+    ],
+    [
+     7,
+     7,
+     "B"
+    ],
+    [
+     8,
+     7,
+     "B"
+    ],
+    [
+     7,
+     6,
+     "B"
+    ],
+    [
+     8,
+     6,
+     "B"
+    ],
+    [
+     7,
+     5,
+     "B"
+    ],
+    [
+     8,
+     5,
+     "B"
+    ],
+    [
+     7,
+     4,
+     "B"
+    ],
+    [
+     8,
+     4,
+     "B"
+    ]
+   ]
+  }
  ]
 }

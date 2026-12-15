@@ -42,6 +42,13 @@ var p_t := 1.0
 var facing := "down"
 var walking := false
 var jumping := false            # classic Pokémon one-way ledge hop arc
+var sliding := false            # classic Pokémon Gym ice-slide / sand-conveyor glide
+var _just_warped := false       # prevents infinite bounce-back on Gym warp pads
+var _warp_fx := {}              # {pos, t, col} electric warp flash
+var _gym_flashes: Array = []    # [{pos, t, col}] live bridge/gate toggle flashes
+var _base_solid: Array = []     # cached base tile solidity before flag_tiles
+var _base_terrain: Array = []   # cached base terrain before flag_tiles
+var _base_cell: Array = []      # cached base cell_tile before flag_tiles
 # classic walk feel (see docs/REFERENCE_FANGAMES.md "Walking"): feet alternate each tile, a tap turns in place,
 # walking into a wall marches on the spot with a soft bump
 var step_parity := 0
@@ -106,15 +113,33 @@ func load_map(mid: String, game: GameState) -> void:
 			trow.append(lg[2] if lg.size() > 2 else "")
 		solid.append(srow)
 		terrain.append(trow)
-	for o in M.objects:
-		if gs.flags.get(String(o.get("hide_flag", "-")), false):
-			continue   # picked-up items and other objects gone for good
-		for yy in range(int(o.at[1]), int(o.at[1]) + int(o.h)):
-			for xx in range(int(o.at[0]), int(o.at[0]) + int(o.w)):
-				if _in(Vector2i(xx, yy)):
-					solid[yy][xx] = true
-		if o.has("door"):
-			solid[int(o.door[1])][int(o.door[0])] = false
+	_base_solid = []
+	_base_terrain = []
+	_base_cell = []
+	for y in int(M.h):
+		_base_solid.append(solid[y].duplicate())
+		_base_terrain.append(terrain[y].duplicate())
+		_base_cell.append(cell_tile[y].duplicate() if y < cell_tile.size() else [])
+	_gym_flashes = []
+	_warp_fx = {}
+	sliding = false
+	_just_warped = false
+	# Keep already-conquered Gyms open for returning players & story revisits
+	const GYM_BADGE_FLAGS := {
+		"badge1": ["ezra_chime_w", "ezra_chime_e", "ezra_gate_open"],
+		"badge2": ["bram_v1", "bram_v2", "bram_v3"],
+		"badge3": ["lys_b1", "lys_b2", "lys_b3"],
+		"badge4": ["tobi_alpha", "tobi_beta"],
+		"badge5": ["mika_q1", "mika_q2", "mika_q3"],
+		"badge6": ["odessa_p1", "odessa_p2", "odessa_p3"],
+		"badge7": ["juno_t1", "juno_t2"],
+		"badge8": ["rook_s1", "rook_s2", "rook_s3"],
+	}
+	for bflg in GYM_BADGE_FLAGS:
+		if bool(gs.flags.get(bflg, false)):
+			for gfl in GYM_BADGE_FLAGS[bflg]:
+				gs.flags[gfl] = true
+	apply_flag_tiles(false)
 	npcs = []
 	for n in M.npcs:
 		var e: Dictionary = n.duplicate()
@@ -158,6 +183,86 @@ func place_player(p: Vector2i, f: String) -> void:
 
 func _in(p: Vector2i) -> bool:
 	return p.x >= 0 and p.y >= 0 and p.x < int(M.w) and p.y < int(M.h)
+
+
+func _flag_rule_ok(d: Dictionary) -> bool:
+	var ok := true
+	if d.has("flag"):
+		ok = bool(gs.flags.get(String(d.flag), false))
+	elif d.has("all_flags"):
+		ok = true
+		for fl in d.all_flags:
+			if not bool(gs.flags.get(String(fl), false)):
+				ok = false
+				break
+	if bool(d.get("invert", false)):
+		ok = not ok
+	return ok
+
+
+func _obj_visible(o: Dictionary) -> bool:
+	if o.has("hide_flag") and bool(gs.flags.get(String(o.hide_flag), false)):
+		return false
+	if o.has("hide_all_flags"):
+		var all_h := true
+		for fl in o.hide_all_flags:
+			if not bool(gs.flags.get(String(fl), false)):
+				all_h = false
+				break
+		if all_h:
+			return false
+	if o.has("show_flag") and not bool(gs.flags.get(String(o.show_flag), false)):
+		return false
+	if o.has("show_not_flag") and bool(gs.flags.get(String(o.show_not_flag), false)):
+		return false
+	return true
+
+
+## Re-applies dynamic Gym flag_tiles (cooled lava bridges, frozen water bridges, laser/spirit gates) & object collisions live!
+func apply_flag_tiles(flash := false) -> void:
+	if M.is_empty() or _base_solid.is_empty():
+		return
+	var prev_solid := []
+	if flash:
+		for y in int(M.h):
+			prev_solid.append(solid[y].duplicate())
+	for y in int(M.h):
+		solid[y] = _base_solid[y].duplicate()
+		terrain[y] = _base_terrain[y].duplicate()
+		if y < cell_tile.size() and y < _base_cell.size():
+			cell_tile[y] = _base_cell[y].duplicate()
+	for ft in M.get("flag_tiles", []):
+		if not _flag_rule_ok(ft):
+			continue
+		var col := Color(String(ft.get("color", "#ffe066")))
+		for spec in ft.get("tiles", []):
+			var tx := int(spec[0])
+			var ty := int(spec[1])
+			var ch := String(spec[2])
+			if not _in(Vector2i(tx, ty)):
+				continue
+			var lg: Array = legend.get(ch, ["floor", false])
+			solid[ty][tx] = lg[1]
+			terrain[ty][tx] = lg[2] if lg.size() > 2 else ""
+			if ty < cell_tile.size():
+				cell_tile[ty][tx] = String(lg[0])
+			if flash and bool(prev_solid[ty][tx]) != bool(solid[ty][tx]):
+				_gym_flashes.append({"pos": Vector2i(tx, ty), "t": 0.65, "col": col})
+	for o in M.objects:
+		if not _obj_visible(o):
+			continue
+		for yy in range(int(o.at[1]), int(o.at[1]) + int(o.h)):
+			for xx in range(int(o.at[0]), int(o.at[0]) + int(o.w)):
+				if _in(Vector2i(xx, yy)):
+					solid[yy][xx] = true
+		if o.has("door"):
+			solid[int(o.door[1])][int(o.door[0])] = false
+	if flash:
+		for y in int(M.h):
+			for x in int(M.w):
+				if bool(prev_solid[y][x]) != bool(solid[y][x]):
+					_gym_flashes.append({"pos": Vector2i(x, y), "t": 0.55, "col": Color("#fff090")})
+	queue_redraw()
 
 
 func blocked(p: Vector2i, ignore_npc = null) -> bool:
@@ -308,16 +413,24 @@ func _process(delta: float) -> void:
 	if battle_mode:
 		queue_redraw()
 		return
+	if not _warp_fx.is_empty():
+		_warp_fx.t = float(_warp_fx.t) - delta
+		if float(_warp_fx.t) <= 0.0:
+			_warp_fx = {}
+	for gf in _gym_flashes:
+		gf.t = float(gf.t) - delta
+	_gym_flashes = _gym_flashes.filter(func(g): return float(g.t) > 0.0)
 	# player movement (zero-stutter continuous tile-chaining like Gen 4/5 Pokémon)
 	var step_over := 0.0
 	if p_t < 1.0:
 		var running: bool = Input.is_key_pressed(KEY_SHIFT) != bool(gs.options.get("auto_run", false))
-		var spd := 3.1 if jumping else (4.2 * (2.2 if gs.bike_on else (1.95 if running and gs.bag.has("running_boots") else 1.0)))
+		var spd := 7.2 if sliding else (3.1 if jumping else (4.2 * (2.2 if gs.bike_on else (1.95 if running and gs.bag.has("running_boots") else 1.0))))
 		walk_anim_k = 1.65 if gs.bike_on else (1.45 if spd > 4.2 else 1.0)
 		p_t += delta * spd
 		if p_t >= 1.0:
-			step_over = 0.0 if jumping else minf(0.45, p_t - 1.0)
+			step_over = 0.0 if (jumping or sliding) else minf(0.45, p_t - 1.0)
 			jumping = false
+			sliding = false
 			p_t = 1.0
 			_arrived()
 	if p_t >= 1.0 and not locked:
@@ -353,6 +466,7 @@ func _process(delta: float) -> void:
 					step_parity = 1 - step_parity
 					Sfx.play("whoosh", -8.0)
 				elif not blocked(np):
+					_just_warped = false
 					p_from = Vector2(player)
 					f_from = f_to                    # the partner steps onto the tile the player leaves
 					f_to = p_from
@@ -525,6 +639,53 @@ func _arrived() -> void:
 					locked = true
 					trainer_spotted.emit(n)
 					return
+	# Gym electric warp pads (Gym 4 Tobi's Geyserwind Hall)
+	if not _just_warped:
+		for gw in M.get("gym_warps", []):
+			if Vector2i(int(gw.at[0]), int(gw.at[1])) == player:
+				var dst := Vector2i(int(gw.to[0]), int(gw.to[1]))
+				var wc := Color(String(gw.get("color", "#38e8ff")))
+				Sfx.play("zap", -4.0)
+				_just_warped = true
+				walking = false
+				sliding = false
+				place_player(dst, String(gw.get("facing", facing)))
+				gs.pos = dst
+				_warp_fx = {"pos": dst, "t": 0.45, "col": wc}
+				queue_redraw()
+				return
+	# Gym directional sand-conveyor trenches (Gym 5 Mika's Sunbone Citadel)
+	for pt in M.get("push_tiles", []):
+		if Vector2i(int(pt.at[0]), int(pt.at[1])) == player:
+			var pdir := String(pt.get("dir", "down"))
+			var np_s := player + _dir_vec(pdir)
+			if not blocked(np_s):
+				facing = pdir
+				p_from = Vector2(player)
+				f_from = f_to
+				f_to = p_from
+				f_out = f_out or f_from != f_to
+				player = np_s
+				p_to = Vector2(np_s)
+				p_t = 0.0
+				walking = true
+				sliding = true
+				Sfx.play("whoosh", -12.0)
+				return
+	# Gym authentic Pokémon ice-sliding physics (Gym 7 Juno's Kelpstone Sanctum)
+	if bool(M.get("gym_ice_slide", false)) and _in(player) and player.y < cell_tile.size() and String(cell_tile[player.y][player.x]) == "ice":
+		var np_i := player + _dir_vec(facing)
+		if not blocked(np_i):
+			p_from = Vector2(player)
+			f_from = f_to
+			f_to = p_from
+			f_out = f_out or f_from != f_to
+			player = np_i
+			p_to = Vector2(np_i)
+			p_t = 0.0
+			walking = true
+			sliding = true
+			return
 	# tall grass: it rustles, and sometimes something jumps out (encounters.json grass_chance)
 	# caves: any step on cave floor can meet something (terrain "cave"; no grass drawn over the player)
 	if _in(player) and terrain[player.y][player.x] == "cave":
@@ -569,7 +730,7 @@ func _try_interact() -> void:
 			interact.emit("npc", n)
 			return
 	for o in M.objects:
-		if gs.flags.get(String(o.get("hide_flag", "-")), false):
+		if not _obj_visible(o):
 			continue
 		var r := Rect2i(int(o.at[0]), int(o.at[1]), int(o.w), int(o.h))
 		if r.has_point(front):
@@ -745,10 +906,21 @@ func _draw() -> void:
 			_draw_overlay(x, y)
 			if y < terrain.size() and terrain[y][x] == "ledge_s":
 				_draw_ledge(x, y)
+	# Floor Gym mechanisms: directional sand conveyors (Gym 5) & electric warp pads (Gym 4)
+	for pt in M.get("push_tiles", []):
+		_draw_push_tile(int(pt.at[0]), int(pt.at[1]), String(pt.get("dir", "down")))
+	for gw in M.get("gym_warps", []):
+		_draw_gym_warp(int(gw.at[0]), int(gw.at[1]), Color(String(gw.get("color", "#38e8ff"))), String(gw.get("label", "")))
+	for gf in _gym_flashes:
+		var gpos: Vector2i = gf.pos
+		var ga := clampf(float(gf.t) / 0.65, 0.0, 1.0)
+		var gc: Color = gf.col
+		draw_rect(Rect2(gpos.x * TS, gpos.y * TS, TS, TS), Color(gc.r, gc.g, gc.b, ga * 0.72))
+		draw_rect(Rect2(gpos.x * TS + 2, gpos.y * TS + 2, TS - 4, TS - 4), Color(1, 1, 1, ga * 0.85))
 	# y-sorted drawables
 	var items := []
 	for o in M.objects:
-		if gs.flags.get(String(o.get("hide_flag", "-")), false):
+		if not _obj_visible(o):
 			continue
 		items.append({"y": (float(o.at[1]) + float(o.h)) * TS, "kind": "obj", "o": o})
 	for n in npcs:
@@ -778,14 +950,22 @@ func _draw() -> void:
 				if jumping:
 					draw_circle(_player_px() + Vector2(0, TS * 0.42), 5.0, Color(0, 0, 0, 0.34))
 				var pcol := 0
-				if p_t < 1.0:
+				if p_t < 1.0 and not sliding:
 					pcol = (1 if step_parity == 0 else 3) if p_t < 0.55 else 0   # foot forward, then stand
 				elif bump_t >= 0.0:
 					pcol = [0, 1, 0, 3][int(bump_t * 4.5) % 4]               # marching on the spot
-				_draw_char(gs.look, facing, _player_px() + Vector2(0, TS * 0.5 + bob), p_t < 1.0 or bump_t >= 0.0, pcol)
+				_draw_char(gs.look, facing, _player_px() + Vector2(0, TS * 0.5 + bob), (p_t < 1.0 and not sliding) or bump_t >= 0.0, pcol)
 				if not jumping:
 					_grass_over(Vector2i(round(p_to.x), round(p_to.y)))
 					_draw_rustle()
+	if not _warp_fx.is_empty():
+		var wp_c := (Vector2(_warp_fx.pos) + Vector2(0.5, 0.5)) * TS
+		var wa := clampf(float(_warp_fx.t) / 0.45, 0.0, 1.0)
+		var wc: Color = _warp_fx.col
+		draw_circle(wp_c, (1.0 - wa) * 18.0 + 4.0, Color(wc.r, wc.g, wc.b, wa * 0.45))
+		draw_arc(wp_c, (1.0 - wa) * 20.0 + 3.0, 0, TAU, 20, Color(1, 1, 1, wa * 0.9), 1.8)
+	if bool(M.get("gym_darkness", false)) and not battle_mode:
+		_draw_gym_darkness(x0, y0, x1, y1)
 	if not bubble.is_empty():
 		var bp: Vector2 = (Vector2(bubble.pos) + Vector2(0.5, -1.2)) * TS
 		draw_rect(Rect2(bp - Vector2(5, 7), Vector2(10, 12)), Color.WHITE)
@@ -928,6 +1108,9 @@ func _draw_obj(o: Dictionary) -> void:
 		return
 	if o.sprite == "amber_crystal":
 		_draw_amber_crystal(Vector2((float(o.at[0]) + float(o.w) * 0.5) * TS, (float(o.at[1]) + float(o.h)) * TS))
+		return
+	if String(o.sprite).begins_with("gym_"):
+		_draw_gym_prop(o)
 		return
 	var tex := Data.world_tex(o.sprite)
 	var foot_w := float(o.w) * TS
@@ -1207,3 +1390,158 @@ func _draw_rustle() -> void:
 		var p := base + Vector2(sx * (3.0 + k * 6.5), -k * 8.5 + k * k * 7.0)
 		var lc := Color(0.54, 0.90, 0.40, 1.0 - k) if absf(sx) > 0.8 else Color(0.26, 0.66, 0.24, 1.0 - k)
 		draw_rect(Rect2(p, Vector2(2.5, 2.0)), lc)
+
+
+# ================================================================== B2W2 GYM MECHANISM RENDERERS
+
+func _draw_push_tile(x: int, y: int, dir: String) -> void:
+	var r := Rect2(x * TS, y * TS, TS, TS)
+	draw_rect(r.grow(-1.0), Color(0.62, 0.44, 0.18, 0.55))
+	draw_rect(r.grow(-1.0), Color(0.32, 0.20, 0.08, 0.7), false, 1.0)
+	var shift := fmod(t * 14.0, 6.0) - 3.0
+	var c := r.get_center()
+	var d := Vector2(_dir_vec(dir))
+	var perp := Vector2(-d.y, d.x)
+	for i_raw in [-3.5, 2.5]:
+		var i_v: float = float(i_raw)
+		var tip: Vector2 = c + d * (i_v + shift * 0.55)
+		var p1: Vector2 = tip - d * 3.0 + perp * 3.5
+		var p2: Vector2 = tip - d * 3.0 - perp * 3.5
+		draw_polyline(PackedVector2Array([p1, tip, p2]), Color(1.0, 0.90, 0.52, 0.9), 1.6)
+
+
+func _draw_gym_warp(x: int, y: int, col: Color, lbl: String) -> void:
+	var c := Vector2(x * TS + TS * 0.5, y * TS + TS * 0.5)
+	var pulse := 0.55 + 0.45 * sin(t * 6.0 + float(x + y))
+	draw_rect(Rect2(x * TS + 1, y * TS + 1, TS - 2, TS - 2), Color(0.08, 0.10, 0.22, 0.92))
+	draw_rect(Rect2(x * TS + 1, y * TS + 1, TS - 2, TS - 2), col, false, 1.4)
+	draw_circle(c, 5.2, Color(col.r, col.g, col.b, 0.28 + 0.35 * pulse))
+	draw_arc(c, 4.5 * (0.7 + 0.3 * pulse), 0, TAU, 14, Color(1, 1, 1, 0.85), 1.2)
+	if lbl != "":
+		draw_string(ThemeDB.fallback_font, c + Vector2(-2.5, 3.0), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+
+
+func _draw_gym_darkness(x0: int, y0: int, x1: int, y1: int) -> void:
+	var lit_count := 0
+	for lf in M.get("light_flags", []):
+		if bool(gs.flags.get(String(lf), false)):
+			lit_count += 1
+	var total_l: int = maxi(1, M.get("light_flags", []).size())
+	if lit_count >= total_l:
+		return   # All True Spirit Braziers lit: the entire Amberwisp Hall shines warmly!
+	var p_rad := 3.4 + float(lit_count) * 1.45
+	var lights: Array = [[_player_px() / TS, p_rad]]
+	for o in M.objects:
+		if String(o.get("sprite", "")) == "gym_brazier" and bool(gs.flags.get(String(o.get("state_flag", "-")), false)):
+			lights.append([Vector2(float(o.at[0]) + 0.5, float(o.at[1]) + 0.5), 3.6])
+	for y in range(y0, y1):
+		for x in range(x0, x1):
+			var tc := Vector2(float(x) + 0.5, float(y) + 0.5)
+			var dark := 0.86
+			for lt in lights:
+				var d: float = tc.distance_to(lt[0] as Vector2)
+				var r: float = float(lt[1])
+				if d < r:
+					var k := clampf((d - r * 0.42) / (r * 0.58), 0.0, 1.0)
+					dark = minf(dark, k * 0.86)
+			if dark > 0.03:
+				draw_rect(Rect2(x * TS, y * TS, TS, TS), Color(0.03, 0.02, 0.09, dark))
+
+
+func _draw_gym_prop(o: Dictionary) -> void:
+	var sp := String(o.sprite)
+	var on := bool(gs.flags.get(String(o.get("state_flag", "-")), false))
+	var px := float(o.at[0]) * TS
+	var py := float(o.at[1]) * TS
+	var pw := float(o.get("w", 1)) * TS
+	var ph := float(o.get("h", 1)) * TS
+	var c := Vector2(px + pw * 0.5, py + ph * 0.5)
+	var pulse := 0.55 + 0.45 * sin(t * 5.5 + px * 0.1)
+	match sp:
+		"gym_chime":
+			draw_rect(Rect2(px + 2, py + 11, 12, 4), Color("#3b2818"))
+			draw_rect(Rect2(px + 6, py + 2, 4, 10), Color("#6e4c2a"))
+			var ch_col := Color("#5ef08e") if on else Color("#ffd44a")
+			draw_circle(Vector2(c.x, py + 5), 5.0 if on else 4.2, Color(ch_col, 0.25 + 0.35 * pulse))
+			draw_rect(Rect2(px + 4, py + 2, 8, 6), ch_col)
+			draw_rect(Rect2(px + 4, py + 2, 8, 6), Color("#261a0e"), false, 1.0)
+			if on:
+				draw_arc(Vector2(c.x, py + 5), 6.0 + 2.0 * pulse, 0, TAU, 12, Color(1, 1, 0.8, 0.8), 1.0)
+		"gym_valve":
+			draw_rect(Rect2(px + 2, py + 9, 12, 6), Color("#42363a"))
+			draw_rect(Rect2(px + 2, py + 9, 12, 6), Color("#181216"), false, 1.0)
+			var vc := Color("#4ce8ff") if on else Color("#ff5a36")
+			draw_circle(Vector2(c.x, py + 7), 5.2, Color("#1a1012"))
+			draw_arc(Vector2(c.x, py + 7), 4.6, 0, TAU, 12, vc, 2.0)
+			draw_line(Vector2(c.x - 4, py + 7), Vector2(c.x + 4, py + 7), vc, 1.4)
+			draw_line(Vector2(c.x, py + 3), Vector2(c.x, py + 11), vc, 1.4)
+			draw_circle(Vector2(c.x, py + 7), 1.8, Color.WHITE if on else Color("#ffe066"))
+		"gym_brazier":
+			draw_rect(Rect2(px + 3, py + 8, 10, 7), Color("#342848"))
+			draw_rect(Rect2(px + 2, py + 6, 12, 3), Color("#584672"))
+			draw_rect(Rect2(px + 3, py + 8, 10, 7), Color("#140e20"), false, 1.0)
+			if on:
+				draw_circle(Vector2(c.x, py + 4), 7.5 + 1.5 * pulse, Color(1.0, 0.72, 0.25, 0.34))
+				draw_colored_polygon(PackedVector2Array([Vector2(c.x, py - 2 - pulse * 2.0), Vector2(c.x + 4, py + 6), Vector2(c.x - 4, py + 6)]), Color("#ffae32"))
+				draw_colored_polygon(PackedVector2Array([Vector2(c.x, py + 1), Vector2(c.x + 2, py + 6), Vector2(c.x - 2, py + 6)]), Color("#fff8c8"))
+			else:
+				draw_circle(Vector2(c.x, py + 5), 2.8, Color("#564878"))
+		"gym_breaker":
+			draw_rect(Rect2(px + 2, py + 2, 12, 13), Color("#1e2842"))
+			draw_rect(Rect2(px + 2, py + 2, 12, 13), Color("#0b1020"), false, 1.2)
+			var bc := Color("#38e8ff") if on else Color("#ffae28")
+			draw_rect(Rect2(px + 4, py + 4, 8, 4), bc)
+			draw_rect(Rect2(px + 6, py + (9 if on else 5), 4, 4), Color.WHITE)
+			draw_circle(c, 6.5, Color(bc, 0.22 * pulse))
+		"gym_tablet":
+			draw_rect(Rect2(px + 2, py + 1, 12, 14), Color("#c29b62"))
+			draw_rect(Rect2(px + 3, py + 2, 10, 12), Color("#8c6838"))
+			draw_rect(Rect2(px + 2, py + 1, 12, 14), Color("#3a2410"), false, 1.2)
+			var rc := Color("#5ef08e") if on else Color("#ffe066")
+			for ry in [4, 7, 10]:
+				draw_line(Vector2(px + 5, py + ry), Vector2(px + 11, py + ry), rc, 1.4)
+		"gym_dragon_pedestal":
+			draw_rect(Rect2(px + 2, py + 7, 12, 8), Color("#584c68"))
+			draw_rect(Rect2(px + 2, py + 7, 12, 8), Color("#1e1828"), false, 1.2)
+			var dc := Color("#ffaa22") if on else Color("#c8c2d8")
+			draw_colored_polygon(PackedVector2Array([Vector2(c.x - 5, py + 7), Vector2(c.x, py + 1), Vector2(c.x + 5, py + 7)]), dc)
+			if on:
+				draw_circle(Vector2(c.x, py + 3), 7.0 * pulse, Color(1.0, 0.78, 0.2, 0.42))
+				draw_circle(Vector2(c.x, py + 4), 2.5, Color("#fff8d0"))
+		"gym_tidelock":
+			draw_rect(Rect2(px + 3, py + 8, 10, 7), Color("#265278"))
+			var tc := Color("#9cf0ff") if on else Color("#3682e0")
+			draw_colored_polygon(PackedVector2Array([Vector2(c.x, py + 1), Vector2(c.x + 5, py + 7), Vector2(c.x, py + 12), Vector2(c.x - 5, py + 7)]), tc)
+			draw_polyline(PackedVector2Array([Vector2(c.x, py + 1), Vector2(c.x + 5, py + 7), Vector2(c.x, py + 12), Vector2(c.x - 5, py + 7), Vector2(c.x, py + 1)]), Color("#0e2442"), 1.0)
+			if on:
+				draw_circle(Vector2(c.x, py + 6), 3.0, Color.WHITE)
+		"gym_seal":
+			draw_rect(Rect2(px + 1, py + 1, 14, 14), Color("#2e3446"))
+			draw_rect(Rect2(px + 1, py + 1, 14, 14), Color("#101420"), false, 1.2)
+			var sc := Color("#ff5e48") if on else Color("#7886a4")
+			draw_arc(c, 5.0, 0, TAU, 12, sc, 1.8)
+			if on:
+				draw_circle(c, 3.2, Color("#ffe066"))
+				draw_circle(c, 7.0, Color(1.0, 0.45, 0.25, 0.28 * pulse))
+		"gym_barrier_laser":
+			var lc := Color(String(o.get("color", "#38e8ff")))
+			draw_rect(Rect2(px, py + 3, pw, 10), Color(lc.r, lc.g, lc.b, 0.28 + 0.22 * pulse))
+			draw_line(Vector2(px, c.y - 2), Vector2(px + pw, c.y - 2), lc, 2.2)
+			draw_line(Vector2(px, c.y + 2), Vector2(px + pw, c.y + 2), Color.WHITE, 1.4)
+		"gym_barrier_spirit":
+			draw_rect(Rect2(px, py + 2, pw, 12), Color(0.45, 0.20, 0.85, 0.45 + 0.2 * pulse))
+			for xi in int(o.get("w", 1)):
+				var wx := px + xi * TS + 8.0
+				draw_circle(Vector2(wx, c.y + sin(t * 5.0 + xi) * 2.0), 4.0, Color("#b880ff"))
+				draw_circle(Vector2(wx, c.y + sin(t * 5.0 + xi) * 2.0), 2.0, Color("#e8fff8"))
+		"gym_barrier_gate":
+			draw_rect(Rect2(px, py + 1, pw, 14), Color("#3c3e4c"))
+			draw_rect(Rect2(px, py + 1, pw, 14), Color("#141620"), false, 1.4)
+			for gx in range(int(px) + 3, int(px + pw), 5):
+				draw_line(Vector2(gx, py + 2), Vector2(gx, py + 14), Color("#9098b4"), 1.6)
+			draw_circle(c, 3.2, Color("#ff5a3c"))
+		"gym_barrier_hedge":
+			draw_rect(Rect2(px, py + 1, pw, 14), Color("#266428"))
+			draw_rect(Rect2(px + 1, py + 2, pw - 2, 10), Color("#46a240"))
+			draw_rect(Rect2(px, py + 1, pw, 14), Color("#123014"), false, 1.2)
+			draw_circle(c, 2.6, Color("#ffe066"))

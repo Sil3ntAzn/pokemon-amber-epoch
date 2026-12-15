@@ -1,45 +1,9 @@
 {
  "id": "relic_hall",
- "name": "Wyrmspine Gym \u00b7 Hall of First Bones",
+ "name": "Wyrmspine Gym · Hall of First Bones",
  "w": 16,
  "h": 18,
  "objects": [
-  {
-   "sprite": "rock",
-   "at": [
-    2,
-    4
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "rock",
-   "at": [
-    13,
-    4
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "rock",
-   "at": [
-    2,
-    9
-   ],
-   "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "rock",
-   "at": [
-    13,
-    9
-   ],
-   "w": 1,
-   "h": 1
-  },
   {
    "sprite": "sign",
    "at": [
@@ -53,7 +17,7 @@
    }
   },
   {
-   "sprite": "if2_potted_plant",
+   "sprite": "amber_pillar_statue",
    "at": [
     2,
     3
@@ -62,7 +26,7 @@
    "h": 1
   },
   {
-   "sprite": "if2_potted_plant",
+   "sprite": "amber_pillar_statue",
    "at": [
     13,
     3
@@ -71,7 +35,7 @@
    "h": 1
   },
   {
-   "sprite": "if2_potted_plant",
+   "sprite": "amber_pillar_statue",
    "at": [
     2,
     15
@@ -80,7 +44,7 @@
    "h": 1
   },
   {
-   "sprite": "if2_potted_plant",
+   "sprite": "amber_pillar_statue",
    "at": [
     13,
     15
@@ -89,13 +53,43 @@
    "h": 1
   },
   {
-   "sprite": "lab_terrarium",
+   "sprite": "gym_dragon_pedestal",
    "at": [
-    2,
+    10,
     14
    ],
-   "w": 2,
-   "h": 1
+   "w": 1,
+   "h": 1,
+   "state_flag": "odessa_p1",
+   "interact": {
+    "script": "odessa_p1_use"
+   }
+  },
+  {
+   "sprite": "gym_dragon_pedestal",
+   "at": [
+    5,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "odessa_p2",
+   "interact": {
+    "script": "odessa_p2_use"
+   }
+  },
+  {
+   "sprite": "gym_dragon_pedestal",
+   "at": [
+    11,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "odessa_p3",
+   "interact": {
+    "script": "odessa_p3_use"
+   }
   }
  ],
  "warps": [
@@ -134,55 +128,94 @@
    ],
    "facing": "down",
    "script": "odessa_talk"
+  },
+  {
+   "id": "guide_odessa",
+   "sprite": "npc_blaze",
+   "at": [
+    5,
+    16
+   ],
+   "facing": "right",
+   "script": "guide_odessa_talk"
   }
  ],
  "trainers": [
   {
-   "id": "rh_scholar",
-   "name": "Scholar Ilse",
-   "sprite": "npc_mystic",
+   "id": "gym6_kael",
+   "name": "Dragon Tamer Kael",
+   "sprite": "npc_blaze",
    "at": [
-    4,
-    12
+    5,
+    14
    ],
    "facing": "right",
    "sight": 4,
    "team": [
     [
      "drakeling",
-     39
+     35
     ],
     [
-     "cosmind",
-     39
+     "voltwyrm",
+     36
     ]
    ],
-   "intro": "rh_scholar_intro",
-   "defeat": "rh_scholar_defeat",
-   "money": 1300
+   "intro": "gym6_kael_intro",
+   "defeat": "gym6_kael_defeat",
+   "money": 1100
   },
   {
-   "id": "rh_tamer",
-   "name": "Dragon Tamer Bren",
-   "sprite": "npc_blaze",
+   "id": "gym6_lyra",
+   "name": "Dragon Tamer Lyra",
+   "sprite": "lass",
    "at": [
-    11,
-    7
+    10,
+    10
    ],
    "facing": "left",
    "sight": 4,
    "team": [
     [
      "blazejaw",
-     39
+     36
     ],
     [
-     "voltwyrm",
-     40
+     "skyserpent",
+     37
     ]
    ],
-   "intro": "rh_tamer_intro",
-   "defeat": "rh_tamer_defeat",
+   "intro": "gym6_lyra_intro",
+   "defeat": "gym6_lyra_defeat",
+   "money": 1180
+  },
+  {
+   "id": "gym6_duo",
+   "name": "Wyrm Veterans Dax & Sera",
+   "sprite": "npc_camper",
+   "at": [
+    7,
+    6
+   ],
+   "facing": "down",
+   "sight": 2,
+   "doubles": true,
+   "team": [
+    [
+     "voltwyrm",
+     37
+    ],
+    [
+     "blazejaw",
+     37
+    ],
+    [
+     "drakorix",
+     38
+    ]
+   ],
+   "intro": "gym6_duo_intro",
+   "defeat": "gym6_duo_defeat",
    "money": 1350
   }
  ],
@@ -201,19 +234,69 @@
   "RRRRRRRRRRRRRRRR",
   "RppppppppppppppR",
   "RppppppppppppppR",
-  "RppRRRRrrRRRRppR",
-  "RppRppprrpppRppR",
-  "RppRppRRRRppRppR",
-  "RppRppppppppRppR",
-  "RppRRRRRRpppRppR",
-  "RpppppppRpppRppR",
-  "RppRppppRpppRppR",
-  "RppRppRRRpppRppR",
-  "RppRppppppppRppR",
-  "RppRpppRRRRRRppR",
-  "RppRppppppprrppR",
-  "RpppppprrrrppppR",
+  "RRRRRRRRRRRRRRRR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RRRRRRRRRRRRRRRR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RRRRRRRRRRRRRRRR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
+  "RpppppprrppppppR",
   "RpppppprrppppppR",
   "RRRRRRRmmRRRRRRR"
+ ],
+ "flag_tiles": [
+  {
+   "flag": "odessa_p1",
+   "color": "#ffae28",
+   "tiles": [
+    [
+     7,
+     12,
+     "r"
+    ],
+    [
+     8,
+     12,
+     "r"
+    ]
+   ]
+  },
+  {
+   "flag": "odessa_p2",
+   "color": "#ffae28",
+   "tiles": [
+    [
+     7,
+     8,
+     "r"
+    ],
+    [
+     8,
+     8,
+     "r"
+    ]
+   ]
+  },
+  {
+   "flag": "odessa_p3",
+   "color": "#ffe066",
+   "tiles": [
+    [
+     7,
+     4,
+     "r"
+    ],
+    [
+     8,
+     4,
+     "r"
+    ]
+   ]
+  }
  ]
 }

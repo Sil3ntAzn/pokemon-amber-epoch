@@ -1,6 +1,6 @@
 {
  "id": "lantern_hall",
- "name": "Strataholm Gym \u00b7 Amberwisp Hall",
+ "name": "Strataholm Gym · Amberwisp Hall",
  "w": 16,
  "h": 18,
  "objects": [
@@ -21,6 +21,75 @@
    ],
    "w": 1,
    "h": 1
+  },
+  {
+   "sprite": "gym_brazier",
+   "at": [
+    3,
+    13
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "lys_b1",
+   "interact": {
+    "script": "lys_b1_use"
+   }
+  },
+  {
+   "sprite": "gym_brazier",
+   "at": [
+    12,
+    13
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "lys_trick_done",
+   "interact": {
+    "script": "lys_trick_use"
+   }
+  },
+  {
+   "sprite": "gym_brazier",
+   "at": [
+    12,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "lys_b2",
+   "interact": {
+    "script": "lys_b2_use"
+   }
+  },
+  {
+   "sprite": "gym_brazier",
+   "at": [
+    3,
+    7
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "lys_b3",
+   "interact": {
+    "script": "lys_b3_use"
+   }
+  },
+  {
+   "sprite": "gym_barrier_spirit",
+   "at": [
+    7,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "hide_all_flags": [
+    "lys_b1",
+    "lys_b2",
+    "lys_b3"
+   ],
+   "interact": {
+    "script": "lys_seal_locked"
+   }
   }
  ],
  "warps": [
@@ -70,56 +139,90 @@
    "facing": "down",
    "hidden": true,
    "script": "idle_rowan"
+  },
+  {
+   "id": "guide_lys",
+   "sprite": "npc_mystic",
+   "at": [
+    5,
+    16
+   ],
+   "facing": "right",
+   "script": "guide_lys_talk"
   }
  ],
  "trainers": [
   {
-   "id": "lg_medium",
-   "name": "Medium Rhea",
+   "id": "gym3_soren",
+   "name": "Medium Soren",
    "sprite": "npc_mystic",
    "at": [
     4,
-    12
+    15
    ],
-   "facing": "right",
-   "sight": 4,
+   "facing": "up",
+   "sight": 3,
    "team": [
     [
      "wisplet",
-     18
+     17
     ],
     [
      "mindmote",
      18
     ]
    ],
-   "intro": "lg_medium_intro",
-   "defeat": "lg_medium_defeat",
-   "money": 560
+   "intro": "gym3_soren_intro",
+   "defeat": "gym3_soren_defeat",
+   "money": 540
   },
   {
-   "id": "lg_lamplighter",
-   "name": "Lamplighter Sev",
-   "sprite": "npc_camper",
+   "id": "gym3_vexi",
+   "name": "Hex Maniac Vexi",
+   "sprite": "lass",
    "at": [
-    11,
-    8
+    13,
+    12
    ],
-   "facing": "left",
-   "sight": 4,
+   "facing": "down",
+   "sight": 0,
    "team": [
     [
      "gloomoth",
      18
     ],
     [
-     "psypup",
+     "wisplet",
+     18
+    ]
+   ],
+   "intro": "gym3_vexi_intro",
+   "defeat": "gym3_vexi_defeat",
+   "money": 560
+  },
+  {
+   "id": "gym3_mora",
+   "name": "Channeler Mora",
+   "sprite": "npc_mystic",
+   "at": [
+    10,
+    9
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "mindmote",
+     18
+    ],
+    [
+     "hexowl",
      19
     ]
    ],
-   "intro": "lg_lamplighter_intro",
-   "defeat": "lg_lamplighter_defeat",
-   "money": 580
+   "intro": "gym3_mora_intro",
+   "defeat": "gym3_mora_defeat",
+   "money": 600
   }
  ],
  "triggers": [],
@@ -138,18 +241,25 @@
   "XooBBBBBBBBBBooX",
   "XooBBBBBBBBBBooX",
   "XooBBBBBBBBBBooX",
-  "XooBBooooooBBooX",
-  "XooBBooBBBBBBooX",
-  "XooBBooBBooooooX",
-  "XooBBooBBBBBBooX",
-  "XooooooBBBBBBooX",
+  "XooooooBBooooooX",
+  "XooBBBBBBBBBBooX",
+  "XooBBooBBooBBooX",
+  "XooBBooBBooBBooX",
+  "XooBBBBBBBBBBooX",
+  "XooooooBBooBBooX",
   "XooBBBBBBooBBooX",
   "XooBBooooooBBooX",
-  "XooBBBBBBBBBBooX",
-  "XooBBooooooBBooX",
-  "XooBBooBBBBBBooX",
-  "XBBBBooBBBBBBBBX",
+  "XooBBBBooBBBBooX",
+  "XooBBooBBooBBooX",
+  "XBBBBBBBBBBBBBBX",
   "XBBBBBBBBBBBBBBX",
   "XXXXXXXmmXXXXXXX"
- ]
+ ],
+ "gym_darkness": true,
+ "light_flags": [
+  "lys_b1",
+  "lys_b2",
+  "lys_b3"
+ ],
+ "flag_tiles": []
 }

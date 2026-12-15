@@ -1,6 +1,6 @@
 {
  "id": "route1",
- "name": "Route 19 \u00b7 Cycad Trail",
+ "name": "Route 19 · Cycad Trail",
  "w": 20,
  "h": 36,
  "objects": [
@@ -35,7 +35,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Route 19 (Cycad Trail) \u2014 Tall grass ahead! Wild Pok\u00e9mon live here. Rest at the trail campfire halfway north if your team gets hurt."
+    "text": "Route 19 (Cycad Trail) — Tall grass ahead! Wild Pokémon live here. Rest at the trail campfire halfway north if your team gets hurt."
    }
   },
   {
@@ -47,7 +47,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "Ambercrest Lookout Gym. Warden: Camper Ezra."
+    "text": "Ambercrest Lookout Open-Air Gym · Warden Ezra. Ring BOTH Meadow Signal Chimes (West & East) to part the living hedge gate!"
    }
   },
   {
@@ -220,7 +220,7 @@
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "A shard of ancient amber juts from the trail. Wild Pok\u00e9mon often gather near these crystals."
+    "text": "A shard of ancient amber juts from the trail. Wild Pokémon often gather near these crystals."
    }
   },
   {
@@ -263,6 +263,45 @@
     "item": "keen_charm",
     "n": 2,
     "flag": "pickup_r1_greatball"
+   }
+  },
+  {
+   "sprite": "gym_chime",
+   "at": [
+    4,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "ezra_chime_w",
+   "interact": {
+    "script": "ezra_chime_w_use"
+   }
+  },
+  {
+   "sprite": "gym_chime",
+   "at": [
+    15,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "state_flag": "ezra_chime_e",
+   "interact": {
+    "script": "ezra_chime_e_use"
+   }
+  },
+  {
+   "sprite": "gym_barrier_hedge",
+   "at": [
+    9,
+    5
+   ],
+   "w": 2,
+   "h": 1,
+   "hide_flag": "ezra_gate_open",
+   "interact": {
+    "script": "ezra_hedge_locked"
    }
   }
  ],
@@ -372,6 +411,16 @@
    "facing": "down",
    "script": "quest_floccesy_rancher",
    "_quest_npc": true
+  },
+  {
+   "id": "guide_ezra",
+   "sprite": "villager",
+   "at": [
+    7,
+    9
+   ],
+   "facing": "right",
+   "script": "guide_ezra_talk"
   }
  ],
  "trainers": [
@@ -447,6 +496,54 @@
    "intro": "twins_intro",
    "defeat": "twins_defeat",
    "money": 160
+  },
+  {
+   "id": "gym1_pip",
+   "name": "Trail Scout Pip",
+   "sprite": "youngster",
+   "at": [
+    5,
+    7
+   ],
+   "facing": "left",
+   "sight": 3,
+   "team": [
+    [
+     "sproutling",
+     5
+    ],
+    [
+     "sparkit",
+     5
+    ]
+   ],
+   "intro": "gym1_pip_intro",
+   "defeat": "gym1_pip_defeat",
+   "money": 180
+  },
+  {
+   "id": "gym1_fern",
+   "name": "Meadow Keeper Fern",
+   "sprite": "lass",
+   "at": [
+    14,
+    7
+   ],
+   "facing": "right",
+   "sight": 3,
+   "team": [
+    [
+     "mossback",
+     5
+    ],
+    [
+     "zaplet",
+     6
+    ]
+   ],
+   "intro": "gym1_fern_intro",
+   "defeat": "gym1_fern_defeat",
+   "money": 200
   }
  ],
  "triggers": [
@@ -481,7 +578,7 @@
   "h..................h",
   "h........ss........h",
   "h.......ssss.......h",
-  "h...============...h",
+  "hhhhhhhhh==hhhhhhhhh",
   "h..,.....==.....,..h",
   "h..*.....==.....*..h",
   "h...____.==.____...h",
