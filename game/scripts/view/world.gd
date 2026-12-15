@@ -84,6 +84,7 @@ var battle_mode := false        # drawn as the battle ground: no player, NPCs or
 var _has_tall_grass := false    # true when this map has tall grass patches (wilds spawn & roam inside them)
 # Unova B2W2 4-layer 32x32 crisp pixel tilemap renderer
 var b2w2_tex: Texture2D = null
+var b2w2_tex_path := ""
 var b2w2_tiles: Dictionary = {}
 var b2w2_anim: Dictionary = {}
 var b2w2_solid: Dictionary = {}
@@ -104,13 +105,17 @@ func _load_map_json(mid: String) -> Dictionary:
 	return DB._read("res://world/maps/%s.json" % mid)
 
 
-func _ensure_b2w2_tileset() -> void:
-	if b2w2_tex != null:
+func _ensure_b2w2_tileset(png_path := "res://art/world/b2w2_tileset_32.png") -> void:
+	if b2w2_tex != null and b2w2_tex_path == png_path:
 		return
-	if ResourceLoader.exists("res://art/world/b2w2_tileset_32.png"):
-		b2w2_tex = load("res://art/world/b2w2_tileset_32.png")
-	if FileAccess.file_exists("res://art/world/b2w2_tileset_32.json"):
-		var meta := DB._read("res://art/world/b2w2_tileset_32.json")
+	b2w2_tex = null
+	b2w2_tex_path = ""
+	if ResourceLoader.exists(png_path):
+		b2w2_tex = load(png_path)
+		b2w2_tex_path = png_path
+	var meta_path := png_path.replace(".png", ".json")
+	if FileAccess.file_exists(meta_path):
+		var meta := DB._read(meta_path)
 		b2w2_tiles = meta.get("tiles", {})
 		b2w2_anim = meta.get("animated", {})
 		b2w2_cols = int(meta.get("cols", 12))
@@ -127,7 +132,8 @@ func load_map(mid: String, game: GameState) -> void:
 	_has_b2w2_layers = false
 	b2w2_layers = {}
 	if M.has("layers") and M.layers is Dictionary and M.layers.has("ground"):
-		_ensure_b2w2_tileset()
+		var ts_path := String(M.get("tileset", "res://art/world/b2w2_tileset_32.png"))
+		_ensure_b2w2_tileset(ts_path)
 		if b2w2_tex != null and not b2w2_tiles.is_empty():
 			b2w2_layers = M.layers
 			_has_b2w2_layers = true
