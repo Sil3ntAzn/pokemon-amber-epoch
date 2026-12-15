@@ -79,6 +79,50 @@ class Hud:
 			draw_string(hf, Vector2(hx, r.position.y + r.size.y - 1), ht, HORIZONTAL_ALIGNMENT_LEFT, -1, hs, Color.WHITE)
 		if danger:
 			draw_rect(r.grow(2), Color(1, 0.3, 0.25, 0.35 + 0.35 * sin(Time.get_ticks_msec() / 1000.0 * 7.0)), false, 2.0)
+	func _draw_status_badge(center: Vector2, sid: String) -> void:
+		var sd: Dictionary = DB.COMBAT.statuses.get(sid, {})
+		var scol := Color(String(sd.get("color", "#ffd54f")))
+		var pulse := 0.85 + 0.15 * sin(Time.get_ticks_msec() / 1000.0 * 6.0)
+		draw_circle(center, 12.5, Color(0.05, 0.06, 0.11, 0.95))
+		draw_circle(center, 10.5, scol.darkened(0.18))
+		draw_arc(center, 11.2, 0, TAU, 24, Color(1, 1, 1, 0.85 * pulse), 1.6)
+		match sid:
+			"burn":
+				var fl := PackedVector2Array([
+					center + Vector2(0, -7), center + Vector2(5, 0), center + Vector2(3, 6),
+					center + Vector2(0, 4), center + Vector2(-3, 6), center + Vector2(-5, 0)
+				])
+				draw_colored_polygon(fl, Color("#fff3a0"))
+			"shock":
+				var bolt := PackedVector2Array([
+					center + Vector2(2, -7), center + Vector2(-4, 0), center + Vector2(0, 0),
+					center + Vector2(-2, 7), center + Vector2(4, 0), center + Vector2(0, 0)
+				])
+				draw_colored_polygon(bolt, Color("#fffde0"))
+			"sleep":
+				draw_string(Data.font_display, center + Vector2(-5, 4), "Z", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+			"poison":
+				draw_circle(center + Vector2(-3, -2), 3.0, Color("#f4d0ff"))
+				draw_circle(center + Vector2(3.5, 0), 2.5, Color("#f4d0ff"))
+				draw_circle(center + Vector2(-0.5, 4), 2.2, Color("#f4d0ff"))
+			"root":
+				draw_line(center + Vector2(0, 6), center + Vector2(0, -5), Color("#eaffd0"), 2.0)
+				draw_line(center + Vector2(0, 1), center + Vector2(-5, -3), Color("#eaffd0"), 1.8)
+				draw_line(center + Vector2(0, 1), center + Vector2(5, -3), Color("#eaffd0"), 1.8)
+			"freeze":
+				for a in [0.0, PI / 3.0, 2.0 * PI / 3.0]:
+					var dv := Vector2(cos(a), sin(a)) * 6.5
+					draw_line(center - dv, center + dv, Color("#ffffff"), 1.8)
+			"daze":
+				var star := PackedVector2Array()
+				for i in 10:
+					var ang := -PI / 2.0 + float(i) * PI / 5.0
+					var rr := 6.5 if i % 2 == 0 else 2.8
+					star.append(center + Vector2(cos(ang), sin(ang)) * rr)
+				draw_colored_polygon(star, Color("#fff2fa"))
+			_:
+				draw_line(center + Vector2(0, -5.5), center + Vector2(0, 1.5), Color.WHITE, 2.2)
+				draw_circle(center + Vector2(0, 5), 1.5, Color.WHITE)
 	func _portrait(u: BattleUnit, r: Rect2, col: Color) -> void:
 		draw_rect(r, Color(0, 0, 0, 0.5))
 		var tex := Data.sheet(Data.sprite_key(u), "idle", Data.variant_of(u))
@@ -108,6 +152,15 @@ class Hud:
 			var cell := float(tex.get_height())
 			draw_texture_rect_region(tex, Rect2(pc - Vector2(24, 26), Vector2(48, 48)), Rect2(0, 0, cell, cell), Color(1, 0.5, 0.5) if u.hurt > 0 else Color.WHITE)
 		draw_arc(pc, 30, 0, TAU, 40, Color.WHITE if (u and u.hurt > 0) else col, 3.0)
+		if u and not u.statuses.is_empty():
+			var si := 0
+			for sid in u.statuses:
+				var sx := (23.0 if not right else -23.0)
+				var sy := 18.0 - float(si) * 24.0
+				_draw_status_badge(pc + Vector2(sx, sy), String(sid))
+				si += 1
+				if si >= 2:
+					break
 		var fd: Font = Data.font_display
 		var fb: Font = Data.font_body
 		var ab_hits := []
@@ -119,7 +172,8 @@ class Hud:
 			for t in u.types:
 				pills.append([t.to_upper(), Color(DB.TYPES[t].color), null])
 			for sid in u.statuses:
-				pills.append([DB.COMBAT.statuses[sid].name.to_upper(), Color(DB.COMBAT.statuses[sid].color).darkened(0.2), null])
+				var sym: String = {"burn": "🔥", "shock": "⚡", "sleep": "💤", "poison": "☠", "root": "🌿", "daze": "★", "fear": "!", "freeze": "❄"}.get(String(sid), "◈")
+				pills.append(["%s %s" % [sym, DB.COMBAT.statuses[sid].name.to_upper()], Color(DB.COMBAT.statuses[sid].color).darkened(0.2), null])
 			for st in ["atk", "def", "spd"]:
 				var lvl: int = u.stages[st]
 				if lvl != 0:
@@ -830,7 +884,8 @@ func _slot(c: Critter, mode: String, block: String, out_unit: BattleUnit) -> Con
 	for t in c.types:
 		pills.add_child(_pill(t.to_upper(), Color(DB.TYPES[t].color)))
 	for sid in c.bstatus:
-		pills.add_child(_pill(DB.COMBAT.statuses[sid].name.to_upper(), Color(DB.COMBAT.statuses[sid].color).darkened(0.2)))
+		var sym: String = {"burn": "🔥", "shock": "⚡", "sleep": "💤", "poison": "☠", "root": "🌿", "daze": "★", "fear": "!", "freeze": "❄"}.get(String(sid), "◈")
+		pills.add_child(_pill("%s %s" % [sym, DB.COMBAT.statuses[sid].name.to_upper()], Color(DB.COMBAT.statuses[sid].color).darkened(0.2)))
 	if live > 0 and not active:
 		var m := sim.matchup(c, 0)
 		if m >= 1.0:
