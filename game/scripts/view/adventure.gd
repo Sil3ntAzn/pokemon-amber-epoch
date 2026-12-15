@@ -2128,6 +2128,51 @@ func _beginner_guide(allow_esc := false) -> void:
 		root.queue_free()
 
 
+## Modern Pokémon / IF2 prompt when catching a Pokémon with a full party (6/6):
+## lets you swap it directly into a party slot or send it to the PC Box.
+func _prompt_party_swap_if_full(c: Critter) -> String:
+	var act := await _choice("Party is full (6/6)! What would you like to do with %s (Lv.%d)?" % [c.display_name(), c.level], ["⇄ Swap into Party", "▦ Send to PC Box"])
+	if act != 0:
+		toast("%s was sent to the PC Box." % c.display_name())
+		return "box"
+	var out := {"idx": -1}
+	_modal(func(v: VBoxContainer, mm: Control):
+		var cancel_cb := func():
+			mm.queue_free()
+			choice_done.emit(-1)
+		mm.set_meta("esc_close", cancel_cb)
+		v.add_child(_label("SWAP INTO PARTY  ·  Choose who goes to the PC Box", 20, Color("#ffd86b")))
+		v.add_child(_label("Incoming: %s%s  Lv.%d  (%s)" % ["✦ " if c.shiny else "", c.display_name(), c.level, "/".join(c.types)], 13, Color("#80d8ff"), false))
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 10)
+		grid.add_theme_constant_override("v_separation", 8)
+		v.add_child(grid)
+		for i in gs.team.size():
+			var p: Critter = gs.team[i]
+			var card := _critter_card(p, "  ★" if i == 0 else "", false, Color("#ffd86b"), Vector2(264, 66))
+			var slot_i := i
+			card.pressed.connect(func():
+				Sfx.play("click")
+				out.idx = slot_i
+				mm.queue_free()
+				choice_done.emit(slot_i))
+			grid.add_child(card)
+		_button("Cancel — Send %s to PC Box" % c.display_name(), v, cancel_cb))
+	await choice_done
+	var pick: int = int(out.idx)
+	if pick < 0 or pick >= gs.team.size():
+		toast("%s was sent to the PC Box." % c.display_name())
+		return "box"
+	var old_p: Critter = gs.team[pick]
+	gs.box.erase(c)
+	gs.team[pick] = c
+	gs.box.append(old_p)
+	Sfx.play("buy")
+	toast("%s joined your party! %s was sent to the PC Box." % [c.display_name(), old_p.display_name()])
+	return "team"
+
+
 func _yes_no(prompt: String) -> bool:
 	var out := {"v": false}
 	_modal(func(v: VBoxContainer, mm: Control):
@@ -3539,6 +3584,8 @@ func battle_wild(c: Critter, opts := {}) -> Dictionary:
 			var nick := (await _ask_name("Nickname for %s:" % c.name, c.name)).strip_edges()
 			if nick != "" and nick.to_lower() != c.name.to_lower():
 				c.nickname = nick
+		if where == "box":
+			where = await _prompt_party_swap_if_full(c)
 	await _after_battle(sim, res, [c] if (res.winner == 0) else [], false, opts.get("lose_ok", false))
 	return res
 
