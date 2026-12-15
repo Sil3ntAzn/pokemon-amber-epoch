@@ -361,6 +361,17 @@
    ],
    "facing": "right",
    "script": "ranger_talk"
+  },
+  {
+   "id": "floccesy_rancher",
+   "sprite": "npc_camper",
+   "at": [
+    7,
+    30
+   ],
+   "facing": "down",
+   "script": "quest_floccesy_rancher",
+   "_quest_npc": true
   }
  ],
  "trainers": [

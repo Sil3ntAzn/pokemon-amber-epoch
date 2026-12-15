@@ -52,6 +52,20 @@
    ],
    "w": 2,
    "h": 1
+  },
+  {
+   "sprite": "fossil_shrine_ice",
+   "at": [
+    19,
+    10
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "caught_nacrelle",
+   "_myth_shrine": true,
+   "interact": {
+    "script": "legend_nacrelle"
+   }
   }
  ],
  "warps": [

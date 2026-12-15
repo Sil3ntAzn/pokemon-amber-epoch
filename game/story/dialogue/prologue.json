@@ -3,31 +3,19 @@
  "intro_welcome": [
   {
    "s": "professor",
-   "t": "Ah, there you are! The boat came in an hour ago. I'm Professor Von Valencius, and these are the Kindle Isles."
+   "t": "Ah, there you are! Welcome to Aspertia City\u2014and welcome to Primal Unova!"
   },
   {
    "s": "professor",
-   "t": "People call me the Pokémon Professor. Well. Some people. Mostly my notebooks."
+   "t": "I'm Professor Von Valencius. Beneath our skyscrapers, bridges, and harbors sleep glowing Amber Monoliths left over from the First Age."
   },
   {
    "s": "professor",
-   "t": "Fern forests, fire canyons, fog swamps, frozen bays... and Pokémon in every one of them. Here, meet one of mine."
+   "t": "Modern cities and ancient fossils share the same soil here\u2014and with DNA Splicers, Trainers have even discovered how to fuse Pok\u00e9mon across eras!"
   },
   {
    "s": "professor",
-   "t": "<A Sproutling pops out of a Poké Ball with a happy little squeak.>"
-  },
-  {
-   "s": "professor",
-   "t": "People and Pokémon live together on these islands. Some farm together, some explore together, and some battle together in the Clash Circuit."
-  },
-  {
-   "s": "professor",
-   "t": "When a Pokémon fights in sync with its trainer, a bond forms. We call it Resonance. Studying it is my life's work."
-  },
-  {
-   "s": "professor",
-   "t": "But first, tell me a little about yourself."
+   "t": "Before your journey across Unova begins, tell me a little about yourself."
   }
  ],
  "intro_confirm": [
@@ -55,17 +43,17 @@
  "intro_sendoff": [
   {
    "s": "professor",
-   "t": "{player}, the islands are waiting. Your aunt has the kettle on, the tall grass is rustling, and somewhere out there a Pokémon is hoping to meet you."
+   "t": "Splendid! Your rival {rival} is already waiting down by Aspertia's Amber Lookout\u2014and trust me, {rival} has fire in their eyes."
   },
   {
    "s": "professor",
-   "t": "Off you go! And mind the notebooks on your way out."
+   "t": "Eight Primal Unova Badges, ancient Legendary Sanctums, DNA Fusion, and a storm brewing on the horizon... Your story starts right now!"
   }
  ],
  "wake": [
   {
    "s": "narrator",
-   "t": "Your first morning in Fernhollow. Sunlight slants across the loft. Somewhere outside, a Pokémon is snoring."
+   "t": "Your first morning in Aspertia City. Sunlight slants across the loft. Somewhere outside, a Pok\u00e9mon is snoring."
   },
   {
    "s": "narrator",
@@ -75,13 +63,13 @@
  "tv": [
   {
    "s": "narrator",
-   "t": "The storm-glass is showing a Clash Circuit match. Two Pokémon dodge, guard and clash in real time while the crowd roars."
+   "t": "The storm-glass is showing a Clash Circuit match. Two Pok\u00e9mon dodge, guard and clash in real time while the crowd roars."
   }
  ],
  "wren_morning": [
   {
    "s": "wren",
-   "t": "Morning, sleepyhead! First day on the islands, and you slept right through the rooster Pokémon."
+   "t": "Morning, sleepyhead! First day on the islands, and you slept right through the rooster Pok\u00e9mon."
   },
   {
    "s": "wren",
@@ -95,13 +83,13 @@
  "wren_errand": [
   {
    "s": "wren",
-   "t": "Oh, look at your new friend! Rest here any time. My house fixes up tired Pokémon for free."
+   "t": "Oh, look at your new friend! Rest here any time. My house fixes up tired Pok\u00e9mon for free."
   }
  ],
  "wren_gift": [
   {
    "s": "wren",
-   "t": "You've got your own partner Pokémon now? Then you're a real trainer!"
+   "t": "You've got your own partner Pok\u00e9mon now? Then you're a real trainer!"
   },
   {
    "s": "wren",
@@ -109,7 +97,7 @@
   },
   {
    "s": "wren",
-   "t": "Route 1 is past the north gate. Camper Ezra runs the Meadow Ring at the end of it. Beat him and you'll earn your first badge!"
+   "t": "Route 19 is past the north gate. Camper Ezra runs the Aspertia Lookout Gym at the end of it. Beat him and you'll earn your first badge!"
   },
   {
    "s": "wren",
@@ -119,7 +107,7 @@
  "wren_heal": [
   {
    "s": "wren",
-   "t": "Sit down, sit down. A bowl of stew and a nap, and your Pokémon will be good as new!"
+   "t": "Sit down, sit down. A bowl of stew and a nap, and your Pok\u00e9mon will be good as new!"
   },
   {
    "s": "narrator",
@@ -129,21 +117,21 @@
  "professor_stop": [
   {
    "s": "professor",
-   "t": "Wait! Don't go out there! Wild Pokémon live in the tall grass!"
+   "t": "Wait! Don't go out there! Wild Pok\u00e9mon live in the tall grass!"
   },
   {
    "s": "narrator",
-   "t": "The grass rustles. A wild Pokémon leaps out, sparks flying!"
+   "t": "The grass rustles. A wild Pok\u00e9mon leaps out, sparks flying!"
   }
  ],
  "professor_scare": [
   {
    "s": "narrator",
-   "t": "The Professor's Sproutling bounces forward and puffs up its leaf. The wild Pokémon squeaks and darts back into the grass."
+   "t": "The Professor's Sproutling bounces forward and puffs up its leaf. The wild Pok\u00e9mon squeaks and darts back into the grass."
   },
   {
    "s": "professor",
-   "t": "Phew. That was close. You need a Pokémon of your own before you go anywhere near the grass."
+   "t": "Phew. That was close. You need a Pok\u00e9mon of your own before you go anywhere near the grass."
   },
   {
    "s": "professor",
@@ -157,7 +145,7 @@
   },
   {
    "s": "professor",
-   "t": "Three Pokémon hatched here this spring. They've been arguing ever since. On the table, three Poké Balls."
+   "t": "Three Pok\u00e9mon hatched here this spring. They've been arguing ever since. On the table, three Pok\u00e9 Balls."
   },
   {
    "s": "professor",
@@ -171,35 +159,31 @@
   },
   {
    "s": "professor",
-   "t": "Pokémon battle on their own here. They move, dodge, guard and clash by themselves. You lead them with Trainer Calls."
+   "t": "Pok\u00e9mon battle on their own here. They move, dodge, guard and clash by themselves. You lead them with Trainer Calls."
   }
  ],
  "rival_enter": [
   {
    "s": "rowan",
-   "t": "So this is the famous Fernhollow lab. Smaller than the brochure."
-  },
-  {
-   "s": "professor",
-   "t": "{rival}! You're early. The Gilded Accord sent you again?"
+   "t": "Hold on, Professor! Don't start handing out Pok\u00e9dexes without me!"
   },
   {
    "s": "rowan",
-   "t": "Inspection. Corporate likes to know what its 'retired' researchers are up to. Oh, starters? Fair's fair."
+   "t": "Hey, {player}. Look\u2014I'm not doing this just to collect shiny badges or play tourist in Castelia."
+  },
+  {
+   "s": "rowan",
+   "t": "Two years ago, Team Talon raided my family's fossil cabin outside Floccesy Ranch. They stole my little sister's partner Ambrix right out of her arms."
+  },
+  {
+   "s": "rowan",
+   "t": "I swore I'd get strong enough to tear through every single one of their bases and bring it home. If you're stepping onto Route 19 with me\u2014show me you can keep up!"
   }
  ],
  "rival_pick": [
   {
    "s": "rowan",
-   "t": "I'll take this one. {rival_pip}. It beats yours, by the way. Type matchups. Look it up."
-  },
-  {
-   "s": "rowan",
-   "t": "Let's see what your little friend can do. Right here, right now!"
-  },
-  {
-   "s": "professor",
-   "t": "In the lab?! Oh, fine. {player}, watch how {pip} moves. Try the Trainer Calls at the bottom of the screen!"
+   "t": "Then I'm taking the partner that'll push yours to the limit! Let's see what your new partner can do right here in the lab\u2014no holding back!"
   }
  ],
  "rival_lost": [
@@ -221,7 +205,7 @@
   },
   {
    "s": "professor",
-   "t": "Hmph. {player}, could you do me a favor? A parcel came for me at the market stall on Route 1."
+   "t": "Hmph. {player}, could you do me a favor? A parcel came for me at the market stall on Route 19."
   },
   {
    "s": "professor",
@@ -231,13 +215,13 @@
  "errand_reminder": [
   {
    "s": "professor",
-   "t": "The parcel is at the market stall on Route 1, just past the north gate of town."
+   "t": "The parcel is at the market stall on Route 19, just past the north gate of town."
   }
  ],
  "merchant_idle": [
   {
    "s": "merchant",
-   "t": "Fresh fern-greens! Seeds! Poké Balls next week, once the Professor stops borrowing them all!"
+   "t": "Fresh fern-greens! Seeds! Pok\u00e9 Balls next week, once the Professor stops borrowing them all!"
   }
  ],
  "merchant_parcel": [
@@ -259,23 +243,23 @@
  "parcel_return": [
   {
    "s": "professor",
-   "t": "My parcel! Thank you, {player}. Let's see... yes! The Pokédexes are ready!"
+   "t": "My parcel! Thank you, {player}. Let's see... yes! The Pok\u00e9dexes are ready!"
   },
   {
    "s": "professor",
-   "t": "A Pokédex records every Pokémon you see and catch. One for you, and one for {rival}, if he ever comes back."
+   "t": "A Pok\u00e9dex records every Pok\u00e9mon you see and catch. One for you, and one for {rival}, if he ever comes back."
   },
   {
    "s": "narrator",
-   "t": "You received the Pokédex!"
+   "t": "You received the Pok\u00e9dex!"
   },
   {
    "s": "professor",
-   "t": "And these: five Poké Balls. You'll need them to catch wild Pokémon."
+   "t": "And these: five Pok\u00e9 Balls. You'll need them to catch wild Pok\u00e9mon."
   },
   {
    "s": "narrator",
-   "t": "You received 5 Poké Balls!"
+   "t": "You received 5 Pok\u00e9 Balls!"
   }
  ],
  "catch_tutorial_pre": [
@@ -289,13 +273,13 @@
   },
   {
    "s": "professor",
-   "t": "When its HP is low, press THROW POKÉ BALL (T). While the Poké Ball shakes, press SPACE when the shrinking ring lines up for a bonus!"
+   "t": "When its HP is low, press THROW POK\u00c9 BALL (T). While the Pok\u00e9 Ball shakes, press SPACE when the shrinking ring lines up for a bonus!"
   }
  ],
  "catch_tutorial_post": [
   {
    "s": "professor",
-   "t": "That's the idea! Sleeping, rooted or shocked Pokémon are easier to catch, and so are tired ones."
+   "t": "That's the idea! Sleeping, rooted or shocked Pok\u00e9mon are easier to catch, and so are tired ones."
   },
   {
    "s": "professor",
@@ -305,7 +289,7 @@
  "professor_hint": [
   {
    "s": "professor",
-   "t": "Camper Ezra runs the Meadow Ring at the north end of Route 1. Catch a few friends for {pip} first!"
+   "t": "Camper Ezra runs the Aspertia Lookout Gym at the north end of Route 19. Catch a few friends for {pip} first!"
   },
   {
    "s": "narrator",
@@ -315,7 +299,7 @@
  "scout_block": [
   {
    "s": "scout",
-   "t": "Hold up! The Meadow Ring is for trainers with proper gear. Has your aunt given you your boots yet?"
+   "t": "Hold up! The Aspertia Lookout Gym is for trainers with proper gear. Has your aunt given you your boots yet?"
   }
  ],
  "villager": [
@@ -327,13 +311,13 @@
  "town_lass": [
   {
    "s": "lass",
-   "t": "I saw a little ghost Pokémon by the pond last night! It only comes out after dark."
+   "t": "I saw a little ghost Pok\u00e9mon by the pond last night! It only comes out after dark."
   }
  ],
  "granny": [
   {
    "s": "granny",
-   "t": "Oh, a new trainer! Sit, sit. Your Pokémon look worn out. There... a cup of fern tea and they're right as rain."
+   "t": "Oh, a new trainer! Sit, sit. Your Pok\u00e9mon look worn out. There... a cup of fern tea and they're right as rain."
   }
  ],
  "tam_intro": [
@@ -351,7 +335,7 @@
  "bea_intro": [
   {
    "s": "lass",
-   "t": "You're new here, right? Let me show you how a Fernhollow girl battles!"
+   "t": "You're new here, right? Let me show you how a Aspertia City girl battles!"
   }
  ],
  "bea_defeat": [
@@ -363,11 +347,11 @@
  "ezra_pre": [
   {
    "s": "ezra",
-   "t": "Welcome to the Meadow Ring! I'm Camper Ezra, the Warden here."
+   "t": "Welcome to the Aspertia Lookout Gym! I'm Camper Ezra, the Warden here."
   },
   {
    "s": "ezra",
-   "t": "Tip from a scout leader: put your sturdiest Pokémon in front, and let the ranged ones keep their distance. Ready?"
+   "t": "Tip from a scout leader: put your sturdiest Pok\u00e9mon in front, and let the ranged ones keep their distance. Ready?"
   }
  ],
  "ezra_lost": [
@@ -383,45 +367,37 @@
   },
   {
    "s": "narrator",
-   "t": "You received the Sprout Badge! Your Pokémon will now obey you up to a higher level."
+   "t": "You received the Sprout Badge! Your Pok\u00e9mon will now obey you up to a higher level."
   }
  ],
  "ezra_after": [
   {
    "s": "ezra",
-   "t": "When the ferry to Ashcradle runs again, the Ember Canyon Warden will be waiting. Tough one! Bring Fire-proof friends."
+   "t": "When the ferry to Virbank City runs again, the Ember Canyon Warden will be waiting. Tough one! Bring Fire-proof friends."
   }
  ],
  "rowan_reveal": [
   {
-   "s": "narrator",
-   "t": "A low hum rolls across the meadow. An airship with a golden emblem lowers over the fields."
+   "s": "rowan",
+   "t": "Wait up, {player}! Look up toward the Virbank horizon\u2014see that dark smoke over the bay?"
   },
   {
    "s": "rowan",
-   "t": "A badge already? Cute. You don't even have a real bond yet. Watch what a real golden looks like."
+   "t": "Those hooded grunts on Route 19 were Team Talon scouts! They're hauling crates of glowing Amber Shards out of Floccesy and straight to Virbank City's refinery!"
   },
   {
-   "s": "narrator",
-   "t": "The band on {rival}'s wrist flares. His Stormwing shudders, and its feathers flash gold all at once, too fast and too bright."
+   "s": "rowan",
+   "t": "First, let me heal your team so we're fighting fair\u2014then show me if you're really ready for what's waiting across the bay!"
   }
  ],
  "rowan_reveal_after": [
   {
    "s": "rowan",
-   "t": "That's the difference between a hobby and the Accord. See you around. Maybe."
+   "t": "Heh... okay, yeah. You're the real deal, {player}. My sister would've loved watching you battle."
   },
   {
-   "s": "narrator",
-   "t": "The airship lifts away. Professor Von Valencius has come running up the path. Her face is pale."
-  },
-  {
-   "s": "professor",
-   "t": "That golden wasn't bonded. It was forced. I... thought nobody made those anymore."
-  },
-  {
-   "s": "professor",
-   "t": "Never mind. Rest tonight. Tomorrow, the boat to Ashcradle. Their Warden says the mountain is breathing."
+   "s": "rowan",
+   "t": "I'm heading straight for Virbank City's Amber Refinery to track down who's giving Talon their orders. Meet me there\u2014we're shutting them down together!"
   }
  ],
  "slice_end": [
@@ -445,7 +421,7 @@
  "granny_whistle": [
   {
    "s": "granny",
-   "t": "Oh, and take this old reed whistle. When I was your age, a glider Pokémon answered it and flew me home every night."
+   "t": "Oh, and take this old reed whistle. When I was your age, a glider Pok\u00e9mon answered it and flew me home every night."
   },
   {
    "s": "granny",
@@ -461,7 +437,7 @@
  "villager_starter": [
   {
    "s": "villager",
-   "t": "That's one of the Professor's hatchlings, isn't it? Lucky you. Pokémon roost on the wind-wheel sails at dusk. Go and look sometime."
+   "t": "That's one of the Professor's hatchlings, isn't it? Lucky you. Pok\u00e9mon roost on the wind-wheel sails at dusk. Go and look sometime."
   }
  ],
  "villager_badge": [
@@ -473,7 +449,7 @@
  "town_lass_starter": [
   {
    "s": "lass",
-   "t": "Ghost Pokémon only come out at night. If you want one, wait for dark and check the tall grass on Route 1."
+   "t": "Ghost Pok\u00e9mon only come out at night. If you want one, wait for dark and check the tall grass on Route 19."
   }
  ],
  "town_lass_badge": [
@@ -485,7 +461,7 @@
  "kid_talk": [
   {
    "s": "kid",
-   "t": "Did you know Pokémon fight all by themselves? Trainers just shout Trainer Calls!"
+   "t": "Did you know Pok\u00e9mon fight all by themselves? Trainers just shout Trainer Calls!"
   },
   {
    "s": "kid",
@@ -501,7 +477,7 @@
  "ferry_talk": [
   {
    "s": "ferry",
-   "t": "The Ashcradle ferry? Docked till further notice. Captain says the mountain over there is 'breathing'. Mountains don't breathe."
+   "t": "The Virbank City ferry? Docked till further notice. Captain says the mountain over there is 'breathing'. Mountains don't breathe."
   },
   {
    "s": "ferry",
@@ -527,13 +503,13 @@
  "hiker_shiny": [
   {
    "s": "hiker",
-   "t": "Once, in this very grass, I saw a Pokémon that sparkled when it jumped out. Wrong colours and everything. Never saw one again. Keep your eyes open!"
+   "t": "Once, in this very grass, I saw a Pok\u00e9mon that sparkled when it jumped out. Wrong colours and everything. Never saw one again. Keep your eyes open!"
   }
  ],
  "ranger_talk": [
   {
    "s": "ranger",
-   "t": "Pokémon you see wandering out in the open won't jump you. Walk into one to battle, or walk around it."
+   "t": "Pok\u00e9mon you see wandering out in the open won't jump you. Walk into one to battle, or walk around it."
   },
   {
    "s": "ranger",

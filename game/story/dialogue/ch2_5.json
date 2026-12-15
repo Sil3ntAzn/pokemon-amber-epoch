@@ -2,11 +2,11 @@
  "c2_arrive": [
   {
    "s": "narrator",
-   "t": "Bogstilt stands on stilts above a swamp so foggy you can't see your own boots. The festival lanterns hang unlit."
+   "t": "Castelia City stands on stilts above a swamp so foggy you can't see your own boots. The festival lanterns hang unlit."
   },
   {
    "s": "lys",
-   "t": "The festival is cancelled. The fog won't lift, and the lost Pokémon are walking in it again."
+   "t": "The festival is cancelled. The fog won't lift, and the lost Pok\u00e9mon are walking in it again."
   },
   {
    "s": "lys",
@@ -16,7 +16,7 @@
  "c2_lys_pre": [
   {
    "s": "lys",
-   "t": "You came through the fog on the Circuit. Let's see if you can see through it in a fight. My Pokémon are hard to hit."
+   "t": "You came through the fog on the Circuit. Let's see if you can see through it in a fight. My Pok\u00e9mon are hard to hit."
   }
  ],
  "c2_lys_post": [
@@ -40,7 +40,7 @@
  "c2_morrowisp_pre": [
   {
    "s": "narrator",
-   "t": "Behind the Accord's warehouse, three ghost Pokémon drift out of a cracked collection crate. The fog gathers around them like arms."
+   "t": "Behind the Accord's warehouse, three ghost Pok\u00e9mon drift out of a cracked collection crate. The fog gathers around them like arms."
   },
   {
    "s": "lys",
@@ -64,7 +64,7 @@
  "c3_arrive": [
   {
    "s": "narrator",
-   "t": "Sparkcrag: glowing amber lamps, spinning wind-wheels, and a storm that has not moved in a month. The cove is shut."
+   "t": "Nimbasa City: glowing amber lamps, spinning wind-wheels, and a storm that has not moved in a month. The cove is shut."
   },
   {
    "s": "tobi",
@@ -88,13 +88,13 @@
  "c3_tobi_post": [
   {
    "s": "tobi",
-   "t": "Fast hands, fast Pokémon. Wind-Wheel Badge. Now, the spire. Bring your best."
+   "t": "Fast hands, fast Pok\u00e9mon. Wind-Wheel Badge. Now, the spire. Bring your best."
   }
  ],
  "c3_tower": [
   {
    "s": "narrator",
-   "t": "Night in Sparkcrag. {rival} leads you up the Accord tower's service stairs with an employee pass that still has his face on it."
+   "t": "Night in Nimbasa City. {rival} leads you up the Accord tower's service stairs with an employee pass that still has his face on it."
   },
   {
    "s": "rowan",
@@ -140,7 +140,7 @@
   },
   {
    "s": "professor",
-   "t": "I quit when I saw what it did to the Pokémon inside. She didn't. I should have stopped her then."
+   "t": "I quit when I saw what it did to the Pok\u00e9mon inside. She didn't. I should have stopped her then."
   },
   {
    "s": "rowan",
@@ -154,17 +154,17 @@
  "c4_arrive": [
   {
    "s": "narrator",
-   "t": "The sandstorm over Ochrebasin has blown a whole palace out of the dunes. Carvings cover every wall."
+   "t": "The sandstorm over Driftveil City has blown a whole palace out of the dunes. Carvings cover every wall."
   },
   {
    "s": "mika",
-   "t": "Look: the first trainers, Pokémon at their side, standing in a ring around a golden dragon. They didn't fight the giants. They sang to them. Together."
+   "t": "Look: the first trainers, Pok\u00e9mon at their side, standing in a ring around a golden dragon. They didn't fight the giants. They sang to them. Together."
   }
  ],
  "c4_mika_pre": [
   {
    "s": "mika",
-   "t": "I raised these Pokémon in the palace halls. They know every sandstorm by heart. Show me your bond holds in the dust."
+   "t": "I raised these Pok\u00e9mon in the palace halls. They know every sandstorm by heart. Show me your bond holds in the dust."
   }
  ],
  "c4_mika_post": [
@@ -175,28 +175,28 @@
  ],
  "c4_hale": [
   {
-   "s": "hale",
-   "t": "So you are the trainer who keeps interfering with my commanders. Look around this buried citadel."
+   "s": "narrator",
+   "t": "A thunderous shadow blots out the sun over the city\u2014Team Talon's colossal flying warship, the AMBER FRIGATE, descends from the clouds!"
   },
   {
    "s": "hale",
-   "t": "Every empire built by humans turns to dust. Greed, conflict, extinction — the spirit of this world is fundamentally incomplete."
+   "t": "Citizens of Primal Unova\u2014witness the dawn of a corrected world!"
   },
   {
    "s": "hale",
-   "t": "My grunts think Team Talon digs for treasure. They cannot see the truth. With the Amber Heart, the Glacier Skull, and the Storm Wing, I will forge the Amber Chain."
+   "t": "For centuries you built skyscrapers and bridges over sleeping gods, never daring to claim the Genesis Power beneath your feet."
   },
   {
    "s": "hale",
-   "t": "At the Worldhearth, the Amber Chain will bind Solaryx and Aurelith. I will unravel this flawed age and forge a new, eternal Genesis without strife or decay."
+   "t": "Fire the Resonance Cannon! Shatter the Dragon-Rib Seal and claim the Amber Chain Core!"
+  },
+  {
+   "s": "narrator",
+   "t": "A blinding golden beam strikes the ancient plaza\u2014freezing the air with crackling Primal energy as Talon troopers swarm the streets!"
   },
   {
    "s": "rowan",
-   "t": "You want to erase the whole world?! Everyone on the islands — our partners — everything!"
-  },
-  {
-   "s": "hale",
-   "t": "Not erased. Perfected. Do not follow me to the summit unless you are prepared to witness the birth of a new epoch."
+   "t": "No!! She just tore open the Dragon Seal! {player}\u2014the Frigate's heading east toward Undella Bay and Giant Chasm! We have to stop her!"
   }
  ],
  "c4_end": [
@@ -210,7 +210,7 @@
   },
   {
    "s": "professor",
-   "t": "The White Shelf Skull. Frosthearth. And then she'll forge that key."
+   "t": "The White Shelf Skull. Humilau City. And then she'll forge that key."
   },
   {
    "s": "narrator",
@@ -220,7 +220,7 @@
  "c5_arrive": [
   {
    "s": "narrator",
-   "t": "Frosthearth is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
+   "t": "Humilau City is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
   },
   {
    "s": "juno",
@@ -246,7 +246,7 @@
   },
   {
    "s": "juno",
-   "t": "It's not angry, it's scared. Don't fight to win. Fight to stay together. If even one of your Pokémon falls, the song breaks."
+   "t": "It's not angry, it's scared. Don't fight to win. Fight to stay together. If even one of your Pok\u00e9mon falls, the song breaks."
   }
  ],
  "c5_end": [
@@ -262,7 +262,7 @@
  "f_arrive": [
   {
    "s": "narrator",
-   "t": "The Worldhearth. The weather here cannot decide: sun, fog, storm, sand and sleet, over and over. At the top, the giant Fuse Crucible hums."
+   "t": "Victory Summit. The weather here cannot decide: sun, fog, storm, sand and sleet, over and over. At the top, the giant Fuse Crucible hums."
   },
   {
    "s": "flint",
@@ -279,116 +279,52 @@
  ],
  "f_hale_post": [
   {
+   "s": "hale",
+   "t": "No... NO! A decade of planning... undone by two kids from Aspertia and a rogue Mythical?!"
+  },
+  {
+   "s": "vesper",
+   "t": "It's over, Solenne. The Amber Frigate's engines are offline, and the Rangers are already boarding."
+  },
+  {
    "s": "narrator",
-   "t": "The Amber Chain fractures into drifting golden motes. Solaryx roars toward the clearing heavens, sealing the rift above the caldera."
+   "t": "High above the shattered altar, Primal Aurelith lets out an earth-shaking roar\u2014freed from Hale's chains, yet still burning with unchecked Primal energy!"
   },
   {
-   "s": "hale",
-   "t": "...So even at the edge of deep time, the flawed human heart refused to yield."
-  },
-  {
-   "s": "hale",
-   "t": "Perhaps I miscalculated. You did not fight to dominate these creatures — you fought alongside them, as equals."
-  },
-  {
-   "s": "hale",
-   "t": "The Amber Chain is broken. I will walk into the quiet beyond the summit and watch what kind of world you build with them."
+   "s": "professor",
+   "t": "{player}! Only a Trainer whose Resonance matches the First Age can calm Aurelith now! Step forward!"
   }
  ],
  "f_ending": [
   {
    "s": "narrator",
-   "t": "{pip} steps forward and begins to glow. Not forced. Not bright. Just... warm."
+   "t": "Aurelith's raging golden storm dissolves into warm, gentle sunrise over all six zones of Primal Unova!"
   },
   {
-   "s": "narrator",
-   "t": "Your whole team takes up the hum. Then {rival}'s. Then, from the islands below, the Wardens and their Pokémon, one arena at a time."
+   "s": "professor",
+   "t": "You did it, {player}!! From Aspertia's Amber Lookout to the peaks of Victory Summit\u2014you saved Primal Unova!"
   },
   {
-   "s": "narrator",
-   "t": "Aurelith turns its cracked rings toward the crucible, toward the Key, and pushes."
+   "s": "rowan",
+   "t": "My sister's Ambrix is home, Team Talon is finished, and we just stood toe-to-toe with ancient gods... We really pulled it off!"
   },
   {
-   "s": "narrator",
-   "t": "The Triad Key splits. Then it shatters. Gold dust drifts down over the summit like snow."
-  },
-  {
-   "s": "narrator",
-   "t": "Three lights fall out of the gold dust: amber, ice-blue and storm-white. For one heartbeat they take shape. Aeonyx. Cryodon. Voltaptera. Alive for the first time in ninety million years."
-  },
-  {
-   "s": "narrator",
-   "t": "They look at each other, at you, at the open sky. Then each one streaks away toward a different island."
-  },
-  {
-   "s": "narrator",
-   "t": "All across the islands, every forced golden glows once and breaks apart into an ordinary, startled, free Pokémon."
-  },
-  {
-   "s": "narrator",
-   "t": "Hale's partner is one of them. It shakes itself, looks at her for a long moment, and walks to stand beside {rival} instead."
-  },
-  {
-   "s": "hale",
-   "t": "...Of course. Of course it did."
-  },
-  {
-   "s": "hale",
-   "t": "I was half right. They were waking. I was the one making them scream."
-  },
-  {
-   "s": "hale",
-   "t": "I'll stay up here. Someone has to take these crucibles apart, and I know where every wedge is."
-  },
-  {
-   "s": "narrator",
-   "t": "Before she turns away, she takes something off a chain around her neck: a black spiral shell with a rainbow core and a tiny halo."
-  },
-  {
-   "s": "hale",
-   "t": "The Sovereign Poké Ball. The professor carved it twenty years ago, as the opposite of my crucibles. She gave it to me the day she left. I never used it."
-  },
-  {
-   "s": "hale",
-   "t": "It was never meant for someone like me. Use it on something you'd like to keep forever."
-  },
-  {
-   "s": "narrator",
-   "t": "Aurelith's rings close, one by one. The weather clears, island by island."
+   "s": "vesper",
+   "t": "Thank you, {player}. I'm turning myself in to help Valencius restore every damaged shrine across Unova. You taught an old scientist how to look forward again."
   }
  ],
  "f_epilogue": [
   {
-   "s": "narrator",
-   "t": "Team Talon disbands within the week. The Gilded Accord's crest comes down from every wind-wheel."
-  },
-  {
-   "s": "narrator",
-   "t": "Commander Vesper is never found. Some say a woman in grey has been seen climbing the Strata Tower, floor by floor, alone."
-  },
-  {
-   "s": "flint",
-   "t": "Fossils cleaned! Fossils polished! Revival machines returned to the museum with an apology!"
-  },
-  {
-   "s": "marla",
-   "t": "Two-for-one on Tuesdays."
-  },
-  {
-   "s": "rowan",
-   "t": "The Accord's getting a new name: the Resonance Foundation. The professor and I are running it. Turns out I'm good at paperwork."
+   "s": "aurora",
+   "t": "What an unforgettable battle! As Champion of the Unova Pok\u00e9mon League, I invite you to challenge our Elite Four whenever you're ready!"
   },
   {
    "s": "professor",
-   "t": "And somewhere out there, three very old, very confused fossil beasts are free. Someone kind should find them before anyone else does."
+   "t": "And your adventure is far from over! Now that the Amber Chain is broken, SOLARYX has appeared at Entralink's World-Tree, SYLVERIS awaits in the Nature Preserve, and all 7 First-Age Mythical Shrines across Unova are resonating!"
   },
   {
    "s": "professor",
-   "t": "And the Circuit is open again on every island. Come back anytime. The tall grass will miss you."
-  },
-  {
-   "s": "narrator",
-   "t": "Thank you for playing Kindlewild: The Resonance Circuit. Aurelith has joined you."
+   "t": "Even better\u2014once you conquer the Unova League, the southern ferry opens to a completely separate region: HOENN (Infinite Fusion 2), home to Rayquaza, Groudon, and Kyogre!"
   }
  ],
  "c2_talon": [
@@ -411,32 +347,20 @@
  ],
  "c2_vesper": [
   {
-   "s": "narrator",
-   "t": "The grunts scatter. Inside the ruin behind them, someone is calmly pressing paper against the carvings and rubbing charcoal over it."
+   "s": "vesper",
+   "t": "Fascinating... Your partner's Resonance didn't waver once against the Castelia siphons."
   },
   {
    "s": "vesper",
-   "t": "Three fossil beasts guarding a crown. Whoever wakes all three can bind what sleeps beneath it. The old carvers were very clear."
+   "t": "I am Dr. Vesper. Once, I taught Professor Von Valencius everything he knows about First-Age Amber and DNA Splicers."
   },
   {
    "s": "vesper",
-   "t": "You beat my grunts. That was the point of sending grunts."
-  },
-  {
-   "s": "you",
-   "t": "Who are you?"
+   "t": "Tell me, child: if you held the power to wind back time itself and undo a terrible loss... wouldn't you reach for it?"
   },
   {
    "s": "vesper",
-   "t": "Commander Vesper. You'll hear the name again, and you won't like it more each time."
-  },
-  {
-   "s": "vesper",
-   "t": "Keep the lanterns. I have what I came for."
-  },
-  {
-   "s": "narrator",
-   "t": "She rolls the rubbings into a tube, steps back into the fog, and is gone. Far out in the swamp, the lanterns' light starts to stir."
+   "t": "Think on that as you travel north through the Desert Resort toward Nimbasa. We will meet again when the sky splits open."
   }
  ],
  "c3_stormwing": [
@@ -480,7 +404,7 @@
   },
   {
    "s": "rowan",
-   "t": "Page six. Draw the core out of each fossil, forge the three into one key, fit it into the crucible on the Worldhearth. Whatever sleeps under the summit answers to whoever holds it."
+   "t": "Page six. Draw the core out of each fossil, forge the three into one key, fit it into the crucible on the Victory Summit. Whatever sleeps under the summit answers to whoever holds it."
   }
  ],
  "c3_engine": [
@@ -531,52 +455,44 @@
  ],
  "c4_vesper_pre": [
   {
-   "s": "narrator",
-   "t": "The last vault door is open. Commander Vesper waits inside, beside a pedestal that has already been emptied."
+   "s": "vesper",
+   "t": "You pursued Director Hale all the way into Clay Tunnel's Amber Vault? Impressive... and tragic."
   },
   {
    "s": "vesper",
-   "t": "You again. And the Director's son. She'll be disappointed in both of you, in different ways."
-  },
-  {
-   "s": "rowan",
-   "t": "She can tell me herself. Move over. We're doing this together."
+   "t": "Don't look at me with accusation, {player}. I designed the Amber Resonance Matrix\u2014not to conquer Unova, but to heal a wound time refused to close."
   },
   {
    "s": "vesper",
-   "t": "Two against one. Fine. I'd planned for three of you."
+   "t": "Show me whether your bond with your Pok\u00e9mon is strong enough to rival the First Age itself!"
   }
  ],
  "c4_vesper_post": [
   {
    "s": "vesper",
-   "t": "Stop. You've made your point."
+   "t": "...Remarkable. Your team didn't fight out of fear or obedience. Even your fused resonance held steady without a single fracture."
   },
   {
    "s": "vesper",
-   "t": "Look at the pedestal. It was empty before you came in. You've been fighting for a room."
+   "t": "Wait... what is Director Hale doing?! She rerouted the Amber Chain to overload the Frigate's weapon core! That wasn't our agreement!"
+  },
+  {
+   "s": "vesper",
+   "t": "Run east to Humilau and Undella Bay, {player}! If Hale forces the Legendary Seals to shatter simultaneously, Primal Unova will tear itself apart!"
   }
  ],
  "c5_strikes": [
   {
    "s": "narrator",
-   "t": "That night, every storm-glass on the islands screams at once."
-  },
-  {
-   "s": "professor",
-   "t": "Three alarms! A drill on the glacier, the fossil museum in Sparkcrag, and the lightning grove where we found the Storm Wing! All at once!"
+   "t": "Above Undella Bay and the Giant Chasm, the Amber Frigate hovers in a raging storm of golden lightning and frost!"
   },
   {
    "s": "rowan",
-   "t": "They already have two fossils. They need the Glacier Skull, and the museum's revival machine to draw the cores out. That's Vesper's plan. Hit everything so we can't guard the two that matter."
+   "t": "{player}!! Over here! I tracked their signal straight onto the Frigate's Skydeck\u2014and my sister's Ambrix is locked in their resonance chamber!"
   },
   {
-   "s": "professor",
-   "t": "Then why the grove? ...No time. We split up. {rival}, the museum. I'll take the grove. You take the glacier, it's right above us."
-  },
-  {
-   "s": "narrator",
-   "t": "On the glacier, a Talon borer the height of a wind-wheel is chewing into the ice. Vesper stands beside it, watching the depth cord."
+   "s": "hale",
+   "t": "Still meddling, children? Let the abyss rise and sweep you both off my deck!"
   }
  ],
  "c5_dawn": [
@@ -624,7 +540,7 @@
   },
   {
    "s": "narrator",
-   "t": "Sparkcrag's roof. The wind is wrong, warm and freezing by turns. Behind Hale, the broken weather rolls across every island at once."
+   "t": "Nimbasa City's roof. The wind is wrong, warm and freezing by turns. Behind Hale, the broken weather rolls across every island at once."
   },
   {
    "s": "hale",
@@ -652,7 +568,7 @@
   },
   {
    "s": "hale",
-   "t": "Join me. You understand Pokémon better than anyone I employ. Help me make it gentle."
+   "t": "Join me. You understand Pok\u00e9mon better than anyone I employ. Help me make it gentle."
   },
   {
    "s": "you",
@@ -664,7 +580,7 @@
   },
   {
    "s": "narrator",
-   "t": "She turns back to the storm. For a moment, her partner, a golden forced Pokémon at her side, flinches at a thunderclap, and she doesn't notice."
+   "t": "She turns back to the storm. For a moment, her partner, a golden forced Pok\u00e9mon at her side, flinches at a thunderclap, and she doesn't notice."
   }
  ],
  "f_fm_quit": [
@@ -692,71 +608,83 @@
  "f_vesper_pre": [
   {
    "s": "vesper",
-   "t": "They were never cut out for this. I told the Director. She kept them because they made her laugh."
+   "t": "Stop right there, {player}. Look out over Primal Unova from Victory Summit."
   },
   {
    "s": "vesper",
-   "t": "I won't step aside. The plan is sound. You'll have to take it from me."
+   "t": "I owe you the whole truth\u2014the secret I kept even from Professor Von Valencius."
+  },
+  {
+   "s": "vesper",
+   "t": "Ten years ago, an amber surge destroyed my laboratory... and took my very first partner Pok\u00e9mon from me. I built the Amber Chain believing I could rewind the world to the First Age and bring them back."
+  },
+  {
+   "s": "vesper",
+   "t": "Solenne Hale funded my work\u2014then twisted it into a weapon to bind Primal Aurelith and rule a rewritten Unova!"
+  },
+  {
+   "s": "vesper",
+   "t": "Before I let you step into Hale's storm, prove to this old fool one last time that the future is worth saving!"
   }
  ],
  "f_vesper_post": [
   {
    "s": "vesper",
-   "t": "...There. It's done."
+   "t": "...You beat me. And for the first time in ten years, I can breathe again."
   },
   {
    "s": "vesper",
-   "t": "The plan was sound. Whether it deserved to win is your problem now. Go on. She's waiting."
+   "t": "Valencius was right about you, {player}. You don't need to rewrite the past when you carry your partners' hearts into tomorrow."
   },
   {
-   "s": "narrator",
-   "t": "When you look back, Vesper is gone. Only the wind is where she stood."
+   "s": "vesper",
+   "t": "Go! I'll stay at the console and cut the Frigate's resonance dampeners. Stop Hale before Aurelith breaks loose!"
   }
  ],
  "f_hale_pre": [
   {
    "s": "hale",
-   "t": "At last. The Worldhearth — where the sky first cracked in the age of giants."
+   "t": "Vesper betrayed me? Pathetic! Sentiment is always the flaw of lesser minds!"
   },
   {
    "s": "hale",
-   "t": "Behold the Amber Chain! Forged from the Resonance of Aeonyx, Cryodon, and Voltaptera... it answers no trainer, only the laws of deep time itself."
+   "t": "Behold the completed AMBER CHAIN! With the Resonance of Unova's fossils and the Dragon Citadel Seal, I command PRIMAL AURELITH to awaken!"
   },
   {
    "s": "narrator",
-   "t": "Crimson and molten-amber light tears open above the caldera! The obsidian sky-wyrm Solaryx descends as time itself shudders!"
-  },
-  {
-   "s": "hale",
-   "t": "Now, Solaryx! Tear away this broken era of sorrow and strife! Rewrite the world in eternal amber!"
+   "t": "CRACK!! Golden lightning splits Victory Summit as Primal Aurelith erupts from the amber spire in agonizing fury\u2014and aims a cataclysmic blast straight at you!"
   },
   {
    "s": "narrator",
-   "t": "A soft emerald-gold chime rings across the summit — Sylveris, the Primeval Oracle, emerges from the mist, shielding your party from the distortion!"
+   "t": "WHOOSH!! In a flash of emerald-violet starlight, SYLVERIS \u2014 Oracle of the Primeval Canopy \u2014 sweeps down from the sky and shields you from the blast, shattering Hale's control shackles!"
+  },
+  {
+   "s": "rowan",
+   "t": "Sylveris saved us!! Hale's lost control of the Chain\u2014now's our shot, {player}! Take down Director Hale!"
   },
   {
    "s": "hale",
-   "t": "Impossible... the Oracle of the First Age chose a human? Then I will shatter your bond myself and complete the Genesis Reset!"
+   "t": "IMPOSSIBLE!! Even without the Chain, I am Sovereign Director of Team Talon\u2014face my ultimate fused team and despair!"
   }
  ],
  "c2_rowan_pre": [
   {
    "s": "rowan",
-   "t": "You again? The Accord sent me to collect ghosts, not babysit."
+   "t": "{player}! Glad you made it to Castelia City! The piers are crawling with Team Talon thugs sneaking into the Sewers."
   },
   {
    "s": "rowan",
-   "t": "They re-tuned my band after Fernhollow. Stormwing glows twice as bright now. Let's see what your 'bonds' do against that."
+   "t": "I patched your team up so we're both at 100%. Before we dive into Relic Passage after them, let's test how much stronger we've gotten!"
   }
  ],
  "c2_rowan_post": [
   {
    "s": "rowan",
-   "t": "...It flinched. Every time I gave an order, it flinched."
+   "t": "Man, every time we clash, my team burns twice as bright! Wait\u2014did you see that tall figure in the silver coat watching us from the pier?"
   },
   {
    "s": "rowan",
-   "t": "Forget it. Get out of my way. ...Keep up, or don't."
+   "t": "They called themselves Dr. Vesper... Gave me the chills. Keep your guard up in Castelia, {player}."
   }
  ],
  "c3_twins": [
@@ -771,22 +699,30 @@
  ],
  "c5_rowan_pre": [
   {
-   "s": "rowan",
-   "t": "Before the glacier goes crazy, one more. No Accord, no gold glow. Just my team, the way it should have been."
+   "s": "narrator",
+   "t": "Inside the Frigate's holding bay, the amber containment cell shatters\u2014and a fiercely grown, gleaming Ambrix leaps straight into Rowan's arms!"
   },
   {
    "s": "rowan",
-   "t": "I want to know if I can beat you fair. Don't you dare hold back."
+   "t": "...Hey, buddy. You remembered me! You didn't let them break your spirit for even one second..."
+  },
+  {
+   "s": "rowan",
+   "t": "{player}, I couldn't have made it here without you. My sister's finally getting her partner back\u2014and now I'm fighting beside you to save all of Unova!"
+  },
+  {
+   "s": "rowan",
+   "t": "First, let me heal your team to full\u2014and give me one all-out battle on this deck before we chase Hale up Victory Summit!"
   }
  ],
  "c5_rowan_post": [
   {
    "s": "rowan",
-   "t": "Ha. Still no. ...That's fine. I liked that one."
+   "t": "Yeah!! That's the power that's going to shatter Hale's Amber Chain!"
   },
   {
    "s": "rowan",
-   "t": "Whatever happens tonight, I'm on your side. Just so you know. ...And this time I'll keep up with YOU."
+   "t": "I'll escort the rescued Pok\u00e9mon safely back to Lacunosa and hold off Talon's grunts at the gate. Climb Victory Summit, {player}\u2014finish this!"
   }
  ]
 }

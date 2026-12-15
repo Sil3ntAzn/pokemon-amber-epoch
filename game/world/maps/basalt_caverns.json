@@ -29,6 +29,20 @@
     "script": "bc_item_b"
    },
    "hide_flag": "bc_item_b"
+  },
+  {
+   "sprite": "amber_pillar_statue",
+   "at": [
+    23,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "caught_origenix",
+   "_myth_shrine": true,
+   "interact": {
+    "script": "legend_origenix"
+   }
   }
  ],
  "warps": [

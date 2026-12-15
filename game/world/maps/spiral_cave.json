@@ -34,6 +34,20 @@
    ],
    "w": 1,
    "h": 1
+  },
+  {
+   "sprite": "fossil_shrine_amber",
+   "at": [
+    15,
+    3
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "caught_elderbough",
+   "_myth_shrine": true,
+   "interact": {
+    "script": "legend_elderbough"
+   }
   }
  ],
  "warps": [

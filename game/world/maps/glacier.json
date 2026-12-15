@@ -13,6 +13,20 @@
    "w": 3,
    "h": 2,
    "hide_flag": "ch6_done"
+  },
+  {
+   "sprite": "glacial_spire",
+   "at": [
+    27,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "caught_meteorath",
+   "_myth_shrine": true,
+   "interact": {
+    "script": "legend_meteorath"
+   }
   }
  ],
  "warps": [

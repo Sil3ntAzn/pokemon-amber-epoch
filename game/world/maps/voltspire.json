@@ -571,6 +571,17 @@
    ],
    "facing": "down",
    "script": "v_tutor_talk"
+  },
+  {
+   "id": "fusion_connoisseur",
+   "sprite": "npc_mystic",
+   "at": [
+    26,
+    35
+   ],
+   "facing": "down",
+   "script": "quest_fusion_connoisseur",
+   "_quest_npc": true
   }
  ],
  "trainers": [

@@ -234,7 +234,7 @@
       {
        "cmd": "say",
        "who": "professor",
-       "text": "Before you head out, take this Starter Kit: 5 Poké Balls, 2 Berry Tonics, and 3 DNA Splicers (plus a DNA Reverser) — just use them right from your Bag whenever you want to fuse Pokémon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
+       "text": "Before you head out, take this Starter Kit: 5 Pok\u00e9 Balls, 2 Berry Tonics, and 3 DNA Splicers (plus a DNA Reverser) \u2014 just use them right from your Bag whenever you want to fuse Pok\u00e9mon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
       },
       {
        "cmd": "scene",
@@ -252,7 +252,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "Three Poké Balls rest on the lab table. Better ask the Professor first."
+       "text": "Three Pok\u00e9 Balls rest on the lab table. Better ask the Professor first."
       }
      ]
     }
@@ -507,7 +507,7 @@
     {
      "cmd": "say",
      "who": "villager",
-     "text": "Good morning, dear! Hurry east to Professor Elmwood's lab to pick your first Pokémon—then come back anytime for warm fern tea!"
+     "text": "Good morning, dear! Hurry east to Professor Elmwood's lab to pick your first Pok\u00e9mon\u2014then come back anytime for warm fern tea!"
     }
    ]
   }
@@ -623,12 +623,12 @@
     {
      "cmd": "say",
      "who": "fisher",
-     "text": "I'm the angler down by Fernhollow's pond. Saw you just got your first partner Pokémon! Ever fished for Water-types?"
+     "text": "I'm the angler down by Fernhollow's pond. Saw you just got your first partner Pok\u00e9mon! Ever fished for Water-types?"
     },
     {
      "cmd": "say",
      "who": "fisher",
-     "text": "Here — take my spare Old Rod! Face any water, press the action key (Space/E) to cast, and press again fast when the '!' pops up!"
+     "text": "Here \u2014 take my spare Old Rod! Face any water, press the action key (Space/E) to cast, and press again fast when the '!' pops up!"
     },
     {
      "cmd": "give",
@@ -678,7 +678,7 @@
       {
        "cmd": "say",
        "who": "fisher",
-       "text": "Shh! You'll scare them. ...Oh, you're the new trainer. Ever fished for Pokémon?"
+       "text": "Shh! You'll scare them. ...Oh, you're the new trainer. Ever fished for Pok\u00e9mon?"
       },
       {
        "cmd": "say",
@@ -703,7 +703,7 @@
       {
        "cmd": "say",
        "who": "fisher",
-       "text": "Shh! You'll scare the Water-types! Stop by Prof. Valencius's Research Lab for your first Pokémon partner—once you have a team, come back and I'll give you my spare Old Rod."
+       "text": "Shh! You'll scare the Water-types! Stop by Prof. Valencius's Research Lab for your first Pok\u00e9mon partner\u2014once you have a team, come back and I'll give you my spare Old Rod."
       }
      ]
     }
@@ -1042,7 +1042,10 @@
        {
         "cmd": "warp",
         "map": "hoenn_hub",
-        "pos": [12, 13],
+        "pos": [
+         12,
+         13
+        ],
         "facing": "up"
        }
       ],
@@ -1054,7 +1057,10 @@
        {
         "cmd": "warp",
         "map": "cinder_pier",
-        "pos": [9, 10],
+        "pos": [
+         9,
+         10
+        ],
         "facing": "up"
        }
       ],
@@ -1222,7 +1228,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Welcome to the Ashcradle Poké Mart! Poké Balls, Potions, Repels. Everything but cold water."
+   "text": "Welcome to the Ashcradle Pok\u00e9 Mart! Pok\u00e9 Balls, Potions, Repels. Everything but cold water."
   },
   {
    "cmd": "shop"
@@ -1609,7 +1615,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. — Bogstilt Council'"
+     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. \u2014 Bogstilt Council'"
     },
     {
      "cmd": "push",
@@ -1639,7 +1645,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Bogstilt Supplies. Lantern oil's sold out, but the Poké Balls are fresh."
+   "text": "Bogstilt Supplies. Lantern oil's sold out, but the Pok\u00e9 Balls are fresh."
   },
   {
    "cmd": "shop"
@@ -2003,7 +2009,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Sparkcrag Trading Post! Storm Shards, Potions, Poké Balls. Everything charged by lightning, prices set by the Accord."
+   "text": "Sparkcrag Trading Post! Storm Shards, Potions, Pok\u00e9 Balls. Everything charged by lightning, prices set by the Accord."
   },
   {
    "cmd": "shop"
@@ -2194,7 +2200,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "The doors are locked. 'Out on storm watch. — Tobi'"
+       "text": "The doors are locked. 'Out on storm watch. \u2014 Tobi'"
       }
      ]
     }
@@ -2477,7 +2483,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Water! Potions! Poké Balls that don't melt! Desert prices, sorry."
+   "text": "Water! Potions! Pok\u00e9 Balls that don't melt! Desert prices, sorry."
   },
   {
    "cmd": "shop"
@@ -2512,7 +2518,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Ochrebasin Bazaar! Poké Balls, Potions, Dusk Lanterns, Fire Stones and more."
+   "text": "Ochrebasin Bazaar! Pok\u00e9 Balls, Potions, Dusk Lanterns, Fire Stones and more."
   },
   {
    "cmd": "shop"
@@ -3183,7 +3189,7 @@
   {
    "cmd": "say",
    "who": "mika",
-   "text": "I brought blankets for the Pokémon. And soup. Juno says nobody fights on an empty stomach."
+   "text": "I brought blankets for the Pok\u00e9mon. And soup. Juno says nobody fights on an empty stomach."
   }
  ],
  "w_odessa_talk": [
@@ -3259,7 +3265,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Frosthearth Provisions. Warm Potions, hot Poké Balls. Well, warm-ish."
+   "text": "Frosthearth Provisions. Warm Potions, hot Pok\u00e9 Balls. Well, warm-ish."
   },
   {
    "cmd": "shop"
@@ -3585,7 +3591,10 @@
        {
         "cmd": "warp",
         "map": "hoenn_hub",
-        "pos": [12, 13],
+        "pos": [
+         12,
+         13
+        ],
         "facing": "up"
        }
       ],
@@ -3598,7 +3607,10 @@
        {
         "cmd": "warp",
         "map": "voltspire",
-        "pos": [6, 26],
+        "pos": [
+         6,
+         26
+        ],
         "facing": "down"
        }
       ],
@@ -3658,7 +3670,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Pilgrim supplies! Full Potions, Revives, the best Poké Balls on the islands."
+   "text": "Pilgrim supplies! Full Potions, Revives, the best Pok\u00e9 Balls on the islands."
   },
   {
    "cmd": "shop"
@@ -3679,7 +3691,7 @@
     {
      "cmd": "say",
      "who": "villager",
-     "text": "The crucible at the top has been humming for days. The clay cups rattle on the shelves. The Pokémon won't come out."
+     "text": "The crucible at the top has been humming for days. The clay cups rattle on the shelves. The Pok\u00e9mon won't come out."
     }
    ]
   }
@@ -3702,7 +3714,7 @@
   {
    "cmd": "say",
    "who": "kid",
-   "text": "Rook can punch through a boulder! Well, his Pokémon can. Same thing!"
+   "text": "Rook can punch through a boulder! Well, his Pok\u00e9mon can. Same thing!"
   }
  ],
  "cv_hiker_talk": [
@@ -4399,7 +4411,7 @@
       {
        "cmd": "say",
        "who": "professor",
-       "text": "Congratulations, Champion! The S.S. Tidal Ferry to the Hoenn Region is now boarding at the harbor — or open PokéNav in your Quests / Poké Gear anytime to sail to Slateport Harbor!"
+       "text": "Congratulations, Champion! The S.S. Tidal Ferry to the Hoenn Region is now boarding at the harbor \u2014 or open Pok\u00e9Nav in your Quests / Pok\u00e9 Gear anytime to sail to Slateport Harbor!"
       },
       {
        "cmd": "heal"
@@ -4546,7 +4558,7 @@
   {
    "cmd": "say",
    "who": "villager",
-   "text": "I help Pokémon remember. Moves their families knew, before they grew up and forgot. A small fee, dear."
+   "text": "I help Pok\u00e9mon remember. Moves their families knew, before they grew up and forgot. A small fee, dear."
   },
   {
    "cmd": "move_relearner"
@@ -4647,12 +4659,12 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "The Worldhearth Sky Pillar trembles with solar heat. Ancient amber veins ignite along the monoliths!"
+   "text": "The Entralink Sky Altar trembles with solar fire! Ancient amber rings ignite above Primal Unova!"
   },
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Awakened by Team Talon's tampering with the Three Fossil Seals, SOLARYX — Dragon of the Amber Sky — descends to judge your Resonance!"
+   "text": "Awakened by Team Talon's shattering of the Three Fossil Seals, SOLARYX \u2014 Sovereign of the Primordial Sky \u2014 descends to judge your Resonance!"
   },
   {
    "cmd": "battle",
@@ -4671,7 +4683,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Solaryx acknowledges your bond! The skies over the Kindle Isles clear in a golden dawn."
+     "text": "Solaryx roars across the heavens and acknowledges your bond! The skies over Primal Unova clear in a golden dawn."
     },
     {
      "cmd": "save"
@@ -4688,7 +4700,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "SYLVERIS — Guardian of the Amber Epoch's bond between Pokémon and Trainers — steps forward to test your heart!"
+   "text": "SYLVERIS \u2014 Guardian of the Amber Epoch's bond between Pok\u00e9mon and Trainers \u2014 steps forward to test your heart!"
   },
   {
    "cmd": "battle",
@@ -4723,7 +4735,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The lab's Recovery Station hums warmly... Your Pokémon are fully healed!"
+     "text": "The lab's Recovery Station hums warmly... Your Pok\u00e9mon are fully healed!"
     },
     {
      "cmd": "heal"
@@ -4736,7 +4748,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Professor Elmwood's Recovery Station. Once you have a Pokémon, you can heal your team here anytime!"
+     "text": "Professor Elmwood's Recovery Station. Once you have a Pok\u00e9mon, you can heal your team here anytime!"
     }
    ]
   }
@@ -4745,7 +4757,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "You rest beside the warm trail campfire. Your Pokémon are restored to full health!"
+   "text": "You rest beside the warm trail campfire. Your Pok\u00e9mon are restored to full health!"
   },
   {
    "cmd": "heal"
@@ -4773,7 +4785,10 @@
      {
       "cmd": "warp",
       "map": "hearthmoor",
-      "pos": [14, 12],
+      "pos": [
+       14,
+       12
+      ],
       "facing": "down"
      }
     ],
@@ -4786,7 +4801,10 @@
      {
       "cmd": "warp",
       "map": "crown_village",
-      "pos": [16, 18],
+      "pos": [
+       16,
+       18
+      ],
       "facing": "down"
      }
     ],
@@ -4811,7 +4829,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Welcome to the Slateport Harbor Poké Mart! Stock up on Poké Balls, DNA Splicers, Medicine, and TMs!"
+   "text": "Welcome to the Slateport Harbor Pok\u00e9 Mart! Stock up on Pok\u00e9 Balls, DNA Splicers, Medicine, and TMs!"
   },
   {
    "cmd": "shop"
@@ -4831,7 +4849,7 @@
   {
    "cmd": "say",
    "who": "professor",
-   "text": "Fascinating! DNA Fusion works seamlessly between Kindle Isles dinosaurs and classic Hoenn Pokémon. Want to open the Fusion Lab?"
+   "text": "Fascinating! DNA Fusion works seamlessly between Kindle Isles dinosaurs and classic Hoenn Pok\u00e9mon. Want to open the Fusion Lab?"
   },
   {
    "cmd": "fusion_lab"
@@ -4863,7 +4881,7 @@
          {
           "cmd": "say",
           "who": "ezra",
-          "text": "Remarkable! Even across two regions, your bond with your Pokémon shines brighter than any gemstone."
+          "text": "Remarkable! Even across two regions, your bond with your Pok\u00e9mon shines brighter than any gemstone."
          },
          {
           "cmd": "save"
@@ -4902,7 +4920,7 @@
       {
        "cmd": "say",
        "who": "ezra",
-       "text": "Incredible! You have conquered both the Kindle Isles and Hoenn! Take these Infinite Splicers — fuse freely without limit across every region!"
+       "text": "Incredible! You have conquered both the Kindle Isles and Hoenn! Take these Infinite Splicers \u2014 fuse freely without limit across every region!"
       },
       {
        "cmd": "save"
@@ -4913,6 +4931,524 @@
        "cmd": "say",
        "who": "ezra",
        "text": "A fine effort! Rest at the harbor campfire, experiment with DNA Fusion, and challenge me again whenever you're ready."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "legend_elderbough": [
+  {
+   "cmd": "if",
+   "badges_min": 3,
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Pledge Grove's ancient amber roots pulse with emerald light! ELDER BOUGH \u2014 Primeval World-Tree Guardian \u2014 awakens to test your bond!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "elderbough",
+     "level": 50,
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "caught_elderbough"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Elder Bough bows its mossy antlers and joins your journey!"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "An ancient Primal Shrine resonates faintly with Elder Bough's aura... Return once you hold at least 3 Primal Unova Badges to awaken it!"
+    }
+   ]
+  }
+ ],
+ "legend_echo": [
+  {
+   "cmd": "if",
+   "badges_min": 4,
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "A crystalline chime ripples through the Nimbasa Gear Vault! ECHO \u2014 Phantom of the Resonance Vault \u2014 materializes from the soundwaves!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "echo",
+     "level": 52,
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "caught_echo"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Echo hums a warm harmonic chord and joins your team!"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "An ancient Primal Shrine resonates faintly with Echo's aura... Return once you hold at least 4 Primal Unova Badges to awaken it!"
+    }
+   ]
+  }
+ ],
+ "legend_nyxaurel": [
+  {
+   "cmd": "if",
+   "badges_min": 5,
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Golden eclipse shadows spiral across Relic Castle's chamber! NYXAUREL \u2014 Weaver of the Golden Eclipse \u2014 descends from the twilight!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "nyxaurel",
+     "level": 56,
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "caught_nyxaurel"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Nyxaurel folds its starlit wings and acknowledges you!"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "An ancient Primal Shrine resonates faintly with Nyxaurel's aura... Return once you hold at least 5 Primal Unova Badges to awaken it!"
+    }
+   ]
+  }
+ ],
+ "legend_nacrelle": [
+  {
+   "cmd": "if",
+   "badges_min": 6,
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Iridescent pearl currents swirl across Undella Bay's sunken altar! NACRELLE \u2014 Sunken Pearl Oracle \u2014 rises from the abyss!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "nacrelle",
+     "level": 58,
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "caught_nacrelle"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Nacrelle's tidal song calms the Abyssal Ruins!"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "An ancient Primal Shrine resonates faintly with Nacrelle's aura... Return once you hold at least 6 Primal Unova Badges to awaken it!"
+    }
+   ]
+  }
+ ],
+ "legend_meteorath": [
+  {
+   "cmd": "if",
+   "badges_min": 7,
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "The frost-locked crater of Giant Chasm cracks with starfire! METEORATH \u2014 Astral Comet of the Chasm \u2014 blazes to life!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "meteorath",
+     "level": 62,
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "caught_meteorath"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Meteorath's cosmic aura settles peacefully at your side!"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "An ancient Primal Shrine resonates faintly with Meteorath's aura... Return once you hold at least 7 Primal Unova Badges to awaken it!"
+    }
+   ]
+  }
+ ],
+ "legend_origenix": [
+  {
+   "cmd": "if",
+   "badges_min": 7,
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Molten First-Age amber wells up from Reversal Mountain's caldera! ORIGENIX \u2014 Progenitor of the First Amber \u2014 emerges from deep time!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "origenix",
+     "level": 64,
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "caught_origenix"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Origenix shares the primordial spark of the Amber Epoch with you!"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "An ancient Primal Shrine resonates faintly with Origenix's aura... Return once you hold at least 7 Primal Unova Badges to awaken it!"
+    }
+   ]
+  }
+ ],
+ "legend_zenithar": [
+  {
+   "cmd": "if",
+   "badges_min": 8,
+   "then": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "Sunlight pierces the clouds above Victory Road's summit! ZENITHAR \u2014 Celestial Crown of Victory Peak \u2014 descends in blinding radiance!"
+    },
+    {
+     "cmd": "battle",
+     "wild": "zenithar",
+     "level": 66,
+     "lose_ok": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_caught",
+     "then": [
+      {
+       "cmd": "flag",
+       "set": "caught_zenithar"
+      },
+      {
+       "cmd": "say",
+       "who": "narrator",
+       "text": "Zenithar crowns you worthy of the Primal Unova League!"
+      },
+      {
+       "cmd": "save"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "cmd": "say",
+     "who": "narrator",
+     "text": "An ancient Primal Shrine resonates faintly with Zenithar's aura... Return once you hold at least 8 Primal Unova Badges to awaken it!"
+    }
+   ]
+  }
+ ],
+ "quest_floccesy_rancher": [
+  {
+   "cmd": "if",
+   "flag": "done_floccesy_rancher",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "hiker",
+     "text": "Thanks again for stepping up! Our Floccesy Ranch herd is calm again\u2014and word is Rowan's heading toward Virbank looking for Team Talon!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "badges_min": 1,
+     "then": [
+      {
+       "cmd": "say",
+       "who": "hiker",
+       "text": "Whoa\u2014you already beat Camper Ezra at Aspertia Lookout Gym and drove off those suspicious hooded scouts near Floccesy Ranch!"
+      },
+      {
+       "cmd": "say",
+       "who": "hiker",
+       "text": "Our little Ambrix came straight home safe and sound! Here\u2014take our ranch supplies for the road to Virbank City!"
+      },
+      {
+       "cmd": "give",
+       "item": "keen_charm",
+       "n": 3
+      },
+      {
+       "cmd": "give",
+       "item": "super_tonic",
+       "n": 2
+      },
+      {
+       "cmd": "flag",
+       "set": "done_floccesy_rancher"
+      },
+      {
+       "cmd": "quest",
+       "id": "floccesy_rescue",
+       "step": 1
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "quest",
+       "id": "floccesy_rescue",
+       "step": 0
+      },
+      {
+       "cmd": "say",
+       "who": "hiker",
+       "text": "Hey, trainer! Strange grunts in dark coats spooked our ranch Pok\u00e9mon along Route 19!"
+      },
+      {
+       "cmd": "say",
+       "who": "hiker",
+       "text": "If you earn the Sprout Badge at the Lookout Gym up north and help clear the trail, I've got Great Balls and Super Potions waiting for you!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "quest_castelia_engineer": [
+  {
+   "cmd": "if",
+   "flag": "done_castelia_engineer",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "villager",
+     "text": "Castelia Harbor's amber power grid is humming smoothly again! Those DNA Splicers should serve you well in Nimbasa!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "badges_min": 3,
+     "then": [
+      {
+       "cmd": "say",
+       "who": "villager",
+       "text": "You took on Mystic Lys AND disrupted Team Talon's amber siphons in Castelia?! The whole harbor grid just stabilized!"
+      },
+      {
+       "cmd": "say",
+       "who": "villager",
+       "text": "As thanks from Castelia Pier Engineering, take these spare DNA Splicers and Quick Balls!"
+      },
+      {
+       "cmd": "give",
+       "item": "dna_splicers",
+       "n": 2
+      },
+      {
+       "cmd": "give",
+       "item": "swift_charm",
+       "n": 3
+      },
+      {
+       "cmd": "flag",
+       "set": "done_castelia_engineer"
+      },
+      {
+       "cmd": "quest",
+       "id": "castelia_blackout",
+       "step": 1
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "quest",
+       "id": "castelia_blackout",
+       "step": 0
+      },
+      {
+       "cmd": "say",
+       "who": "villager",
+       "text": "Half of Castelia's harbor lights are flickering! Someone's tapping into the ancient Amber Vein beneath the piers!"
+      },
+      {
+       "cmd": "say",
+       "who": "villager",
+       "text": "Clear out the disturbance and earn Castelia's Lantern Badge\u2014I'll reward you with genuine DNA Splicers!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "quest_fusion_connoisseur": [
+  {
+   "cmd": "if",
+   "flag": "done_fusion_connoisseur",
+   "then": [
+    {
+     "cmd": "say",
+     "who": "tailor",
+     "text": "Ah, a true master of Infinite Fusion! Keep experimenting with DNA Splicers\u2014even Legendaries can combine into unheard-of forms!"
+    }
+   ],
+   "else": [
+    {
+     "cmd": "if",
+     "has_fusion": true,
+     "then": [
+      {
+       "cmd": "say",
+       "who": "tailor",
+       "text": "MAGNIFICENT! My eyes do not deceive me\u2014you have a genuine DNA-Fused Pok\u00e9mon right there in your roster!"
+      },
+      {
+       "cmd": "say",
+       "who": "tailor",
+       "text": "The resonance between two species is pure artistry! Take these Super Splicers and TM28 Flamethrower from my personal collection!"
+      },
+      {
+       "cmd": "give",
+       "item": "super_splicers",
+       "n": 2
+      },
+      {
+       "cmd": "give",
+       "item": "tm28_flamethrower",
+       "n": 1
+      },
+      {
+       "cmd": "flag",
+       "set": "done_fusion_connoisseur"
+      },
+      {
+       "cmd": "quest",
+       "id": "fusion_critic",
+       "step": 1
+      },
+      {
+       "cmd": "save"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "quest",
+       "id": "fusion_critic",
+       "step": 0
+      },
+      {
+       "cmd": "say",
+       "who": "tailor",
+       "text": "Greetings, trainer! I am Nimbasa's Fusion Connoisseur! Open your Bag and use DNA Splicers to fuse any two Pok\u00e9mon together!"
+      },
+      {
+       "cmd": "say",
+       "who": "tailor",
+       "text": "Show me a fused partner and I will award you Super Splicers and TM28 Flamethrower on the spot!"
       }
      ]
     }

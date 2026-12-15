@@ -2,11 +2,11 @@
  "_comment": "Side quests. steps: text per step (the Quest log shows the current one; {forms} = Ambrix forms registered). Scripts move quests on with the 'quest' command and check them with 'if' + 'quest'/'step'.",
  "ambrix": {
   "name": "The Amber Egg",
-  "giver": "Dr. Ines, Fernhollow",
+  "giver": "Dr. Ines, Aspertia City",
   "steps": [
-   "Dr. Ines lost an amber egg somewhere on Route 1. Find it.",
-   "Bring the amber egg back to Dr. Ines in Fernhollow.",
-   "Register Ambrix forms in your Pokédex, then report to Dr. Ines. Forms: {forms}/17. Rewards at 3, 6, 10 and all 17.",
+   "Dr. Ines lost an amber egg somewhere on Route 19 \u00b7 Floccesy Trail. Find it.",
+   "Bring the amber egg back to Dr. Ines in Aspertia City.",
+   "Register Ambrix forms in your Pok\u00e9dex, then report to Dr. Ines. Forms: {forms}/17. Rewards at 3, 6, 10 and all 17.",
    "Done! Every form registered. Dr. Ines gave you her rarest find."
   ]
  },
@@ -14,17 +14,17 @@
   "name": "The Three Legendary Fossils",
   "giver": "Professor Von Valencius, Field Lab",
   "steps": [
-   "Stop Team Talon from plundering the three Legendary Fossils: the Amber Heart (Aeonyx) in Sunbone Citadel, the Glacier Skull (Cryodon) on The White Shelf, and the Storm Wing (Voltaptera) in Voltspire Canopy.",
+   "Stop Team Talon from plundering the Three Legendary Fossils across Primal Unova: Aeonyx (Chargestone Cavern), Cryodon (Giant Chasm), and Voltaptera (Lostlorn Amber Forest).",
    "Bring each recovered Legendary Fossil to Professor Von Valencius at the Field Lab to revive Aeonyx, Cryodon, and Voltaptera.",
-   "All three Legendary Fossils awakened! Their combined Resonance guards the Kindle Isles."
+   "All three Legendary Fossils awakened! Their combined Resonance guards Primal Unova."
   ]
  },
  "first_age_myths": {
   "name": "Myths of the First Age",
-  "giver": "Ancient Slate Tablets, The Worldhearth",
+  "giver": "Ancient Amber Tablets, Unova Shrines",
   "steps": [
-   "Seek the Primeval Mythicals of deep time: Sylveris (the Canopy Oracle), Meteorath, Origenix, and Nacrelle.",
-   "Ascend The Worldhearth where Solaryx (the Solar Amber Sky-Wyrm) and Zenithar answer the resonance of the three Legendary Fossils.",
+   "Seek all 7 First-Age Mythical Shrines across Primal Unova: Elder Bough (Pledge Grove), Echo (Nimbasa Vault), Nyxaurel (Relic Castle), Nacrelle (Undella Abyssal Ruins), Meteorath (Giant Chasm), Origenix (Reversal Mountain), and Zenithar (Victory Peak).",
+   "Awaken Solaryx at Entralink's Primal World-Tree and Sylveris at the Nature Preserve.",
    "Solaryx, Sylveris, and the First Age Mythicals acknowledge you as Sovereign of the Amber Epoch."
   ]
  },
@@ -32,10 +32,10 @@
   "name": "The Amber Chain \u2014 Genesis Reset",
   "giver": "Rowan & Professor Von Valencius",
   "steps": [
-   "Investigate Team Talon and Director Solenne Hale as they harvest Resonance Shards and the Three Legendary Fossils across the Mesozoic Isles.",
-   "Confront Director Hale in Sunbone Citadel and learn her true goal: forging the Amber Chain to rewrite the world.",
-   "Climb to The Worldhearth before Hale uses the Amber Chain to bind Solaryx and trigger the Genesis Reset.",
-   "Shattered the Amber Chain and saved the Mesozoic Isles alongside Sylveris!"
+   "Investigate Team Talon, Director Solenne Hale & mysterious Dr. Vesper as they raid Primal Unova's Amber Monoliths \u2014 and help Rival Rowan recover his sister's stolen partner.",
+   "Survive the Amber Frigate siege on Opelucid Dragon Citadel and uncover Dr. Vesper's shocking secret behind the Amber Chain.",
+   "Storm Victory Summit before Hale forces Primal Aurelith to trigger the Genesis Reset!",
+   "Shattered the Amber Chain, saved Primal Unova alongside Rowan & Sylveris, and calmed Primal Aurelith!"
   ]
  },
  "amberquaza_plot": {
@@ -60,9 +60,33 @@
   "name": "Post-Game: Voyage to Hoenn (Infinite Fusion)",
   "giver": "Professor Von Valencius, Field Lab",
   "steps": [
-   "Defeat Sovereign Director Hale, complete the Kindle Isles storyline, and defeat Champion Aurora to become Pokemon Master.",
-   "Board the ferry to the Hoenn Region to unlock the Pokemon Infinite Fusion Hoenn campaign, classic Pokemon habitats, Mega Stones, and the clash of Groudon, Kyogre, and Rayquaza!",
+   "Defeat Sovereign Director Hale, calm Primal Aurelith, and defeat Champion Aurora at the Unova Pok\u00e9mon League.",
+   "Sail from Primal Unova to the separate Hoenn Region (Infinite Fusion 2) to challenge Groudon, Kyogre, and Rayquaza!",
    "Conquer the Hoenn League and master DNA Fusion across both regions."
+  ]
+ },
+ "floccesy_rescue": {
+  "name": "Trouble at Floccesy Ranch",
+  "giver": "Ranch Hand, Route 19",
+  "steps": [
+   "Hooded Team Talon scouts spooked the herd along Route 19. Earn the Sprout Badge at Aspertia Lookout Gym and check back with the Ranch Hand!",
+   "Done! Floccesy Ranch is peaceful again and you earned Great Balls & Super Potions."
+  ]
+ },
+ "castelia_blackout": {
+  "name": "Castelia Harbor Power Surge",
+  "giver": "Harbor Engineer, Castelia City",
+  "steps": [
+   "Team Talon's amber siphons are disrupting Castelia Harbor. Earn the Lantern Badge and report back to the Harbor Engineer!",
+   "Done! Castelia's grid is restored and you received DNA Splicers & Quick Balls."
+  ]
+ },
+ "fusion_critic": {
+  "name": "The Art of DNA Fusion",
+  "giver": "Fusion Connoisseur, Nimbasa City",
+  "steps": [
+   "Use DNA Splicers from your Bag to fuse any two Pok\u00e9mon, then speak with the Fusion Connoisseur in Nimbasa City!",
+   "Done! Your fusion amazed Nimbasa and earned Super Splicers & TM28 Flamethrower!"
   ]
  }
 }

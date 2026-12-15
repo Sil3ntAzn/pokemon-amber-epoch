@@ -3,7 +3,7 @@
  "pro_arrive": [
   {
    "s": "narrator",
-   "t": "The supply raft bumps against the Fernhollow dock. Wind-wheels turn slowly over the fields. Somewhere, a Pokémon is snoring."
+   "t": "The supply raft bumps against the Aspertia City dock. Wind-wheels turn slowly over the fields. Somewhere, a Pok\u00e9mon is snoring."
   },
   {
    "s": "narrator",
@@ -15,7 +15,7 @@
   },
   {
    "s": "professor",
-   "t": "Professor Von Valencius. Retired. Mostly. Your aunt says you need something to do this season, and I need someone to help with the Pokémon."
+   "t": "Professor Von Valencius. Retired. Mostly. Your aunt says you need something to do this season, and I need someone to help with the Pok\u00e9mon."
   },
   {
    "s": "professor",
@@ -29,7 +29,7 @@
   },
   {
    "s": "professor",
-   "t": "That hum is Resonance: the bond that forms when a Pokémon fights in sync with its trainer. Every trainer in the Kindle Isles chases it."
+   "t": "That hum is Resonance: the bond that forms when a Pok\u00e9mon fights in sync with its trainer. Every trainer in Primal Unova chases it."
   },
   {
    "s": "ezra",
@@ -47,11 +47,11 @@
   },
   {
    "s": "ezra",
-   "t": "Beat a Warden and you get a badge. With a badge, the tall grass lets you find stronger Pokémon."
+   "t": "Beat a Warden and you get a badge. With a badge, the tall grass lets you find stronger Pok\u00e9mon."
   },
   {
    "s": "professor",
-   "t": "Catch a few friends for {pip} first. Three of the same Pokémon can resonate into a golden one. Try a couple of Circuit matches."
+   "t": "Catch a few friends for {pip} first. Three of the same Pok\u00e9mon can resonate into a golden one. Try a couple of Circuit matches."
   }
  ],
  "pro_ezra_pre": [
@@ -61,7 +61,7 @@
   },
   {
    "s": "ezra",
-   "t": "Tip from a scout leader: put your toughest Pokémon where they'll get hit first, and let the ranged ones keep their distance."
+   "t": "Tip from a scout leader: put your toughest Pok\u00e9mon where they'll get hit first, and let the ranged ones keep their distance."
   }
  ],
  "pro_ezra_post": [
@@ -77,7 +77,7 @@
  "pro_rowan": [
   {
    "s": "rowan",
-   "t": "Fernhollow. Smaller than the brochure. Gilded Accord collection: the island's Circuit entry fee."
+   "t": "Aspertia City. Smaller than the brochure. Gilded Accord collection: the island's Circuit entry fee."
   },
   {
    "s": "ezra",
@@ -107,7 +107,7 @@
   },
   {
    "s": "professor",
-   "t": "Never mind. Get some sleep. Tomorrow, the boat to Ashcradle. Their Warden has been writing to me about the mountain. He says it's breathing."
+   "t": "Never mind. Get some sleep. Tomorrow, the boat to Virbank City. Their Warden has been writing to me about the mountain. He says it's breathing."
   }
  ]
 }

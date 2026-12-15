@@ -33,6 +33,20 @@
    "interact": {
     "text": "Carvings cover the wall: three huge beasts with long tails stand around a crowned peak. The charcoal is still fresh where someone took a rubbing."
    }
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    2,
+    11
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "caught_nyxaurel",
+   "_myth_shrine": true,
+   "interact": {
+    "script": "legend_nyxaurel"
+   }
   }
  ],
  "warps": [

@@ -396,6 +396,17 @@
    ],
    "facing": "down",
    "script": "m_relearner_talk"
+  },
+  {
+   "id": "castelia_engineer",
+   "sprite": "npc_sunny",
+   "at": [
+    15,
+    19
+   ],
+   "facing": "down",
+   "script": "quest_castelia_engineer",
+   "_quest_npc": true
   }
  ],
  "trainers": [],

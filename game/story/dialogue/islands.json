@@ -2,7 +2,7 @@
  "ferry_ready": [
   {
    "s": "ferry",
-   "t": "Sprout Badge, and the professor's say-so. The Ashcradle boat's fired up and waiting."
+   "t": "Sprout Badge, and the professor's say-so. The Virbank City boat's fired up and waiting."
   },
   {
    "s": "ferry",
@@ -12,13 +12,13 @@
  "ferry_sail_cinder": [
   {
    "s": "narrator",
-   "t": "The raft ferry pushes off. Fernhollow's wind-wheels shrink behind you, and a red island rises out of the haze ahead."
+   "t": "The raft ferry pushes off. Aspertia City's wind-wheels shrink behind you, and a red island rises out of the haze ahead."
   }
  ],
  "ferry_back_home": [
   {
    "s": "narrator",
-   "t": "The ferry chugs back across the strait to Fernhollow."
+   "t": "The ferry chugs back across the strait to Aspertia City."
   }
  ],
  "prologue_next": [
@@ -38,13 +38,13 @@
  "pier_ferry_wait": [
   {
    "s": "ferry",
-   "t": "Back to Fernhollow? Not today, kid. The professor paid for a one-way trip till you've seen Bram."
+   "t": "Back to Aspertia City? Not today, kid. The professor paid for a one-way trip till you've seen Bram."
   }
  ],
  "pier_ferry_onward": [
   {
    "s": "ferry",
-   "t": "Bogstilt's next. The fog over there's so thick the boat goes by bell. Hold on tight."
+   "t": "Castelia City's next. The fog over there's so thick the boat goes by bell. Hold on tight."
   }
  ],
  "ferry_sail_mire": [
@@ -102,7 +102,7 @@
  "r2_grunt_intro": [
   {
    "s": "talon_grunt",
-   "t": "Team Talon wants your Pokémon! ...Wait, wrong speech. Team Talon wants you to turn around!"
+   "t": "Team Talon wants your Pok\u00e9mon! ...Wait, wrong speech. Team Talon wants you to turn around!"
   }
  ],
  "r2_grunt_defeat": [
@@ -158,7 +158,7 @@
   },
   {
    "s": "villager",
-   "t": "She said it wakes when people forget how to sing to their Pokémon. I thought it was a bedtime story."
+   "t": "She said it wakes when people forget how to sing to their Pok\u00e9mon. I thought it was a bedtime story."
   }
  ],
  "c_elder_after": [
@@ -176,7 +176,7 @@
  "bram_note": [
   {
    "s": "narrator",
-   "t": "A note is nailed to the door: 'Gone up the Basalt Ledge to look at that rig. Want a match? Beat the trainers on the road first. — Bram'"
+   "t": "A note is nailed to the door: 'Gone up the Basalt Ledge to look at that rig. Want a match? Beat the trainers on the road first. \u2014 Bram'"
   }
  ],
  "eg_ash_intro": [
@@ -206,7 +206,7 @@
  "bram_tm_gift": [
   {
    "s": "bram",
-   "t": "And take this Ember Core. Fire Pokémon change when they hold one. Now get down to Ambervein Drift. I'll meet you at the bottom."
+   "t": "And take this Ember Core. Fire Pok\u00e9mon change when they hold one. Now get down to Ambervein Drift. I'll meet you at the bottom."
   }
  ],
  "bram_lost": [
@@ -276,7 +276,7 @@
  "spiral_fossil_found": [
   {
    "s": "narrator",
-   "t": "A stone curled like a seashell sticks out of the cave wall. You work it loose. It's a fossil! Someone in Sparkcrag's museum could bring it back to life."
+   "t": "A stone curled like a seashell sticks out of the cave wall. You work it loose. It's a fossil! Someone in Nimbasa City's museum could bring it back to life."
   }
  ],
  "t6_miner_a_intro": [
@@ -294,7 +294,7 @@
  "t6_miner_b_intro": [
   {
    "s": "t6_miner_b",
-   "t": "Bram's Pokémon are stuck down there. I'm not letting just anyone through!"
+   "t": "Bram's Pok\u00e9mon are stuck down there. I'm not letting just anyone through!"
   }
  ],
  "t6_miner_b_defeat": [
@@ -324,7 +324,7 @@
  "c1_next": [
   {
    "s": "bram",
-   "t": "My Pokémon are out. Every one of them. I owe you, kid. Ashcradle owes you."
+   "t": "My Pok\u00e9mon are out. Every one of them. I owe you, kid. Virbank City owes you."
   },
   {
    "s": "professor",
@@ -332,7 +332,7 @@
   },
   {
    "s": "professor",
-   "t": "Lys, the Warden on Bogstilt, wrote to me this morning. The fog there won't lift, and she hears something calling in it every night."
+   "t": "Lys, the Warden on Castelia City, wrote to me this morning. The fog there won't lift, and she hears something calling in it every night."
   },
   {
    "s": "professor",
@@ -342,7 +342,7 @@
  "mire_ferry": [
   {
    "s": "ferry",
-   "t": "I'll wait here for the bell. Bogstilt's up the boardwalks. Don't step off them. The bog keeps what it takes."
+   "t": "I'll wait here for the bell. Castelia City's up the boardwalks. Don't step off them. The bog keeps what it takes."
   }
  ],
  "mire_bell": [
@@ -394,7 +394,7 @@
  "r4_grunt_intro": [
   {
    "s": "talon_grunt",
-   "t": "Bogstilt's off-limits tonight! Talon business! ...I mean, swamp gas. Very dangerous swamp gas."
+   "t": "Castelia City's off-limits tonight! Talon business! ...I mean, swamp gas. Very dangerous swamp gas."
   }
  ],
  "r4_grunt_defeat": [
@@ -406,7 +406,7 @@
  "r4_ranger": [
   {
    "s": "ranger",
-   "t": "Ghost Pokémon come out after dark here. If you want a Wisplet, the reed beds at night are your best bet."
+   "t": "Ghost Pok\u00e9mon come out after dark here. If you want a Wisplet, the reed beds at night are your best bet."
   }
  ],
  "mire_house_a": [
@@ -422,7 +422,7 @@
  "mire_house_b": [
   {
    "s": "villager",
-   "t": "A Gilded Accord man came round collecting 'stray ghost Pokémon' in crates. Said it was for their safety. Crates don't look safe to me."
+   "t": "A Gilded Accord man came round collecting 'stray ghost Pok\u00e9mon' in crates. Said it was for their safety. Crates don't look safe to me."
   }
  ],
  "mire_house_b_after": [
@@ -456,13 +456,13 @@
  "m_kid": [
   {
    "s": "kid",
-   "t": "Lys can see in the fog! Well, she says she can HEAR in the fog. Her Pokémon are impossible to hit!"
+   "t": "Lys can see in the fog! Well, she says she can HEAR in the fog. Her Pok\u00e9mon are impossible to hit!"
   }
  ],
  "lg_medium_intro": [
   {
    "s": "lg_medium",
-   "t": "Lys taught us to fight by listening. Can you hear my Pokémon coming?"
+   "t": "Lys taught us to fight by listening. Can you hear my Pok\u00e9mon coming?"
   }
  ],
  "lg_medium_defeat": [
@@ -474,7 +474,7 @@
  "lg_lamplighter_intro": [
   {
    "s": "lg_lamplighter",
-   "t": "Every lamp in this hall is lit by hand. My Pokémon are just as patient. Mostly."
+   "t": "Every lamp in this hall is lit by hand. My Pok\u00e9mon are just as patient. Mostly."
   }
  ],
  "lg_lamplighter_defeat": [
@@ -486,7 +486,7 @@
  "lys_gift": [
   {
    "s": "lys",
-   "t": "Take this Dusk Lantern too. Ghost Pokémon change when they hold one up to the dark."
+   "t": "Take this Dusk Lantern too. Ghost Pok\u00e9mon change when they hold one up to the dark."
   }
  ],
  "lys_lost": [
@@ -498,7 +498,7 @@
  "lys_after_rowan": [
   {
    "s": "lys",
-   "t": "That boy's Pokémon was frightened of him. ...Something is very wrong out there. Listen. Do you hear shouting by the boardwalk?"
+   "t": "That boy's Pok\u00e9mon was frightened of him. ...Something is very wrong out there. Listen. Do you hear shouting by the boardwalk?"
   }
  ],
  "lys_after": [
@@ -536,7 +536,7 @@
   },
   {
    "s": "professor",
-   "t": "That 'Accord business' your rival mentioned... I need to see it with my own eyes. Meet me in Sparkcrag."
+   "t": "That 'Accord business' your rival mentioned... I need to see it with my own eyes. Meet me in Nimbasa City."
   },
   {
    "s": "lys",
@@ -582,13 +582,13 @@
  "r5_painter": [
   {
    "s": "lass",
-   "t": "I paint the storm over Sparkcrag every day. It hasn't changed shape in a month. Storms are supposed to move."
+   "t": "I paint the storm over Nimbasa City every day. It hasn't changed shape in a month. Storms are supposed to move."
   }
  ],
  "r6_engineer_intro": [
   {
    "s": "r6_engineer",
-   "t": "Lightning harvesting is perfectly safe! Our forced... I mean, FOCUSED Pokémon say so!"
+   "t": "Lightning harvesting is perfectly safe! Our forced... I mean, FOCUSED Pok\u00e9mon say so!"
   }
  ],
  "r6_engineer_defeat": [
@@ -612,7 +612,7 @@
  "r6_grunt_intro": [
   {
    "s": "talon_grunt",
-   "t": "Sparkcrag's busy tonight. Turn back! ...Please? The Commander scares me more than you."
+   "t": "Nimbasa City's busy tonight. Turn back! ...Please? The Commander scares me more than you."
   }
  ],
  "r6_grunt_defeat": [
@@ -678,7 +678,7 @@
  "volt_ferry_go": [
   {
    "s": "ferry",
-   "t": "Clear skies! First in a month! Ochrebasin, is it? Hold on, the sandstorm over there is worse than this ever was."
+   "t": "Clear skies! First in a month! Driftveil City, is it? Hold on, the sandstorm over there is worse than this ever was."
   },
   {
    "s": "narrator",
@@ -694,7 +694,7 @@
  "museum_hello": [
   {
    "s": "local",
-   "t": "Welcome to the Sparkcrag Fossil Museum! Bring me a fossil and our revival machine will wake what's inside. Gently, of course."
+   "t": "Welcome to the Nimbasa City Fossil Museum! Bring me a fossil and our revival machine will wake what's inside. Gently, of course."
   }
  ],
  "tg_guitar_intro": [
@@ -718,13 +718,13 @@
  "tg_ranger_defeat": [
   {
    "s": "tg_ranger",
-   "t": "Quick hands, quick Pokémon. Go on."
+   "t": "Quick hands, quick Pok\u00e9mon. Go on."
   }
  ],
  "tobi_gift": [
   {
    "s": "tobi",
-   "t": "And a Storm Shard. Some Electric Pokémon change when they touch one."
+   "t": "And a Storm Shard. Some Electric Pok\u00e9mon change when they touch one."
   },
   {
    "s": "tobi",
@@ -752,7 +752,7 @@
  "c3_grove_after": [
   {
    "s": "narrator",
-   "t": "Thunder cracks over the town behind you. Every wind-wheel in Sparkcrag is spinning at once, faster and faster."
+   "t": "Thunder cracks over the town behind you. Every wind-wheel in Nimbasa City is spinning at once, faster and faster."
   },
   {
    "s": "professor",
@@ -768,7 +768,7 @@
  "c3_next": [
   {
    "s": "rowan",
-   "t": "The plan named three fossils. They've got the Storm Wing. The files said the next dig is in Ochrebasin."
+   "t": "The plan named three fossils. They've got the Storm Wing. The files said the next dig is in Driftveil City."
   },
   {
    "s": "professor",
@@ -776,7 +776,7 @@
   },
   {
    "s": "professor",
-   "t": "The harbour will open now the storm's gone. Take the first ferry south-west. I'll go back to Fernhollow and read every note I ever made about Solenne."
+   "t": "The harbour will open now the storm's gone. Take the first ferry south-west. I'll go back to Aspertia City and read every note I ever made about Solenne."
   }
  ],
  "dune_ferry_wait": [
@@ -788,7 +788,7 @@
  "dune_ferry_go": [
   {
    "s": "ferry",
-   "t": "Drakeperch? The dragon island? ...Fine. Keep your Pokémon inside the boat. Dragons like shiny things."
+   "t": "Opelucid City? The dragon island? ...Fine. Keep your Pok\u00e9mon inside the boat. Dragons like shiny things."
   },
   {
    "s": "narrator",
@@ -876,13 +876,13 @@
  "s_digger": [
   {
    "s": "miner",
-   "t": "The rocky ground on Route 7 hides fossils. Search the dark patches. The Sparkcrag museum will wake anything you dig up."
+   "t": "The rocky ground on Route 7 hides fossils. Search the dark patches. The Nimbasa City museum will wake anything you dig up."
   }
  ],
  "s_elder": [
   {
    "s": "villager",
-   "t": "Mika raised half the Pokémon in this town. If a hatchling's sick, she carries it all night. She fights the same way: gently, and forever."
+   "t": "Mika raised half the Pok\u00e9mon in this town. If a hatchling's sick, she carries it all night. She fights the same way: gently, and forever."
   }
  ],
  "dp_breeder_intro": [
@@ -916,13 +916,13 @@
   },
   {
    "s": "narrator",
-   "t": "You got the Talon Fossil! The Sparkcrag museum can wake it."
+   "t": "You got the Talon Fossil! The Nimbasa City museum can wake it."
   }
  ],
  "mika_gift": [
   {
    "s": "mika",
-   "t": "Take a Verdant Seed too. Some Pokémon bloom when they hold one."
+   "t": "Take a Verdant Seed too. Some Pok\u00e9mon bloom when they hold one."
   },
   {
    "s": "mika",
@@ -974,7 +974,7 @@
  "th_scientist_defeat": [
   {
    "s": "th_scientist",
-   "t": "...My Pokémon flinched when I raised my hand. It never used to do that."
+   "t": "...My Pok\u00e9mon flinched when I raised my hand. It never used to do that."
   }
  ],
  "c4_fm_retry": [
@@ -1002,15 +1002,15 @@
  "c4_next": [
   {
    "s": "professor",
-   "t": "(over the storm-glass) Frosthearth's bay froze solid overnight. No raft ferry can get in. Not from Ochrebasin, not from anywhere."
+   "t": "(over the storm-glass) Humilau City's bay froze solid overnight. No raft ferry can get in. Not from Driftveil City, not from anywhere."
   },
   {
    "s": "professor",
-   "t": "Except one way: the old dragon routes. Drakeperch's ice-breakers sail north every spring. If Odessa lends you a boat, you can reach the glacier."
+   "t": "Except one way: the old dragon routes. Opelucid City's ice-breakers sail north every spring. If Odessa lends you a boat, you can reach the glacier."
   },
   {
    "s": "rowan",
-   "t": "Drakeperch. Mum used to say the dragons there won't let anyone with a forced Pokémon land."
+   "t": "Opelucid City. Mum used to say the dragons there won't let anyone with a forced Pok\u00e9mon land."
   },
   {
    "s": "rowan",
@@ -1018,13 +1018,13 @@
   },
   {
    "s": "narrator",
-   "t": "The ferry at Saltflat Slipway can take you east to Drakeperch."
+   "t": "The ferry at Saltflat Slipway can take you east to Opelucid City."
   }
  ],
  "w_arrive": [
   {
    "s": "narrator",
-   "t": "Drakeperch is a village of black stone built into the side of a mountain. Dragons circle the peaks above it, far too many, and far too low."
+   "t": "Opelucid City is a village of black stone built into the side of a mountain. Dragons circle the peaks above it, far too many, and far too low."
   },
   {
    "s": "narrator",
@@ -1036,7 +1036,7 @@
   },
   {
    "s": "odessa",
-   "t": "Odessa. Warden of Drakeperch, curator of the Hall of First Bones, and this morning, apparently, a nurse."
+   "t": "Odessa. Warden of Opelucid City, curator of the Hall of First Bones, and this morning, apparently, a nurse."
   },
   {
    "s": "odessa",
@@ -1048,7 +1048,7 @@
   },
   {
    "s": "odessa",
-   "t": "You're Solenne's boy. ...The dragons won't trust anyone whose Pokémon wears an Accord band. Does yours?"
+   "t": "You're Solenne's boy. ...The dragons won't trust anyone whose Pok\u00e9mon wears an Accord band. Does yours?"
   },
   {
    "s": "rowan",
@@ -1120,7 +1120,7 @@
   },
   {
    "s": "odessa",
-   "t": "Old Drakeperch wisdom: the three fossil beasts weren't monsters. They were keepers. They held the Crown's weather steady, until the first trainers sang them to sleep."
+   "t": "Old Opelucid City wisdom: the three fossil beasts weren't monsters. They were keepers. They held the Crown's weather steady, until the first trainers sang them to sleep."
   },
   {
    "s": "odessa",
@@ -1130,7 +1130,7 @@
  "w_next": [
   {
    "s": "odessa",
-   "t": "Frosthearth's bay is frozen shut. My ice-breaker, the Old Wyrm, sails from the harbour at the foot of the village. Tell the captain I sent you."
+   "t": "Humilau City's bay is frozen shut. My ice-breaker, the Old Wyrm, sails from the harbour at the foot of the village. Tell the captain I sent you."
   },
   {
    "s": "rowan",
@@ -1144,7 +1144,7 @@
  "wyrm_house_a": [
   {
    "s": "villager",
-   "t": "Every child in Drakeperch gets a dragon egg to watch over. Not to keep. Just to watch. Mine hatched when I was nine. It still visits."
+   "t": "Every child in Opelucid City gets a dragon egg to watch over. Not to keep. Just to watch. Mine hatched when I was nine. It still visits."
   }
  ],
  "wyrm_house_b": [
@@ -1180,7 +1180,7 @@
  "w_captain_go": [
   {
    "s": "sailor",
-   "t": "Odessa's word is good enough for me. North to Frosthearth! Hold on, the ice bites."
+   "t": "Odessa's word is good enough for me. North to Humilau City! Hold on, the ice bites."
   },
   {
    "s": "narrator",
@@ -1292,7 +1292,7 @@
  "c5_arrive_adv": [
   {
    "s": "narrator",
-   "t": "Frosthearth is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
+   "t": "Humilau City is freezing over. The ruins of the first Circuit ring the frozen bay, each arena facing the cloud-wrapped peak."
   },
   {
    "s": "juno",
@@ -1420,7 +1420,7 @@
  "c6_message": [
   {
    "s": "narrator",
-   "t": "Your storm-glass hums. A message with no sender, and a pass for the morning sky-raft to Sparkcrag."
+   "t": "Your storm-glass hums. A message with no sender, and a pass for the morning sky-raft to Nimbasa City."
   },
   {
    "s": "rowan",
@@ -1430,17 +1430,17 @@
  "c6_next": [
   {
    "s": "professor",
-   "t": "(over the storm-glass) You're alive. Good. Every Warden is heading for the Worldhearth. So is half of Team Talon."
+   "t": "(over the storm-glass) You're alive. Good. Every Warden is heading for the Victory Summit. So is half of Team Talon."
   },
   {
    "s": "professor",
-   "t": "There's one way up: the old pilgrims' road from Caldera Mooring. The Sparkcrag ferry will take you. Rowan's already aboard."
+   "t": "There's one way up: the old pilgrims' road from Caldera Mooring. The Nimbasa City ferry will take you. Rowan's already aboard."
   }
  ],
  "volt_ferry_crown": [
   {
    "s": "ferry",
-   "t": "The Worldhearth? Nobody's sailed there since I was a boy. ...Get in. If the whole world's ending, I'd like to be useful."
+   "t": "Victory Summit? Nobody's sailed there since I was a boy. ...Get in. If the whole world's ending, I'd like to be useful."
   },
   {
    "s": "rowan",
@@ -1458,7 +1458,7 @@
  "crown_arrive": [
   {
    "s": "narrator",
-   "t": "Caldera Mooring. Sun, then sleet, then sun again, every few breaths. Wild Pokémon huddle under every rock."
+   "t": "Caldera Mooring. Sun, then sleet, then sun again, every few breaths. Wild Pok\u00e9mon huddle under every rock."
   },
   {
    "s": "rowan",
@@ -1694,7 +1694,7 @@
   },
   {
    "s": "rowan",
-   "t": "Fernhollow. The lab. 'Keep up.' I said it like I was the one in front. I wasn't, not once."
+   "t": "Aspertia City. The lab. 'Keep up.' I said it like I was the one in front. I wasn't, not once."
   },
   {
    "s": "rowan",
@@ -1724,7 +1724,7 @@
  "council_lost": [
   {
    "s": "narrator",
-   "t": "You black out... and wake at Rimwatch Camp. The Council doors are closed again, but the Councillors you beat will remember."
+   "t": "You black out... and wake at Lacunosa Town. The Council doors are closed again, but the Councillors you beat will remember."
   }
  ],
  "c_ash_pre": [
@@ -1814,7 +1814,7 @@
   },
   {
    "s": "aurora",
-   "t": "Aurora. Champion of the Kindle Isles. I walked the pilgrims' road when the professor was still learning to tie her boots."
+   "t": "Aurora. Champion of Primal Unova. I walked the pilgrims' road when the professor was still learning to tie her boots."
   },
   {
    "s": "aurora",
@@ -1904,7 +1904,7 @@
  "hoenn_brendan_pre": [
   {
    "s": "youngster",
-   "t": "Hey! You're the new Champion from the Kindle Isles, right? Let's test your squad against Hoenn's finest!"
+   "t": "Hey! You're the new Champion from Primal Unova, right? Let's test your squad against Hoenn's finest!"
   }
  ],
  "hoenn_brendan_post": [

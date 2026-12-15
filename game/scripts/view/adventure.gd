@@ -765,6 +765,10 @@ func _input(e: InputEvent) -> void:
 			_region_map_menu(false)
 			get_viewport().set_input_as_handled()
 			return
+		if e.keycode == KEY_J and world != null and dlg == null and not busy:
+			_guarded(func(): await _quest_log())
+			get_viewport().set_input_as_handled()
+			return
 	if dlg == null:
 		return
 	if (e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_Z, KEY_E]) or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
@@ -2460,6 +2464,16 @@ func _hud() -> void:
 		gs.save()
 		toast("Game saved."))
 	_qbtn.call("MENU [Esc]", Color("#ffcf3f"), _menu)
+	# Sleek Live Story Objective Pill tucked cleanly under the location bar (B2W2 / Uranium style!)
+	var op := _panel(Color(0.05, 0.06, 0.11, 0.78), Color("#48c6d8"))
+	op.name = "obj_pill"
+	(op.get_theme_stylebox("panel") as StyleBoxFlat).set_corner_radius_all(10)
+	(op.get_theme_stylebox("panel") as StyleBoxFlat).set_content_margin_all(5)
+	op.position = Vector2(12, 48)
+	layer.add_child(op)
+	var ol := _label("", 12, Color("#cdeeff"), false)
+	ol.name = "obj_lbl"
+	op.add_child(ol)
 	# Subtle bottom-left control legend pill
 	var tp := _panel(Color(0.05, 0.055, 0.095, 0.72), Color(0.78, 0.62, 0.30, 0.45))
 	tp.name = "tip_pill"
@@ -2467,9 +2481,38 @@ func _hud() -> void:
 	(tp.get_theme_stylebox("panel") as StyleBoxFlat).set_content_margin_all(4)
 	tp.position = Vector2(12, 686)
 	layer.add_child(tp)
-	var tip := _label("  WASD / Arrows: Move   ·   Space: Interact   ·   P: Party   ·   Esc: Menu   ·   F5: Save  ", 12, Color(0.92, 0.90, 0.84, 0.88), false)
+	var tip := _label("  WASD: Move · Space: Interact · M: Region Map · J: Quests · P: Party · Esc: Menu · F5: Save  ", 12, Color(0.92, 0.90, 0.84, 0.88), false)
 	tip.name = "tip"
 	tp.add_child(tip)
+
+
+func _next_objective() -> String:
+	if gs == null:
+		return ""
+	if gs.region == "hoenn":
+		return "Hoenn (IF2): Challenge Rayquaza, Groudon & Kyogre or sail back to Primal Unova"
+	if not gs.flags.get("has_starter", false):
+		return "Visit Prof. Valencius's Amber Lab in Aspertia City for your first partner"
+	var nb := gs.badges.size()
+	if nb == 0:
+		return "Head north up Route 19 · Floccesy Trail & challenge Aspertia Lookout Gym"
+	if nb == 1:
+		return "Follow Rowan to Virbank City's Amber Refinery & challenge Virbank Gym (Badge 2)"
+	if nb == 2:
+		return "Cross Castelia Bay, stop Team Talon in Castelia Sewers & earn Badge 3"
+	if nb == 3:
+		return "Cross Desert Resort to Nimbasa City & challenge Neon Stadium (Badge 4)"
+	if nb == 4:
+		return "Cross Driftveil Drawbridge, expose Talon's Clay Vault & earn Badge 5"
+	if nb == 5:
+		return "Ascend to Opelucid Dragon Citadel — survive the Amber Frigate Siege (Badge 6)"
+	if nb == 6:
+		return "Track the Amber Frigate east to Humilau Coral Lagoon & Undella Bay (Badge 7)"
+	if nb == 7:
+		return "Reach Lacunosa Town, clear Dragonspiral Hall (Badge 8) & climb Victory Summit"
+	if not gs.flags.get("champion_beaten", false):
+		return "Stop Hale & Primal Aurelith at Victory Summit, then conquer the Unova League!"
+	return "Post-Game: Awaken Solaryx, Sylveris & 7 Mythical Shrines — or sail to Hoenn!"
 
 
 func _process(delta: float) -> void:
@@ -2494,6 +2537,12 @@ func _process(delta: float) -> void:
 		var tod: String = {"day": "Day", "evening": "Evening", "night": "Night"}[gs.time_of_day()]
 		var egg_tag := ("   ·   🥚 %d" % gs.eggs.size()) if not gs.eggs.is_empty() else ""
 		hud.text = "  %s   ·   %02d:%02d %s   ·   Badges %d/8   ·   ₽%d%s  " % [world.M.name, int(gs.minutes / 60), gs.minutes % 60, tod, gs.badges.size(), gs.money, egg_tag]
+	var obj_pill := layer.get_node_or_null("obj_pill")
+	if obj_pill:
+		obj_pill.visible = (dlg == null and not busy)
+		var ol := obj_pill.get_node_or_null("obj_lbl")
+		if ol:
+			ol.text = "  ★ Next [J]: " + _next_objective() + "  "
 	var tip_pill := layer.get_node_or_null("tip_pill")
 	if tip_pill:
 		tip_pill.visible = (dlg == null and not busy)
@@ -3419,20 +3468,20 @@ func _region_map_menu(fly_mode := false) -> void:
 	# Full B2W2 Primal Unova interactive landmark nodes (exact normalized coordinates onto 812x542 borderless unova_primal_map.png)
 	var unova_nodes := [
 		{"id": "hearthmoor", "name": "Aspertia City · Amber Lookout", "kind": "town", "pos": Vector2(46, 464), "badge": "", "desc": "B2W2 southwest starter hillside town crowned by the glowing Amber Lookout Monolith, Aunt Wren's Home & Prof. Valencius's Amber Field Lab."},
-		{"id": "route1", "name": "Route 19 · Floccesy Trail", "kind": "gym", "pos": Vector2(96, 382), "badge": "Sprout Badge", "leader": "Camper Ezra (Grass)", "desc": "Autumn-gold trails, jumpable ledges, Floccesy Ranch standing stones, and the Aspertia Lookout Gym."},
+		{"id": "route1", "name": "Route 19 · Floccesy Trail", "kind": "gym", "pos": Vector2(96, 382), "badge": "Sprout Badge", "leader": "Camper Ezra (Grass)", "legends": ["elderbough"], "desc": "Autumn-gold trails, jumpable ledges, Floccesy Ranch, Pledge Grove's Elder Bough shrine, and the Aspertia Lookout Gym."},
 		{"id": "cinderreach", "name": "Virbank City · Amber Refinery", "kind": "gym", "pos": Vector2(182, 392), "badge": "Ember Badge", "leader": "Hiker Bram (Fire)", "desc": "Industrial brick harbor & amber-steam refinery with ferries across Castelia Bay and the fiery Virbank Gym."},
 		{"id": "tunnel6_2", "name": "Castelia Sewers · Relic Passage", "kind": "legend", "pos": Vector2(372, 488), "badge": "", "legends": ["pyrrhosk"], "desc": "Ancient volcanic magma fissure deep below Castelia's amber bedrock where Primal Pyrrhosk slumbers."},
 		{"id": "lanternmire", "name": "Castelia City · Amber Quarter", "kind": "gym", "pos": Vector2(406, 470), "badge": "Lantern Badge", "leader": "Mystic Lys (Ghost)", "desc": "Towering five-pier harbor metropolis rising on amber-veined stone, home to the Amberwisp Hall Gym & Skyarrow Bridge."},
-		{"id": "lantern_ruins", "name": "Relic Castle · Desert Resort", "kind": "legend", "pos": Vector2(358, 394), "badge": "", "legends": ["morrowisp"], "desc": "Half-buried sandstone pyramids & colossal dinosaur rib-cage fossils in the Desert Resort — shrine of Primal Morrowisp."},
-		{"id": "voltspire", "name": "Nimbasa City · Neon Stadium", "kind": "gym", "pos": Vector2(402, 336), "badge": "Turbine Badge", "leader": "Ranger Tobi (Electric)", "desc": "Vibrant metropolis with its glowing Ferris wheel, twin amber battle stadiums, Fossil Museum & Strata Tower."},
+		{"id": "lantern_ruins", "name": "Relic Castle · Desert Resort", "kind": "legend", "pos": Vector2(358, 394), "badge": "", "legends": ["morrowisp", "nyxaurel"], "desc": "Half-buried sandstone pyramids & colossal dinosaur rib-cage fossils in the Desert Resort — shrine of Primal Morrowisp & Mythical Nyxaurel."},
+		{"id": "voltspire", "name": "Nimbasa City · Neon Stadium", "kind": "gym", "pos": Vector2(402, 336), "badge": "Turbine Badge", "leader": "Ranger Tobi (Electric)", "legends": ["echo"], "desc": "Vibrant metropolis with its glowing Ferris wheel, twin amber battle stadiums, Fusion Connoisseur & Nimbasa Gear Vault (home of Mythical Echo)."},
 		{"id": "lightning_grove", "name": "Lostlorn Amber Forest", "kind": "legend", "pos": Vector2(452, 294), "badge": "", "legends": ["fulgaron", "voltaptera"], "desc": "Bioluminescent prehistoric fern woods northeast of Nimbasa — domain of Fulgaron & Fossil Legend Voltaptera."},
 		{"id": "sandhollow", "name": "Driftveil City · Amber Quarry", "kind": "gym", "pos": Vector2(178, 224), "badge": "Dynasty Badge", "leader": "Breeder Mika (Rock)", "desc": "Terraced mining port & PWT colosseum peninsula guarding Clay Tunnel, Sunbone Citadel & Sarcolith's seal.", "legends": ["sarcolith"]},
-		{"id": "wyrm_cave", "name": "Chargestone Amber Cavern", "kind": "legend", "pos": Vector2(82, 154), "badge": "", "legends": ["aeonyx"], "desc": "Glowing magnetic blue-and-amber crystal caverns beside Mistralton Airfield — post-game lair of Apex Fossil Aeonyx."},
+		{"id": "wyrm_cave", "name": "Chargestone & Reversal Caldera", "kind": "legend", "pos": Vector2(82, 154), "badge": "", "legends": ["aeonyx", "origenix"], "desc": "Glowing magnetic blue-and-amber crystal caverns & volcanic amber caldera — domain of Apex Fossil Aeonyx & First-Amber Mythical Origenix."},
 		{"id": "wyrmrest", "name": "Opelucid City · Dragon Citadel", "kind": "gym", "pos": Vector2(406, 142), "badge": "Wyrm Badge", "leader": "Warden Odessa (Dragon)", "desc": "Iconic Dragon Citadel framed by colossal fossilized dragon-rib arches & amber obelisks — home to the Hall of First Bones."},
 		{"id": "rimeholt", "name": "Humilau City · Coral Lagoon", "kind": "gym", "pos": Vector2(742, 102), "badge": "Tide Badge", "leader": "Swimmer Juno (Water)", "desc": "Tropical stilt-house boardwalk city built over glowing coral-amber reefs, linked southward by the glass Marine Tube."},
-		{"id": "rime_bay", "name": "Undella Bay · Abyssal Ruins", "kind": "legend", "pos": Vector2(748, 206), "badge": "", "legends": ["thalassyr", "cryodon"], "desc": "Sunken ancient seafloor ruins offshore from Undella Bay — domain of Primal Thalassyr & Fossil Titan Cryodon."},
+		{"id": "rime_bay", "name": "Undella Abyss & Giant Chasm", "kind": "legend", "pos": Vector2(748, 206), "badge": "", "legends": ["thalassyr", "cryodon", "nacrelle", "meteorath"], "desc": "Sunken Abyssal Ruins off Undella Bay & the frozen Giant Chasm crater — domain of Thalassyr, Cryodon, Nacrelle & Meteorath."},
 		{"id": "crown_village", "name": "Lacunosa Town · Walled Village", "kind": "gym", "pos": Vector2(634, 120), "badge": "Summit Badge", "leader": "Warden Rook (Fighting)", "desc": "Historic circular stone-walled village nestled beside Giant Chasm & the mountain ascent to Victory Road."},
-		{"id": "crown_summit", "name": "Unova League · Victory Summit", "kind": "league", "pos": Vector2(406, 38), "badge": "", "leader": "Unova League Council", "legends": ["aurelith"], "desc": "Dark-stone-and-gold castle crowning the waterfalls of Victory Road: Elite Four, Champion Aurora & Primal Aurelith."},
+		{"id": "crown_summit", "name": "Unova League · Victory Summit", "kind": "league", "pos": Vector2(406, 38), "badge": "", "leader": "Unova League Council", "legends": ["aurelith", "zenithar"], "desc": "Dark-stone-and-gold castle crowning Victory Road: Elite Four, Champion Aurora, Primal Aurelith & Victory Peak's Celestial Zenithar."},
 		{"id": "sanctum_solaryx", "name": "Entralink · Solaryx World-Tree", "kind": "legend", "pos": Vector2(406, 218), "badge": "", "legends": ["amberquaza"], "desc": "Post-game mystical primeval World-Tree ringed by 4 amber monoliths at Unova's heart — sacred throne of Solaryx!"},
 		{"id": "sanctum_sylveris", "name": "Nature Preserve · Sylveris Islet", "kind": "legend", "pos": Vector2(780, 34), "badge": "", "legends": ["ambervoir"], "desc": "Remote northeastern emerald sanctuary islet crowned by a glowing amber spire — hidden sanctuary of Mythical Sylveris!"},
 	]
@@ -3654,6 +3703,10 @@ func _region_map_menu(fly_mode := false) -> void:
 
 ## Script conditions: flag, quest step (at least), Ambrix-style family forms registered.
 func _cond(c: Dictionary) -> bool:
+	if c.has("has_fusion"):
+		return gs.team.any(func(x): return x.fused) or gs.box.any(func(x): return x.fused)
+	if c.has("badges_min"):
+		return gs.badges.size() >= int(c.badges_min)
 	if c.has("flag"):
 		return gs.flags.get(c.flag, false)
 	if c.has("quest"):
@@ -3967,6 +4020,165 @@ func _my_side() -> Shop.PlayerState:
 	return p
 
 
+const LEGEND_CINEMATICS := {
+	"amberquaza": {"name": "SOLARYX", "title": "SOVEREIGN OF THE PRIMORDIAL SKY", "style": "solar", "c1": "#ffbe30", "c2": "#fff088"},
+	"ambervoir": {"name": "SYLVERIS", "title": "ORACLE OF THE PRIMEVAL CANOPY", "style": "astral", "c1": "#5cf0a8", "c2": "#d88cff"},
+	"aurelith": {"name": "AURELITH", "title": "CROWN SOVEREIGN OF THE AMBER EPOCH", "style": "primal", "c1": "#ffd040", "c2": "#ff6e30"},
+	"pyrrhosk": {"name": "PYRRHOSK", "title": "MOLTEN HEART OF CASTELIA BEDROCK", "style": "magma", "c1": "#ff5824", "c2": "#ffcf4a"},
+	"morrowisp": {"name": "MORROWISP", "title": "SPECTRAL WARDEN OF RELIC CASTLE", "style": "spectral", "c1": "#6e7bff", "c2": "#62f0ff"},
+	"fulgaron": {"name": "FULGARON", "title": "STORM SOVEREIGN OF LOSTLORN", "style": "storm", "c1": "#ffde38", "c2": "#76d8ff"},
+	"sarcolith": {"name": "SARCOLITH", "title": "COLOSSAL TITAN OF THE FOSSIL DUNES", "style": "tectonic", "c1": "#e2a048", "c2": "#ffe28a"},
+	"thalassyr": {"name": "THALASSYR", "title": "ABYSSAL LEVIATHAN OF UNDELLA", "style": "abyss", "c1": "#2ec4ff", "c2": "#78ffe6"},
+	"aeonyx": {"name": "AEONYX", "title": "APEX FOSSIL OF THE DRAGON RIDGE", "style": "tectonic", "c1": "#ff8438", "c2": "#ffd264"},
+	"cryodon": {"name": "CRYODON", "title": "GLACIAL FOSSIL TITAN OF GIANT CHASM", "style": "glacial", "c1": "#7be4ff", "c2": "#e6faff"},
+	"voltaptera": {"name": "VOLTAPTERA", "title": "THUNDER-WING FOSSIL LEGEND", "style": "storm", "c1": "#ffe44a", "c2": "#4cc9ff"},
+	"elderbough": {"name": "ELDER BOUGH", "title": "PRIMEVAL WORLD-TREE GUARDIAN", "style": "astral", "c1": "#5be870", "c2": "#ffd452"},
+	"echo": {"name": "ECHO", "title": "PHANTOM OF THE RESONANCE VAULT", "style": "spectral", "c1": "#b482ff", "c2": "#76f6ff"},
+	"nyxaurel": {"name": "NYXAUREL", "title": "WEAVER OF THE GOLDEN ECLIPSE", "style": "astral", "c1": "#c06cff", "c2": "#ffd24c"},
+	"zenithar": {"name": "ZENITHAR", "title": "CELESTIAL CROWN OF VICTORY PEAK", "style": "solar", "c1": "#ffe26a", "c2": "#8ce6ff"},
+	"meteorath": {"name": "METEORATH", "title": "ASTRAL COMET OF GIANT CHASM", "style": "glacial", "c1": "#a092ff", "c2": "#ff9c54"},
+	"origenix": {"name": "ORIGENIX", "title": "PROGENITOR OF THE FIRST AMBER", "style": "magma", "c1": "#ff9a2e", "c2": "#fff078"},
+	"nacrelle": {"name": "NACRELLE", "title": "SUNKEN PEARL ORACLE OF THE DEEP", "style": "abyss", "c1": "#ff9ed2", "c2": "#6cf0ff"},
+	"rayquaza": {"name": "RAYQUAZA", "title": "EMPEROR OF THE OZONE SKY", "style": "solar", "c1": "#38e27c", "c2": "#ffe04c"},
+	"groudon": {"name": "GROUDON", "title": "CONTINENT SHAPER OF MAGMA", "style": "magma", "c1": "#ff3e24", "c2": "#ffbb38"},
+	"kyogre": {"name": "KYOGRE", "title": "LORD OF THE PRIMORDIAL SEA", "style": "abyss", "c1": "#2a7cff", "c2": "#6ce8ff"},
+}
+
+
+## Full-screen Pokémon B2W2 / Emerald / Uranium style Legendary Awakening Entrance Cinematic!
+func _play_legendary_entrance(cid: String) -> void:
+	if not LEGEND_CINEMATICS.has(cid):
+		return
+	var meta: Dictionary = LEGEND_CINEMATICS[cid]
+	var col1 := Color(String(meta.c1))
+	var col2 := Color(String(meta.c2))
+	var style := String(meta.style)
+	var sp_tex: Texture2D = Data.sprite_tex(cid, "idle")
+	if sp_tex == null:
+		sp_tex = Data.sprite_tex(cid, "")
+
+	var cut := Control.new()
+	cut.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cut.z_index = 240
+	layer.add_child(cut)
+
+	var st := {"t": 0.0, "cry_done": false, "rumble_done": false, "skip": false}
+	cut.gui_input.connect(func(ev: InputEvent):
+		if st.t > 1.5 and ((ev is InputEventMouseButton and ev.pressed) or (ev is InputEventKey and ev.pressed)):
+			st.skip = true)
+
+	cut.draw.connect(func():
+		var W := 1280.0
+		var H := 720.0
+		var t: float = st.t
+		var cen := Vector2(W * 0.5, H * 0.44)
+		var shake := Vector2.ZERO
+		if t < 1.55:
+			var mag := 8.0 * (1.0 - absf(t - 1.20) / 0.45) if absf(t - 1.20) < 0.45 else 2.5
+			shake = Vector2(sin(t * 78.0) * mag, cos(t * 63.0) * mag)
+		var bg_a := clampf(t / 0.35, 0.0, 0.94)
+		cut.draw_rect(Rect2(0, 0, W, H), Color(0.025, 0.032, 0.06, bg_a))
+		var aura_r := lerpf(40.0, 440.0, clampf(t / 1.3, 0.0, 1.0))
+		cut.draw_circle(cen + shake, aura_r, Color(col1, 0.16 * bg_a))
+		cut.draw_circle(cen + shake, aura_r * 0.58, Color(col2, 0.18 * bg_a))
+
+		if style in ["solar", "primal"]:
+			for i in 16:
+				var ang := float(i) * TAU / 16.0 + t * 0.55
+				var p1 := cen + shake + Vector2(cos(ang), sin(ang)) * 60.0
+				var p2 := cen + shake + Vector2(cos(ang), sin(ang)) * 780.0
+				cut.draw_line(p1, p2, Color(col2, 0.22 * bg_a), 14.0 if i % 2 == 0 else 6.0)
+		elif style == "storm":
+			for b in 6:
+				if fposmod(t * 5.0 + float(b) * 0.7, 1.0) < 0.42:
+					var bx := 140.0 + float(b) * 200.0 + sin(t * 17.0 + b) * 35.0
+					var pts := PackedVector2Array([Vector2(bx, 0), Vector2(bx - 28, 170), Vector2(bx + 24, 340), Vector2(bx - 16, 520), Vector2(bx + 10, 720)])
+					cut.draw_polyline(pts, Color(col1, 0.85), 5.0)
+					cut.draw_polyline(pts, Color.WHITE, 2.0)
+		elif style == "magma":
+			for i in 10:
+				var ang := float(i) * TAU / 10.0 + 0.2
+				var dist := lerpf(30.0, 620.0, clampf(t / 1.1, 0.0, 1.0))
+				cut.draw_line(cen + shake, cen + shake + Vector2(cos(ang) * dist, sin(ang) * dist * 0.65), Color(col1, 0.55), 5.0)
+				cut.draw_line(cen + shake, cen + shake + Vector2(cos(ang) * dist * 0.85, sin(ang) * dist * 0.55), Color(col2, 0.75), 2.0)
+		elif style in ["astral", "spectral", "abyss", "glacial", "tectonic"]:
+			for r_i in 5:
+				var ph := fposmod(t * 0.85 + float(r_i) * 0.2, 1.0)
+				var rr := 50.0 + ph * 520.0
+				cut.draw_arc(cen + shake, rr, 0.0, TAU, 56, Color(col1 if r_i % 2 == 0 else col2, (1.0 - ph) * 0.65), 4.0)
+
+		for i in 36:
+			var ph := fposmod(t * 0.75 + float(i) * 0.09, 1.0)
+			var ang := float(i) * 2.399 + t * 0.9
+			var rad := 70.0 + (1.0 - ph) * 460.0 if t < 1.2 else 70.0 + ph * 520.0
+			var sp := cen + shake + Vector2(cos(ang) * rad, sin(ang) * rad * 0.68)
+			cut.draw_circle(sp, 2.2 + float(i % 3) * 1.4, Color(col2 if i % 2 == 0 else col1, (1.0 - ph) * 0.9))
+
+		if sp_tex != null and t >= 0.45:
+			var reveal := clampf((t - 0.45) / 0.75, 0.0, 1.0)
+			var ease_k := 1.0 - pow(1.0 - reveal, 3.0)
+			var draw_pos := cen + shake + Vector2(0, lerpf(-220.0, 0.0, ease_k))
+			var sc := lerpf(2.2, 3.85, ease_k)
+			if t >= 1.20:
+				sc += sin((t - 1.20) * 6.0) * 0.08
+			var fw := float(sp_tex.get_width())
+			var fh := float(sp_tex.get_height())
+			var src := Rect2(0, 0, fw, fh)
+			if fw > fh * 1.5:
+				var nf := maxi(1, int(round(fw / fh)))
+				var fi := int(t * 6.0) % nf
+				src = Rect2(float(fi) * (fw / float(nf)), 0, fw / float(nf), fh)
+			var dw := src.size.x * sc
+			var dh := src.size.y * sc
+			var dst := Rect2(draw_pos.x - dw * 0.5, draw_pos.y - dh * 0.5, dw, dh)
+			cut.draw_texture_rect_region(sp_tex, dst.grow(6.0), src, Color(col1, 0.55 if t >= 1.20 else 0.75))
+			var tint_sp := Color(0.04, 0.04, 0.08, 0.98) if t < 1.20 else Color.WHITE
+			cut.draw_texture_rect_region(sp_tex, dst, src, tint_sp)
+
+		if t >= 1.18 and t < 1.75:
+			var fk := clampf(1.0 - (t - 1.18) / 0.48, 0.0, 1.0)
+			cut.draw_rect(Rect2(0, 0, W, H), Color(1, 1, 1, fk * fk * 0.92))
+			var sw_r := (t - 1.18) * 1150.0
+			cut.draw_arc(cen, sw_r, 0.0, TAU, 64, Color(col2, fk * 0.9), 8.0)
+
+		var bar_h := lerpf(0.0, 72.0, clampf(t / 0.30, 0.0, 1.0))
+		cut.draw_rect(Rect2(0, 0, W, bar_h), Color(0.02, 0.025, 0.04, 0.98))
+		cut.draw_rect(Rect2(0, H - bar_h, W, bar_h), Color(0.02, 0.025, 0.04, 0.98))
+		cut.draw_line(Vector2(0, bar_h), Vector2(W, bar_h), Color(col1, 0.65), 2.0)
+		cut.draw_line(Vector2(0, H - bar_h), Vector2(W, H - bar_h), Color(col1, 0.65), 2.0)
+
+		if t >= 1.35:
+			var tk := clampf((t - 1.35) / 0.22, 0.0, 1.0)
+			var slide := (1.0 - pow(1.0 - tk, 3.0))
+			var bx := lerpf(-420.0, 0.0, slide)
+			var by := 534.0
+			cut.draw_rect(Rect2(bx, by, W, 94.0), Color(0.04, 0.055, 0.10, 0.90 * slide))
+			cut.draw_line(Vector2(bx, by), Vector2(bx + W, by), col1, 3.0)
+			cut.draw_line(Vector2(bx, by + 94.0), Vector2(bx + W, by + 94.0), col2, 2.0)
+			var nm := "★  %s  ★" % String(meta.name)
+			var ep := String(meta.title)
+			cut.draw_string(Data.font_display, Vector2(bx, by + 44.0), nm, HORIZONTAL_ALIGNMENT_CENTER, W, 38, col2)
+			cut.draw_string(Data.font_body, Vector2(bx, by + 76.0), ep, HORIZONTAL_ALIGNMENT_CENTER, W, 16, col1.lightened(0.25)))
+
+	var prev_ms := Time.get_ticks_msec()
+	while st.t < 2.85 and not st.skip and is_instance_valid(cut):
+		await get_tree().process_frame
+		var now_ms := Time.get_ticks_msec()
+		var dt := clampf(float(now_ms - prev_ms) / 1000.0, 0.005, 0.05)
+		prev_ms = now_ms
+		st.t += dt
+		if not st.rumble_done and st.t >= 0.08:
+			st.rumble_done = true
+			Sfx.play("guard", -4.0)
+		if not st.cry_done and st.t >= 1.20:
+			st.cry_done = true
+			Sfx.play("cry_" + cid, 2.0, 0.0)
+			Sfx.play("champion", -5.0)
+		cut.queue_redraw()
+	if is_instance_valid(cut):
+		cut.queue_free()
+
+
 func battle_wild(c: Critter, opts := {}) -> Dictionary:
 	if gs.healthy().is_empty():
 		return {"winner": 1}
@@ -3976,7 +4188,8 @@ func battle_wild(c: Critter, opts := {}) -> Dictionary:
 	enemy.board = [c]
 	var dw: Dictionary = DB.DEFS[c.id]
 	var ar := _arena_for("wild")
-	if dw.get("legendary", false) or dw.get("mythical", false) or dw.get("primal", false):
+	if dw.get("legendary", false) or dw.get("mythical", false) or dw.get("primal", false) or LEGEND_CINEMATICS.has(c.id):
+		await _play_legendary_entrance(c.id)
 		# legends fight in a grand sanctum that matches them
 		ar = _arena_for("legend", String(ARENAS.epic_by_id.get(c.id, ARENAS.epic_by_type.get(String(dw.types[0]), ARENAS.epic_by_type.default))))
 	var sim := BattleSim.new(_my_side(), enemy, ar)
@@ -4126,6 +4339,10 @@ func battle_trainer(tr: Dictionary, lose_ok: bool, opts := {}) -> Dictionary:
 		elif tr.get("boss", false):
 			ek = "tower_boss"
 	var ar := _arena_for(kind, String(ARENAS.epic_kinds.get(ek, "")) if ek != "" else tr.get("arena", ""))
+	if (kind == "primal" or tr.get("legend_intro", false)) and enemy.board.size() > 0:
+		var lead_id := String(enemy.board[0].id)
+		if LEGEND_CINEMATICS.has(lead_id):
+			await _play_legendary_entrance(lead_id)
 	if tr.get("arena_final", false):
 		ar.final = true   # Cup Grand Final: spotlights
 	var sim := BattleSim.new(_my_side(), enemy, ar)

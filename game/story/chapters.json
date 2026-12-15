@@ -29,8 +29,8 @@
  "chapters": [
   {
    "id": "prologue",
-   "title": "Prologue — The Prof. Valencius's Research Lab",
-   "island": "Fernhollow",
+   "title": "Prologue \u2014 The Prof. Valencius's Research Lab",
+   "island": "Aspertia City",
    "arena": "meadow",
    "tier": 1,
    "steps": [
@@ -97,8 +97,8 @@
   },
   {
    "id": "ch1",
-   "title": "Chapter 1 — The Burning Canyon",
-   "island": "Ashcradle",
+   "title": "Chapter 1 \u2014 The Burning Canyon",
+   "island": "Virbank City",
    "arena": "ember",
    "tier": 2,
    "steps": [
@@ -164,8 +164,8 @@
   },
   {
    "id": "ch2",
-   "title": "Chapter 2 — Lanterns in the Fog",
-   "island": "Bogstilt",
+   "title": "Chapter 2 \u2014 Lanterns in the Fog",
+   "island": "Castelia City",
    "arena": "swamp",
    "tier": 3,
    "steps": [
@@ -243,8 +243,8 @@
   },
   {
    "id": "ch3",
-   "title": "Chapter 3 — Wind-Wheels and Thunder",
-   "island": "Sparkcrag",
+   "title": "Chapter 3 \u2014 Wind-Wheels and Thunder",
+   "island": "Nimbasa City",
    "arena": "storm",
    "tier": 4,
    "steps": [
@@ -322,8 +322,8 @@
   },
   {
    "id": "ch4",
-   "title": "Chapter 4 — The Buried Dynasty",
-   "island": "Ochrebasin",
+   "title": "Chapter 4 \u2014 The Buried Dynasty",
+   "island": "Driftveil City",
    "arena": "desert",
    "tier": 5,
    "steps": [
@@ -401,8 +401,8 @@
   },
   {
    "id": "ch5",
-   "title": "Chapter 5 — The First Circuit",
-   "island": "Frosthearth",
+   "title": "Chapter 5 \u2014 The First Circuit",
+   "island": "Humilau City",
    "arena": "frozen",
    "tier": 6,
    "steps": [
@@ -483,8 +483,8 @@
   },
   {
    "id": "finale",
-   "title": "Finale — Aurelith",
-   "island": "The Worldhearth",
+   "title": "Finale \u2014 Aurelith",
+   "island": "Victory Summit",
    "arena": "crown",
    "tier": 6,
    "steps": [

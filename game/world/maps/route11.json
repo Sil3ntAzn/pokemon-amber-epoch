@@ -92,6 +92,20 @@
     "n": 2,
     "flag": "pickup_route11_ball"
    }
+  },
+  {
+   "sprite": "astral_crystal",
+   "at": [
+    31,
+    15
+   ],
+   "w": 1,
+   "h": 1,
+   "hide_flag": "caught_zenithar",
+   "_myth_shrine": true,
+   "interact": {
+    "script": "legend_zenithar"
+   }
   }
  ],
  "warps": [
