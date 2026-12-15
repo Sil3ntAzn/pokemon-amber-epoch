@@ -323,20 +323,19 @@ func _draw_pokemon_stage(off: Vector2, W: float, H: float) -> void:
 		view.draw_line(Vector2(18.0, 0.0), Vector2(64.0, 0.0), Color(1.0, 0.92, 0.68, 0.32), 3.0)
 		view.draw_arc(Vector2.ZERO, 18.0, 0.0, TAU, 28, Color(1.0, 0.92, 0.68, 0.42), 3.5)
 		view.draw_circle(Vector2.ZERO, 7.0, Color(1.0, 0.85, 0.38, 0.38))
-	# Iconic Pokémon elliptical home-base battle pads on Player (left) & Foe (right) sides
+	# Subtle B2W2 / PSDK ground-anchor highlight ellipses (transparent enough to let our crisp B2W2 pixel-art arenas shine!)
 	var pad_spots := [
 		Vector2(r.position.x + r.size.x * 0.24, mid.y + 18.0),
 		Vector2(r.position.x + r.size.x * 0.76, mid.y - 14.0),
 	]
 	for pi in pad_spots.size():
 		var pp: Vector2 = pad_spots[pi]
-		var rad := 104.0 if pi == 0 else 96.0
+		var rad := 96.0 if pi == 0 else 88.0
 		view._xf(off + pp, 0.0, Vector2(1.0, 0.42))
-		view.draw_circle(Vector2(0, 7.0), rad + 5.0, Color(0.0, 0.0, 0.0, 0.22))
-		view.draw_circle(Vector2.ZERO, rad, Color(pad_rim, 0.56))
-		view.draw_circle(Vector2(0, -3.0), rad - 5.5, Color(pad_fill, 0.52))
-		view.draw_arc(Vector2(0, -3.0), rad - 6.0, PI * 1.08, PI * 1.92, 32, Color(pad_hi, 0.42), 2.5)
-		view.draw_arc(Vector2.ZERO, rad - 1.0, 0.0, TAU, 44, Color(pad_rim.darkened(0.25), 0.55), 2.5)
+		view.draw_circle(Vector2(0, 5.0), rad + 3.0, Color(0.0, 0.0, 0.0, 0.14))
+		view.draw_circle(Vector2.ZERO, rad, Color(pad_fill, 0.16))
+		view.draw_arc(Vector2(0, -2.0), rad - 4.0, PI * 1.08, PI * 1.92, 32, Color(pad_hi, 0.22), 2.0)
+		view.draw_arc(Vector2.ZERO, rad - 1.0, 0.0, TAU, 44, Color(pad_rim, 0.24), 2.0)
 	view._xf(off)
 
 
