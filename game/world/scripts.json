@@ -541,6 +541,18 @@
        "id": "rowan_reveal_after"
       },
       {
+       "cmd": "move",
+       "npc": "rowan_r1",
+       "to": [
+        8,
+        19
+       ]
+      },
+      {
+       "cmd": "sound",
+       "id": "door_exit"
+      },
+      {
        "cmd": "hide",
        "npc": "rowan_r1"
       },
@@ -608,6 +620,18 @@
        "id": "rowan_reveal_after"
       },
       {
+       "cmd": "move",
+       "npc": "rowan_r1",
+       "to": [
+        8,
+        19
+       ]
+      },
+      {
+       "cmd": "sound",
+       "id": "door_exit"
+      },
+      {
        "cmd": "hide",
        "npc": "rowan_r1"
       },
@@ -637,6 +661,10 @@
   }
  ],
  "meadow_ring_door": [
+  {
+   "cmd": "sound",
+   "id": "door"
+  },
   {
    "cmd": "warp",
    "map": "meadow_ring",
@@ -1912,6 +1940,18 @@
        "set": "c2_rowan_done"
       },
       {
+       "cmd": "move",
+       "npc": "rowan_hall",
+       "to": [
+        7,
+        17
+       ]
+      },
+      {
+       "cmd": "sound",
+       "id": "door_exit"
+      },
+      {
        "cmd": "hide",
        "npc": "rowan_hall"
       },
@@ -1986,6 +2026,18 @@
       {
        "cmd": "flag",
        "set": "c2_rowan_done"
+      },
+      {
+       "cmd": "move",
+       "npc": "rowan_hall",
+       "to": [
+        7,
+        17
+       ]
+      },
+      {
+       "cmd": "sound",
+       "id": "door_exit"
       },
       {
        "cmd": "hide",
@@ -8905,7 +8957,7 @@
        "npc": "rowan_plaza",
        "to": [
         16,
-        9
+        0
        ]
       },
       {
@@ -8917,9 +8969,13 @@
        "cmd": "move",
        "npc": "professor_lookout",
        "to": [
-        16,
-        9
+        23,
+        6
        ]
+      },
+      {
+       "cmd": "sound",
+       "id": "door"
       },
       {
        "cmd": "hide",
@@ -9163,7 +9219,7 @@
      "npc": "rowan_plaza",
      "to": [
       16,
-      9
+      0
      ]
     },
     {
@@ -9175,9 +9231,13 @@
      "cmd": "move",
      "npc": "professor_lookout",
      "to": [
-      16,
-      9
+      23,
+      6
      ]
+    },
+    {
+     "cmd": "sound",
+     "id": "door"
     },
     {
      "cmd": "hide",
@@ -9591,6 +9651,18 @@
    "id": "rowan_reveal_after"
   },
   {
+   "cmd": "move",
+   "npc": "rowan_r1",
+   "to": [
+    8,
+    19
+   ]
+  },
+  {
+   "cmd": "sound",
+   "id": "door_exit"
+  },
+  {
    "cmd": "hide",
    "npc": "rowan_r1"
   },
@@ -9632,6 +9704,18 @@
   {
    "cmd": "flag",
    "set": "c2_rowan_done"
+  },
+  {
+   "cmd": "move",
+   "npc": "rowan_hall",
+   "to": [
+    7,
+    17
+   ]
+  },
+  {
+   "cmd": "sound",
+   "id": "door_exit"
   },
   {
    "cmd": "hide",

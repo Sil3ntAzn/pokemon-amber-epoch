@@ -3132,8 +3132,9 @@ func _on_warp(w: Dictionary) -> void:
 	if w.has("script"):
 		_run_script_id(w.script)
 		return
-	Sfx.play("click")
+	var was_indoor: bool = world != null and not world.M.is_empty() and not bool(world.M.get("outdoor", true))
 	if bool(w.get("return_exit", false)) or String(w.get("to", "")) == "__return__":
+		Sfx.play("door_exit")
 		var rmap := String(gs.flags.get("_ret_map", String(w.get("to", "hearthmoor"))))
 		var rx := int(gs.flags.get("_ret_x", int(w.pos[0]) if w.has("pos") else 14))
 		var ry := int(gs.flags.get("_ret_y", int(w.pos[1]) if w.has("pos") else 14))
@@ -3142,6 +3143,13 @@ func _on_warp(w: Dictionary) -> void:
 		gs.flags.erase("_ret_y")
 		enter_map(rmap, Vector2i(rx, ry), "down")
 		return
+	var to_id := String(w.get("to", ""))
+	if was_indoor:
+		Sfx.play("door_exit")
+	elif to_id in ["pokecenter_in", "pokemart_in", "cottage", "farmhouse_ground", "farmhouse_loft", "lab", "meadow_ring", "ember_ring", "lantern_hall", "turbine_hall_in", "desert_palace", "relic_hall", "tide_hall", "summit_hall"]:
+		Sfx.play("door")
+	else:
+		Sfx.play("click")
 	if bool(w.get("save_return", false)) and world and not world.M.is_empty():
 		gs.flags["_ret_map"] = String(world.M.id)
 		gs.flags["_ret_x"] = int(w.at[0])
@@ -3190,7 +3198,7 @@ func _on_interact(kind: String, data) -> void:
 				if flg != "":
 					gs.flags[flg] = true
 				gs.give(iid, qty)
-				Sfx.play("item")
+				Sfx.play("item_get")
 				var iname := String(Rpg.ITEMS.get(iid, {}).get("name", iid))
 				var lbl := ("%dx %s" % [qty, iname]) if qty > 1 else iname
 				toast("Found %s!" % lbl)
@@ -3219,7 +3227,7 @@ func _on_trainer_spotted(n: Dictionary, rematch := false) -> void:
 		return
 	busy = true
 	world.bubble = {"pos": n.pos, "t": 0.8}
-	Sfx.play("guard")
+	Sfx.play("alert")
 	await get_tree().create_timer(0.7).timeout
 	if not rematch:
 		await world.walk_npc_to_player(n)
@@ -3468,7 +3476,23 @@ func _walk_npc_smooth(n: Dictionary, from_p: Vector2, dest_tile: Vector2i, step_
 	n["script_walk"] = true
 	n.draw_pos = Vector2(start_tile)
 	n.pos = start_tile
-	# BFS over walkable tiles (max 160 nodes) so NPCs walk cleanly around trees, fences, and furniture
+	var fol_tile := Vector2i(world.follower_pos().round()) if (world and world.follower_visible()) else Vector2i(-999, -999)
+	# Never walk on top of the player or their follower Pokémon: pick closest free adjacent tile instead
+	if world and (dest_tile == world.player or dest_tile == fol_tile):
+		var best := start_tile
+		var best_d := 999999.0
+		for d_adj in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+			var cand: Vector2i = dest_tile + d_adj
+			if not world._in(cand) or cand == world.player or cand == fol_tile:
+				continue
+			if cand != start_tile and world.blocked(cand, n):
+				continue
+			var dd := Vector2(cand).distance_to(Vector2(start_tile))
+			if dd < best_d:
+				best_d = dd
+				best = cand
+		dest_tile = best
+	# BFS over walkable tiles (max 1200 nodes) so NPCs walk cleanly around trees, fences, player, and follower
 	var path: Array = []
 	if world and start_tile != dest_tile:
 		var q: Array = [start_tile]
@@ -3487,7 +3511,7 @@ func _walk_npc_smooth(n: Dictionary, from_p: Vector2, dest_tile: Vector2i, step_
 				var nxt: Vector2i = cur_t + d
 				if prev.has(nxt) or not world._in(nxt):
 					continue
-				if nxt != dest_tile and (world.blocked(nxt, n) or nxt == world.player):
+				if nxt != dest_tile and (world.blocked(nxt, n) or nxt == world.player or nxt == fol_tile):
 					continue
 				prev[nxt] = cur_t
 				q.append(nxt)
@@ -3798,7 +3822,7 @@ func run_cmd(c: Dictionary) -> bool:
 		"give":
 			var give_n := int(c.get("n", 1))
 			gs.give(c.item, give_n)
-			Sfx.play("buy")
+			Sfx.play("item_get")
 			var iname := String(Rpg.ITEMS.get(c.item, {}).get("name", c.item))
 			toast("Got %dx %s!" % [give_n, iname] if give_n > 1 else "Got %s!" % iname)
 		"money":
@@ -3886,6 +3910,8 @@ func run_cmd(c: Dictionary) -> bool:
 			await strata_tower()
 		"save":
 			gs.save()
+			Sfx.play("save_ok")
+			toast("Game saved!")
 			toast("Game saved.")
 		"warp":
 			busy = false
@@ -3984,8 +4010,7 @@ func run_cmd(c: Dictionary) -> bool:
 					var dest := Vector2i(int(c.to[0]), int(c.to[1]))
 					var walk_spd := 0.24 if Vector2(n.pos).distance_to(Vector2(dest)) > 8.0 else 0.15
 					await _walk_npc_smooth(n, Vector2(n.pos), dest, walk_spd)
-					n.pos = dest
-					n.draw_pos = Vector2(dest)
+					n.draw_pos = Vector2(n.pos)
 					n.erase("script_walk")
 					world.queue_redraw()
 		"face":
@@ -4007,8 +4032,10 @@ func run_cmd(c: Dictionary) -> bool:
 			await get_tree().create_timer(float(c.get("sec", 0.5))).timeout
 		"badge":
 			gs.badges.append(c.name)
-			Sfx.play("champion")
+			Sfx.duck(-14.0, 2.0)
+			Sfx.play("badge_get")
 			toast("%s! Level cap is now %d." % [c.name, gs.level_cap()])
+			await say([{"s": "narrator", "t": "%s received the %s! Pokémon up to Lv%d will now obey!" % [gs.player_name, c.name, gs.level_cap()]}])
 		"starter":
 			await _starter_choice()
 		"rival_pick":

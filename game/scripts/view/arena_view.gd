@@ -338,7 +338,17 @@ func _burst(pos: Vector2, col: Color, p: Dictionary, mult := 1.0) -> void:
 
 
 func _text(pos: Vector2, s: String, col: Color, big := false, life := 1.0) -> void:
-	texts.append({"pos": pos + Vector2(randf_range(-7, 7), 0), "text": s, "col": col, "life": life, "big": big, "max": life})
+	var p := pos + Vector2(randf_range(-6, 6), 0)
+	for _pass in 6:
+		var clash := false
+		for t in texts:
+			if absf(t.pos.x - p.x) < 74.0 and absf(t.pos.y - p.y) < 22.0:
+				p.y -= 24.0
+				clash = true
+				break
+		if not clash:
+			break
+	texts.append({"pos": p, "text": s, "col": col, "life": life, "big": big, "max": life})
 
 
 func _shake(v: float) -> void:
