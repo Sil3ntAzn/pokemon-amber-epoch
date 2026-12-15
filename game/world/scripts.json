@@ -9307,5 +9307,43 @@
   {
    "cmd": "hide_self"
   }
+ ],
+ "fossil_crest_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Half-buried beside the causeway pillar: a glowing Suncrown Fossil! Bring it to the Solflare Fossil Museum to revive Spinolet!"
+  },
+  {
+   "cmd": "give",
+   "item": "crest_fossil",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_crest_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
+ ],
+ "fossil_club_pickup": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Embedded in the undervault strata: a massive Ironmaul Fossil! Bring it to the Solflare Fossil Museum to revive Ankylit!"
+  },
+  {
+   "cmd": "give",
+   "item": "club_fossil",
+   "n": 1
+  },
+  {
+   "cmd": "flag",
+   "set": "got_club_fossil"
+  },
+  {
+   "cmd": "hide_self"
+  }
  ]
 }

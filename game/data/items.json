@@ -1658,5 +1658,23 @@
    "speed": 1.1,
    "damage": 1.1
   }
+ },
+ "crest_fossil": {
+  "name": "Suncrown Fossil",
+  "kind": "fossil",
+  "revives": "spinolet",
+  "level": 20,
+  "price": 2800,
+  "badges": 3,
+  "text": "An ancient sun-crested amber fossil. Revive it at the Solflare Fossil Museum into Spinolet (evolves into Pseudo-Legendary Spinozar)!"
+ },
+ "club_fossil": {
+  "name": "Ironmaul Fossil",
+  "kind": "fossil",
+  "revives": "ankylit",
+  "level": 20,
+  "price": 2400,
+  "badges": 2,
+  "text": "A heavy spiked steel-and-amber tail-mace fossil. Revive it at the Solflare Fossil Museum into Ankylit (evolves into Ankylodon)!"
  }
 }
