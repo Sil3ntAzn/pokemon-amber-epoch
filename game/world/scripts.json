@@ -19,24 +19,31 @@
    "flag": "has_starter",
    "then": [
     {
+     "cmd": "scene",
+     "id": "wren_heal"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "save"
+    }
+   ],
+   "else": [
+    {
      "cmd": "if",
      "flag": "got_bag",
      "then": [
       {
-       "cmd": "scene",
-       "id": "wren_heal"
-      },
-      {
-       "cmd": "heal"
-      },
-      {
-       "cmd": "save"
+       "cmd": "say",
+       "who": "wren",
+       "text": "Hold Shift to test out those Running Boots! Prof. Von Valencius is waiting up the northwest stone stairs at Ambercrest Lookout \u2014 and {rival} is waiting outside for you!"
       }
      ],
      "else": [
       {
        "cmd": "scene",
-       "id": "wren_gift"
+       "id": "wren_morning"
       },
       {
        "cmd": "give",
@@ -57,22 +64,9 @@
        "set": "got_bag"
       },
       {
-       "cmd": "flag",
-       "set": "route_open"
-      },
-      {
-       "cmd": "heal"
-      },
-      {
        "cmd": "save"
       }
      ]
-    }
-   ],
-   "else": [
-    {
-     "cmd": "scene",
-     "id": "wren_morning"
     }
    ]
   }
@@ -234,7 +228,7 @@
       {
        "cmd": "say",
        "who": "professor",
-       "text": "Before you head out, take this Starter Kit: 5 Poké Balls, 2 Berry Tonics, and 3 DNA Splicers (plus a DNA Reverser) — just use them right from your Bag whenever you want to fuse Pokémon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
+       "text": "Before you head out, take this Starter Kit: 5 Pok\u00e9 Balls, 2 Berry Tonics, and 3 DNA Splicers (plus a DNA Reverser) \u2014 just use them right from your Bag whenever you want to fuse Pok\u00e9mon! You can heal anytime at the Recovery Station in my lab, or back home with Aunt Wren."
       },
       {
        "cmd": "scene",
@@ -252,7 +246,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "Three Poké Balls rest on the lab table. Better ask the Professor first."
+       "text": "Three Pok\u00e9 Balls rest on the lab table. Better ask the Professor first."
       }
      ]
     }
@@ -507,7 +501,7 @@
     {
      "cmd": "say",
      "who": "villager",
-     "text": "Good morning, dear! Hurry east to Professor Elmwood's lab to pick your first Pokémon—then come back anytime for warm fern tea!"
+     "text": "Good morning, dear! Hurry east to Professor Elmwood's lab to pick your first Pok\u00e9mon\u2014then come back anytime for warm fern tea!"
     }
    ]
   }
@@ -623,12 +617,12 @@
     {
      "cmd": "say",
      "who": "fisher",
-     "text": "I'm the angler down by Ambercrest's pond. Saw you just got your first partner Pokémon! Ever fished for Water-types?"
+     "text": "I'm the angler down by Ambercrest's pond. Saw you just got your first partner Pok\u00e9mon! Ever fished for Water-types?"
     },
     {
      "cmd": "say",
      "who": "fisher",
-     "text": "Here — take my spare Old Rod! Face any water, press the action key (Space/E) to cast, and press again fast when the '!' pops up!"
+     "text": "Here \u2014 take my spare Old Rod! Face any water, press the action key (Space/E) to cast, and press again fast when the '!' pops up!"
     },
     {
      "cmd": "give",
@@ -647,8 +641,8 @@
      "cmd": "move",
      "npc": "fisher",
      "to": [
-      14,
-      18
+      24,
+      19
      ]
     },
     {
@@ -678,7 +672,7 @@
       {
        "cmd": "say",
        "who": "fisher",
-       "text": "Shh! You'll scare them. ...Oh, you're the new trainer. Ever fished for Pokémon?"
+       "text": "Shh! You'll scare them. ...Oh, you're the new trainer. Ever fished for Pok\u00e9mon?"
       },
       {
        "cmd": "say",
@@ -703,7 +697,7 @@
       {
        "cmd": "say",
        "who": "fisher",
-       "text": "Shh! You'll scare the Water-types! Stop by Prof. Valencius's Research Lab for your first Pokémon partner—once you have a team, come back and I'll give you my spare Old Rod."
+       "text": "Shh! You'll scare the Water-types! Stop by Prof. Valencius's Research Lab for your first Pok\u00e9mon partner\u2014once you have a team, come back and I'll give you my spare Old Rod."
       }
      ]
     }
@@ -1029,8 +1023,8 @@
      "prompt": "Where shall the ferry take you, Champion?",
      "options": [
       "Hoenn Region (Slateport Harbor)",
-      "Heartgrove · Solaryx World-Tree",
-      "Canopy Atoll · Sylveris Sanctuary",
+      "Heartgrove \u00b7 Solaryx World-Tree",
+      "Canopy Atoll \u00b7 Sylveris Sanctuary",
       "Scorchrock Jetty (Primova)",
       "Stay here"
      ],
@@ -1055,7 +1049,7 @@
        {
         "cmd": "say",
         "who": "ferry",
-        "text": "Setting sail for Heartgrove · Solaryx World-Tree! Feel the ancient amber resonance in the breeze!"
+        "text": "Setting sail for Heartgrove \u00b7 Solaryx World-Tree! Feel the ancient amber resonance in the breeze!"
        },
        {
         "cmd": "warp",
@@ -1071,7 +1065,7 @@
        {
         "cmd": "say",
         "who": "ferry",
-        "text": "Charting course northeast to Canopy Atoll · Sylveris Sanctuary! Watch for rare golden sightings on the isle!"
+        "text": "Charting course northeast to Canopy Atoll \u00b7 Sylveris Sanctuary! Watch for rare golden sightings on the isle!"
        },
        {
         "cmd": "warp",
@@ -1111,8 +1105,8 @@
        "cmd": "choice",
        "prompt": "Where shall we sail today, Trainer?",
        "options": [
-        "Heartgrove · Solaryx World-Tree",
-        "Canopy Atoll · Sylveris Sanctuary",
+        "Heartgrove \u00b7 Solaryx World-Tree",
+        "Canopy Atoll \u00b7 Sylveris Sanctuary",
         "Scorchrock Jetty (Primova)",
         "Stay here"
        ],
@@ -1121,7 +1115,7 @@
          {
           "cmd": "say",
           "who": "ferry",
-          "text": "Setting sail for Heartgrove · Solaryx World-Tree! Feel the ancient amber resonance in the breeze!"
+          "text": "Setting sail for Heartgrove \u00b7 Solaryx World-Tree! Feel the ancient amber resonance in the breeze!"
          },
          {
           "cmd": "warp",
@@ -1137,7 +1131,7 @@
          {
           "cmd": "say",
           "who": "ferry",
-          "text": "Charting course northeast to Canopy Atoll · Sylveris Sanctuary! Watch for rare golden sightings on the isle!"
+          "text": "Charting course northeast to Canopy Atoll \u00b7 Sylveris Sanctuary! Watch for rare golden sightings on the isle!"
          },
          {
           "cmd": "warp",
@@ -1330,7 +1324,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Welcome to the Ashcradle Poké Mart! Poké Balls, Potions, Repels. Everything but cold water."
+   "text": "Welcome to the Ashcradle Pok\u00e9 Mart! Pok\u00e9 Balls, Potions, Repels. Everything but cold water."
   },
   {
    "cmd": "shop"
@@ -1717,7 +1711,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. — Bogstilt Council'"
+     "text": "The bridge gate is chained shut. A sign: 'Closed while the fog lasts. \u2014 Bogstilt Council'"
     },
     {
      "cmd": "push",
@@ -1747,7 +1741,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Bogstilt Supplies. Lantern oil's sold out, but the Poké Balls are fresh."
+   "text": "Bogstilt Supplies. Lantern oil's sold out, but the Pok\u00e9 Balls are fresh."
   },
   {
    "cmd": "shop"
@@ -2111,7 +2105,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Solflare City Trading Post! Storm Shards, Potions, Poké Balls. Everything charged by lightning, prices set by the Accord."
+   "text": "Solflare City Trading Post! Storm Shards, Potions, Pok\u00e9 Balls. Everything charged by lightning, prices set by the Accord."
   },
   {
    "cmd": "shop"
@@ -2302,7 +2296,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "The doors are locked. 'Out on storm watch. — Tobi'"
+       "text": "The doors are locked. 'Out on storm watch. \u2014 Tobi'"
       }
      ]
     }
@@ -2585,7 +2579,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Water! Potions! Poké Balls that don't melt! Desert prices, sorry."
+   "text": "Water! Potions! Pok\u00e9 Balls that don't melt! Desert prices, sorry."
   },
   {
    "cmd": "shop"
@@ -2620,7 +2614,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Ochrebasin Bazaar! Poké Balls, Potions, Dusk Lanterns, Fire Stones and more."
+   "text": "Ochrebasin Bazaar! Pok\u00e9 Balls, Potions, Dusk Lanterns, Fire Stones and more."
   },
   {
    "cmd": "shop"
@@ -3291,7 +3285,7 @@
   {
    "cmd": "say",
    "who": "mika",
-   "text": "I brought blankets for the Pokémon. And soup. Juno says nobody fights on an empty stomach."
+   "text": "I brought blankets for the Pok\u00e9mon. And soup. Juno says nobody fights on an empty stomach."
   }
  ],
  "w_odessa_talk": [
@@ -3367,7 +3361,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Frosthearth Provisions. Warm Potions, hot Poké Balls. Well, warm-ish."
+   "text": "Frosthearth Provisions. Warm Potions, hot Pok\u00e9 Balls. Well, warm-ish."
   },
   {
    "cmd": "shop"
@@ -3772,7 +3766,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Pilgrim supplies! Full Potions, Revives, the best Poké Balls on the islands."
+   "text": "Pilgrim supplies! Full Potions, Revives, the best Pok\u00e9 Balls on the islands."
   },
   {
    "cmd": "shop"
@@ -3793,7 +3787,7 @@
     {
      "cmd": "say",
      "who": "villager",
-     "text": "The crucible at the top has been humming for days. The clay cups rattle on the shelves. The Pokémon won't come out."
+     "text": "The crucible at the top has been humming for days. The clay cups rattle on the shelves. The Pok\u00e9mon won't come out."
     }
    ]
   }
@@ -3816,7 +3810,7 @@
   {
    "cmd": "say",
    "who": "kid",
-   "text": "Rook can punch through a boulder! Well, his Pokémon can. Same thing!"
+   "text": "Rook can punch through a boulder! Well, his Pok\u00e9mon can. Same thing!"
   }
  ],
  "cv_hiker_talk": [
@@ -4513,7 +4507,7 @@
       {
        "cmd": "say",
        "who": "professor",
-       "text": "Congratulations, Champion! The S.S. Tidal Ferry to the Hoenn Region is now boarding at the harbor — or open PokéNav in your Quests / Poké Gear anytime to sail to Slateport Harbor!"
+       "text": "Congratulations, Champion! The S.S. Tidal Ferry to the Hoenn Region is now boarding at the harbor \u2014 or open Pok\u00e9Nav in your Quests / Pok\u00e9 Gear anytime to sail to Slateport Harbor!"
       },
       {
        "cmd": "heal"
@@ -4660,7 +4654,7 @@
   {
    "cmd": "say",
    "who": "villager",
-   "text": "I help Pokémon remember. Moves their families knew, before they grew up and forgot. A small fee, dear."
+   "text": "I help Pok\u00e9mon remember. Moves their families knew, before they grew up and forgot. A small fee, dear."
   },
   {
    "cmd": "move_relearner"
@@ -4766,7 +4760,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Awakened by Team Talon's shattering of the Three Fossil Seals, SOLARYX — Sovereign of the Primordial Sky — descends to judge your Resonance!"
+   "text": "Awakened by Team Talon's shattering of the Three Fossil Seals, SOLARYX \u2014 Sovereign of the Primordial Sky \u2014 descends to judge your Resonance!"
   },
   {
    "cmd": "battle",
@@ -4802,7 +4796,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "SYLVERIS — Guardian of the Amber Epoch's bond between Pokémon and Trainers — steps forward to test your heart!"
+   "text": "SYLVERIS \u2014 Guardian of the Amber Epoch's bond between Pok\u00e9mon and Trainers \u2014 steps forward to test your heart!"
   },
   {
    "cmd": "battle",
@@ -4837,7 +4831,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The lab's Recovery Station hums warmly... Your Pokémon are fully healed!"
+     "text": "The lab's Recovery Station hums warmly... Your Pok\u00e9mon are fully healed!"
     },
     {
      "cmd": "heal"
@@ -4850,7 +4844,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Professor Elmwood's Recovery Station. Once you have a Pokémon, you can heal your team here anytime!"
+     "text": "Professor Elmwood's Recovery Station. Once you have a Pok\u00e9mon, you can heal your team here anytime!"
     }
    ]
   }
@@ -4859,7 +4853,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "You rest beside the warm trail campfire. Your Pokémon are restored to full health!"
+   "text": "You rest beside the warm trail campfire. Your Pok\u00e9mon are restored to full health!"
   },
   {
    "cmd": "heal"
@@ -4888,10 +4882,10 @@
       "cmd": "warp",
       "map": "hearthmoor",
       "pos": [
-       14,
-       12
+       29,
+       7
       ],
-      "facing": "down"
+      "facing": "left"
      }
     ],
     [
@@ -4931,7 +4925,7 @@
   {
    "cmd": "say",
    "who": "merchant",
-   "text": "Welcome to the Slateport Harbor Poké Mart! Stock up on Poké Balls, DNA Splicers, Medicine, and TMs!"
+   "text": "Welcome to the Slateport Harbor Pok\u00e9 Mart! Stock up on Pok\u00e9 Balls, DNA Splicers, Medicine, and TMs!"
   },
   {
    "cmd": "shop"
@@ -4951,7 +4945,7 @@
   {
    "cmd": "say",
    "who": "professor",
-   "text": "Fascinating! DNA Fusion works seamlessly between Primova dinosaurs and classic Hoenn Pokémon. Want to open the Fusion Lab?"
+   "text": "Fascinating! DNA Fusion works seamlessly between Primova dinosaurs and classic Hoenn Pok\u00e9mon. Want to open the Fusion Lab?"
   },
   {
    "cmd": "fusion_lab"
@@ -4983,7 +4977,7 @@
          {
           "cmd": "say",
           "who": "ezra",
-          "text": "Remarkable! Even across two regions, your bond with your Pokémon shines brighter than any gemstone."
+          "text": "Remarkable! Even across two regions, your bond with your Pok\u00e9mon shines brighter than any gemstone."
          },
          {
           "cmd": "save"
@@ -5022,7 +5016,7 @@
       {
        "cmd": "say",
        "who": "ezra",
-       "text": "Incredible! You have conquered both Primova and Hoenn! Take these Infinite Splicers — fuse freely without limit across every region!"
+       "text": "Incredible! You have conquered both Primova and Hoenn! Take these Infinite Splicers \u2014 fuse freely without limit across every region!"
       },
       {
        "cmd": "save"
@@ -5047,7 +5041,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Resin Grove's ancient amber roots pulse with emerald light! ELDER BOUGH — Primeval World-Tree Guardian — awakens to test your bond!"
+     "text": "Resin Grove's ancient amber roots pulse with emerald light! ELDER BOUGH \u2014 Primeval World-Tree Guardian \u2014 awakens to test your bond!"
     },
     {
      "cmd": "battle",
@@ -5091,7 +5085,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "A crystalline chime ripples through the Solflare Resonance Vault! ECHO — Phantom of the Resonance Vault — materializes from the soundwaves!"
+     "text": "A crystalline chime ripples through the Solflare Resonance Vault! ECHO \u2014 Phantom of the Resonance Vault \u2014 materializes from the soundwaves!"
     },
     {
      "cmd": "battle",
@@ -5135,7 +5129,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Golden eclipse shadows spiral across Sunbone Ruins's chamber! NYXAUREL — Weaver of the Golden Eclipse — descends from the twilight!"
+     "text": "Golden eclipse shadows spiral across Sunbone Ruins's chamber! NYXAUREL \u2014 Weaver of the Golden Eclipse \u2014 descends from the twilight!"
     },
     {
      "cmd": "battle",
@@ -5179,7 +5173,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Iridescent pearl currents swirl across Tideglass Bay's sunken altar! NACRELLE — Sunken Pearl Oracle — rises from the abyss!"
+     "text": "Iridescent pearl currents swirl across Tideglass Bay's sunken altar! NACRELLE \u2014 Sunken Pearl Oracle \u2014 rises from the abyss!"
     },
     {
      "cmd": "battle",
@@ -5223,7 +5217,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The frost-locked crater of Rimecrater Chasm cracks with starfire! METEORATH — Astral Comet of the Chasm — blazes to life!"
+     "text": "The frost-locked crater of Rimecrater Chasm cracks with starfire! METEORATH \u2014 Astral Comet of the Chasm \u2014 blazes to life!"
     },
     {
      "cmd": "battle",
@@ -5267,7 +5261,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Molten First-Age amber wells up from Caldera Maw's caldera! ORIGENIX — Progenitor of the First Amber — emerges from deep time!"
+     "text": "Molten First-Age amber wells up from Caldera Maw's caldera! ORIGENIX \u2014 Progenitor of the First Amber \u2014 emerges from deep time!"
     },
     {
      "cmd": "battle",
@@ -5311,7 +5305,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "Sunlight pierces the clouds above Victory Road's summit! ZENITHAR — Celestial Crown of Victory Peak — descends in blinding radiance!"
+     "text": "Sunlight pierces the clouds above Victory Road's summit! ZENITHAR \u2014 Celestial Crown of Victory Peak \u2014 descends in blinding radiance!"
     },
     {
      "cmd": "battle",
@@ -5355,7 +5349,7 @@
     {
      "cmd": "say",
      "who": "hiker",
-     "text": "Thanks again for stepping up! Our Fernstead Ranch herd is calm again—and word is Rowan's heading toward Cinderport looking for Team Talon!"
+     "text": "Thanks again for stepping up! Our Fernstead Ranch herd is calm again\u2014and word is Rowan's heading toward Cinderport looking for Team Talon!"
     }
    ],
    "else": [
@@ -5366,12 +5360,12 @@
       {
        "cmd": "say",
        "who": "hiker",
-       "text": "Whoa—you already beat Camper Ezra at Ambercrest Lookout Gym and drove off those suspicious hooded scouts near Fernstead Ranch!"
+       "text": "Whoa\u2014you already beat Camper Ezra at Ambercrest Lookout Gym and drove off those suspicious hooded scouts near Fernstead Ranch!"
       },
       {
        "cmd": "say",
        "who": "hiker",
-       "text": "Our little Ambrix came straight home safe and sound! Here—take our ranch supplies for the road to Cinderport City!"
+       "text": "Our little Ambrix came straight home safe and sound! Here\u2014take our ranch supplies for the road to Cinderport City!"
       },
       {
        "cmd": "give",
@@ -5405,7 +5399,7 @@
       {
        "cmd": "say",
        "who": "hiker",
-       "text": "Hey, trainer! Strange grunts in dark coats spooked our ranch Pokémon along Route 19!"
+       "text": "Hey, trainer! Strange grunts in dark coats spooked our ranch Pok\u00e9mon along Route 19!"
       },
       {
        "cmd": "say",
@@ -5480,7 +5474,7 @@
       {
        "cmd": "say",
        "who": "villager",
-       "text": "Clear out the disturbance and earn Strataholm's Lantern Badge—I'll reward you with genuine DNA Splicers!"
+       "text": "Clear out the disturbance and earn Strataholm's Lantern Badge\u2014I'll reward you with genuine DNA Splicers!"
       }
      ]
     }
@@ -5495,7 +5489,7 @@
     {
      "cmd": "say",
      "who": "tailor",
-     "text": "Ah, a true master of Infinite Fusion! Keep experimenting with DNA Splicers—even Legendaries can combine into unheard-of forms!"
+     "text": "Ah, a true master of Infinite Fusion! Keep experimenting with DNA Splicers\u2014even Legendaries can combine into unheard-of forms!"
     }
    ],
    "else": [
@@ -5506,7 +5500,7 @@
       {
        "cmd": "say",
        "who": "tailor",
-       "text": "MAGNIFICENT! My eyes do not deceive me—you have a genuine DNA-Fused Pokémon right there in your roster!"
+       "text": "MAGNIFICENT! My eyes do not deceive me\u2014you have a genuine DNA-Fused Pok\u00e9mon right there in your roster!"
       },
       {
        "cmd": "say",
@@ -5545,7 +5539,7 @@
       {
        "cmd": "say",
        "who": "tailor",
-       "text": "Greetings, trainer! I am Solflare's Fusion Connoisseur! Open your Bag and use DNA Splicers to fuse any two Pokémon together!"
+       "text": "Greetings, trainer! I am Solflare's Fusion Connoisseur! Open your Bag and use DNA Splicers to fuse any two Pok\u00e9mon together!"
       },
       {
        "cmd": "say",
@@ -5565,7 +5559,7 @@
     {
      "cmd": "say",
      "who": "local",
-     "text": "Look at you — you conquered the Open-Air Trial and earned Ezra's Sprout Badge! The whole region's cheering for you!"
+     "text": "Look at you \u2014 you conquered the Open-Air Trial and earned Ezra's Sprout Badge! The whole region's cheering for you!"
     }
    ],
    "else": [
@@ -5576,14 +5570,14 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Watch out for Ezra's Trail Scouts guarding the groves — after ringing each chime, you can hop straight back down the grass ledges! Ground and Fire moves shine against his Grass/Electric team."
+       "text": "Watch out for Ezra's Trail Scouts guarding the groves \u2014 after ringing each chime, you can hop straight back down the grass ledges! Ground and Fire moves shine against his Grass/Electric team."
       }
      ],
      "else": [
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! Welcome to Ambercrest Lookout — Primova's ONLY Open-Air Meadow Gym!"
+       "text": "Yo, Champ-in-the-making! Welcome to Ambercrest Lookout \u2014 Primova's ONLY Open-Air Meadow Gym!"
       },
       {
        "cmd": "say",
@@ -5593,7 +5587,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Watch out for Ezra's Trail Scouts guarding the groves — after ringing each chime, you can hop straight back down the grass ledges! Ground and Fire moves shine against his Grass/Electric team."
+       "text": "Watch out for Ezra's Trail Scouts guarding the groves \u2014 after ringing each chime, you can hop straight back down the grass ledges! Ground and Fire moves shine against his Grass/Electric team."
       },
       {
        "cmd": "give",
@@ -5607,7 +5601,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Take this Berry Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+       "text": "Take this Berry Tonic on the house \u2014 classic Gym Guide hospitality! Good luck, future Champ!"
       }
      ]
     }
@@ -5655,7 +5649,7 @@
       {
        "cmd": "say",
        "who": "ezra",
-       "text": "Both chimes heard loud and clear! Come on up to the sunlit ring — let's see what you've got!"
+       "text": "Both chimes heard loud and clear! Come on up to the sunlit ring \u2014 let's see what you've got!"
       }
      ],
      "else": [
@@ -5714,7 +5708,7 @@
       {
        "cmd": "say",
        "who": "ezra",
-       "text": "Both chimes heard loud and clear! Come on up to the sunlit ring — let's see what you've got!"
+       "text": "Both chimes heard loud and clear! Come on up to the sunlit ring \u2014 let's see what you've got!"
       }
      ],
      "else": [
@@ -5770,7 +5764,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Warden Bram flooded the inner walkways with live lava! Turn all THREE Forge Coolant Valves on the outer rings — each valve quenches a molten channel into a solid obsidian bridge!"
+       "text": "Warden Bram flooded the inner walkways with live lava! Turn all THREE Forge Coolant Valves on the outer rings \u2014 each valve quenches a molten channel into a solid obsidian bridge!"
       },
       {
        "cmd": "say",
@@ -5789,7 +5783,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Take this Berry Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+       "text": "Take this Berry Tonic on the house \u2014 classic Gym Guide hospitality! Good luck, future Champ!"
       }
      ]
     }
@@ -5902,14 +5896,14 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Light all THREE True Braziers to expand your light, banish the shadow veil, and shatter the Spectral Seal guarding Lys! Listen to the Mediums' clues — Dark and Ghost moves hit hard here."
+       "text": "Light all THREE True Braziers to expand your light, banish the shadow veil, and shatter the Spectral Seal guarding Lys! Listen to the Mediums' clues \u2014 Dark and Ghost moves hit hard here."
       }
      ],
      "else": [
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! Shhh — stay close to your lantern light inside Amberwisp Hall!"
+       "text": "Yo, Champ-in-the-making! Shhh \u2014 stay close to your lantern light inside Amberwisp Hall!"
       },
       {
        "cmd": "say",
@@ -5919,7 +5913,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Light all THREE True Braziers to expand your light, banish the shadow veil, and shatter the Spectral Seal guarding Lys! Listen to the Mediums' clues — Dark and Ghost moves hit hard here."
+       "text": "Light all THREE True Braziers to expand your light, banish the shadow veil, and shatter the Spectral Seal guarding Lys! Listen to the Mediums' clues \u2014 Dark and Ghost moves hit hard here."
       },
       {
        "cmd": "give",
@@ -5933,7 +5927,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Take this Berry Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+       "text": "Take this Berry Tonic on the house \u2014 classic Gym Guide hospitality! Good luck, future Champ!"
       }
      ]
     }
@@ -6112,7 +6106,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "WHOOSH! Violet fire cackles out of the brazier — it's a Trick Wisp! A Hex Maniac leaps from the mist!"
+     "text": "WHOOSH! Violet fire cackles out of the brazier \u2014 it's a Trick Wisp! A Hex Maniac leaps from the mist!"
     },
     {
      "cmd": "start_trainer",
@@ -6169,7 +6163,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! Welcome to Solflare's Geyserwind Hall — highest voltage in Primova!"
+       "text": "Yo, Champ-in-the-making! Welcome to Solflare's Geyserwind Hall \u2014 highest voltage in Primova!"
       },
       {
        "cmd": "say",
@@ -6193,7 +6187,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Take this Super Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+       "text": "Take this Super Tonic on the house \u2014 classic Gym Guide hospitality! Good luck, future Champ!"
       }
      ]
     }
@@ -6208,7 +6202,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The Alpha Breaker is switched OFF — the Cyan Laser Gate is down."
+     "text": "The Alpha Breaker is switched OFF \u2014 the Cyan Laser Gate is down."
     }
    ],
    "else": [
@@ -6237,7 +6231,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The Beta Breaker is switched OFF — the Amber Laser Gate is down."
+     "text": "The Beta Breaker is switched OFF \u2014 the Amber Laser Gate is down."
     }
    ],
    "else": [
@@ -6253,7 +6247,7 @@
     {
      "cmd": "say",
      "who": "tobi",
-     "text": "Whoa, you shorted out both containment gates! Ride the pad back and sprint straight down my runway — let's battle!"
+     "text": "Whoa, you shorted out both containment gates! Ride the pad back and sprint straight down my runway \u2014 let's battle!"
     }
    ]
   }
@@ -6269,7 +6263,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "A roaring Amber Laser Fence seals Warden Tobi's platform! Warp via East Pod (B → C) to the North Overlook and trip the Beta Breaker."
+   "text": "A roaring Amber Laser Fence seals Warden Tobi's platform! Warp via East Pod (B \u2192 C) to the North Overlook and trip the Beta Breaker."
   }
  ],
  "guide_mika_talk": [
@@ -6291,14 +6285,14 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Answer a tablet's Primova lore riddle right and the gate opens on the spot — miss it and an Excavation Guard jumps out to test you in battle! Water, Ice, and Fighting moves do wonders here."
+       "text": "Answer a tablet's Primova lore riddle right and the gate opens on the spot \u2014 miss it and an Excavation Guard jumps out to test you in battle! Water, Ice, and Fighting moves do wonders here."
       }
      ],
      "else": [
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! Watch your footing in Sunbone Citadel — Warden Mika runs a live fossil excavation!"
+       "text": "Yo, Champ-in-the-making! Watch your footing in Sunbone Citadel \u2014 Warden Mika runs a live fossil excavation!"
       },
       {
        "cmd": "say",
@@ -6308,7 +6302,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Answer a tablet's Primova lore riddle right and the gate opens on the spot — miss it and an Excavation Guard jumps out to test you in battle! Water, Ice, and Fighting moves do wonders here."
+       "text": "Answer a tablet's Primova lore riddle right and the gate opens on the spot \u2014 miss it and an Excavation Guard jumps out to test you in battle! Water, Ice, and Fighting moves do wonders here."
       },
       {
        "cmd": "give",
@@ -6322,7 +6316,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Take this Super Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+       "text": "Take this Super Tonic on the house \u2014 classic Gym Guide hospitality! Good luck, future Champ!"
       }
      ]
     }
@@ -6344,11 +6338,11 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "ANCIENT FOSSIL TABLET #1: \"Which types strike SUPER EFFECTIVE against BOTH Rock and Ground Pokémon?\""
+     "text": "ANCIENT FOSSIL TABLET #1: \"Which types strike SUPER EFFECTIVE against BOTH Rock and Ground Pok\u00e9mon?\""
     },
     {
      "cmd": "choice",
-     "prompt": "Which types strike SUPER EFFECTIVE against BOTH Rock and Ground Pokémon?",
+     "prompt": "Which types strike SUPER EFFECTIVE against BOTH Rock and Ground Pok\u00e9mon?",
      "options": [
       "Water & Grass",
       "Electric & Poison",
@@ -6379,7 +6373,7 @@
        {
         "cmd": "say",
         "who": "narrator",
-        "text": "BUZZ! Dust rains from the ceiling — Excavator Rusk leaps out! 'Back to field study, challenger!'"
+        "text": "BUZZ! Dust rains from the ceiling \u2014 Excavator Rusk leaps out! 'Back to field study, challenger!'"
        },
        {
         "cmd": "start_trainer",
@@ -6401,7 +6395,7 @@
          {
           "cmd": "say",
           "who": "local",
-          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #1 open for you!"
+          "text": "Tough team! Alright, alright \u2014 I'll crank Fossil Gate #1 open for you!"
          }
         ]
        }
@@ -6414,7 +6408,7 @@
        {
         "cmd": "say",
         "who": "narrator",
-        "text": "BUZZ! Dust rains from the ceiling — Excavator Rusk leaps out! 'Back to field study, challenger!'"
+        "text": "BUZZ! Dust rains from the ceiling \u2014 Excavator Rusk leaps out! 'Back to field study, challenger!'"
        },
        {
         "cmd": "start_trainer",
@@ -6436,7 +6430,7 @@
          {
           "cmd": "say",
           "who": "local",
-          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #1 open for you!"
+          "text": "Tough team! Alright, alright \u2014 I'll crank Fossil Gate #1 open for you!"
          }
         ]
        }
@@ -6461,11 +6455,11 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "ANCIENT FOSSIL TABLET #2: \"Which rare device lets Trainers combine two Pokémon into one Fusion?\""
+     "text": "ANCIENT FOSSIL TABLET #2: \"Which rare device lets Trainers combine two Pok\u00e9mon into one Fusion?\""
     },
     {
      "cmd": "choice",
-     "prompt": "Which rare device lets Trainers combine two Pokémon into one Fusion?",
+     "prompt": "Which rare device lets Trainers combine two Pok\u00e9mon into one Fusion?",
      "options": [
       "Tether Charm",
       "DNA Splicers",
@@ -6480,7 +6474,7 @@
        {
         "cmd": "say",
         "who": "narrator",
-        "text": "BUZZ! Fossil Hunter Cleo slides down the trench! 'Never skip fusion class — battle me!'"
+        "text": "BUZZ! Fossil Hunter Cleo slides down the trench! 'Never skip fusion class \u2014 battle me!'"
        },
        {
         "cmd": "start_trainer",
@@ -6502,7 +6496,7 @@
          {
           "cmd": "say",
           "who": "local",
-          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #2 open for you!"
+          "text": "Tough team! Alright, alright \u2014 I'll crank Fossil Gate #2 open for you!"
          }
         ]
        }
@@ -6531,7 +6525,7 @@
        {
         "cmd": "say",
         "who": "narrator",
-        "text": "BUZZ! Fossil Hunter Cleo slides down the trench! 'Never skip fusion class — battle me!'"
+        "text": "BUZZ! Fossil Hunter Cleo slides down the trench! 'Never skip fusion class \u2014 battle me!'"
        },
        {
         "cmd": "start_trainer",
@@ -6553,7 +6547,7 @@
          {
           "cmd": "say",
           "who": "local",
-          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #2 open for you!"
+          "text": "Tough team! Alright, alright \u2014 I'll crank Fossil Gate #2 open for you!"
          }
         ]
        }
@@ -6619,7 +6613,7 @@
          {
           "cmd": "say",
           "who": "local",
-          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #3 open for you!"
+          "text": "Tough team! Alright, alright \u2014 I'll crank Fossil Gate #3 open for you!"
          }
         ]
        }
@@ -6654,7 +6648,7 @@
          {
           "cmd": "say",
           "who": "local",
-          "text": "Tough team! Alright, alright — I'll crank Fossil Gate #3 open for you!"
+          "text": "Tough team! Alright, alright \u2014 I'll crank Fossil Gate #3 open for you!"
          }
         ]
        }
@@ -6713,12 +6707,12 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! Welcome to Wyrmspine's Hall of First Bones — Warden Odessa's domain!"
+       "text": "Yo, Champ-in-the-making! Welcome to Wyrmspine's Hall of First Bones \u2014 Warden Odessa's domain!"
       },
       {
        "cmd": "say",
        "who": "local",
-       "text": "Odessa despises trick mazes. Here, you ascend the colossal Ancestral Wyrm's spine by earning THREE Dragon Skull Pedestals — Fang, Wing, and Heart!"
+       "text": "Odessa despises trick mazes. Here, you ascend the colossal Ancestral Wyrm's spine by earning THREE Dragon Skull Pedestals \u2014 Fang, Wing, and Heart!"
       },
       {
        "cmd": "say",
@@ -6737,7 +6731,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Take this Super Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+       "text": "Take this Super Tonic on the house \u2014 classic Gym Guide hospitality! Good luck, future Champ!"
       }
      ]
     }
@@ -6878,7 +6872,7 @@
     {
      "cmd": "say",
      "who": "local",
-     "text": "Graceful on the ice and unstoppable in battle! Seven badges — only Rook stands between you and the League!"
+     "text": "Graceful on the ice and unstoppable in battle! Seven badges \u2014 only Rook stands between you and the League!"
     }
    ],
    "else": [
@@ -6920,7 +6914,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Take this Max Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+       "text": "Take this Max Tonic on the house \u2014 classic Gym Guide hospitality! Good luck, future Champ!"
       }
      ]
     }
@@ -6980,7 +6974,7 @@
     {
      "cmd": "say",
      "who": "juno",
-     "text": "Well skated, challenger. The tide has frozen still for our match — step forward!"
+     "text": "Well skated, challenger. The tide has frozen still for our match \u2014 step forward!"
     }
    ]
   }
@@ -6993,7 +6987,7 @@
     {
      "cmd": "say",
      "who": "local",
-     "text": "EIGHT PRIMOVA BADGES!! You shattered Rook's Iron Crucible — the Elite Four and Champion Aurora await!"
+     "text": "EIGHT PRIMOVA BADGES!! You shattered Rook's Iron Crucible \u2014 the Elite Four and Champion Aurora await!"
     }
    ],
    "else": [
@@ -7004,14 +6998,14 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Rook's Ace Guardians don't hold back — one even wields a powerhouse team! Drop down the side return ledges anytime if you want to heal at Wallstone Village between wings. Fighting, Ground, and Fire hit hardest!"
+       "text": "Rook's Ace Guardians don't hold back \u2014 one even wields a powerhouse team! Drop down the side return ledges anytime if you want to heal at Wallstone Village between wings. Fighting, Ground, and Fire hit hardest!"
       }
      ],
      "else": [
       {
        "cmd": "say",
        "who": "local",
-       "text": "Yo, Champ-in-the-making! This is it — the 8th and FINAL Primova Gym: Warden Rook's Iron Crucible!"
+       "text": "Yo, Champ-in-the-making! This is it \u2014 the 8th and FINAL Primova Gym: Warden Rook's Iron Crucible!"
       },
       {
        "cmd": "say",
@@ -7021,7 +7015,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Rook's Ace Guardians don't hold back — one even wields a powerhouse team! Drop down the side return ledges anytime if you want to heal at Wallstone Village between wings. Fighting, Ground, and Fire hit hardest!"
+       "text": "Rook's Ace Guardians don't hold back \u2014 one even wields a powerhouse team! Drop down the side return ledges anytime if you want to heal at Wallstone Village between wings. Fighting, Ground, and Fire hit hardest!"
       },
       {
        "cmd": "give",
@@ -7035,7 +7029,7 @@
       {
        "cmd": "say",
        "who": "local",
-       "text": "Take this Max Tonic on the house — classic Gym Guide hospitality! Good luck, future Champ!"
+       "text": "Take this Max Tonic on the house \u2014 classic Gym Guide hospitality! Good luck, future Champ!"
       }
      ]
     }
@@ -7078,7 +7072,7 @@
         {
          "cmd": "say",
          "who": "rook",
-         "text": "Force, Resolve, and Mind — all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
+         "text": "Force, Resolve, and Mind \u2014 all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
         }
        ],
        "else": [
@@ -7142,7 +7136,7 @@
         {
          "cmd": "say",
          "who": "rook",
-         "text": "Force, Resolve, and Mind — all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
+         "text": "Force, Resolve, and Mind \u2014 all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
         }
        ],
        "else": [
@@ -7206,7 +7200,7 @@
         {
          "cmd": "say",
          "who": "rook",
-         "text": "Force, Resolve, and Mind — all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
+         "text": "Force, Resolve, and Mind \u2014 all three Iron Seals unlocked! The Vault Gate is open. Come claim your eighth badge if you can!"
         }
        ],
        "else": [
@@ -7249,7 +7243,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The Hidden Grotto is peaceful and quiet now—only fallen cycad leaves and warm amber sap remain."
+     "text": "The Hidden Grotto is peaceful and quiet now\u2014only fallen cycad leaves and warm amber sap remain."
     }
    ],
    "else": [
@@ -7311,7 +7305,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "The rustling inside the Hidden Grotto settles—it is still waiting if you return!"
+       "text": "The rustling inside the Hidden Grotto settles\u2014it is still waiting if you return!"
       }
      ]
     }
@@ -7387,7 +7381,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "The rustling inside the Hidden Grotto settles—it is still waiting if you return!"
+       "text": "The rustling inside the Hidden Grotto settles\u2014it is still waiting if you return!"
       }
      ]
     }
@@ -7464,7 +7458,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "The rustling inside the Hidden Grotto settles—it is still waiting if you return!"
+       "text": "The rustling inside the Hidden Grotto settles\u2014it is still waiting if you return!"
       }
      ]
     }
@@ -7480,7 +7474,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Wait—this Poké Ball is twitching! It's not an item at all!"
+   "text": "Wait\u2014this Pok\u00e9 Ball is twitching! It's not an item at all!"
   },
   {
    "cmd": "sound",
@@ -7533,7 +7527,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The disguised Pokémon curls right back into a Poké Ball shape!"
+     "text": "The disguised Pok\u00e9mon curls right back into a Pok\u00e9 Ball shape!"
     }
    ]
   }
@@ -7547,7 +7541,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "You reach for the Poké Ball—and it blinks back at you with glowing spores!"
+   "text": "You reach for the Pok\u00e9 Ball\u2014and it blinks back at you with glowing spores!"
   },
   {
    "cmd": "sound",
@@ -7600,7 +7594,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The disguised Pokémon curls right back into a Poké Ball shape!"
+     "text": "The disguised Pok\u00e9mon curls right back into a Pok\u00e9 Ball shape!"
     }
    ]
   }
@@ -7614,7 +7608,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Just as you touch the Poké Ball along Route 6, it rattles violently and erupts in eerie violet mist!"
+   "text": "Just as you touch the Pok\u00e9 Ball along Route 6, it rattles violently and erupts in eerie violet mist!"
   },
   {
    "cmd": "sound",
@@ -7667,7 +7661,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The disguised Pokémon curls right back into a Poké Ball shape!"
+     "text": "The disguised Pok\u00e9mon curls right back into a Pok\u00e9 Ball shape!"
     }
    ]
   }
@@ -7729,7 +7723,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -7791,7 +7785,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -7854,7 +7848,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -7863,7 +7857,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "The magma chamber erupts with blinding starlight—a reborn ★ RARE SHINY Pyrophoenix awaits the Champion!"
+   "text": "The magma chamber erupts with blinding starlight\u2014a reborn \u2605 RARE SHINY Pyrophoenix awaits the Champion!"
   },
   {
    "cmd": "sound",
@@ -7876,7 +7870,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "KRRAAA-SOL! The Lv65 ★ RARE SHINY Pyrophoenix descends in blazing glory!"
+   "text": "KRRAAA-SOL! The Lv65 \u2605 RARE SHINY Pyrophoenix descends in blazing glory!"
   },
   {
    "cmd": "battle",
@@ -7905,7 +7899,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "You captured the Champion's ★ RARE SHINY Pyrophoenix!"
+       "text": "You captured the Champion's \u2605 RARE SHINY Pyrophoenix!"
       }
      ],
      "else": [
@@ -7921,7 +7915,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -7930,7 +7924,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "A gentle melody echoes across Tideglass Bay... A dazzling ★ RARE SHINY Lapras rests upon the frost shelf!"
+   "text": "A gentle melody echoes across Tideglass Bay... A dazzling \u2605 RARE SHINY Lapras rests upon the frost shelf!"
   },
   {
    "cmd": "sound",
@@ -7943,7 +7937,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "LAAA-PRUUU! The ★ RARE SHINY Lapras greets you with a crystalline song!"
+   "text": "LAAA-PRUUU! The \u2605 RARE SHINY Lapras greets you with a crystalline song!"
   },
   {
    "cmd": "battle",
@@ -7972,7 +7966,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "You befriended and caught the ★ RARE SHINY Lapras of Tideglass Bay! (Holding an Amber Core!)"
+       "text": "You befriended and caught the \u2605 RARE SHINY Lapras of Tideglass Bay! (Holding an Amber Core!)"
       }
      ],
      "else": [
@@ -7988,7 +7982,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8051,7 +8045,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8060,7 +8054,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "In the heart of the untouched Canopy Atoll preserve stands a legendary sovereign—a ★ RARE SHINY Tyrantrum!"
+   "text": "In the heart of the untouched Canopy Atoll preserve stands a legendary sovereign\u2014a \u2605 RARE SHINY Tyrantrum!"
   },
   {
    "cmd": "sound",
@@ -8073,7 +8067,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "GRRROOOAAAR! The ★ RARE SHINY Tyrantrum shakes the entire sanctuary!"
+   "text": "GRRROOOAAAR! The \u2605 RARE SHINY Tyrantrum shakes the entire sanctuary!"
   },
   {
    "cmd": "battle",
@@ -8102,7 +8096,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "You captured Canopy Atoll's legendary ★ RARE SHINY Tyrantrum! (Holding an Ember Fang!)"
+       "text": "You captured Canopy Atoll's legendary \u2605 RARE SHINY Tyrantrum! (Holding an Ember Fang!)"
       }
      ],
      "else": [
@@ -8118,7 +8112,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8127,7 +8121,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Sparks dance near Solflare Stadium's plaza! A dazzling ★ RARE SHINY Pikachu turns and waves its tail!"
+   "text": "Sparks dance near Solflare Stadium's plaza! A dazzling \u2605 RARE SHINY Pikachu turns and waves its tail!"
   },
   {
    "cmd": "sound",
@@ -8140,7 +8134,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "PIKA-CHUUU! The ★ RARE SHINY Pikachu bounces eagerly into battle!"
+   "text": "PIKA-CHUUU! The \u2605 RARE SHINY Pikachu bounces eagerly into battle!"
   },
   {
    "cmd": "battle",
@@ -8169,7 +8163,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "You caught Solflare City's ★ RARE SHINY Pikachu! (Holding a Quick Feather!)"
+       "text": "You caught Solflare City's \u2605 RARE SHINY Pikachu! (Holding a Quick Feather!)"
       }
      ],
      "else": [
@@ -8185,7 +8179,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8247,7 +8241,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8309,7 +8303,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8318,7 +8312,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Perched proudly on the ancient basalt rim of Wyrmspine Citadel is a gleaming ★ RARE SHINY Aerodactyl!"
+   "text": "Perched proudly on the ancient basalt rim of Wyrmspine Citadel is a gleaming \u2605 RARE SHINY Aerodactyl!"
   },
   {
    "cmd": "sound",
@@ -8331,7 +8325,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "SKREEE-YAAAH! The ★ RARE SHINY Aerodactyl dives straight at you!"
+   "text": "SKREEE-YAAAH! The \u2605 RARE SHINY Aerodactyl dives straight at you!"
   },
   {
    "cmd": "battle",
@@ -8360,7 +8354,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "You caught Wyrmspine Citadel's ★ RARE SHINY Aerodactyl! (Holding a Fossil Chip!)"
+       "text": "You caught Wyrmspine Citadel's \u2605 RARE SHINY Aerodactyl! (Holding a Fossil Chip!)"
       }
      ],
      "else": [
@@ -8376,7 +8370,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8385,7 +8379,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "A razor-sharp dorsal fin slices through the amber dunes of Fossil Basin—an apex Garchomp stands its ground!"
+   "text": "A razor-sharp dorsal fin slices through the amber dunes of Fossil Basin\u2014an apex Garchomp stands its ground!"
   },
   {
    "cmd": "sound",
@@ -8439,7 +8433,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8448,7 +8442,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "Amber Canyon trembles as a towering ★ RARE SHINY Tyranitar steps from the cliffside alcove!"
+   "text": "Amber Canyon trembles as a towering \u2605 RARE SHINY Tyranitar steps from the cliffside alcove!"
   },
   {
    "cmd": "sound",
@@ -8461,7 +8455,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "TYRAAAN-ROAR! The ★ RARE SHINY Tyranitar challenges your League-bound team!"
+   "text": "TYRAAAN-ROAR! The \u2605 RARE SHINY Tyranitar challenges your League-bound team!"
   },
   {
    "cmd": "battle",
@@ -8490,7 +8484,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "You captured Amber Canyon's ★ RARE SHINY Tyranitar! (Holding a Heavy Carapace!)"
+       "text": "You captured Amber Canyon's \u2605 RARE SHINY Tyranitar! (Holding a Heavy Carapace!)"
       }
      ],
      "else": [
@@ -8506,7 +8500,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8515,7 +8509,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "High atop Heartgrove's World-Tree summit, an emerald-winged ★ RARE SHINY Salamence awaits an 8-Badge challenger!"
+   "text": "High atop Heartgrove's World-Tree summit, an emerald-winged \u2605 RARE SHINY Salamence awaits an 8-Badge challenger!"
   },
   {
    "cmd": "sound",
@@ -8528,7 +8522,7 @@
   {
    "cmd": "say",
    "who": "narrator",
-   "text": "SALAAA-MENCE! The ★ RARE SHINY Salamence unleashes a sky-splitting roar!"
+   "text": "SALAAA-MENCE! The \u2605 RARE SHINY Salamence unleashes a sky-splitting roar!"
   },
   {
    "cmd": "battle",
@@ -8557,7 +8551,7 @@
       {
        "cmd": "say",
        "who": "narrator",
-       "text": "You captured Heartgrove's ★ RARE SHINY Salamence! (Holding a Quick Feather!)"
+       "text": "You captured Heartgrove's \u2605 RARE SHINY Salamence! (Holding a Quick Feather!)"
       }
      ],
      "else": [
@@ -8573,7 +8567,7 @@
     {
      "cmd": "say",
      "who": "narrator",
-     "text": "The wild Pokémon holds its ground, waiting for a rematch whenever you're ready!"
+     "text": "The wild Pok\u00e9mon holds its ground, waiting for a rematch whenever you're ready!"
     }
    ]
   }
@@ -8587,19 +8581,456 @@
   {
    "cmd": "say",
    "who": "local",
-   "text": "Every rare overworld Pokémon across Primova is special: look for golden stars for a ★ Rare Shiny, or a cyan-gold aura & Hidden Grottos for a ✦ Hidden Ability Pokémon!"
+   "text": "Every rare overworld Pok\u00e9mon across Primova is special: look for golden stars for a \u2605 Rare Shiny, or a cyan-gold aura & Hidden Grottos for a \u2726 Hidden Ability Pok\u00e9mon!"
   }
  ],
  "rare_guide_mimic": [
   {
    "cmd": "say",
    "who": "local",
-   "text": "Ranger's tip for Route 4 & beyond: keep your eyes peeled for rare Pokémon perched off the main road—some carry rare Hidden Abilities, and others gleam with ★ Shiny starlight!"
+   "text": "Ranger's tip for Route 4 & beyond: keep your eyes peeled for rare Pok\u00e9mon perched off the main road\u2014some carry rare Hidden Abilities, and others gleam with \u2605 Shiny starlight!"
   },
   {
    "cmd": "say",
    "who": "local",
-   "text": "Oh, and watch out for Poké Balls on the ground that twitch slightly—sometimes they're disguised Hidden Ability Pokémon waiting to ambush you!"
+   "text": "Oh, and watch out for Pok\u00e9 Balls on the ground that twitch slightly\u2014sometimes they're disguised Hidden Ability Pok\u00e9mon waiting to ambush you!"
+  }
+ ],
+  "wren_morning_auto": [
+  {
+   "cmd": "if",
+   "flag": "got_bag",
+   "then": [],
+   "else": [
+    {
+     "cmd": "alert",
+     "npc": "wren"
+    },
+    {
+     "cmd": "move",
+     "npc": "wren",
+     "to": [
+      8,
+      2
+     ]
+    },
+    {
+     "cmd": "face",
+     "npc": "wren",
+     "dir": "right"
+    },
+    {
+     "cmd": "scene",
+     "id": "wren_morning"
+    },
+    {
+     "cmd": "give",
+     "item": "running_boots"
+    },
+    {
+     "cmd": "give",
+     "item": "berry_tonic",
+     "n": 3
+    },
+    {
+     "cmd": "give",
+     "item": "tether_charm",
+     "n": 5
+    },
+    {
+     "cmd": "flag",
+     "set": "got_bag"
+    },
+    {
+     "cmd": "move",
+     "npc": "wren",
+     "to": [
+      3,
+      4
+     ]
+    },
+    {
+     "cmd": "face",
+     "npc": "wren",
+     "dir": "right"
+    },
+    {
+     "cmd": "save"
+    }
+   ]
+  }
+ ],
+ "rowan_yard_greet": [
+  {
+   "cmd": "if",
+   "flag": "has_starter",
+   "then": [
+    {
+     "cmd": "flag",
+     "set": "met_rowan_outside"
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_yard",
+     "instant": true
+    }
+   ],
+   "else": [
+    {
+     "cmd": "alert",
+     "npc": "rowan_yard"
+    },
+    {
+     "cmd": "move",
+     "npc": "rowan_yard",
+     "to": [
+      5,
+      21
+     ]
+    },
+    {
+     "cmd": "face",
+     "npc": "rowan_yard",
+     "dir": "left"
+    },
+    {
+     "cmd": "scene",
+     "id": "rowan_yard_greet"
+    },
+    {
+     "cmd": "move",
+     "npc": "rowan_yard",
+     "to": [
+      8,
+      10
+     ]
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_yard",
+     "instant": true
+    },
+    {
+     "cmd": "show",
+     "npc": "rowan_plaza",
+     "instant": true
+    },
+    {
+     "cmd": "face",
+     "npc": "rowan_plaza",
+     "dir": "up"
+    },
+    {
+     "cmd": "flag",
+     "set": "met_rowan_outside"
+    }
+   ]
+  }
+ ],
+ "rowan_plaza_wait": [
+  {
+   "cmd": "say",
+   "who": "rowan",
+   "text": "What are you waiting for, {player}? Climb the stone stairs right behind me to Ambercrest Lookout \u2014 Prof. Von Valencius has your starter Pok\u00e9mon waiting up there!"
+  }
+ ],
+ "north_gate_lookout_hint": [
+  {
+   "cmd": "alert"
+  },
+  {
+   "cmd": "say",
+   "who": "professor",
+   "text": "Hold on, {player}! Wild Pok\u00e9mon live in Route 19's tall grass! Climb the stone stairs northwest to Ambercrest Lookout \u2014 I'm waiting up there with your first partner Pok\u00e9mon!"
+  },
+  {
+   "cmd": "push",
+   "dir": "down"
+  }
+ ],
+ "lookout_scenic": [
+  {
+   "cmd": "lookout_vista",
+   "caption": "From Ambercrest Lookout, you can see Strataholm Bay, the ancient Fossil Arches, and the towering Amber Peaks of Primova!"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "AMBERCREST LOOKOUT \u2014 Warm wind sweeps across the cliff terrace where Primova's newest Trainers begin their journey."
+  }
+ ],
+ "lookout_starter_scene": [
+  {
+   "cmd": "if",
+   "flag": "has_starter",
+   "then": [],
+   "else": [
+    {
+     "cmd": "alert",
+     "npc": "professor_lookout"
+    },
+    {
+     "cmd": "face",
+     "npc": "professor_lookout",
+     "dir": "down"
+    },
+    {
+     "cmd": "move",
+     "npc": "professor_lookout",
+     "to": [
+      8,
+      5
+     ]
+    },
+    {
+     "cmd": "scene",
+     "id": "lookout_intro_pre"
+    },
+    {
+     "cmd": "lookout_vista",
+     "caption": "Across the bay rise Strataholm's skyline, the primeval Fossil Arches, and the distant Amber Peaks \u2014 welcome to Primova!"
+    },
+    {
+     "cmd": "scene",
+     "id": "lookout_intro_pick"
+    },
+    {
+     "cmd": "starter"
+    },
+    {
+     "cmd": "flag",
+     "set": "has_starter"
+    },
+    {
+     "cmd": "flag",
+     "set": "led_to_lab"
+    },
+    {
+     "cmd": "flag",
+     "set": "lookout_intro"
+    },
+    {
+     "cmd": "flag",
+     "set": "got_dex"
+    },
+    {
+     "cmd": "flag",
+     "set": "got_starter_splicers"
+    },
+    {
+     "cmd": "flag",
+     "set": "met_rowan_outside"
+    },
+    {
+     "cmd": "give",
+     "item": "critterdex"
+    },
+    {
+     "cmd": "give",
+     "item": "tether_charm",
+     "n": 5
+    },
+    {
+     "cmd": "give",
+     "item": "berry_tonic",
+     "n": 2
+    },
+    {
+     "cmd": "give",
+     "item": "dna_splicers",
+     "n": 3
+    },
+    {
+     "cmd": "give",
+     "item": "dna_reverser",
+     "n": 1
+    },
+    {
+     "cmd": "scene",
+     "id": "lookout_starter_given"
+    },
+    {
+     "cmd": "show",
+     "npc": "rowan_plaza",
+     "instant": true
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_yard",
+     "instant": true
+    },
+    {
+     "cmd": "save"
+    }
+   ]
+  }
+ ],
+ "rowan_lookout_battle": [
+  {
+   "cmd": "if",
+   "flag": "rival_intro_done",
+   "then": [],
+   "else": [
+    {
+     "cmd": "show",
+     "npc": "rowan_plaza",
+     "instant": true
+    },
+    {
+     "cmd": "alert",
+     "npc": "rowan_plaza"
+    },
+    {
+     "cmd": "face",
+     "npc": "rowan_plaza",
+     "dir": "up"
+    },
+    {
+     "cmd": "scene",
+     "id": "rival_enter"
+    },
+    {
+     "cmd": "rival_pick"
+    },
+    {
+     "cmd": "scene",
+     "id": "rival_pick"
+    },
+    {
+     "cmd": "battle",
+     "trainer": "rival_lab",
+     "lose_ok": true,
+     "tutorial": true
+    },
+    {
+     "cmd": "if",
+     "flag": "last_battle_won",
+     "then": [
+      {
+       "cmd": "scene",
+       "id": "rival_lost"
+      }
+     ],
+     "else": [
+      {
+       "cmd": "scene",
+       "id": "rival_won"
+      }
+     ]
+    },
+    {
+     "cmd": "move",
+     "npc": "professor_lookout",
+     "to": [
+      7,
+      8
+     ]
+    },
+    {
+     "cmd": "face",
+     "npc": "professor_lookout",
+     "dir": "down"
+    },
+    {
+     "cmd": "heal"
+    },
+    {
+     "cmd": "scene",
+     "id": "lookout_post_battle"
+    },
+    {
+     "cmd": "move",
+     "npc": "rowan_plaza",
+     "to": [
+      16,
+      9
+     ]
+    },
+    {
+     "cmd": "hide",
+     "npc": "rowan_plaza",
+     "instant": true
+    },
+    {
+     "cmd": "move",
+     "npc": "professor_lookout",
+     "to": [
+      16,
+      9
+     ]
+    },
+    {
+     "cmd": "hide",
+     "npc": "professor_lookout",
+     "instant": true
+    },
+    {
+     "cmd": "flag",
+     "set": "rival_intro_done"
+    },
+    {
+     "cmd": "flag",
+     "set": "route_open"
+    },
+    {
+     "cmd": "save"
+    }
+   ]
+  }
+ ],
+ "ambercrest_center_talk": [
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Welcome to the Ambercrest Pok\u00e9mon Center! We'll restore your tired Pok\u00e9mon to full health."
+  },
+  {
+   "cmd": "heal"
+  },
+  {
+   "cmd": "say",
+   "who": "narrator",
+   "text": "Ding-dong! Your team is completely healed and raring to go!"
+  },
+  {
+   "cmd": "choice",
+   "prompt": "Ambercrest Pok\u00e9mon Center & Mart:",
+   "options": [
+    "Browse Pok\u00e9 Mart Supplies",
+    "Leave"
+   ],
+   "branches": [
+    [
+     {
+      "cmd": "shop"
+     }
+    ],
+    []
+   ]
+  }
+ ],
+ "ambercrest_mart_talk": [
+  {
+   "cmd": "choice",
+   "prompt": "Ambercrest Mart & Outfitter \u2014 How can we help?",
+   "options": [
+    "Pok\u00e9 Mart (Pok\u00e9 Balls & Tonics)",
+    "Trainer Boutique (Outfits)",
+    "Leave"
+   ],
+   "branches": [
+    [
+     {
+      "cmd": "shop"
+     }
+    ],
+    [
+     {
+      "cmd": "boutique"
+     }
+    ],
+    []
+   ]
   }
  ]
 }

@@ -98,7 +98,7 @@
    "to": "hearthmoor",
    "pos": [
     4,
-    10
+    21
    ],
    "facing": "down"
   }
@@ -118,7 +118,12 @@
  "trainers": [],
  "triggers": [],
  "signs": [],
- "auto": [],
+ "auto": [
+  {
+   "script": "wren_morning_auto",
+   "unless": "got_bag"
+  }
+ ],
  "music": "music_town",
  "outdoor": false,
  "heal_spot": true,

@@ -2579,7 +2579,7 @@ func _beginner_guide(allow_esc := false) -> void:
 				["Esc", "Open the Pause Menu (Party, Bag, Pokédex, Save, Achievements)."],
 				["Tab / F", "Toggle Turbo Speed (1x / 2x / 3x) on the overworld (F or Shift+Tab in battle)."],
 			],
-			"tip": "Your first goal: head down the stairs (right side of the room) to talk to Aunt Wren, then visit Prof. Von Valencius's Lab east of town to pick your starter Pokémon!",
+			"tip": "Your first goal: head downstairs (right side) for your Running Boots from Aunt Wren, then climb the stone stairs northwest to Ambercrest Lookout to pick your first starter Pokémon!",
 		},
 		{
 			"tag": "PAGE 2 OF 3  ·  REAL-TIME BATTLES & CATCHING",
@@ -3045,8 +3045,12 @@ func _next_objective() -> String:
 		return ""
 	if gs.region == "hoenn":
 		return "Hoenn (IF2): Challenge Rayquaza, Groudon & Kyogre or sail back to Primova"
+	if not gs.flags.get("got_bag", false) and not gs.flags.get("has_starter", false):
+		return "Head downstairs in Ambercrest Home to get your Running Boots from Aunt Wren"
 	if not gs.flags.get("has_starter", false):
-		return "Visit Prof. Valencius's Amber Lab in Ambercrest City for your first partner"
+		return "Climb the stone stairs northwest to Ambercrest Lookout for your first Pokémon"
+	if gs.flags.get("lookout_intro", false) and not gs.flags.get("rival_intro_done", false):
+		return "Step down the Ambercrest Lookout stairs for your first battle with Rowan!"
 	var nb := gs.badges.size()
 	if nb == 0:
 		return "Head north up Route 19 · Cycad Trail & challenge Ambercrest Lookout Gym"
@@ -3625,12 +3629,98 @@ func _bfs_path(start_tile: Vector2i, dest_tile: Vector2i, ignore_npc = null, all
 	return path
 
 
+## B2W2 Aspertia Overlook-style panoramic vista cutscene looking out over the Primova Region!
+func _lookout_vista(caption: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var wrap := Control.new()
+	wrap.set_meta("box", true)
+	wrap.set_meta("no_esc", true)
+	wrap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	wrap.modulate.a = 0.0
+	layer.add_child(wrap)
+	var bg := TextureRect.new()
+	if ResourceLoader.exists("res://art/ui/title_backdrop.png"):
+		bg.texture = load("res://art/ui/title_backdrop.png")
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	bg.position = Vector2(-120, -24)
+	bg.size = Vector2(1460, 780)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrap.add_child(bg)
+	# Cinema letterbox bars + golden amber dust motes + crisp Primova Overlook plaque
+	var ov := Control.new()
+	ov.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ov.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t_box := [0.0]
+	ov.draw.connect(func():
+		var tt: float = t_box[0]
+		ov.draw_rect(Rect2(0, 0, 1280, 58), Color(0.02, 0.024, 0.05, 0.96))
+		ov.draw_rect(Rect2(0, 622, 1280, 98), Color(0.02, 0.024, 0.05, 0.94))
+		ov.draw_line(Vector2(0, 58), Vector2(1280, 58), Color(0.98, 0.80, 0.36, 0.72), 2.0)
+		ov.draw_line(Vector2(0, 622), Vector2(1280, 622), Color(0.38, 0.96, 0.72, 0.65), 2.0)
+		# Floating golden motes drifting organically across the skyline
+		for i in 22:
+			var seed_a := fposmod(sin(float(i) * 12.9898) * 43758.5453, 1.0)
+			var seed_b := fposmod(sin(float(i) * 78.233 + 1.7) * 28461.123, 1.0)
+			var mx := fposmod(seed_a * 1280.0 + sin(tt * 0.9 + float(i)) * 18.0 + tt * (10.0 + seed_b * 12.0), 1280.0)
+			var my := fposmod(seed_b * 540.0 - tt * (18.0 + seed_a * 22.0), 540.0) + 64.0
+			var r_m := 2.0 + float(i % 3) * 1.1
+			var ma := 0.35 + 0.35 * sin(tt * 2.8 + float(i) * 1.4)
+			ov.draw_circle(Vector2(mx, my), r_m * 1.9, Color(1.0, 0.88, 0.45, ma * 0.25))
+			ov.draw_circle(Vector2(mx, my), r_m, Color(1.0, 0.92, 0.55, ma)))
+	wrap.add_child(ov)
+	var plaque := PanelContainer.new()
+	var psb := StyleBoxFlat.new()
+	psb.bg_color = Color(0.04, 0.048, 0.092, 0.86)
+	psb.border_color = Color("#ffd86b")
+	psb.set_border_width_all(1)
+	psb.set_corner_radius_all(10)
+	psb.content_margin_left = 14
+	psb.content_margin_right = 14
+	psb.content_margin_top = 6
+	psb.content_margin_bottom = 6
+	plaque.add_theme_stylebox_override("panel", psb)
+	plaque.position = Vector2(36, 78)
+	wrap.add_child(plaque)
+	plaque.add_child(_label("✦  AMBERCREST LOOKOUT  ·  PRIMOVA REGION", 14, Color("#ffecaa"), false))
+	var cap := _label(caption, 19, Color("#f4f2e8"), false)
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cap.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cap.position = Vector2(90, 636)
+	cap.size = Vector2(1100, 64)
+	wrap.add_child(cap)
+	var skip_l := _label("Press Space / Click to continue ▸", 12, Color("#a8b2d4"), false)
+	skip_l.position = Vector2(1010, 694)
+	wrap.add_child(skip_l)
+	Sfx.play("shiny_sparkle", -5.0)
+	var fade_in := wrap.create_tween().set_parallel(true)
+	fade_in.tween_property(wrap, "modulate:a", 1.0, 0.55)
+	fade_in.tween_property(bg, "position:x", -10.0, 4.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var elapsed := 0.0
+	while elapsed < 4.2:
+		var dt := get_process_delta_time()
+		elapsed += dt
+		t_box[0] = elapsed
+		ov.queue_redraw()
+		if elapsed > 0.9 and (Input.is_action_just_pressed("ui_accept") or Input.is_key_pressed(KEY_SPACE) or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
+			break
+		await get_tree().process_frame
+	var fade_out := wrap.create_tween()
+	fade_out.tween_property(wrap, "modulate:a", 0.0, 0.45)
+	await fade_out.finished
+	wrap.queue_free()
+
+
 func run_cmd(c: Dictionary) -> bool:
 	match c.cmd:
 		"scene":
 			await scene(c.id)
 		"beginner_guide":
 			await _beginner_guide()
+		"lookout_vista":
+			await _lookout_vista(String(c.get("caption", "Across the bay rise Strataholm's towers, the Fossil Arches, and the distant Amber Peaks...")))
 		"say":
 			await say([{"s": c.get("who", "narrator"), "t": c.text}])
 		"flag":

@@ -73,15 +73,15 @@
  "wren_morning": [
   {
    "s": "wren",
-   "t": "Morning, sleepyhead! Your first big morning in Primova, and you slept right through the rooster Pok\u00e9mon!"
+   "t": "Morning, {player}! Big day today \u2014 Professor Von Valencius just called from Ambercrest Lookout!"
   },
   {
    "s": "wren",
-   "t": "Professor Von Valencius has been asking for you over at the Research Lab. Big Research Lab, east of here. Can't miss it, there's usually smoke."
+   "t": "He brought three newly hatched Mesozoic Pok\u00e9mon and a Pok\u00e9dex just for you. Here, take your Trainer Bag, some Berry Tonics, Pok\u00e9 Balls, and your Running Boots!"
   },
   {
    "s": "wren",
-   "t": "Don't worry, the smoke is normal. Mostly."
+   "t": "Hold Shift to sprint! {rival} was already pacing outside waiting for you \u2014 head northwest up the grand stone stairs to Ambercrest Lookout, and come home anytime your team needs rest!"
   }
  ],
  "wren_errand": [
@@ -169,25 +169,17 @@
  "rival_enter": [
   {
    "s": "rowan",
-   "t": "Hold on, Professor! Don't start handing out Pok\u00e9dexes without me!"
+   "t": "Whoa \u2014 you picked {pip}?! Now we're talking, {player}!"
   },
   {
    "s": "rowan",
-   "t": "Hey, {player}. Look\u2014I'm not doing this just to collect shiny badges or play tourist in Strataholm."
-  },
-  {
-   "s": "rowan",
-   "t": "Two years ago, Team Talon raided my family's fossil cabin outside Fernstead Ranch. They stole my little sister's partner Ambrix right out of her arms."
-  },
-  {
-   "s": "rowan",
-   "t": "I swore I'd get strong enough to tear through every single one of their bases and bring it home. If you're stepping onto Route 19 with me\u2014show me you can keep up!"
+   "t": "Let's test that Resonance right here under the Ambercrest sky! I'm not holding back \u2014 show me you can keep up on the road ahead!"
   }
  ],
  "rival_pick": [
   {
    "s": "rowan",
-   "t": "Then I'm taking the partner that'll push yours to the limit! Let's see what your new partner can do right here in the lab\u2014no holding back!"
+   "t": "I raised the partner that pushes yours to the absolute limit! Ready, {player}? Let's battle!"
   }
  ],
  "rival_lost": [
@@ -269,15 +261,11 @@
  "catch_tutorial_pre": [
   {
    "s": "professor",
-   "t": "Let me show you how catching works. A wild Sparkit wandered in through the door again. Perfect timing!"
+   "t": "Let me show you how catching works! First, weaken the wild Pok\u00e9mon \u2014 toggle HOLD BACK (H) so your team doesn't accidentally knock it out."
   },
   {
    "s": "professor",
-   "t": "First, weaken it. Turn on HOLD BACK so your team doesn't knock it out by accident."
-  },
-  {
-   "s": "professor",
-   "t": "When its HP is low, press THROW POK\u00c9 BALL (T). While the Pok\u00e9 Ball shakes, press SPACE when the shrinking ring lines up for a bonus!"
+   "t": "Once its HP is low (or it has a status condition), press THROW POK\u00c9 BALL (T) \u2014 or press C to swap Pok\u00e9 Ball types!"
   }
  ],
  "catch_tutorial_post": [
@@ -518,6 +506,68 @@
   {
    "s": "ranger",
    "t": "The ones hiding in the tall grass are another story. Keep a Berry Tonic handy."
+  }
+ ],
+ "rowan_yard_greet": [
+  {
+   "s": "rowan",
+   "t": "Yo, {player}! Took you long enough! Your aunt told me Prof. Von Valencius is waiting for you up at Ambercrest Lookout!"
+  },
+  {
+   "s": "rowan",
+   "t": "Listen... I'm not doing this just to collect shiny badges. Two years ago, Team Talon raided my family's cabin and stole my little sister's partner Ambrix right out of her arms."
+  },
+  {
+   "s": "rowan",
+   "t": "I swore I'd get strong enough to tear through every single one of their bases and bring it home. I already raised my own partner \u2014 once you pick yours from the Professor up the northwest stairs, meet me at the bottom for a real battle!"
+  }
+ ],
+ "lookout_intro_pre": [
+  {
+   "s": "professor",
+   "t": "Ah, {player}! You made it up to Ambercrest Lookout! Come stand beside the monolith and take a look at this view..."
+  }
+ ],
+ "lookout_intro_pick": [
+  {
+   "s": "professor",
+   "t": "From gleaming coastal towers to primal fossil ridges, every corner of Primova is alive with Pok\u00e9mon waiting to meet you."
+  },
+  {
+   "s": "professor",
+   "t": "Inside this field case are three extraordinary Mesozoic starters \u2014 Rexlet, Finnip, and Trikelet. Go on, choose the partner that calls to your heart!"
+  }
+ ],
+ "lookout_starter_given": [
+  {
+   "s": "professor",
+   "t": "{pip}! What a splendid match! Feel that warm golden hum? That's Resonance \u2014 your bond is already awakening!"
+  },
+  {
+   "s": "professor",
+   "t": "Here is your official Primova Pok\u00e9dex, 5 Pok\u00e9 Balls, 2 Berry Tonics, and 3 DNA Splicers (plus a DNA Reverser) so you can even experiment with DNA Fusion from your Bag!"
+  },
+  {
+   "s": "professor",
+   "t": "Oh! Looks like {rival} is already bouncing on his heels down at the base of the Lookout stairs. Head down and show him what you and {pip} can do!"
+  }
+ ],
+ "lookout_post_battle": [
+  {
+   "s": "professor",
+   "t": "Bravo, you two! What a spirited first clash! Let me patch up both of your Pok\u00e9mon right here."
+  },
+  {
+   "s": "professor",
+   "t": "Quick field tip before you step onto Route 19: in wild battles, press HOLD BACK (H) so your partner leaves a wild Pok\u00e9mon at 1 HP, then press THROW POK\u00c9 BALL (T) for a classic catch!"
+  },
+  {
+   "s": "rowan",
+   "t": "Heh... not bad at all, {player}. I'm heading north up Route 19 to challenge Camper Ezra's Ambercrest Lookout Gym. Try not to fall behind!"
+  },
+  {
+   "s": "professor",
+   "t": "You can heal and shop anytime at the red-roof Pok\u00e9mon Center right on Main Square, or drop by my Trainers' School & Field Lab to the northeast. Your Primova journey officially begins!"
   }
  ]
 }

@@ -154,7 +154,13 @@ func load_map(mid: String, game: GameState) -> void:
 				if not bool(gs.flags.get(String(fl), false)):
 					ok_if_all = false
 					break
-		e.hidden = n.get("hidden", false) or (n.has("unless") and gs.flags.get(n.unless, false)) or (n.has("if") and not gs.flags.get(n["if"], false)) or not ok_if_all
+		var blocked_unless_any := false
+		if n.has("unless_any"):
+			for fl in n.unless_any:
+				if bool(gs.flags.get(String(fl), false)):
+					blocked_unless_any = true
+					break
+		e.hidden = n.get("hidden", false) or blocked_unless_any or (n.has("unless") and gs.flags.get(n.unless, false)) or (n.has("if") and not gs.flags.get(n["if"], false)) or not ok_if_all
 		e.draw_pos = Vector2(e.pos)
 		e.wt = randf() * 3.0
 		npcs.append(e)

@@ -1,281 +1,221 @@
 {
  "id": "hearthmoor",
- "name": "Ambercrest City · Amber Lookout",
- "w": 30,
- "h": 22,
+ "name": "Ambercrest City \u00b7 Amber Lookout",
+ "w": 34,
+ "h": 26,
  "objects": [
   {
    "sprite": "farmhouse",
    "at": [
     3,
-    7
+    18
    ],
    "w": 6,
    "h": 3,
    "door": [
     4,
-    9
+    20
    ]
+  },
+  {
+   "sprite": "city_house",
+   "at": [
+    3,
+    12
+   ],
+   "w": 5,
+   "h": 3,
+   "door": [
+    4,
+    14
+   ]
+  },
+  {
+   "sprite": "heal_lodge",
+   "at": [
+    12,
+    11
+   ],
+   "w": 6,
+   "h": 3,
+   "door": [
+    14,
+    13
+   ],
+   "interact": {
+    "script": "ambercrest_center_talk"
+   }
   },
   {
    "sprite": "barn_lab",
    "at": [
-    19,
-    6
+    20,
+    4
    ],
    "w": 7,
    "h": 3,
    "door": [
     23,
-    8
+    6
    ]
   },
   {
-   "sprite": "house",
+   "sprite": "outfitter",
    "at": [
-    4,
-    14
+    22,
+    12
    ],
    "w": 5,
    "h": 2,
    "door": [
-    5,
-    15
-   ]
-  },
-  {
-   "sprite": "windmill",
-   "at": [
     24,
     13
    ],
-   "w": 4,
-   "h": 3
-  },
-  {
-   "sprite": "sign",
-   "at": [
-    16,
-    2
-   ],
-   "w": 1,
-   "h": 1,
    "interact": {
-    "text": "North: Route 19 · Cycad Trail & Ambercrest Lookout Gym."
+    "script": "ambercrest_mart_talk"
    }
   },
   {
-   "sprite": "sign",
-   "at": [
-    9,
-    10
-   ],
-   "w": 1,
-   "h": 1,
-   "interact": {
-    "text": "Aunt Wren's farm. Fresh eggs, warm beds, no Pokémon left behind."
-   }
-  },
-  {
-   "sprite": "sign",
-   "at": [
-    18,
-    9
-   ],
-   "w": 1,
-   "h": 1,
-   "interact": {
-    "text": "Ambercrest Field Lab. Knock first. Mind the notebooks."
-   }
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    1,
-    1
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "pine",
+   "sprite": "amber_pillar_statue",
    "at": [
     3,
-    1
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    6,
-    1
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "pine",
-   "at": [
-    9,
-    1
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    11,
     2
    ],
-   "w": 2,
-   "h": 1
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "AMBERCREST LOOKOUT (WEST PILLAR) \u2014 Carved from First-Age fossil stone to welcome new Primova Trainers."
+   }
   },
   {
-   "sprite": "pine",
+   "sprite": "amber_pillar_statue",
    "at": [
-    18,
-    1
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    21,
-    1
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "pine",
-   "at": [
-    24,
-    1
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    27,
-    1
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "pine",
-   "at": [
-    1,
-    4
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    1,
-    11
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "pine",
-   "at": [
-    1,
-    17
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    1,
-    19
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    27,
-    8
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "pine",
-   "at": [
-    27,
-    17
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    26,
-    19
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "tree",
-   "at": [
-    10,
-    19
-   ],
-   "w": 2,
-   "h": 1
-  },
-  {
-   "sprite": "bush",
-   "at": [
-    10,
-    8
+    12,
+    2
    ],
    "w": 1,
-   "h": 1
-  },
-  {
-   "sprite": "bush",
-   "at": [
-    17,
-    7
-   ],
-   "w": 1,
-   "h": 1
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "AMBERCREST LOOKOUT (EAST PILLAR) \u2014 On clear evenings, you can spot Solaryx's emerald aurora beyond Strataholm Bay."
+   }
   },
   {
    "sprite": "amber_crystal",
    "at": [
-    12,
-    11
+    7,
+    2
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "script": "lookout_scenic"
+   }
+  },
+  {
+   "sprite": "amber_crystal",
+   "at": [
+    16,
+    16
    ],
    "w": 1,
    "h": 1,
    "interact": {
-    "text": "The Ambercrest City Amber Monolith — warm golden light hums inside it. Ancient fossils and Pokémon energies across the Primova resonate with these crystals."
+    "text": "The Ambercrest City Amber Monolith \u2014 warm golden light hums inside it. Ancient fossils and Pok\u00e9mon across Primova resonate with these crystals."
+   }
+  },
+  {
+   "sprite": "fossil_shrine_amber",
+   "at": [
+    27,
+    17
+   ],
+   "w": 1,
+   "h": 1,
+   "_b2w2_landmark": true,
+   "interact": {
+    "text": "Ambercrest Reflecting Pond \u2014 Prof. Von Valencius says ancient Water-type fossils still swim deep beneath these sunlit waters."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    18,
+    1
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "North: Route 19 \u00b7 Cycad Trail & Ambercrest Lookout Gym."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    10,
+    8
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "AMBERCREST LOOKOUT \u2014 Climb the stone stairs for a sweeping panorama of the Primova Region!"
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    9,
+    20
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Aunt Wren's House \u2014 Rest anytime for a warm meal and full Pok\u00e9mon healing!"
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    9,
+    14
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "{rival}'s House \u2014 Home of your rival and his little sister."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    19,
+    6
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Ambercrest Trainers' School & Field Lab \u2014 Prof. Von Valencius."
+   }
+  },
+  {
+   "sprite": "sign",
+   "at": [
+    28,
+    13
+   ],
+   "w": 1,
+   "h": 1,
+   "interact": {
+    "text": "Ambercrest Pok\u00e9 Mart & Outfitter \u2014 Stock up on Pok\u00e9 Balls, Tonics, and Outfits!"
    }
   },
   {
    "sprite": "item_ball",
    "at": [
     3,
-    19
+    23
    ],
    "w": 1,
    "h": 1,
@@ -287,50 +227,164 @@
    }
   },
   {
-   "sprite": "amber_pillar_statue",
+   "sprite": "tree",
    "at": [
-    6,
-    4
+    1,
+    8
    ],
-   "w": 1,
-   "h": 1,
-   "_b2w2_landmark": true,
-   "interact": {
-    "text": "AMBERCREST LOOKOUT — From this cliff you can see the glittering skyline of Strataholm Bay, the fossil arches of Wyrmspine Citadel, and the distant spires of Primova League!"
-   }
+   "w": 2,
+   "h": 1
   },
   {
-   "sprite": "amber_crystal",
+   "sprite": "pine",
    "at": [
-    8,
-    4
+    1,
+    10
    ],
-   "w": 1,
-   "h": 1,
-   "_b2w2_landmark": true,
-   "interact": {
-    "text": "A warm Lookout Amber Crystal where Rowan swore to rescue his sister's stolen Ambrix from Team Talon."
-   }
+   "w": 2,
+   "h": 1
   },
   {
-   "sprite": "fossil_shrine_amber",
+   "sprite": "tree",
    "at": [
-    17,
+    1,
+    16
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    1,
+    22
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    1,
+    24
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    19,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    22,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    25,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    28,
+    2
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    30,
+    12
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    30,
     15
    ],
-   "w": 1,
-   "h": 1,
-   "_b2w2_landmark": true,
-   "interact": {
-    "text": "Ambercrest Pond Marker — Prof. Valencius says ancient Water-type fossils still swim deep beneath these sunlit waters."
-   }
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    7,
+    24
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    11,
+    24
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    15,
+    24
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    21,
+    24
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "tree",
+   "at": [
+    26,
+    24
+   ],
+   "w": 2,
+   "h": 1
+  },
+  {
+   "sprite": "pine",
+   "at": [
+    30,
+    24
+   ],
+   "w": 2,
+   "h": 1
   }
  ],
  "warps": [
   {
    "at": [
     4,
-    9
+    20
    ],
    "to": "farmhouse_ground",
    "pos": [
@@ -341,20 +395,8 @@
   },
   {
    "at": [
-    23,
-    8
-   ],
-   "to": "lab",
-   "pos": [
-    6,
-    8
-   ],
-   "facing": "up"
-  },
-  {
-   "at": [
-    5,
-    15
+    4,
+    14
    ],
    "to": "cottage",
    "pos": [
@@ -365,7 +407,19 @@
   },
   {
    "at": [
-    14,
+    23,
+    6
+   ],
+   "to": "lab",
+   "pos": [
+    6,
+    8
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    16,
     0
    ],
    "to": "route1",
@@ -377,7 +431,7 @@
   },
   {
    "at": [
-    15,
+    17,
     0
    ],
    "to": "route1",
@@ -390,55 +444,75 @@
  ],
  "npcs": [
   {
-   "id": "villager",
-   "sprite": "villager",
+   "id": "professor_lookout",
+   "name": "Prof. Von Valencius",
+   "sprite": "professor",
    "at": [
-    12,
-    15
+    8,
+    4
    ],
-   "facing": "down",
-   "wander": 3,
-   "script": "villager_talk"
+   "facing": "up",
+   "script": "lookout_starter_scene",
+   "unless": "has_starter"
   },
   {
-   "id": "lass_town",
-   "sprite": "lass",
+   "id": "rowan_yard",
+   "name": "{rival}",
+   "sprite": "rowan",
    "at": [
-    20,
-    12
+    8,
+    21
    ],
    "facing": "left",
-   "wander": 2,
-   "script": "town_lass_talk"
+   "script": "rowan_yard_greet",
+   "unless_any": [
+    "met_rowan_outside",
+    "has_starter"
+   ]
+  },
+  {
+   "id": "rowan_plaza",
+   "name": "{rival}",
+   "sprite": "rowan",
+   "at": [
+    8,
+    10
+   ],
+   "facing": "up",
+   "script": "rowan_plaza_wait",
+   "if": "met_rowan_outside",
+   "unless": "rival_intro_done"
   },
   {
    "id": "professor_town",
    "sprite": "professor",
    "at": [
-    14,
-    8
+    16,
+    5
    ],
    "facing": "up",
    "hidden": true
   },
   {
    "id": "fisher",
+   "name": "Angler",
    "sprite": "npc_tide",
    "at": [
-    14,
-    18
+    24,
+    19
    ],
    "facing": "right",
    "script": "fisher_talk"
   },
   {
    "id": "tailor",
+   "name": "Outfitter",
    "sprite": "npc_mystic",
    "at": [
-    23,
+    21,
     14
    ],
-   "facing": "left",
+   "facing": "down",
    "script": "tailor_talk"
   },
   {
@@ -446,49 +520,103 @@
    "name": "Dr. Ines",
    "sprite": "npc_sprout",
    "at": [
-    6,
-    13
+    12,
+    20
    ],
    "facing": "down",
    "script": "ines_talk"
   },
   {
+   "id": "ferry_hand",
+   "name": "Harbor Captain",
+   "sprite": "npc_sunny",
+   "at": [
+    30,
+    7
+   ],
+   "facing": "left",
+   "script": "ferry_talk"
+  },
+  {
+   "id": "villager",
+   "sprite": "villager",
+   "at": [
+    14,
+    17
+   ],
+   "facing": "down",
+   "wander": 2,
+   "script": "villager_talk"
+  },
+  {
+   "id": "lass_town",
+   "sprite": "lass",
+   "at": [
+    19,
+    15
+   ],
+   "facing": "left",
+   "wander": 2,
+   "script": "town_lass_talk"
+  },
+  {
    "id": "kid",
    "sprite": "npc_kid",
    "at": [
-    17,
-    11
+    11,
+    15
    ],
    "facing": "down",
    "wander": 2,
    "script": "kid_talk"
-  },
-  {
-   "id": "ferry_hand",
-   "sprite": "npc_sunny",
-   "at": [
-    26,
-    4
-   ],
-   "facing": "left",
-   "script": "ferry_talk"
   }
  ],
  "trainers": [],
  "triggers": [
   {
    "rect": [
-    14,
-    1,
+    3,
+    21,
+    3,
+    1
+   ],
+   "script": "rowan_yard_greet",
+   "unless": "met_rowan_outside"
+  },
+  {
+   "rect": [
+    7,
+    6,
     2,
     1
    ],
-   "script": "professor_stop",
+   "script": "lookout_starter_scene",
    "unless": "has_starter"
   },
   {
    "rect": [
-    14,
+    7,
+    9,
+    2,
+    1
+   ],
+   "script": "rowan_lookout_battle",
+   "if": "lookout_intro",
+   "unless": "rival_intro_done"
+  },
+  {
+   "rect": [
+    16,
+    1,
+    2,
+    1
+   ],
+   "script": "north_gate_lookout_hint",
+   "unless": "has_starter"
+  },
+  {
+   "rect": [
+    16,
     1,
     2,
     1
@@ -509,28 +637,32 @@
  },
  "region": "kindle",
  "tiles": [
-  "hhhhhhhhhhhhhh==hhhhhhhhhhhhhh",
-  "h.............==.............h",
-  "h..RRRRRRRR...==.............h",
-  "h..Rs*sss*R...==.,...........h",
-  "h..RssssssR.,.==.**..........h",
-  "h..RssssssR...==..........,..h",
-  "h..RRRSSRRR...==.............h",
-  "h.....==......==.............h",
-  "h.....==......==.............h",
-  "h.....==...ssssssssssssss....h",
-  "h.,.==========sssssssssss....h",
-  "h.,........ssssssssssssss.,..h",
-  "h..........ssssssssssssss....h",
-  "h........****.==.****........h",
-  "h.............==.............h",
-  "h...============.............h",
-  "h...===========::BBB::::.....h",
-  "h..............=~~~~~~~:.....h",
-  "h.....,........=~~~~~~~:.,...h",
-  "h.......,......:~~~~~~~:.....h",
-  "h..............:::::::::.....h",
-  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+  "hhhhhhhhhhhhhhhhsshhhhhhhhhhhhhhhh",
+  "h.RRRRRRRRRRRR..ss..hhhhhhhhhhhhhh",
+  "h.RssssssssssR..ss..............hh",
+  "h.Rs*ssssss*sR..ss..pppppppppp..hh",
+  "h.RssssssssssR..ss..pppppppppp~~~h",
+  "h.Rs*ssssss*sR..ss..pppppppppp~~~h",
+  "h.RssssssssssR..ss..pppppppppp~~~h",
+  "h.RRRRRSSRRRRR..ss..ppppppppBBB~~h",
+  "h......SS.......ss..pppppppppp~~~h",
+  "h...pppppppppppppppppppppppppp~~~h",
+  "h...pppppppppppppppppppppppppp~~~h",
+  "h...pp......pppppppppp........:::h",
+  "h...pp......pppppppppp..ppppp....h",
+  "h...pp......pppppppppp..ppppp....h",
+  "h...pppppppppppppppppppppppppp...h",
+  "h...pppppppppssssssspppppppppp...h",
+  "h...pp*.....ps*sss*sp.....*ppp...h",
+  "h...pp......psssssssp....:::::::.h",
+  "h...pp......ppppppppp...::~~~~~:.h",
+  "h...pp......pp...pppp..BB~~~~~~:.h",
+  "h...pppppppppp...pppp..BB~~~~~~:.h",
+  "h...pppppppppp...pppp...::~~~~~:.h",
+  "h...**......**...pppp....:::::::hh",
+  "h................................h",
+  "h................................h",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "encounters": "hearthmoor"
 }
