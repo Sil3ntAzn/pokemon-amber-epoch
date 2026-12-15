@@ -2599,7 +2599,7 @@ func _walk_npc_smooth(n: Dictionary, from_p: Vector2, dest_tile: Vector2i, step_
 		var found := false
 		var explored := 0
 		var dirs: Array = [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
-		while not q.is_empty() and explored < 320:
+		while not q.is_empty() and explored < 1200:
 			var cur_t: Vector2i = q.pop_front()
 			explored += 1
 			if cur_t == dest_tile:
@@ -2741,7 +2741,7 @@ func _bfs_path(start_tile: Vector2i, dest_tile: Vector2i, ignore_npc = null, all
 	var found := false
 	var explored := 0
 	var dirs: Array = [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
-	while not q.is_empty() and explored < 500:
+	while not q.is_empty() and explored < 1200:
 		var cur_t: Vector2i = q.pop_front()
 		explored += 1
 		if cur_t == dest_tile:
@@ -2924,25 +2924,37 @@ func run_cmd(c: Dictionary) -> bool:
 						n.pos = n.get("home", n.pos)
 						n.draw_pos = Vector2(n.pos)
 						world.queue_redraw()
-		"approach":   # NPC runs from nearest building door or off-screen right up to the player with "!" alert (Pokemon Oak/Birch style)
+		"approach":   # NPC runs from their current spot (if visible), explicit door/tile, or nearest building door right up to the player with "!" alert
 			if world:
 				var n: Dictionary = world.npc(c.npc)
 				if not n.is_empty():
 					var dest := Vector2i(world.player.x, world.player.y + 1)
 					if world.blocked(dest, n):
 						dest = Vector2i(world.player.x, world.player.y - 1)
-					var entry := _npc_entry_point(dest)
+					var start_pos: Vector2
+					var is_door := false
+					if c.has("from"):
+						start_pos = Vector2(int(c.from[0]), int(c.from[1]))
+						is_door = bool(c.get("door", false))
+					elif not n.hidden:
+						# Already on the map: walk smoothly from where they actually are (no teleporting!)
+						start_pos = Vector2(n.pos)
+					else:
+						var entry := _npc_entry_point(dest)
+						start_pos = entry.pos
+						is_door = bool(entry.is_door)
 					n["script_walk"] = true
-					n.draw_pos = entry.pos
-					n.pos = Vector2i(entry.pos.round())
+					n.draw_pos = start_pos
+					n.pos = Vector2i(start_pos.round())
 					n.hidden = false
-					if entry.is_door:
+					if is_door:
 						Sfx.play("door")
 					world.bubble = {"pos": world.player, "t": 0.65}
 					Sfx.play("alert")
 					await get_tree().create_timer(0.38).timeout
 					world.bubble = {}
-					await _walk_npc_smooth(n, entry.pos, dest, 0.15)
+					var walk_spd := 0.24 if start_pos.distance_to(Vector2(dest)) > 8.0 else 0.16
+					await _walk_npc_smooth(n, start_pos, dest, walk_spd)
 					n.pos = dest
 					n.draw_pos = Vector2(dest)
 					_face_toward(n, world.player)
@@ -2953,7 +2965,8 @@ func run_cmd(c: Dictionary) -> bool:
 				var n: Dictionary = world.npc(c.npc)
 				if not n.is_empty():
 					var dest := Vector2i(int(c.to[0]), int(c.to[1]))
-					await _walk_npc_smooth(n, Vector2(n.pos), dest, 0.14)
+					var walk_spd := 0.24 if Vector2(n.pos).distance_to(Vector2(dest)) > 8.0 else 0.15
+					await _walk_npc_smooth(n, Vector2(n.pos), dest, walk_spd)
 					n.pos = dest
 					n.draw_pos = Vector2(dest)
 					n.erase("script_walk")

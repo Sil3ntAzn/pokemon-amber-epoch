@@ -80,7 +80,12 @@
  "professor_stop": [
   {
    "cmd": "approach",
-   "npc": "professor_town"
+   "npc": "professor_town",
+   "from": [
+    23,
+    8
+   ],
+   "door": true
   },
   {
    "cmd": "scene",
