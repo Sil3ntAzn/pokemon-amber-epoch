@@ -2549,6 +2549,10 @@ func _npc_entry_point(target: Vector2i) -> Dictionary:
 	else:
 		for o in world.M.get("objects", []):
 			if o.has("door"):
+				var sp := String(o.get("sprite", ""))
+				# Don't have gym leaders/villains pop out of random villager houses or shops outdoors
+				if sp in ["house", "stilt_house", "city_house", "farmhouse", "heal_lodge", "outfitter"]:
+					continue
 				var dp := Vector2(int(o.door[0]), int(o.door[1]))
 				var dd := dp.distance_to(Vector2(target))
 				if dd <= 10.0 and dd < best_d:
